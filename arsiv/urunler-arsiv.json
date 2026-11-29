@@ -5246,5 +5246,13 @@
     "govde_sha256": "1bddf88bc427ab2ad13e68d777b70fd7176737678d476d33e5ebc150c383b66b",
     "yazan": "panel-uygulayici",
     "kuyruk_id": 86
+  },
+  {
+    "id": "toyota-corolla-vites-kablo-burcu",
+    "silinme_ts": "2026-11-29T18:14:33Z",
+    "silme_commit": null,
+    "govde_sha256": "f7a3c4ef55e486f590a27ed27ea41b8977b31b68d6e8bf7a5b7bc5b352f498ff",
+    "yazan": "panel-uygulayici",
+    "kuyruk_id": 94
   }
 ]

@@ -247113,31 +247113,6 @@
     }
   },
   {
-    "id": "toyota-corolla-vites-kablo-burcu",
-    "kategori": "Otomobil",
-    "marka": [
-      "Toyota"
-    ],
-    "uyum": [
-      {
-        "marka": "Toyota"
-      }
-    ],
-    "baslik": "Vites Kablo Burcu (Toyota Corolla Manuel Şanzıman)",
-    "aciklama": "Toyota Corolla E120/E160/E170/E180/E210 manuel şanzıman için vites kablo bağlantı burcu yedeğidir.\n- 1zz-fe, 3zz-fe, 4zz-fe motorlarına uygundur.\n- İç çap 8 mm, dış çaplar 22 mm ve 27 mm.\n- TPU malzeme ile %30 yoğunlukla üretilir.\n- Aşınmış orijinal burç yerine geçer.\n- Siparişe göre özel tasarım üretimle hazırlanır.",
-    "fiyat": "250 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/th7202879-1.jpg",
-      "https://media.pruvo3d.com/urunler/th7202879-2.jpg",
-      "https://media.pruvo3d.com/urunler/th7202879-3.jpg",
-      "https://media.pruvo3d.com/urunler/th7202879-4.jpg"
-    ],
-    "lisans": {
-      "tasarimci": "Famtrack",
-      "tur": "CC BY-SA 4.0"
-    }
-  },
-  {
     "id": "toyota-corolla-e9-gti-hatchback",
     "kategori": "Otomobil",
     "marka": [
