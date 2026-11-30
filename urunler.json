@@ -32,21 +32,21 @@
     "id": "citroen-c1-peugeot-107-aygo-ic-tavan-lambasi-cami",
     "kategori": "Otomobil",
     "marka": [
-      "Citroen",
-      "C1",
       "Peugeot",
       "107",
+      "Citroen",
+      "C1",
       "Toyota",
       "Aygo"
     ],
     "uyum": [
       {
-        "marka": "Citroen",
-        "model": "C1"
-      },
-      {
         "marka": "Peugeot",
         "model": "107"
+      },
+      {
+        "marka": "Citroen",
+        "model": "C1"
       },
       {
         "marka": "Toyota",
@@ -249,21 +249,21 @@
     "id": "peugeot-107-citroen-c1-aygo-radyo-bolgesi-torpido-klipsi",
     "kategori": "Otomobil",
     "marka": [
-      "Citroen",
-      "C1",
       "Peugeot",
       "107",
+      "Citroen",
+      "C1",
       "Toyota",
       "Aygo"
     ],
     "uyum": [
       {
-        "marka": "Citroen",
-        "model": "C1"
-      },
-      {
         "marka": "Peugeot",
         "model": "107"
+      },
+      {
+        "marka": "Citroen",
+        "model": "C1"
       },
       {
         "marka": "Toyota",
