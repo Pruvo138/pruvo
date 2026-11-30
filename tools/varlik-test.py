@@ -1727,7 +1727,7 @@ def kendini_test():
 
     fiyat = ilk_deger(r'"price":"[^"]+"')
     gorsel = _IMGSRC_RE.findall(sayfa)
-    marka_link = ilk_deger(r'<a class="brand-chip" href="/\?[^"]*marka=[^"]*">')
+    marka_link = ilk_deger(r'<a class="brand-chip" href="/\?[^"]*marka=[^"]*"')
     # 🔴 Metin ornegi HAM HTML'den alinir. Ilk yazimda `_duz_metin()` ciktisindan
     # aliniyordu; o metin ham HTML'de GECMEDIGI icin `replace` hicbir sey degistirmiyor,
     # mutant FIILEN UYGULANMIYOR ve vaka sahte-yesil geciyordu ([[mutasyon-diske-yazma-tuzagi]]

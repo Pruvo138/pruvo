@@ -3995,7 +3995,11 @@ def render_product(p, all_products, chip_map=None):
         parcalar = []
         for i, b in enumerate(markalar):
             href = esc(mm_hedef) if (i == 0 and mm_hedef) else ("/?" + kapsam + "marka=" + esc(b))
-            parcalar.append('<a class="brand-chip" href="%s">%s</a>' % (href, esc(b)))
+            # 🔴 SEO: robots.txt `/?` adresleri Disallow'lu -> arama motoru cikip "baglanti
+            # taklit" sanip dizine alabiliyor. `/?` ile BASLAYAN chip rel="nofollow" alir;
+            # model sayfasi yolu (mm_hedef, `/?` ile baslamaz) DEGISMEZ.
+            rel = ' rel="nofollow"' if href.startswith("/?") else ""
+            parcalar.append('<a class="brand-chip" href="%s"%s>%s</a>' % (href, rel, esc(b)))
         brand_html = '<div class="brands">' + "".join(parcalar) + "</div>"
 
     # --- parametrik ("ölçüye özel") rozeti (bayrak yukarıda, JSON-LD'den önce hesaplandı)
@@ -4504,7 +4508,7 @@ def render_product(p, all_products, chip_map=None):
   {attribution}
 </footer>
 
-<a id="cartFab" class="cart-fab" href="/?sepet=1">{cart_icon}Sepetim (<span id="cartCount">0</span>)</a>
+<a id="cartFab" class="cart-fab" href="/?sepet=1" rel="nofollow">{cart_icon}Sepetim (<span id="cartCount">0</span>)</a>
 
 <button id="topBtn" class="top-btn" aria-label="Yukarı çık">
   <svg viewBox="0 0 24 24"><path d="M12 4.6 4.6 12l1.8 1.8 4.3-4.3V20h2.6V9.5l4.3 4.3 1.8-1.8z"/></svg>
