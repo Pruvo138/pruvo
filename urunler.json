@@ -1,5 +1,97 @@
 [
   {
+    "id": "citroen-saxo-arka-merkezi-kilit-motoru-dislisi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "Saxo"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "Saxo"
+      }
+    ],
+    "baslik": "Citroen Saxo Arka Merkezi Kilit Motoru Dişlisi",
+    "aciklama": "Citroen Saxo arka merkezi kilit motorunun içindeki dişlinin yedeği.\n- Aşınan ya da dişi kırılan orijinal dişlinin yerine geçer\n- 32 dişli, dış çapı 24,7 mm; altıgen göbekli ve ortası boydan boya deliklidir\n- Dişliye ulaşmak için motor muhafazasının kesilerek açılması gerekir\n- Sipariş öncesi eski dişlinin diş sayısını ve ölçülerini karşılaştırın\n- Kilit motoru ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 24,7 × 24,7 × 14,5 mm.",
+    "fiyat": "300 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th4267690-1.jpg",
+      "https://media.pruvo3d.com/urunler/th4267690-2.jpg",
+      "https://media.pruvo3d.com/urunler/th4267690-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "patoutech"
+    }
+  },
+  {
+    "id": "citroen-peugeot-dv6-enjektor-ust-kece-takma-aparati",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "Peugeot",
+      "DS",
+      "Ford",
+      "Volvo",
+      "Mazda",
+      "Mini",
+      "Suzuki",
+      "Opel"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "motor": "DV6"
+      },
+      {
+        "marka": "Peugeot",
+        "motor": "DV6"
+      },
+      {
+        "marka": "DS",
+        "motor": "DV6"
+      },
+      {
+        "marka": "Ford",
+        "motor": "DV6"
+      },
+      {
+        "marka": "Volvo",
+        "motor": "DV6"
+      },
+      {
+        "marka": "Mazda",
+        "motor": "DV6"
+      },
+      {
+        "marka": "Mini",
+        "motor": "DV6"
+      },
+      {
+        "marka": "Suzuki",
+        "motor": "DV6"
+      },
+      {
+        "marka": "Opel",
+        "motor": "DV6"
+      }
+    ],
+    "baslik": "Citroen / Peugeot 1.6 HDi (DV6) Enjektör Üst Keçesi Takma Aparatı",
+    "aciklama": "1.6 HDi / BlueHDi (DV6, DLD-416) dizel motorlarda enjektör geçişindeki üst kauçuk yağ keçesini (külbütör kapağı / silindir kapağı üst keçesi) takmaya yarayan atölye aparatı.\n- Keçeyi dudağını sıkıştırmadan yuvasına düz oturtmaya yardımcı olur\n- İki parçadır: düz boru parça ve kademeli parça\n- Keçe ürüne dahil değildir\n- Citroen C2, C3, C3 Picasso, C4, C4 Picasso, C4 Cactus, C5, Xsara Picasso, Berlingo, Jumpy\n- Peugeot 206, 207, 208, 307, 308, 407, 508, 1007, 2008, 3008, 5008, Partner, Expert\n- DS3, DS4, DS5\n- Aynı motor ailesini kullanan 1.6 dizel Ford, Volvo, Mazda, Mini ve Suzuki modelleri ile Opel Crossland X ve Grandland X\n- Sipariş öncesi aracınızın motor kodunu kontrol edin\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 50 × 25 × 25 mm (düz boru parça); kademeli parça 40 × 21 × 21 mm.",
+    "fiyat": "500 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th7440904-1.jpg",
+      "https://media.pruvo3d.com/urunler/th7440904-2.jpg",
+      "https://media.pruvo3d.com/urunler/th7440904-3.jpg",
+      "https://media.pruvo3d.com/urunler/th7440904-4.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "olivebb"
+    }
+  },
+  {
     "id": "citroen-saxo-cam-suyu-deposu-kapagi",
     "kategori": "Otomobil",
     "marka": [
