@@ -1,5 +1,342 @@
 [
   {
+    "id": "citroen-saxo-cam-suyu-deposu-kapagi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "Saxo"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "Saxo"
+      }
+    ],
+    "baslik": "Citroen Saxo Cam Suyu Deposu Kapağı",
+    "aciklama": "Citroen Saxo cam suyu deposunun doldurma ağzı kapağının yedeği.\n- Kaybolan ya da yıpranan kapağın yerine geçer\n- Üzerinde cam yıkama sembolü bulunur\nEsnek malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 59 × 58 × 9 mm.",
+    "fiyat": "250 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th2557148-1.jpg",
+      "https://media.pruvo3d.com/urunler/th2557148-2.jpg",
+      "https://media.pruvo3d.com/urunler/th2557148-3.jpg"
+    ],
+    "tavsiyeFilament": [
+      "TPU"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "Rodrigue-Richalland"
+    }
+  },
+  {
+    "id": "citroen-c1-peugeot-107-aygo-ic-tavan-lambasi-cami",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "C1",
+      "Peugeot",
+      "107",
+      "Toyota",
+      "Aygo"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "C1"
+      },
+      {
+        "marka": "Peugeot",
+        "model": "107"
+      },
+      {
+        "marka": "Toyota",
+        "model": "Aygo"
+      }
+    ],
+    "baslik": "Citroen C1 / Peugeot 107 / Toyota Aygo İç Tavan Lambası Camı",
+    "aciklama": "Citroen C1, Peugeot 107 ve Toyota Aygo (ilk nesil) iç tavan lambasının cam kapağının yedeği.\n- Kararan, çatlayan ya da kırılan lamba camının yerine geçer\n- Anahtarlı siyah bölüm ve lamba gövdesi ürüne dahil değildir\n- Yarı şeffaf görünümlüdür; orijinal cam kadar berrak olmayabilir\nIşık geçiren malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 76 × 50 × 9 mm.",
+    "fiyat": "350 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th7407812-1.jpg",
+      "https://media.pruvo3d.com/urunler/th7407812-2.jpg",
+      "https://media.pruvo3d.com/urunler/th7407812-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "Initial_chris"
+    }
+  },
+  {
+    "id": "ducato-relay-boxer-kaput-takozu",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "Relay",
+      "Jumper",
+      "Fiat",
+      "Ducato",
+      "Peugeot",
+      "Boxer"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "Relay"
+      },
+      {
+        "marka": "Citroen",
+        "model": "Jumper"
+      },
+      {
+        "marka": "Fiat",
+        "model": "Ducato"
+      },
+      {
+        "marka": "Peugeot",
+        "model": "Boxer"
+      }
+    ],
+    "baslik": "Fiat Ducato / Citroen Relay / Peugeot Boxer Kaput Takozu",
+    "aciklama": "Fiat Ducato, Citroen Relay (Jumper) ve Peugeot Boxer için motor kaputu takozunun yedeği.\n- Aşınan ya da kaybolan kaput takozunun yerine geçer\n- Altıgen gövdeli, alt kısmı dişli saplamalıdır\nEsnek malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 68 × 34 × 30 mm.",
+    "fiyat": "300 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th7395310-1.jpg"
+    ],
+    "tavsiyeFilament": [
+      "TPU"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "JambonToast"
+    }
+  },
+  {
+    "id": "citroen-2cv-volan-hizalama-pimi-atesleme-ayar-aleti",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "2CV"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "2CV"
+      }
+    ],
+    "baslik": "Citroen 2CV Volan Hizalama Pimi (Ateşleme Ayar Aleti)",
+    "aciklama": "Citroen 2CV ateşleme ayarında volanı doğru konumda sabitlemeye yarayan 6 mm hizalama pimi.\n- Motor gövdesindeki delikten geçip volandaki deliğe oturur (üst ölü noktadan 8 derece önce)\n- Elektronik ateşleme montajında ya da platin ayarında kullanılır\n- Açılı ucu dar alanda yerleştirmeyi kolaylaştırır; halkasına ip bağlanabilir\n- Motoru çalıştırmadan önce pimi mutlaka çıkarın\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 108 × 27 × 6 mm.",
+    "fiyat": "500 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th7410349-1.jpg",
+      "https://media.pruvo3d.com/urunler/th7410349-2.jpg",
+      "https://media.pruvo3d.com/urunler/th7410349-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "andyraf"
+    }
+  },
+  {
+    "id": "citroen-xantia-kaput-destek-cubugu-klipsi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "Xantia"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "Xantia"
+      }
+    ],
+    "baslik": "Citroen Xantia Kaput Destek Çubuğu Klipsi",
+    "aciklama": "Citroen Xantia'da kaput destek çubuğunu yuvasında tutan klipsin yedeği.\n- Kırılan ya da kaybolan orijinal klipsin yerine geçer\n- Tırnaklı tarafı sac deliğine geçer, kıvrımlı tarafı çubuğu kavrar\nMotor bölmesi sıcaklığına dayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 28 × 23 × 18 mm.",
+    "fiyat": "250 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th7438098-1.jpg",
+      "https://media.pruvo3d.com/urunler/th7438098-2.jpg",
+      "https://media.pruvo3d.com/urunler/th7438098-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "ouwerker"
+    }
+  },
+  {
+    "id": "peugeot-citroen-puretech-devirdaim-kayisi-takma-aparati",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "Peugeot"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "motor": "PureTech"
+      },
+      {
+        "marka": "Peugeot",
+        "motor": "PureTech"
+      }
+    ],
+    "baslik": "Peugeot / Citroen PureTech Devirdaim Kayışı Takma Aparatı",
+    "aciklama": "Peugeot ve Citroen PureTech motorlarda devirdaim (su pompası) esnek kayışını takmaya yarayan atölye aparatı.\n- Aparat devirdaim kasnağının üzerine yerleştirilir\n- Kayış aparatın küçük çaplı bölümünün çevresine alınır\n- Motor elle çevrilerek kayışın yuvasına tam oturması sağlanır\n- Motor kapalıyken, yalnız elle çevirerek kullanılır\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 82 × 72 × 40 mm.",
+    "fiyat": "550 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th7420659-1.jpg",
+      "https://media.pruvo3d.com/urunler/th7420659-2.jpg",
+      "https://media.pruvo3d.com/urunler/th7420659-3.jpg",
+      "https://media.pruvo3d.com/urunler/th7420659-4.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "Tchuene"
+    }
+  },
+  {
+    "id": "citroen-2cv-silecek-supurgesi-adaptoru",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "2CV"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "2CV"
+      }
+    ],
+    "baslik": "Citroen 2CV Silecek Süpürgesi Adaptörü",
+    "aciklama": "Citroen 2CV silecek koluna süpürgeyi bağlayan ara parça.\n- Süpürge gövdesinin içine oturur, silecek kolunun tel ucunu karşılar\n- Görseldeki süpürge ve silecek kolu ürüne dahil değildir\nDış ortama dayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 34 × 18 × 9 mm.",
+    "fiyat": "250 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th7443124-1.jpg",
+      "https://media.pruvo3d.com/urunler/th7443124-2.jpg",
+      "https://media.pruvo3d.com/urunler/th7443124-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "bidouille"
+    }
+  },
+  {
+    "id": "citroen-grand-c4-picasso-bagaj-cubugu-onarim-baglanti-seti",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "C4 Grand Picasso"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "C4 Grand Picasso"
+      }
+    ],
+    "baslik": "Citroen Grand C4 Picasso Bagaj Çubuğu Onarım Bağlantı Seti",
+    "aciklama": "Citroen Grand C4 Picasso'da bagaj çubuğunu onarmak için kullanılan iki parçalık bağlantı seti.\n- Büyük ve küçük olmak üzere iki bağlantı parçasından oluşur\n- Yapıştırılarak uygulanır\n- Aracın orijinal kare vidaları yeniden kullanılır\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 54 × 23 × 20 mm (büyük parça); küçük parça 41 × 30 × 20 mm.",
+    "fiyat": "350 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr614273-1.jpg",
+      "https://media.pruvo3d.com/urunler/pr614273-2.jpg",
+      "https://media.pruvo3d.com/urunler/pr614273-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "DREnd59"
+    }
+  },
+  {
+    "id": "peugeot-107-citroen-c1-aygo-radyo-bolgesi-torpido-klipsi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "C1",
+      "Peugeot",
+      "107",
+      "Toyota",
+      "Aygo"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "C1"
+      },
+      {
+        "marka": "Peugeot",
+        "model": "107"
+      },
+      {
+        "marka": "Toyota",
+        "model": "Aygo"
+      }
+    ],
+    "baslik": "Peugeot 107 / Citroen C1 / Toyota Aygo Radyo Bölgesi Torpido Klipsi",
+    "aciklama": "Peugeot 107'de radyo bölgesindeki torpido kaplamasını tutan klipsin muadil yedeği.\n- Orijinal parça esas alınarak yeniden çizilmiştir\n- Citroen C1 ve Toyota Aygo'ya da uyması beklenir; sipariş öncesinde mevcut klipsinizle karşılaştırın\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 21 × 10 × 7 mm.",
+    "fiyat": "250 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1897330-1.jpg",
+      "https://media.pruvo3d.com/urunler/pr1897330-2.jpg",
+      "https://media.pruvo3d.com/urunler/pr1897330-3.jpg",
+      "https://media.pruvo3d.com/urunler/pr1897330-4.jpg"
+    ],
+    "tavsiyeFilament": [
+      "PETG",
+      "ASA"
+    ]
+  },
+  {
+    "id": "citroen-jumpy-2013-arka-koltuk-serbest-birakma-kolu-tutamagi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "Jumpy"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "Jumpy"
+      }
+    ],
+    "baslik": "Citroen Jumpy 2013 Arka Koltuk Serbest Bırakma Kolu Tutamağı",
+    "aciklama": "Citroen Jumpy (2013) arka koltuk serbest bırakma kolunun ucuna takılan tutamağın yedeği.\n- Alt yüzündeki yuvadan kolun ucuna geçer\n- Yivli dış yüzey parmakla kavramayı kolaylaştırır\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 39 × 24 × 11 mm.",
+    "fiyat": "400 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1888392-1.jpg",
+      "https://media.pruvo3d.com/urunler/pr1888392-2.jpg",
+      "https://media.pruvo3d.com/urunler/pr1888392-3.jpg",
+      "https://media.pruvo3d.com/urunler/pr1888392-4.jpg"
+    ],
+    "tavsiyeFilament": [
+      "PETG"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "Rosťa Molek"
+    }
+  },
+  {
+    "id": "citroen-c5-aircross-ikaz-ucgeni-bolmesi-mandali",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "C5 Aircross"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "C5 Aircross"
+      }
+    ],
+    "baslik": "Citroen C5 Aircross İkaz Üçgeni Bölmesi Mandalı",
+    "aciklama": "Citroen C5 Aircross bagaj bölümündeki ikaz üçgeni kapağının döner mandalının yedeği.\n- Kırılan mandalın komple yerine geçmek üzere yeniden modellenmiştir\n- Karşı yuvanın durumuna göre takarken hafif uyarlama ya da yapıştırma gerekebilir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 48 × 30 × 16 mm.",
+    "fiyat": "400 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1887843-1.jpg",
+      "https://media.pruvo3d.com/urunler/pr1887843-2.jpg",
+      "https://media.pruvo3d.com/urunler/pr1887843-3.jpg"
+    ]
+  },
+  {
     "id": "mini-cooper-r53-dis-ayna-ayar-dugmesi",
     "kategori": "Otomobil",
     "marka": [
