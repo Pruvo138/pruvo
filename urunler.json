@@ -1,5 +1,255 @@
 [
   {
+    "id": "citroen-c3-phase-1-2-din-teyp-cercevesi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "C3"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "C3"
+      }
+    ],
+    "baslik": "Citroen C3 (Faz 1) 2 DIN Teyp Çerçevesi",
+    "aciklama": "İlk kasa Citroen C3'ün (Faz 1) konsoluna geniş ekranlı 2 DIN multimedya cihazı takmak için adaptör çerçeve.\n- CD yuvası olmayan 2 DIN cihazlar için düşünülmüştür\n- Kenarındaki tırnaklarla yerine sürülerek oturur\n- Montaj için araç tarafındaki iki plastik çıkıntının kesilmesi gerekir\nSiparişten önce cihazınızın montaj derinliğini ve aracınızın kasa fazını kontrol edin.",
+    "fiyat": "400 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dadaptateur-autoradio-2-din-pour-citroen-c3-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dadaptateur-autoradio-2-din-pour-citroen-c3-2.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "goh515"
+    }
+  },
+  {
+    "id": "citroen-saxo-arka-cam-silecek-deligi-kapagi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "Saxo"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "Saxo"
+      }
+    ],
+    "baslik": "Citroen Saxo Arka Cam Silecek Deliği Kapağı",
+    "aciklama": "Citroen Saxo'da arka silecek söküldüğünde camda kalan deliği kapatan kapak.\n- Dışta yuvarlak, bombeli bir başlık görünür\n- Dişli gövdesi camdan geçer ve iç taraftan somunla sıkılır\n- Kapak ve somun birlikte verilir\nDış ortama dayanıklı malzemeyle özel olarak üretilir.",
+    "fiyat": "250 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dcache-trou-essuie-glace-citroen-saxo-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dcache-trou-essuie-glace-citroen-saxo-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3dcache-trou-essuie-glace-citroen-saxo-3.jpg",
+      "https://media.pruvo3d.com/urunler/c3dcache-trou-essuie-glace-citroen-saxo-4.jpg"
+    ],
+    "tavsiyeFilament": [
+      "ASA"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "Henry-Dicule"
+    }
+  },
+  {
+    "id": "citroen-berlingo-kolcak-baglanti-yuvasi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "Berlingo",
+      "Peugeot"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "Berlingo"
+      },
+      {
+        "marka": "Peugeot"
+      }
+    ],
+    "baslik": "Citroen Berlingo / Peugeot Kolçak Bağlantı Yuvası",
+    "aciklama": "Citroen Berlingo için hazırlanmış kolçak bağlantı parçası.\n- Kırılan orijinal yuvanın yerine takılmak üzere modellenmiştir; görselde orijinaliyle yan yana görülür\n- Birebir oturmayabilir ve orijinali kadar dayanıklı değildir\n- Asıl yedek parça bulunana kadar geçici çözüm olarak düşünülmelidir\nPeugeot'da kullanmadan önce mevcut parçanızı görselle karşılaştırın.",
+    "fiyat": "400 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dpeugeot-citroen-armrest-bracket-mount-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dpeugeot-citroen-armrest-bracket-mount-2.jpg"
+    ],
+    "tavsiyeFilament": [
+      "PETG"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "sui77"
+    }
+  },
+  {
+    "id": "citroen-mehari-yuvarlak-havalandirma-agzi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "Mehari"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "Mehari"
+      }
+    ],
+    "baslik": "Citroen Mehari Yuvarlak Havalandırma Ağzı",
+    "aciklama": "Citroen Mehari için yuvarlak havalandırma ağzı.\n- Geniş halka çerçeve ve ortasında kanatlı hava çıkışı bulunur\n- Arkasındaki silindir gövde montaj yuvasına girer\nTakılacağı yerdeki yuva biçimini ve çapını siparişten önce aracınızdan bizimle teyit edin.",
+    "fiyat": "350 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dventilation-mehari-1.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "lele0259"
+    }
+  },
+  {
+    "id": "citroen-ax-havalandirma-bocek-izgarasi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "AX"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "AX"
+      }
+    ],
+    "baslik": "Citroen AX Havalandırma Böcek Izgarası",
+    "aciklama": "Citroen AX'in hava girişine böcek ve iri pislik kaçmasını önleyen yuvarlak ızgara.\n- Sık petek gözlü yüzeyi hava geçişine izin verir\n- Paslanan veya yırtılan eski telli süzgecin yerine takılır\n- Görselde eski parça ile yan yana durumu görülür\nDayanıklı malzemeden özel olarak hazırlanır.",
+    "fiyat": "300 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dgrille-anti-insectes-citroen-ax-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dgrille-anti-insectes-citroen-ax-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3dgrille-anti-insectes-citroen-ax-3.jpg"
+    ],
+    "tavsiyeFilament": [
+      "PETG"
+    ],
+    "lisans": {
+      "tur": "CC BY-ND 4.0",
+      "tasarimci": "Nolan_mln"
+    }
+  },
+  {
+    "id": "citroen-grand-c4-spacetourer-garaj-kumandasi-tutucu",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "Grand C4 SpaceTourer"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "Grand C4 SpaceTourer"
+      }
+    ],
+    "baslik": "Citroen Grand C4 SpaceTourer Garaj Kumandası Tutucu",
+    "aciklama": "2021 model Citroen Grand C4 SpaceTourer'da garaj kumandasını direksiyonun yanında, el altında tutan aparat.\n- Direksiyonun solundaki kart yuvasını kullanır; yuvaya giren standart ölçülü bir karta bağlanır\n- İki yan tırnak kumandayı kavrar; araçta delik açılmaz\n- Sinyal koluna yakın durur, kolun hareketine engel olmayacak biçimde yerleştirilir\nKart ve kumanda ürüne dahil değildir; kumandanızın biçimini görseldekiyle karşılaştırın.",
+    "fiyat": "350 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3djorgecasa-2-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3djorgecasa-2-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3djorgecasa-2-3.jpg",
+      "https://media.pruvo3d.com/urunler/c3djorgecasa-2-4.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "jorgecasa"
+    }
+  },
+  {
+    "id": "citroen-c3-yan-sinyal-lambasi-kapagi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "C3"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "C3"
+      }
+    ],
+    "baslik": "Citroen C3 Yan Sinyal Lambası Kapağı",
+    "aciklama": "Citroen C3 yan sinyal lambasının kırılan veya matlaşan dış kapağının yerine geçen oval, ışık geçiren parça.\n- Orijinal duy gövdesinin üzerine oturur\n- Duy ve ampul ürüne dahil değildir\n- Berraklığı ve ışık dağılımı fabrika camından farklı olabilir",
+    "fiyat": "300 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dcitroen-c3-pisca-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dcitroen-c3-pisca-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3dcitroen-c3-pisca-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "diogosttau2"
+    }
+  },
+  {
+    "id": "citroen-zx-arka-koltuk-kapagi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "ZX"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "ZX"
+      }
+    ],
+    "baslik": "Citroen ZX Arka Koltuk Kapağı",
+    "aciklama": "Citroen ZX arka koltuklarında kullanılan kapağın yedeği.\n- Üst köşeleri pahlı, içi çerçeveli gövde\n- Üst ortasında delikli bağlantı yuvası, alt kenarında geçme yarıkları bulunur\nSiparişten önce koltuğunuzdaki kapağın biçimini görsellerle karşılaştırın.",
+    "fiyat": "350 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dcitroen-zx-part-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dcitroen-zx-part-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3dcitroen-zx-part-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "gapcapovilla"
+    }
+  },
+  {
+    "id": "citroen-berlingo-orta-konsol-ikili-kutu-tutucu-tepsi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "Berlingo"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "Berlingo"
+      }
+    ],
+    "baslik": "Citroen Berlingo Orta Konsol İkili Kutu Tutucu ve Tepsi",
+    "aciklama": "Citroen Berlingo orta konsolundaki iki sığ gözün ve önündeki boş alanın yerini tek parçada değerlendiren organizer.\n- Alttaki iki yuvarlak çıkıntı orijinal gözlere, etek kısmı kauçuk matın yuvasına oturur\n- Vida ve yapıştırıcı gerekmez, istendiğinde kaldırılıp çıkarılır\n- Derin iki hazne standart içecek kutularını sallanmadan tutar; tabanları boşaltma delikli\n- İki kademeli tepsi anahtar, cüzdan, bozuk para ve telefon için yer sağlar\nKonsolu farklı olan donanımlara uymayabilir; yiyecekle doğrudan temas için uygun değildir.",
+    "fiyat": "650 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dportavasos-y-bandeja-para-citroen-berlingo-consola-central-sin-tornillos-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dportavasos-y-bandeja-para-citroen-berlingo-consola-central-sin-tornillos-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3dportavasos-y-bandeja-para-citroen-berlingo-consola-central-sin-tornillos-3.jpg",
+      "https://media.pruvo3d.com/urunler/c3dportavasos-y-bandeja-para-citroen-berlingo-consola-central-sin-tornillos-4.jpg"
+    ],
+    "tavsiyeFilament": [
+      "PETG",
+      "ASA"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "skillthe"
+    }
+  },
+  {
     "id": "citroen-saxo-arka-merkezi-kilit-motoru-dislisi",
     "kategori": "Otomobil",
     "marka": [
