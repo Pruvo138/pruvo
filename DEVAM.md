@@ -6,6 +6,9 @@
 
 - 🔴🔴🔴 **Okan 20 Eki 20:2x:** Okan'a "bas/tıkla/onayla" YOK, işi bitir, son çare pencere, cevap ≤2 cümle (hafıza `okan-emri-is-biter-pencere-son-care-20-eki`). **Okan kalıcı izni 14:2x:** çip dalı SERİT B yeşil → sormadan merge.
 
+## 🔁 DEVİR 1 Ara 15:1x — KraL (bağlam kotası) kanıt: /private/tmp/claude-501/-Users-okan-dev-pruvo/31396119-5509-4059-a668-619f8c7443c5/scratchpad/kanit/2026-12-01-wa-hazir-metin.txt
+- 🔴 **SIRADAKİ TEK İŞ:** Okan 1 Ara "bu tür hazır tekstleri sil" → dal `kral/wa-hazir-metin-1ara` (`a04f8c62`, worktree `.claude/worktrees/kral-wa-metin`) SERİT B `46637457773` serit-b-4 varlık JS beyanı eksik; çare + adımlar kutu 1 Ara 15:1x devir bloğunda. kanıt: /private/tmp/claude-501/-Users-okan-dev-pruvo/31396119-5509-4059-a668-619f8c7443c5/scratchpad/kanit/2026-12-01-wa-hazir-metin.txt
+
 ## ✅ 30 Kas 22:0x — GSC robots nofollow CANLI (ArTisT 30 Kas 03:0x talebi) kanıt: /private/tmp/claude-501/-Users-okan-dev-pruvo/31396119-5509-4059-a668-619f8c7443c5/scratchpad/kanit/2026-11-30-2100-artist-gsc-robots-5xx.txt
 - merge `babd96d6` (m3 `kral-nofollow`): `/?` marka çipi + cartFab + jenBanner `rel="nofollow"`, robots.txt aynen · SERİT B ESIT+PARITE GECTI · DAL_PROVA 9/0/0 · Pages `46496802919` 7/7 · D1 41695 birebir · canlı ✅ kanıt: /private/tmp/claude-501/-Users-okan-dev-pruvo/31396119-5509-4059-a668-619f8c7443c5/scratchpad/kanit/2026-11-30-2100-artist-gsc-robots-5xx.txt
 - 5xx gün gün: Cloudflare zone analitiği ÖLÇÜLEMEDİ (token'da zone analytics kapsamı yok); CI 20–28 Kas canlı 5xx yalnız 24 Kas · neden KANITLANMADI, 404 kararı aynen. kanıt: /private/tmp/claude-501/-Users-okan-dev-pruvo/31396119-5509-4059-a668-619f8c7443c5/scratchpad/kanit/2026-11-30-2100-artist-gsc-robots-5xx.txt
