@@ -253,6 +253,13 @@ BILEREK_DEGISEN_TAM = (
      "GA etiketi gec yuklemeye alindi — YENI: `load` gecmisse de calisan kol"),
     ("setTimeout(L,5000);})();",
      "GA etiketi gec yuklemeye alindi — YENI: 5.000 ms FAIL-OPEN tavani (olcumsuz kalmaz)"),
+    # 2026-12-01 — OKAN 1 ARA "bu tur hazir tekstleri sil": urun sayfasi siparis
+    # WhatsApp on-dolumundaki musteri agzi hazir cumle silindi, veri satiri (urun adi)
+    # KALDI. Varliga-tasima kaybi DEGIL; iddia tools/wa-hazir-metin-kapisi.py'de olculur.
+    ('var mesaj = "Merhaba, şu ürünle ilgileniyorum: " + URUN.baslik +',
+     "Okan 1 Ara 2026 WhatsApp hazir cumle silindi — ESKI on-dolum basi"),
+    ("var mesaj = URUN.baslik +",
+     "Okan 1 Ara 2026 WhatsApp hazir cumle silindi — YENI on-dolum basi (yalniz veri)"),
     # 2026-08-08 — RIZA BANDI REKLAM IZNINI DE ISTER OLDU (Okan karari). TEK OLAY, 19 satir:
     # 6 ESKI (dar analytics-only yol) + 13 YENI (kanonik dort-alan yolu + kapsam kaydi).
     # Varliga-tasima kaybi DEGIL; bant metni ayrica BILEREK_DEGISEN_METIN'de beyan edildi.
