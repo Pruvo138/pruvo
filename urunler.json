@@ -285,7 +285,6 @@
       "Ford",
       "Volvo",
       "Mazda",
-      "Mini",
       "Suzuki",
       "Opel"
     ],
@@ -312,10 +311,6 @@
       },
       {
         "marka": "Mazda",
-        "motor": "DV6"
-      },
-      {
-        "marka": "Mini",
         "motor": "DV6"
       },
       {
