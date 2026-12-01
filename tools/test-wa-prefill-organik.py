@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Kabul testi — ürün-sayfası BAĞLAM-KÖR WhatsApp prefill'leri (organik + malzeme notu).
+"""Kabul testi — ürün-sayfası WhatsApp ön-doldurmaları (organik + malzeme notu).
 
-Sorun: bu iki buton wa.me ?text= prefill'inde ürün adı/URL taşımıyordu -> Ege hangi ürün
-sayfasından gelindiğini bilemiyor, lead düşüyor.
+KURAL (Okan emri, 1 Ara 2026 — TEK kural): WhatsApp ön-doldurmalarında müşteri
+ağzından yazılmış HAZIR CÜMLE bulunmaz. Geriye yalnız VERİ satırları kalır:
+ürün/sayfa adı · sayfanın URL'si · sipariş seçim özeti · REF kodu.
 
-⚠️ NİYET EKSENİ (yalnız ad+URL YETMEZ):
-  * help-cta-btn'in KENDİ metni "Aradığınız parçayı bulamadınız mı? ... katalogda olup
-    olmadığını söyleyelim!" ->
-    butona basan müşteri SAYFADAKİ ürünü İSTEMİYOR, bulamadığı BAŞKA parçayı arıyor.
-    Prefill "bu ürünü istiyorum" derse Ege yanlış niyetle o ürün için fiyat/malzeme
-    akışı başlatır — bağlamsız olmasından BETER. Bu test bağlamın VAR olduğunu VE
-    yanlış niyetin OLMADIĞINI BİRLİKTE assert eder.
-  * malzeme-not linkinin niyeti AYRI (mühendislik malzemesi / özel üretim sorusu) ->
-    o niyet KORUNMALI, help-cta'nın "bulamadım" niyetiyle karıştırılmamalı.
+Bu test ÜÇ iddiayı birlikte ölçer:
+  * BAĞLAM VAR: ön-doldurma ürün adını + canonical URL'i taşır (bot hangi ürün
+    sorulduğunu bilsin) — bu satırlar SİLİNMEZ.
+  * HAZIR CÜMLE YOK: "Merhaba", "şu sayfadaydım", "şu ürünle ilgileniyorum",
+    "Aradığım parçayı bulamadım, sitede var mı?", "bilgi almak istiyorum",
+    "Üretebilir misiniz?", "bir sorum var" gibi müşteri ağzından cümleler
+    ön-doldurmada GEÇMEZ (liste: HAZIR_CUMLE_KALIPLARI).
+  * ÖN-DOLDURMA BOŞ DA DEĞİL: en az ad+URL veri satırı taşır.
 
-REF/reklam-atıf butonu (orderAlt "WhatsApp'tan Sor") FARKLI ve zaten doğru — bu test
-onun BOZULMADIĞINI da (ad+URL hâlâ var) regresyon olarak doğrular.
+REF/reklam-atıf butonu (orderAlt "WhatsApp'tan Sor") de aynı kurala tabidir: ad+URL
+bağlamı KALIR, hazır cümle GİDER (bu test onu da regresyon olarak doğrular).
 
 🔴 NUMARA EKSENİ (ölçülmüş kör nokta, 26 Tem):
   Prefill nöbetleri LİNK LİNK yazılmıştı -> yalnız ADI GEÇEN butonlar korunuyordu.
@@ -228,14 +228,23 @@ GORUNUR_PENCERE = 140          # literalin SOLUNDA bakılan karakter (bağlam c�
 # yerine DOĞRUDAN kırmızı yakar (aşağıda fail-closed), yani taban bir mazeret yolu değil.
 WA_URL_TABAN = 2
 
-# help-cta prefill'inde BULUNMAMASI gereken "bu ürünü istiyorum" niyet kalıpları.
-# (Buton "aradığını bulamayan" müşteri içindir — sayfadaki ürünü talep ETMEZ.)
-YANLIS_NIYET = [
-    u"bu ürünü istiyorum",
-    u"bu parça hakkında bilgi almak istiyorum",
-    u"bu ürün hakkında bilgi almak istiyorum",
-    u"şu ürünle ilgileniyorum",
-    u"bu ürünle ilgileniyorum",
+# 🔴 Okan emri (1 Ara 2026): WhatsApp ön-doldurmalarında MÜŞTERİ AĞZINDAN yazılmış
+# hazır cümleler YOKTUR — geriye yalnız VERİ satırları kalır (ürün/sayfa adı, sayfa
+# URL'si, sipariş seçim özeti, REF kodu). Aşağıdaki liste o hazır cümlelerin
+# KALIPLARIDIR: ön-doldurmada biri geçerse ön-doldurma YANLIŞTIR.
+# (Eski kural: yalnız "bu ürünü istiyorum" ailesi yasaktı; artık TÜM hazır cümle
+#  yasak — merak edilen şey "hangi niyet" değil, "müşteri ağzından yazılmış cümle".)
+HAZIR_CUMLE_KALIPLARI = [
+    u"merhaba",
+    u"sayfadayd",
+    u"ilgileniyorum",
+    u"bulamad",
+    u"sitede var m",
+    u"aryorum",
+    u"arıyorum",
+    u"bilgi almak",
+    u"üretebilir",
+    u"sorum var",
 ]
 
 
@@ -1148,23 +1157,25 @@ def main():
     if organik_text is None:
         fails.append("organik href'te ?text= yok")
     else:
-        # (a) BAĞLAM: ürün başlığı + canonical URL
+        # (a) BAĞLAM: ürün başlığı + canonical URL (VERİ satırları — KALIR)
         if baslik not in organik_text:
             fails.append("organik prefill ürün BAŞLIĞINI içermiyor: %r" % baslik)
         if url not in organik_text:
             fails.append("organik prefill canonical URL'i içermiyor: %r" % url)
-        # (b) NİYET: "bu ürünü istiyorum" DEMEMELİ (butonun anlamı bunun TERSİ)
+        # (b) HAZIR CÜMLE YOK (Okan 1 Ara 2026): müşteri ağzından yazılmış cümle
+        #     ön-doldurmada bulunamaz — geriye yalnız veri satırları kalır.
         dusuk = organik_text.lower()
-        for kotu in YANLIS_NIYET:
+        for kotu in HAZIR_CUMLE_KALIPLARI:
             if kotu.lower() in dusuk:
                 fails.append(
-                    "organik prefill YANLIŞ NİYET taşıyor (%r) — buton 'aradığını "
-                    "bulamayan' müşteri için, sayfadaki ürünü TALEP ETMEZ" % kotu)
-        # (c) NİYET: "bulamadım / sitede var mı?" niyetini TAŞIMALI
-        if not (u"bulamad" in dusuk and u"sitede var mı" in dusuk):
-            fails.append("organik prefill 'aradığımı bulamadım, sitede var mı?' "
-                         "niyetini taşımıyor")
-        # (c2) KALDIRILAN VAAT: niyet cümlesi numune/üretim vaadi TAŞIMAMALI.
+                    "organik prefill HAZIR MÜŞTERİ CÜMLESİ taşıyor (%r) — ön-doldurma "
+                    "yalnız veri satırlarını (ürün adı + URL) taşımalı" % kotu)
+        # (c) HAZIR CÜMLE YOK: eskiden "bulamadım / sitede var mı?" niyeti ZORUNLUYDU;
+        #     Okan 1 Ara 2026'da o cümle SİLİNDİ -> artık YASAK.
+        if u"bulamad" in dusuk or u"sitede var m" in dusuk:
+            fails.append("organik prefill 'bulamadım / sitede var mı?' hazır cümlesini "
+                         "taşıyor — Okan 1 Ara 2026 emriyle SİLİNMELİ")
+        # (c2) KALDIRILAN VAAT: numune/üretim vaadi TAŞIMAMALI.
         # (Okan 23 Kas 2026: "böyle bir hizmetimiz yok" — numuneden ölçüp üretim yok.)
         niyet = organik_text.rsplit("\n", 1)[-1].lower()
         for yasak in (u"üretebilir", u"üretelim", u"numune", u"ölçü sizden"):
@@ -1185,16 +1196,18 @@ def main():
         if malz_text is None:
             fails.append("malzeme-not href'te ?text= yok")
         else:
-            # BAĞLAM eklenmiş olmalı
+            # BAĞLAM (veri satırları) eklenmiş olmalı
             if baslik not in malz_text:
                 fails.append("malzeme-not prefill ürün BAŞLIĞINI içermiyor")
             if url not in malz_text:
                 fails.append("malzeme-not prefill canonical URL'i içermiyor")
-            # KENDİ niyeti (malzeme/özel üretim) KORUNMALI
+            # 🔴 HAZIR CÜMLE YOK (Okan 1 Ara 2026): malzeme/özel üretim niyeti de bir
+            #     "hazır müşteri cümlesi" idi -> SİLİNDİ. Geriye veri satırları kaldı.
             md = malz_text.lower()
-            if not (u"malzeme" in md and u"özel üretim" in md):
-                fails.append("malzeme-not KENDİ niyetini (mühendislik malzemesi / "
-                             "özel üretim sorusu) KAYBETTİ")
+            for kotu in HAZIR_CUMLE_KALIPLARI:
+                if kotu.lower() in md:
+                    fails.append("malzeme-not prefill HAZIR MÜŞTERİ CÜMLESİ taşıyor "
+                                 "(%r) — yalnız veri satırları taşımalı" % kotu)
             # help-cta'nın niyeti buraya SIZMAMALI
             if u"bulamad" in md:
                 fails.append("malzeme-not'a help-cta niyeti ('bulamadım') SIZDI")
@@ -1215,9 +1228,14 @@ def main():
         print("   ", repr(ref_text))
         if ref_text is None or baslik not in ref_text or url not in ref_text:
             fails.append("orderAlt (REF) prefill ad+URL bağlamını KAYBETTİ — regresyon")
-        # REF butonu ÜRÜN TALEBİ butonudur: onun "ilgileniyorum" niyeti KALMALI.
-        if ref_text and u"ilgileniyorum" not in ref_text.lower():
-            fails.append("orderAlt (REF) 'ilgileniyorum' niyetini kaybetti — regresyon")
+        # 🔴 HAZIR CÜMLE YOK (Okan 1 Ara 2026): "şu ürünle ilgileniyorum" da bir hazır
+        #     müşteri cümlesiydi -> SİLİNDİ. Geriye veri satırları (ad + URL) kaldı.
+        if ref_text:
+            rd = ref_text.lower()
+            for kotu in HAZIR_CUMLE_KALIPLARI:
+                if kotu.lower() in rd:
+                    fails.append("orderAlt (REF) prefill HAZIR MÜŞTERİ CÜMLESİ taşıyor "
+                                 "(%r) — yalnız veri satırları taşımalı" % kotu)
 
     # -------------------------------------- NUMARA SINIFI (küme nöbeti, 3 ürün tipi)
     tek_hat_kontrol(fails)

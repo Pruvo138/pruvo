@@ -118,8 +118,9 @@ def _kategori_sayfasi(ctx, kategori, slug, kalemler, sayfa, toplam_sayfa):
     bc = ('<nav class="mm-bc" aria-label="breadcrumb"><a href="/">Ana Sayfa</a> &rsaquo; '
           + esc(gorunur) + '</nav>')
 
-    prefill = ("Merhaba, " + gorunur + " kategorisinde bir parça arıyorum, sitede bulamadım. "
-               "Katalogda var mı?")
+    # 🔴 Okan 1 Ara 2026: hazır müşteri cümlesi (selam + arama cümlesi + soru)
+    # SİLİNDİ — geriye yalnız VERİ satırı: kategori adı (sayfa adı).
+    prefill = gorunur
     huni = mm._huni_blok(
         esc, gorunur + " parçanızı bulamadınız mı?",
         gorunur + " için aradığınız parçayı sitede bulamadıysanız bizimle konuşun. "

@@ -2924,8 +2924,9 @@ def _model_sayfasi(ctx, marka, g, kategoriler):
                   + str(n) + " parça listeleniyor; aradığınızı bulamadıysanız "
                   "WhatsApp'tan sorun.")
 
-    prefill = ("Merhaba, " + marka + " " + display + " için bir parça arıyorum, sitede "
-               "bulamadım. Katalogda var mı?")
+    # 🔴 Okan 1 Ara 2026: hazır müşteri cümlesi (selam + arama cümlesi + soru)
+    # SİLİNDİ — geriye yalnız VERİ satırı: marka + model (sayfa adı).
+    prefill = marka + " " + display
 
     # breadcrumb (görünür)
     # data-kapsam-tasi: kapsam varsa marka geri-linki de aynı kapsamda kalsın (JS ekler).
@@ -3238,8 +3239,9 @@ def _marka_sayfasi(ctx, marka, d, buyuk_gruplar, kucuk_urunler, kategoriler,
             "o": override,
         }
 
-    prefill = ("Merhaba, " + marka + " için bir parça arıyorum, sitede bulamadım. "
-               "Katalogda var mı?")
+    # 🔴 Okan 1 Ara 2026: hazır müşteri cümlesi (selam + arama cümlesi + soru)
+    # SİLİNDİ — geriye yalnız VERİ satırı: marka adı (sayfa adı).
+    prefill = marka
     huni_govde = (marka + " için aradığınız parçayı sitede bulamadıysanız ya da modelinizi "
                   "listede göremediyseniz bizimle konuşun. Katalogdaki hazır parçaları ve "
                   "ölçüsü sitede seçilen sarı seri ürünlerini listeliyoruz; parçanız katalogda "

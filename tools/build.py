@@ -1869,22 +1869,22 @@ WA_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 '
 def muhendislik_wa_not(p=None, url=None):
     """Mühendislik-malzeme (karbon fiber/ABS) özel üretim WhatsApp notu.
 
-    NİYET KORUNUR: bu link "malzeme/özel üretim sorusu"dur — help-cta'nın "aradığımı
-    bulamadım" niyetiyle KARIŞTIRILMAZ. Eklenen tek şey SAYFA BAĞLAMI (ürün adı +
-    canonical URL) ki Ege hangi üründe hangi malzemenin sorulduğunu bilsin; bağlam
-    yoksa (p/url verilmemişse) metin eskisi gibi bağlamsız kalır.
+    🔴 Okan emri (1 Ara 2026): ön-doldurmada MÜŞTERİ AĞZINDAN yazılmış hazır cümle
+    (selam + bilgi-talebi cümlesi) SİLİNDİ. Geriye yalnız VERİ satırları kalır:
+    ürün adı + canonical URL — işletme hangi üründe hangi malzemenin sorulduğunu
+    oradan görür, müşteri kendi cümlesini yazar. Sayfa bağlamı yoksa (p/url
+    verilmemişse) ön-doldurma HİÇ YOK: link ?text= İÇERMEZ.
 
     Kodlama: quote() ile TEK KEZ percent-kodlama (wa_href sözleşmesi), döndürülen
     HTML'de href zaten kodlu -> %-biçimlendirme KULLANILMAZ (URL'i bozar), parçalar
     birleştirilir. Numara = WHATSAPP sabiti."""
     from urllib.parse import quote
-    msg = u"Merhaba, mühendislik malzemesiyle özel üretim hakkında bilgi almak istiyorum."
+    href = "https://wa.me/" + WHATSAPP
     if p is not None and url:
-        msg = (u"Merhaba, şu sayfadaydım: " + (p.get("baslik") or "") + "\n" + url + "\n"
-               + u"Mühendislik malzemesiyle (karbon fiber vb.) özel üretim hakkında "
-                 u"bilgi almak istiyorum.")
+        msg = (p.get("baslik") or "") + "\n" + url
+        href += "?text=" + quote(msg)
     return ('<p class="malzeme-not">Karbon fiber veya diğer mühendislik malzemeleriyle '
-            'üretim için <a href="https://wa.me/' + WHATSAPP + '?text=' + quote(msg) + '" '
+            'üretim için <a href="' + href + '" '
             'target="_blank" rel="noopener">WhatsApp\'tan bize yazın</a>.</p>')
 
 # Malzeme/renk satırları — klasik opsiyon bloğu ve parametrik konfigüratör AYNI bileşeni
@@ -3178,22 +3178,25 @@ def placeholder_data_uri(kat):
 
 
 def wa_href(p, url):
-    msg = u"Merhaba, şu ürünle ilgileniyorum: " + (p.get("baslik") or "") + "\n" + url
+    """Ürün sayfası WhatsApp bağlantısı — ön-doldurma YALNIZ VERİ satırlarını taşır.
+
+    🔴 Okan emri (1 Ara 2026): hazır müşteri cümlesi (selam + ürün-bağlamı
+    cümlesi) SİLİNDİ. Geriye sadece ürün adı + canonical URL kalır (veri satırı).
+    Numara = WHATSAPP sabiti (TEK HAT)."""
     from urllib.parse import quote
+    msg = (p.get("baslik") or "") + "\n" + url
     return "https://wa.me/" + WHATSAPP + "?text=" + quote(msg)
 
 
 def help_cta_href(p, url):
     """ORGANİK "Bizimle İletişime Geçin" (help-cta-btn) butonunun wa.me href'i.
 
-    ⚠️ BU BUTONUN NİYETİ: kendi metni "Aradığınız parçayı bulamadınız mı? Bizimle
-    iletişime geçin, katalogda olup olmadığını söyleyelim." -> basan müşteri
-    SAYFADAKİ ürünü İSTEMİYOR, BULAMADIĞI BAŞKA bir parçayı arıyor. Prefill bu yüzden
-    "bu ürünü istiyorum" DEMEZ; yoksa Ege yanlış niyetle o ürün için fiyat/malzeme akışı
-    başlatır (bağlamsızdan beter).
-    Eskiden prefill BAĞLAM-KÖRdü (sabit metin — hangi sayfadan gelindiği belirsiz).
-    Çözüm: sayfa bağlamını (ad + canonical URL) VER, niyeti ("aradığımı bulamadım,
-    sitede var mı?") KORU.
+    🔴 Okan emri (1 Ara 2026): butonun ön-doldurmasındaki hazır müşteri cümlesi
+    (selam + sayfa-bağlamı cümlesi + arama sorusu)
+    SİLİNDİ. Ön-doldurma artık YALNIZ VERİ satırlarını taşır: ürün adı + canonical
+    URL. Müşteri kendi cümlesini yazar; işletme hangi ürün sorulduğunu bu iki
+    satırdan görür. Hazır cümle kalmadığı için eskiden "yanlış niyet" riski de
+    ortadan kalkar (bot artık "bu ürünü istiyorum" DEĞİL, yalnız bağlam görür).
 
     Kodlama sözleşmesi wa_href ile BİREBİR AYNI: metin quote() ile TEK KEZ
     percent-kodlanır (boşluk=%20, Türkçe ç/ğ/ı/ö/ş/ü UTF-8 %XX), döndürülen URL
@@ -3202,9 +3205,7 @@ def help_cta_href(p, url):
     çıkarılan kişisel hat ASLA).
     REF/atıf butonu (orderAlt) AYRIDIR; buraya dokunmak onu etkilemez."""
     from urllib.parse import quote
-    msg = (u"Merhaba, şu sayfadaydım: " + (p.get("baslik") or "")
-           + "\n" + url + "\n"
-           + u"Aradığım parçayı bulamadım, sitede var mı?")
+    msg = (p.get("baslik") or "") + "\n" + url
     return "https://wa.me/" + WHATSAPP + "?text=" + quote(msg)
 
 
@@ -3571,7 +3572,10 @@ function pv(el,src){{
       btn.classList.toggle("kilitli", !gecerli);
     }}{konf_render_hook}
     if(orderAlt){{
-      var mesaj = "Merhaba, şu ürünle ilgileniyorum: " + URUN.baslik +
+      /* Okan 1 Ara 2026: hazır müşteri cümlesi (selam + ürün-bağlamı cümlesi)
+         YOK — geriye yalnız VERİ satırları: ürün adı + sipariş özeti + sayfa URL'si
+         + REF kodu. */
+      var mesaj = URUN.baslik +
                   (ozet.detay ? ("\\n" + ozet.detay) : "") + "\\n" + location.href;
       var ref = (typeof window.pruvoRef === "function") ? window.pruvoRef() : "";
       if(ref){{ mesaj += "\\n" + ref; }}
@@ -4634,7 +4638,9 @@ var URUN_KART_SECIM = {kart_secim};{konfigur_tanim}
 def render_content_page(slug, title, meta, body_html):
     title_tag = esc(title) + " — PRUVO"
     url = SITE + "/" + slug + "/"
-    wa_mesaj = ("Merhaba, %s konusunda bilgi almak istiyorum." % title)
+    # 🔴 Okan 1 Ara 2026: hazır müşteri cümlesi (selam + bilgi-talebi cümlesi)
+    # SİLİNDİ — geriye yalnız VERİ satırları: sayfa adı + sayfanın URL'si.
+    wa_mesaj = title + "\n" + url
     wa_href = "https://wa.me/905451386526?text=" + _urlq(wa_mesaj, safe="")
     wa_cta = (
         '<aside class="landing-wa-cta" aria-label="WhatsApp ile iletişim">'

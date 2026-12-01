@@ -2973,6 +2973,20 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 tools/varlik-wa-ikon-test.py
 
+      # 🔴 WA HAZIR METIN KAPISI — SERIT B (nöbet/ALARM; yayını bloklamaz).
+      # Okan 1 Ara 2026: WhatsApp ön-doldurmalarındaki hazır müşteri cümleleri
+      # silinir; geriye yalnız VERİ satırları (ürün/sayfa adı, sayfa URL'si,
+      # sipariş özeti, REF kodu) kalır. Kapı hem KENDI kabul testini
+      # (`--kendini-test`: her kalıbı geri ekleyen mutant KIRMIZI) hem de gerçek
+      # yüzey taramasını koşar. Bloklayici karşılığı deploy.yml'de aynı kapının
+      # build.py'den SONRA koşulmasıdır.
+      - name: "WhatsApp hazir metin kapisi — kendini testi (mutant + kontrol)"
+        if: ${{ !cancelled() }}
+        run: python3 tools/wa-hazir-metin-kapisi.py --kendini-test
+      - name: "WhatsApp hazir metin kapisi (on-doldurmada hazir cumle YOK)"
+        if: ${{ !cancelled() }}
+        run: python3 tools/wa-hazir-metin-kapisi.py
+
       - name: "Vitrin kabul kapisi mutasyon bataryasi"
         if: ${{ !cancelled() }}
         run: python3 tools/vitrin-kabul-mutasyon.py
