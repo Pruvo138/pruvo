@@ -2,17 +2,25 @@
 """serit-b-uc-kapisi.py kabul bataryasi — AG YOK.
 
 gh ve git, `PRUVO_SERIT_GH` / `PRUVO_SERIT_GIT` ile gecici dizindeki sahte ikiliye
-yonlendirilir; sahteler ciktilarini ENV'den okur. Mutantlar yalniz tempfile altindaki
-IZOLE kopyaya uygulanir (canli govde degismez); once mutasyonsuz kopya TABAN olarak
-kosulur — taban kirmiziysa her mutant "oldu" gorunurdu.
+yonlendirilir; sahteler ciktilarini ENV'den okur (kosum-id'ye gore jobs, job-id'ye
+gore log, `run list`, `merge-base`, `diff`, `show`). Mutantlar yalniz tempfile
+altindaki IZOLE kopyaya uygulanir (canli govde degismez); once mutasyonsuz kopya
+TABAN olarak kosulur — taban kirmiziysa her mutant "oldu" gorunurdu.
 
 Vakalar: V1 esit+success -> ESIT rc0 · V2 bayat sha -> RED bayat-sha · V3 surmekte ·
 V4 baska dal · V5 gh hatasi -> OLCULEMEDI rc2 · V6 is akisi farkli · V7 basarisiz ·
 V8 git hatasi -> OLCULEMEDI · V9 bayat+cancelled (10 Eki vakasi) -> bayat-sha.
 Parite satiri (ikinci satir): V10 GECTI · V11 yayin-kuyrugu borcu · V12 jeton yok · V15/V16 fikstur etiketi hukum DEGIL ·
 V13 log okunamadi · V14 hijyen-a3 isi yok -> hepsi rc 0, GECTI disi BORC.
+NABIZ SINIFI (1 Ara 2026, BaBa 23:1x): N1 ikinci failure job -> RED · N2 DUSEN KOL'da A4 -> RED ·
+N3 exit code 2 -> RED · N4 log okunamadI -> RED · N5 main son kosum yesil -> RED ·
+N6 cron-nabiz-kapisi.py degismis -> RED · N7 `- cron:` satiri degismis -> RED ·
+N8 cron-nabzi job bloguna hunk -> RED · N9 dortu tutar -> rc 0, ESIT + NABIZ + parite.
 Mutantlar: M1 sha karsilastirmasi kalkar -> V2 yesil · M2 OLCULEMEDI rc 0 -> V5 ·
-M3 borc GECTI'ye cevrilir -> V11 · M4 okunamayan log GECTI -> V13.
+M3 borc GECTI'ye cevrilir -> V11 · M4 okunamayan log GECTI -> V13 ·
+M5 sart-c kontrolu kaldirilir -> N5 · M6 DUSEN KOL A4 reddi kaldirilir -> N2 ·
+M7 sart-d kontrolu kaldirilir -> N6 · M8 kirmizi-kol kumesi 'icerir' olur -> N1 ·
+M9 jeton satira sabitli degil -> V15.
 """
 import json
 import os
@@ -28,17 +36,27 @@ DAL = "kral/ornek-dal"
 UC = "a" * 40
 BAYAT = "b" * 40
 RUN = "123456"
+MAIN_RUN = "999999"
+NABIZ_JOB_ID = "78"
 
 SAHTE_GH = """import os, sys
 if os.environ.get("SAHTE_GH_RC", "0") != "0":
     sys.stderr.write("gh: sahte hata\\n"); sys.exit(int(os.environ["SAHTE_GH_RC"]))
-if sys.argv[1:2] == ["api"]:
-    if "SAHTE_GH_LOG" not in os.environ:
+a = sys.argv[1:]
+if a[:1] == ["api"]:
+    parcalar = a[1].split("/") if len(a) > 1 else []
+    jobid = parcalar[-2] if len(parcalar) >= 2 else ""
+    log = os.environ.get("SAHTE_GH_LOG_" + jobid, os.environ.get("SAHTE_GH_LOG"))
+    if log is None:
         sys.stderr.write("gh: log yok\\n"); sys.exit(1)
-    sys.stdout.write(os.environ["SAHTE_GH_LOG"]); sys.exit(0)
-if sys.argv[-1] == "jobs":
-    sys.stdout.write(os.environ.get("SAHTE_GH_JOBS",
-        '{"jobs":[{"name":"hijyen-a2","databaseId":76},{"name":"hijyen-a3","databaseId":77}]}'))
+    sys.stdout.write(log); sys.exit(0)
+if a[:2] == ["run", "list"]:
+    sys.stdout.write(os.environ.get("SAHTE_GH_RUNLIST", "[]")); sys.exit(0)
+if a[:2] == ["run", "view"] and a[-1:] == ["jobs"]:
+    rid = a[2] if len(a) > 2 else ""
+    sys.stdout.write(os.environ.get("SAHTE_GH_JOBS_" + rid,
+        os.environ.get("SAHTE_GH_JOBS",
+        '{"jobs":[{"name":"hijyen-a2","databaseId":76},{"name":"hijyen-a3","databaseId":77}]}')))
     sys.exit(0)
 sys.stdout.write(os.environ["SAHTE_GH_JSON"])
 """
@@ -50,12 +68,103 @@ LOG_FIKSTUR = ("2026-10-25T23:59:21Z   ✅ yayin kuyrugu jetonu: PARITE_TEST5=OL
                "PARITE_TEST5=OLCULEMEDI sebep=kod-senkron\r\n")
 LOG_KOD_SENKRON = "2026-10-25T23:58:00Z PARITE_TEST5=OLCULEMEDI sebep=kod-senkron\r\n"
 BORC = "SERIT_PARITE=OLCULEMEDI sebep=%s kapanis=deploy-nobeti"
+
+# ── NABIZ FIKSTURLERI (1 Ara 2026, BaBa 23:1x) ───────────────────────────────
+# Gercek cron-nabzi job logunun bicimi (tools/cron-nabiz-kapisi.py `rapor()`):
+#   SONUC: 🔴 ALARM — esigi asan sure boyunca DENETLENMEDI (ya da cron sessiz) —
+#   DUSEN KOL: A0 · A3(d1-uzlastirici.yml). Bu denetim(ler) YAPILMIYOR ...
+NABIZ_JOBS = json.dumps({"jobs": [
+    {"name": "hijyen-a2", "databaseId": 76, "conclusion": "success"},
+    {"name": "hijyen-a3", "databaseId": 77, "conclusion": "success"},
+    {"name": "cron-nabzi", "databaseId": 78, "conclusion": "failure"},
+]})
+NABIZ_JOBS_IKI = json.dumps({"jobs": [
+    {"name": "hijyen-a2", "databaseId": 76, "conclusion": "success"},
+    {"name": "hijyen-a3", "databaseId": 77, "conclusion": "success"},
+    {"name": "cron-nabzi", "databaseId": 78, "conclusion": "failure"},
+    {"name": "serit-b-4", "databaseId": 79, "conclusion": "failure"},
+]})
+NABIZ_JOBS_YESIL = json.dumps({"jobs": [
+    {"name": "hijyen-a2", "databaseId": 76, "conclusion": "success"},
+    {"name": "cron-nabzi", "databaseId": 78, "conclusion": "success"},
+]})
+
+
+def _nabiz_log(dusen_kol="A0 · A3(d1-uzlastirici.yml)", rc="1"):
+    return ("2026-12-01T23:05:11Z UZLASTIRMA NABIZ KAPISI — depo Pruvo138/pruvo\n"
+            "2026-12-01T23:05:11Z SONUC: 🔴 ALARM — esigi asan sure boyunca "
+            "DENETLENMEDI (ya da cron sessiz) — DUSEN KOL: %s. Bu denetim(ler) "
+            "YAPILMIYOR ve baska hicbir kapi bunu gormez.\n"
+            "2026-12-01T23:05:12Z ##[error]Process completed with exit code %s.\n"
+            % (dusen_kol, rc))
+
+
+LOG_NABIZ = _nabiz_log()
+LOG_NABIZ_A4 = _nabiz_log("A0 · A4(paket-tazelik-alarmi.yml)")
+LOG_NABIZ_RC2 = _nabiz_log(rc="2")
+
+# ⓓ fiksturleri: `git diff -U0` ciktilari (dal agacindaki nobet.yml = gercek nobet.yml)
+DIFF_CRON_SATIRI = (
+    "diff --git a/.github/workflows/nobet.yml b/.github/workflows/nobet.yml\n"
+    "--- a/.github/workflows/nobet.yml\n"
+    "+++ b/.github/workflows/nobet.yml\n"
+    "@@ -66,3 +66,3 @@\n"
+    "   schedule:\n"
+    '-    - cron: "*/15 * * * *"\n'
+    '+    - cron: "*/30 * * * *"\n'
+)
+DIFF_NOBET_BLOKU = (
+    "diff --git a/.github/workflows/nobet.yml b/.github/workflows/nobet.yml\n"
+    "--- a/.github/workflows/nobet.yml\n"
+    "+++ b/.github/workflows/nobet.yml\n"
+    "@@ -150,0 +151,2 @@\n"
+    "+      - name: yeni adim\n"
+    "+        run: echo merhaba\n"
+)
+
+# 2 Ara (KraL bagimsiz kabul): baska workflow dosyasindaki hunk, nobet.yml'nin cron-nabzi
+# blogunun SATIR ARALIGINA denk gelse de o bloga DOKUNMAZ (kral-wa-metin: deploy.yml @@ +189).
+DIFF_DEPLOY_AYNI_SATIR = (
+    "diff --git a/.github/workflows/deploy.yml b/.github/workflows/deploy.yml\n"
+    "--- a/.github/workflows/deploy.yml\n"
+    "+++ b/.github/workflows/deploy.yml\n"
+    "@@ -150,0 +151,2 @@\n"
+    "+      - name: yeni adim\n"
+    "+        run: echo merhaba\n"
+)
+
 SAHTE_GIT = """import os, sys
 if os.environ.get("SAHTE_GIT_RC", "0") != "0":
     sys.exit(int(os.environ["SAHTE_GIT_RC"]))
-if "rev-parse" in sys.argv:
-    sys.stdout.write(os.environ["SAHTE_GIT_SHA"] + "\\n")
+a = sys.argv[1:]
+if "rev-parse" in a:
+    sys.stdout.write(os.environ["SAHTE_GIT_SHA"] + "\\n"); sys.exit(0)
+if "merge-base" in a:
+    sys.stdout.write(os.environ.get("SAHTE_GIT_MERGE_BASE", "c" * 40) + "\\n"); sys.exit(0)
+if "diff" in a:
+    if "--name-only" in a:
+        sys.stdout.write(os.environ.get("SAHTE_GIT_DIFF_ISIMLER", "")); sys.exit(0)
+    sys.stdout.write(os.environ.get("SAHTE_GIT_DIFF_WORKFLOWS", "")); sys.exit(0)
+if a[:1] == ["show"]:
+    yol = os.environ.get("SAHTE_GIT_NOBET_DAL")
+    if yol and os.path.exists(yol):
+        with open(yol, encoding="utf-8") as f:
+            sys.stdout.write(f.read())
+    sys.exit(0)
+sys.exit(0)
 """
+
+# stderr'de hangi sartin dustugu gorulmeli (N vakalari icin; RED ciktisi AYNEN kalir)
+STDERR_BEK = {
+    "N1": "sart-a:kirmizi-kol",
+    "N2": "sart-b:dusen-kol:A4",
+    "N3": "sart-b:exit-kod:2",
+    "N4": "sart-b:log-okunamadi",
+    "N5": "sart-c:main-kirmizi-kol",
+    "N6": "sart-d:dosya:tools/cron-nabiz-kapisi.py",
+    "N7": "sart-d:cron-satiri",
+    "N8": "sart-d:cron-nabzi-blogu",
+}
 
 
 def is_akisi_adi():
@@ -82,9 +191,25 @@ def kosum(ad, sha=UC, dal=DAL, status="completed", conclusion="success", is_akis
                        "conclusion": conclusion, "workflowName": is_akisi or ad})
 
 
+def nabiz_env(ad, ek=None, log78=LOG_NABIZ, jobs=NABIZ_JOBS, main_jobs=NABIZ_JOBS):
+    """failure kosumu icin NABIZ sinifinin dort sartini AYRI ayri ayarlanabilir env."""
+    env = {
+        "SAHTE_GH_JSON": kosum(ad, conclusion="failure"),
+        "SAHTE_GH_JOBS_" + RUN: jobs,
+        "SAHTE_GH_LOG_77": LOG_GECTI,
+        "SAHTE_GH_RUNLIST": json.dumps([{"databaseId": MAIN_RUN}]),
+        "SAHTE_GH_JOBS_" + MAIN_RUN: main_jobs,
+    }
+    if log78 is not None:
+        env["SAHTE_GH_LOG_" + NABIZ_JOB_ID] = log78
+    if ek:
+        env.update(ek)
+    return env
+
+
 def vakalar(ad):
-    # (kimlik, env, beklenen rc, beklenen ilk satir)
-    return [
+    # (kimlik, env, beklenen rc, beklenen ilk satir, *ek satirlar)
+    v = [
         ("V1", {"SAHTE_GH_JSON": kosum(ad)}, 0, f"SERIT_UC=ESIT run={RUN} sha={UC[:12]}"),
         ("V2", {"SAHTE_GH_JSON": kosum(ad, sha=BAYAT)}, 1, "SERIT_UC=RED sebep=bayat-sha"),
         ("V3", {"SAHTE_GH_JSON": kosum(ad, status="in_progress", conclusion="")}, 1,
@@ -119,23 +244,52 @@ def vakalar(ad):
         ("V16", {"SAHTE_GH_JSON": kosum(ad), "SAHTE_GH_LOG": LOG_KOD_SENKRON + LOG_FIKSTUR}, 0,
          f"SERIT_UC=ESIT run={RUN} sha={UC[:12]}", BORC % "kod-senkron"),
     ]
+    # NABIZ SINIFI (1 Ara 2026, BaBa 23:1x): dort sart tutmazsa RED AYNEN.
+    v += [
+        ("N1", nabiz_env(ad, jobs=NABIZ_JOBS_IKI), 1, "SERIT_UC=RED sebep=basarisiz"),
+        ("N2", nabiz_env(ad, log78=LOG_NABIZ_A4), 1, "SERIT_UC=RED sebep=basarisiz"),
+        ("N3", nabiz_env(ad, log78=LOG_NABIZ_RC2), 1, "SERIT_UC=RED sebep=basarisiz"),
+        ("N4", nabiz_env(ad, log78=None), 1, "SERIT_UC=RED sebep=basarisiz"),
+        ("N5", nabiz_env(ad, main_jobs=NABIZ_JOBS_YESIL), 1, "SERIT_UC=RED sebep=basarisiz"),
+        ("N6", nabiz_env(ad, {"SAHTE_GIT_DIFF_ISIMLER": "tools/cron-nabiz-kapisi.py\n"}), 1,
+         "SERIT_UC=RED sebep=basarisiz"),
+        ("N7", nabiz_env(ad, {"SAHTE_GIT_DIFF_WORKFLOWS": DIFF_CRON_SATIRI}), 1,
+         "SERIT_UC=RED sebep=basarisiz"),
+        ("N8", nabiz_env(ad, {"SAHTE_GIT_DIFF_WORKFLOWS": DIFF_NOBET_BLOKU}), 1,
+         "SERIT_UC=RED sebep=basarisiz"),
+        ("N10", nabiz_env(ad, {"SAHTE_GIT_DIFF_WORKFLOWS": DIFF_DEPLOY_AYNI_SATIR}), 0,
+         f"SERIT_UC=ESIT run={RUN} sha={UC[:12]}",
+         "SERIT_NABIZ=KIRMIZI sebep=teslim kapanis=main-nobeti", "SERIT_PARITE=GECTI"),
+        ("N9", nabiz_env(ad), 0, f"SERIT_UC=ESIT run={RUN} sha={UC[:12]}",
+         "SERIT_NABIZ=KIRMIZI sebep=teslim kapanis=main-nobeti", "SERIT_PARITE=GECTI"),
+    ]
+    return v
 
 
 def calistir(kapi, sahte, env_ek):
     env = {k: v for k, v in os.environ.items() if not k.startswith("SAHTE_")}
     env.update({"PRUVO_SERIT_GH": sahte["gh"], "PRUVO_SERIT_GIT": sahte["git"],
-                "SAHTE_GIT_SHA": UC})
+                "SAHTE_GIT_SHA": UC, "SAHTE_GIT_NOBET_DAL": NOBET_YML})
     env.update(env_ek)
     p = subprocess.run([sys.executable, kapi, DAL, RUN], capture_output=True, text=True,
                        env=env, timeout=60)
-    satirlar = p.stdout.splitlines() + ["", ""]
-    return p.returncode, satirlar[0], satirlar[1]
+    return p.returncode, p.stdout.splitlines(), p.stderr
 
 
-def tutar(vaka, rc, ilk, ikinci):
-    """Vaka beklentisi: rc + ilk satir (+ verildiyse ikinci satir) birebir."""
-    _, _, b_rc, b_satir, *b_ikinci = vaka
-    return rc == b_rc and ilk == b_satir and (not b_ikinci or ikinci == b_ikinci[0])
+def tutar(vaka, rc, satirlar, stderr=""):
+    """Vaka beklentisi: rc + ilk satir (+ verildiyse 2./3. satir) birebir."""
+    _, _, b_rc, b_satir, *b_ek = vaka
+    if rc != b_rc:
+        return False
+    if not satirlar or satirlar[0] != b_satir:
+        return False
+    for i, bek in enumerate(b_ek):
+        if len(satirlar) <= i + 1 or satirlar[i + 1] != bek:
+            return False
+    bek_stderr = STDERR_BEK.get(vaka[0])
+    if bek_stderr and bek_stderr not in stderr:
+        return False
+    return True
 
 
 def izole_kopya(kok, mutasyon=None):
@@ -166,8 +320,23 @@ MUTANTLAR = [
      ('if all(h == "GECTI" for h, _ in jetonlar):', "if True:"), "V11"),
     ("M4", "okunamayan log GECTI sayildi",
      ('        return borc % "log-okunamadi"', '        return "SERIT_PARITE=GECTI"'), "V13"),
+    # NABIZ SINIFI: dort sartin biri kaldirilirsa ilgili N vakasi olur.
+    ("M5", "sart-c (main nobeti) kontrolu kaldirildi",
+     ('    ok, sebep = _sart_c(run_id)\n    if not ok:\n        return None, "sart-c:" + sebep',
+      '    ok, sebep = _sart_c(run_id)\n    if False:\n        return None, "sart-c:" + sebep'),
+     "N5"),
+    ("M6", "DUSEN KOL A4 reddi kaldirildi",
+     ('    if yasak:\n        return False, "dusen-kol:" + ",".join(yasak)',
+      '    if False:\n        return False, "dusen-kol:" + ",".join(yasak)'), "N2"),
+    ("M7", "sart-d (dal cron kapasi) kontrolu kaldirildi",
+     ('    ok, sebep = _sart_d(dal)\n    if not ok:\n        return None, "sart-d:" + sebep',
+      '    ok, sebep = _sart_d(dal)\n    if False:\n        return None, "sart-d:" + sebep'),
+     "N6"),
+    ("M8", "kirmizi-kol kumesi esitlik yerine 'icerir' oldu",
+     ('    if adlar != {NABIZ_JOB}:\n        return False, "kirmizi-kol:"',
+      '    if not {NABIZ_JOB} <= adlar:\n        return False, "kirmizi-kol:"'), "N1"),
     # Satir sabiti kalkarsa fikstur etiketi GERCEK GECTI'yi borca cevirir (40245275387 vakasi).
-    ("M5", "jeton satira sabitli degil",
+    ("M9", "jeton satira sabitli degil",
      ('PARITE_JETON = re.compile(r"^(?:\\S+ )?PARITE_TEST5=', 'PARITE_JETON = re.compile(r"PARITE_TEST5='),
      "V15"),
 ]
@@ -185,27 +354,29 @@ def main():
         tablo = {v[0]: v for v in vakalar(ad)}
 
         for vaka in tablo.values():
-            rc, ilk, ikinci = calistir(KAPI, sahte, vaka[1])
-            ok = tutar(vaka, rc, ilk, ikinci)
+            rc, satirlar, stderr = calistir(KAPI, sahte, vaka[1])
+            ok = tutar(vaka, rc, satirlar, stderr)
             hata += not ok
+            sebep = stderr.strip().replace("\n", " ") if vaka[0] in STDERR_BEK else ""
             print(f"{'YESIL' if ok else 'KIRMIZI'} {vaka[0]} rc={rc} (beklenen {vaka[2]}) | "
-                  f"{ilk}{' | ' + ikinci if len(vaka) > 4 else ''}")
+                  f"{' | '.join(satirlar)}{' | stderr: ' + sebep if sebep else ''}")
 
         # TABAN: mutasyonsuz izole kopya, mutantlarin hedef vakalarinda yesil olmali
         taban = izole_kopya(os.path.join(gecici, "taban"))
         for _, _, _, hedef in MUTANTLAR:
-            rc, ilk, ikinci = calistir(taban, sahte, tablo[hedef][1])
-            ok = tutar(tablo[hedef], rc, ilk, ikinci)
+            rc, satirlar, stderr = calistir(taban, sahte, tablo[hedef][1])
+            ok = tutar(tablo[hedef], rc, satirlar, stderr)
             hata += not ok
-            print(f"{'YESIL' if ok else 'KIRMIZI'} TABAN-{hedef} rc={rc} | {ilk} | {ikinci}")
+            print(f"{'YESIL' if ok else 'KIRMIZI'} TABAN-{hedef} rc={rc} | "
+                  f"{' | '.join(satirlar)}")
 
         for kimlik, aciklama, mutasyon, hedef in MUTANTLAR:
             kopya = izole_kopya(os.path.join(gecici, kimlik), mutasyon)
-            rc, ilk, ikinci = calistir(kopya, sahte, tablo[hedef][1])
-            yakalandi = not tutar(tablo[hedef], rc, ilk, ikinci)
+            rc, satirlar, stderr = calistir(kopya, sahte, tablo[hedef][1])
+            yakalandi = not tutar(tablo[hedef], rc, satirlar, stderr)
             hata += not yakalandi
             print(f"{'YAKALANDI' if yakalandi else 'KACTI'} {kimlik} ({aciklama}) -> "
-                  f"{hedef} rc={rc} | {ilk} | {ikinci}")
+                  f"{hedef} rc={rc} | {' | '.join(satirlar)}")
     finally:
         shutil.rmtree(gecici, ignore_errors=True)
 
