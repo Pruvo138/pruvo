@@ -186,6 +186,22 @@ jobs:
       - name: "Uretici butunluk kapisi (yayinlanan her id'nin sayfasi var mi — BLOKLAYICI)"
         run: python3 tools/uretim-butunluk-kapisi.py
 
+      # 🔴 WA HAZIR METIN KAPISI (Okan 1 Ara 2026: "bu tür hazır tekstleri sil").
+      # WhatsApp ön-doldurmalarında müşteri ağzından yazılmış hazır cümleler
+      # (selam, sayfa/ürün bağlamı cümlesi, arama sorusu, bilgi-talebi, üretim
+      # vaadi, soru cümlesi) KALMAYACAK; geriye yalnız VERİ satırları (ürün/sayfa
+      # adı, sayfa URL'si, sipariş özeti, REF kodu) kalır. Kapsam: index.html +
+      # kök yasal/kurumsal sayfalar + ürün sayfası (normal + parametrik) + landing
+      # sayfası + marka/model/kategori sayfaları + index.html/build.py inline JS.
+      # build.py'den SONRA kosmak ZORUNDA (uretilen sayfaların çıktısını okur).
+      # BLOKLAYICI: müşteriye yanlış niyetle giden bir ön-doldurma yayına çıkmasın.
+      # Kendi kabul testi `--kendini-test` ile fikstürlerini de koşar.
+      - name: "WhatsApp hazir metin kapisi (on-doldurmada hazir cumle YOK)"
+        run: python3 tools/wa-hazir-metin-kapisi.py
+      - name: "WhatsApp hazir metin kapisi — kendini testi (mutant + kontrol)"
+        if: ${{ !cancelled() }}
+        run: python3 tools/wa-hazir-metin-kapisi.py --kendini-test
+
       # YAYIN KOPYASI PARITE KAPISI: soyma PARAYI degistirdi mi. Kaynak JS ile _yayin/
       # (soyulmus) JS ayri ayri yuklenip TAM KUME fiyat karsilastirmasi yapilir
       # (23 sema x 25 olcu x 4 filament x 4 renk = 9200 kombinasyon, orneklem YOK) +

@@ -327,9 +327,11 @@ OLU_REHBER = {BUILD: [(
 
 # Govdedeki WhatsApp notunun wa.me hedefini bozar; sayfadaki WhatsApp IKON butonu
 # (ayni numarayi tasir) DOKUNULMAZ -> eski iddia ikon butonla karsilanip YESIL yanardi.
+# CIVA (Okan 1 Ara 2026 sonrasi): notun href'i artik ayri bir `href` degiskeninde kurulur;
+# mutasyon O satiri bozar (wa.me -> ornek.test) -> notun blogu dogru numarayi tasimaz.
 OLU_WA_NOT = {BUILD: [(
-    """'üretim için <a href="https://wa.me/' + WHATSAPP""",
-    """'üretim için <a href="https://ornek.test/' + WHATSAPP""")]}
+    """    href = "https://wa.me/" + WHATSAPP""",
+    """    href = "https://ornek.test/" + WHATSAPP""")]}
 
 # BOLGE FIKSTURLERI — govdedeki link SILINIR, iddia dizgesi YALNIZ hedef bolgeye konur.
 # Kabul: nobetci HER DORDUNDE KIRMIZI (bolge disindaki kopyayi karsilanmis SAYMAZ).

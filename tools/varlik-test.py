@@ -1160,32 +1160,57 @@ def _wa_ikonu_ayikla(eski_html, yeni_html):
     return _WA_IKON_RE.sub("", eski_html)
 
 
-# 🔴 OKAN 23 Kas 2026 ("numuneden olcup olcuye ozel uretim" hizmeti YOK -> sitede kaldir): urun
-# sayfasindaki yardim bandinin (`help-cta-btn`) WhatsApp on-dolum metninin SONU bilerek degisti
-# ("…uretebilir misiniz?" -> "…sitede var mi?"). WhatsApp sorgu parametresi BEYAN EDILEMEZ sinifta
-# ve `--referans-tazele` kapi kirmiziyken calismaz -> 16 Eki ikon vakasiyla AYNI KILITLI DONGU (2. tekrar).
-# DAR DEGER BEYANI (istisna DEGIL, mevcut `deger_beyani` duzenegi): cift ELLE YAZILMAZ; YENI deger
-# build'in KENDI `help_cta_href(p, product_url(id))` ciktisindan, ESKI deger ayni metnin yalniz SON
-# cumlesi eskiye cevrilerek TURETILIR. Baslik, URL, numara ya da baska herhangi bir harf degisirse
-# cift eslesmez -> bulgu KIRMIZI kalir. Diger WhatsApp/siparis baglantilari AYNEN beyan edilemez.
+# 🔴 OKAN 1 ARA 2026: WhatsApp on-dolurmalarindaki HAZIR MUSTERI CUMLELERI silindi
+# ("Merhaba", "su sayfadaydim", "su urunle ilgileniyorum", "Aradigim parcayi bulamadim,
+# sitede var mi?", "bilgi almak istiyorum", "Uretebilir misiniz?"). On-dolurma artik
+# YALNIZ VERI satirlarini tasiyor: urun adi + canonical URL.
+#
+# DAR DEGER BEYANI (istisna DEGIL, mevcut `deger_beyani` duzenegi): cift ELLE YAZILMAZ —
+# YENI deger build'in KENDI `help_cta_href(p, product_url(id))` ciktisindan, ESKI deger
+# kiyas referansindaki (aa1146605f, 2 Agu) GERCEK metinlerden TURETILIR. Baslik, URL,
+# numara ya da baska herhangi bir harf degisirse cift eslesmez -> bulgu KIRMIZI kalir.
+# (Beyan EDILMEYEN her degisim yine KIRMIZI — dar beyan ilkesi korunur.)
 # Olcen batarya: tools/varlik-wa-ikon-test.py (H vakalari + M4/M5 mutantlari).
+HELP_CTA_ESKI_ON = u"Merhaba, şu sayfadaydım: "
 HELP_CTA_ESKI_SON = u"Aradığım parçayı bulamadım, üretebilir misiniz?"
-HELP_CTA_YENI_SON = u"Aradığım parçayı bulamadım, sitede var mı?"
+WA_ESKI_ON = u"Merhaba, şu ürünle ilgileniyorum: "
+MALZEME_ESKI_SON = (u"Mühendislik malzemesiyle (karbon fiber vb.) özel üretim hakkında "
+                     u"bilgi almak istiyorum.")
 
 
 def _help_cta_beyani(p):
-    """Doner: deger_ciftleri — ((eski_text, yeni_text, gerekce),) ya da ()."""
-    from urllib.parse import quote, unquote
+    """Doner: deger_ciftleri — ((eski_text, yeni_text, gerekce),) ya da ().
+
+    UC WhatsApp on-dolurmasi vardi ve UCU DE degisti (Okan 1 Ara 2026): yardim bandi
+    (help-cta-btn), buyuk/siparis butonu (wa_href) ve malzeme notu. Ucunun de ESKI
+    metni farkliydi; YENI metinleri build'in kendi ciktisindan TURETILIR."""
+    from urllib.parse import quote
     try:
         href = build.help_cta_href(p, build.product_url(p["id"]))
     except Exception:
         return ()
     _yol, _, yeni = href.partition("?text=")
-    msg = unquote(yeni)
-    if not yeni or not msg.endswith(HELP_CTA_YENI_SON):
+    if not yeni:
         return ()
-    eski = quote(msg[:-len(HELP_CTA_YENI_SON)] + HELP_CTA_ESKI_SON)
-    return ((eski, yeni, "yardim bandi WhatsApp on-dolum sonu (Okan 23 Kas, numune vaadi kaldirma)"),)
+    baslik = p.get("baslik") or ""
+    url = build.product_url(p["id"])
+    ciftler = []
+    # 1) yardim bandi (help-cta-btn)
+    eski_help = HELP_CTA_ESKI_ON + baslik + "\n" + url + "\n" + HELP_CTA_ESKI_SON
+    ciftler.append((quote(eski_help), yeni,
+                    "yardim bandi WhatsApp on-dolumu: hazir musteri cumlesi silindi, "
+                    "veri satirlari (ad+URL) kaldi (Okan 1 Ara 2026)"))
+    # 2) buyuk/siparis butonu (wa_href)
+    eski_wa = WA_ESKI_ON + baslik + "\n" + url
+    ciftler.append((quote(eski_wa), yeni,
+                    "siparis WhatsApp on-dolumu: hazir musteri cumlesi silindi, "
+                    "veri satirlari (ad+URL) kaldi (Okan 1 Ara 2026)"))
+    # 3) malzeme notu (muhendislik malzemesi / ozel uretim sorusu)
+    eski_mal = HELP_CTA_ESKI_ON + baslik + "\n" + url + "\n" + MALZEME_ESKI_SON
+    ciftler.append((quote(eski_mal), yeni,
+                    "malzeme notu WhatsApp on-dolumu: hazir musteri cumlesi silindi, "
+                    "veri satirlari (ad+URL) kaldi (Okan 1 Ara 2026)"))
+    return tuple(ciftler)
 
 
 def cikarim_kaybi(eski_html, yeni_html, beyan_tablosu=None, eslesen_kovasi=None,
