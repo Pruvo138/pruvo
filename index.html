@@ -2131,7 +2131,7 @@ setTimeout(L,5000);})();
     return ref ? s + "\n" + ref : s;
   }
   function waHref(p){
-    /* Okan 1 Ara 2026: hazır müşteri cümlesi (selam + ürün-bağlamı cümlesi)
+    /* 1 Ara 2026: hazır müşteri cümlesi (selam + ürün-bağlamı cümlesi)
        SİLİNDİ — geriye yalnız VERİ satırları: ürün adı + ürünün URL'si (+ REF). */
     var mesaj = p.baslik + "\n" + productAbs(p);
     return "https://wa.me/" + WHATSAPP + "?text=" + waKodla(waRefliMetin(mesaj));
@@ -2222,7 +2222,7 @@ setTimeout(L,5000);})();
      (Sepetin tamamını gönderen toplu WhatsApp sipariş butonu 7 Eki'de
      KALDIRILDI — sepetin birincil ve tek toplu çıkışı ödeme butonudur.) */
   function satirWaHref(entry){
-    /* Okan 1 Ara 2026: hazır müşteri cümlesi (selam + ürün-bağlamı cümlesi)
+    /* 1 Ara 2026: hazır müşteri cümlesi (selam + ürün-bağlamı cümlesi)
        SİLİNDİ — geriye yalnız VERİ satırları: ürün adı + sipariş özeti + fiyat +
        ürünün URL'si (+ REF). */
     var ozet = PRUVO_SECENEK.satirOzeti(entry.urun, entry.satir);
