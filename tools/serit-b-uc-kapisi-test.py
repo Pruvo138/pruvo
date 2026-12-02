@@ -102,6 +102,11 @@ def _nabiz_log(dusen_kol="A0 · A3(d1-uzlastirici.yml)", rc="1"):
 LOG_NABIZ = _nabiz_log()
 LOG_NABIZ_A4 = _nabiz_log("A0 · A4(paket-tazelik-alarmi.yml)")
 LOG_NABIZ_RC2 = _nabiz_log(rc="2")
+# 2 Ara 2026 gercek kosum 46768789078: cron-nabzi logu ONCE kendi test cikisini basar;
+# o satirlarda da 'DUSEN KOL:' gecer. Test yankisi gercek SONUC satirini golgelememeli.
+LOG_NABIZ_YANKI = ("2026-12-01T23:34:22Z   [PASS] K999 yanki -> SONUC: 🔴 ALARM — "
+                   "DENETLENMEDI — DUSEN KOL: A0. ozet\n"
+                   + _nabiz_log("A0 · A4 · A3(paket-tazelik-alarmi.yml)"))
 
 # ⓓ fiksturleri: `git diff -U0` ciktilari (dal agacindaki nobet.yml = gercek nobet.yml)
 DIFF_CRON_SATIRI = (
@@ -260,7 +265,8 @@ def vakalar(ad):
         ("N10", nabiz_env(ad, {"SAHTE_GIT_DIFF_WORKFLOWS": DIFF_DEPLOY_AYNI_SATIR}), 0,
          f"SERIT_UC=ESIT run={RUN} sha={UC[:12]}",
          "SERIT_NABIZ=KIRMIZI sebep=teslim kapanis=main-nobeti", "SERIT_PARITE=GECTI"),
-        ("N9", nabiz_env(ad), 0, f"SERIT_UC=ESIT run={RUN} sha={UC[:12]}",
+        ("N11", nabiz_env(ad, log78=LOG_NABIZ_YANKI), 1, "SERIT_UC=RED sebep=basarisiz"),
+        ("N9", nabiz_env(ad), 0,f"SERIT_UC=ESIT run={RUN} sha={UC[:12]}",
          "SERIT_NABIZ=KIRMIZI sebep=teslim kapanis=main-nobeti", "SERIT_PARITE=GECTI"),
     ]
     return v

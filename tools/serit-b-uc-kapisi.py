@@ -138,6 +138,8 @@ NABIZ_SATIR = "SERIT_NABIZ=KIRMIZI sebep=teslim kapanis=main-nobeti"
 # Teslim ekseni: A0 (damga/sessizlik) · A3 (cron teslimi) · A5 (pencere sayimi).
 # A4 = PAKET bayatligi, A1/A2 = baska eksenler: bu sinifa GIRMEZ (RED kalir).
 IZINLI_EKSENLER = ("A0", "A3", "A5")
+# GitHub log satiri: '<ISO damga>Z SONUC: ...' (damgasiz yerel kosum da kabul)
+SONUC_SATIRI = re.compile(r"^(?:\S+Z )?SONUC: ")
 KRON_CAPASI = (".github/workflows/d1-uzlastirici.yml",
                ".github/workflows/paket-tazelik-alarmi.yml",
                "tools/cron-nabiz-kapisi.py")
@@ -194,10 +196,14 @@ def _dusen_kol_kodlari(log):
 
     Liste ayraci ' · '; her kol 'A3(d1-uzlastirici.yml)' biciminde olup eksen kodu
     parantez ONCESIDIR. Liste, derinlik 0'da ilk nokta ile biter
-    ('... DUSEN KOL: A0 · A3(d1-uzlastirici.yml). Bu denetim(ler) ...')."""
-    for satir in log.splitlines():
-        if "SONUC:" not in satir or "ALARM" not in satir:
-            continue
+    ('... DUSEN KOL: A0 · A3(d1-uzlastirici.yml). Bu denetim(ler) ...').
+
+    Yalniz zaman damgasindan SONRA dogrudan 'SONUC:' ile baslayan satir sayilir ve
+    SONUNCUSU alinir: cron-nabzi logu once kendi test cikisini basar, o '[PASS] ...'
+    satirlarinda da 'DUSEN KOL:' gecer (2 Ara 2026 kosum 46768789078). Yanki gercek
+    hukmu golgelerse A4'lu alarm A0'li gorunur = fail-open."""
+    adaylar = [s for s in log.splitlines() if SONUC_SATIRI.match(s) and "ALARM" in s]
+    for satir in adaylar[-1:]:
         i = satir.find("DUSEN KOL:")
         if i < 0:
             return None, "dusen-kol-yok"
