@@ -1,5 +1,59 @@
 [
   {
+    "id": "citroen-peugeot-cati-citasi-kapagi-klipsi-96076176",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "Peugeot"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen"
+      },
+      {
+        "marka": "Peugeot"
+      }
+    ],
+    "baslik": "Citroen / Peugeot Çatı Çıtası Kapağı Klipsi (PSA 96076176)",
+    "aciklama": "Citroen ve Peugeot (PSA) araçlarda çatı çıtası kapağını (roof rack cover) yerinde tutan klipsin yedeği.\n- PSA referans numarası 96076176 olan orijinal çatı kapağı sabitleme klipsinin (agrafe fixation enjoliveur pavillon) yerine geçer\n- Piyasadaki yan sanayi klipsi esas alınarak tasarlanmıştır; kaynakta aylardır kullanımda denendiği belirtilir\n- Kırılan ya da kaybolan klipsin yerine takılır; çatı kapağı ürüne dahil değildir\n- Hangi modellerde kullanıldığı kaynakta yazmaz; sipariş öncesi aracınızdaki klipsin referans numarasını ve biçimini karşılaştırın\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 15 × 6,8 × 5,5 mm.",
+    "fiyat": "250 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th7444175-1.jpg",
+      "https://media.pruvo3d.com/urunler/th7444175-2.jpg",
+      "https://media.pruvo3d.com/urunler/th7444175-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "Andreas_C"
+    }
+  },
+  {
+    "id": "citroen-mehari-arka-koltuk-ust-tamponu",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "Mehari"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "Mehari"
+      }
+    ],
+    "baslik": "Citroen Méhari Arka Koltuk Üst Tamponu (Butoir)",
+    "aciklama": "Citroen Méhari'de arka koltuk için üst tampon (butoir) parçası.\n- Silindir biçimli, ortasından delikli bir parçadır\n- Arka koltuğun üst dayanma noktasında tampon olarak kullanılır\n- Kaynakta parça yalnızca 'arka koltuk üst tamponu' diye tanımlanır; takılacağı yerdeki yuvayı ve delik çapını siparişten önce aracınızdan teyit edin\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 25 × 22 × 22 mm.",
+    "fiyat": "250 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th6850750-1.jpg",
+      "https://media.pruvo3d.com/urunler/th6850750-2.jpg",
+      "https://media.pruvo3d.com/urunler/th6850750-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "gurvana"
+    }
+  },
+  {
     "id": "citroen-nemo-14-inc-4x98-turbofan-jant-kapagi",
     "kategori": "Otomobil",
     "marka": [
