@@ -5254,5 +5254,13 @@
     "govde_sha256": "f7a3c4ef55e486f590a27ed27ea41b8977b31b68d6e8bf7a5b7bc5b352f498ff",
     "yazan": "panel-uygulayici",
     "kuyruk_id": 94
+  },
+  {
+    "id": "bisiklet-esnek-yuk-kayisi-tokasi-tpu",
+    "silinme_ts": "2026-12-02T10:13:40Z",
+    "silme_commit": null,
+    "govde_sha256": "3b1e8af90641a1c33bb779c744d83d308abecc8a82504094fd0d428e2ed93921",
+    "yazan": "panel-uygulayici",
+    "kuyruk_id": 98
   }
 ]
