@@ -1,5 +1,32 @@
 [
   {
+    "id": "citroen-nemo-14-inc-4x98-turbofan-jant-kapagi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen",
+      "Nemo"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen",
+        "model": "Nemo"
+      }
+    ],
+    "baslik": "Citroen Nemo / Peugeot Bipper 14 İnç 4x98 Turbofan Jant Kapağı",
+    "aciklama": "14 inç çelik jant için turbofan tipi jant kapağı; jant bijonlarıyla tutturulur.\n- Bijon düzeni 4x98, göbek deliği 58,1 mm ya da biraz üstü\n- 5,5J genişlikte ET35 / ET37 jant için tasarlanmıştır; daha düşük ET'de kapak esneyip kırılabilir, daha yüksek ET'de jant yüzünden taşar\n- Citroen Nemo ve Peugeot Bipper (5,5J ET44): kapak yaklaşık 7 mm dışarı taşar\n- Fiat 500, Fiat Panda (169 ve 312/319) ve yalnız 4x98 jantlı ikinci nesil Ford Ka (5,5J ET35): jant yüzüyle aynı hizada durur\n- Dört dilim ve orta kapatma diskinden oluşur\n- Birleştirme vidaları (4 adet 2,5 × 10 mm ve 1 adet 4 × 16 mm ahşap vidası), bijon, jant ve lastik ürüne dahil değildir\n- Sipariş notuna sibop deliğinin bir bijonla aynı hizada olup olmadığını yazın\n- Fiyat 1 adet kapak içindir\n- Jant profili modele göre değişebilir; takmadan önce uyumu kontrol edin, kısa bir sürüşten sonra bijon sıkılığını yeniden kontrol edin\nDış ortama dayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 346 × 346 × 35 mm.",
+    "fiyat": "1200 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th7410768-1.jpg",
+      "https://media.pruvo3d.com/urunler/th7410768-2.jpg",
+      "https://media.pruvo3d.com/urunler/th7410768-3.jpg",
+      "https://media.pruvo3d.com/urunler/th7410768-4.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "PROVARE"
+    }
+  },
+  {
     "id": "citroen-c3-phase-1-2-din-teyp-cercevesi",
     "kategori": "Otomobil",
     "marka": [
