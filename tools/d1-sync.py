@@ -1146,14 +1146,30 @@ def urunleri_oku():
 # sanirken agactan kosardi — tam da kapatmaya calistigimiz sessiz hata).
 def head_katalogu():
     """`git show HEAD:urunler.json` icerigini GECICI bir dosyaya yazar.
-    Doner: (yol, HEAD sha). FAIL-CLOSED: git okunamazsa sys.exit."""
-    rc, sha = _git(["rev-parse", "HEAD"])
+    Doner: (yol, HEAD sha). FAIL-CLOSED: git okunamazsa sys.exit.
+
+    🔴 2 Ara 2026 (MaCiT 30 Kas notu ③): HEAD, KODUN kostugu checkout'tan (_KOD_KOK)
+    okunur, VERI kokunden (KOK = daima ana kopya) DEGIL. pre-push kancasi worktree'den
+    `--head` secince (push sha == worktree HEAD) eskiden ana kopyanin ESKI HEAD'i D1'e
+    gidiyordu ("0 yeni satir", push yesil). Ana kopyada ikisi ayni kok -> davranis AYNI.
+    PRUVO_D1_PUSH_SHA (kanca verir) HEAD'den farkliysa DURUR: yanlis commit D1'e gitmez."""
+    try:
+        p = subprocess.run(["git", "rev-parse", "HEAD"], cwd=_KOD_KOK,
+                           capture_output=True, text=True, timeout=60, env=git_ortami())
+        rc, sha = p.returncode, (p.stdout or "").strip()
+    except Exception:                                             # noqa: BLE001
+        rc, sha = -1, ""
+    beklenen = (os.environ.get("PRUVO_D1_PUSH_SHA") or "").strip()
+    if rc == 0 and sha and beklenen and beklenen != sha:
+        sys.exit("!! --head REDDEDILDI: HEAD (%s, %s) push edilen commit DEGIL "
+                 "(PRUVO_D1_PUSH_SHA=%s). Yanlis katalog D1'e yazilmaz."
+                 % (sha[:12], _KOD_KOK, beklenen[:12]))
     if rc != 0 or not sha:
         sys.exit("!! --head COZULEMEDI: `git rev-parse HEAD` basarisiz (rc=%s).\n"
                  "   Sessizce calisma agacina DUSULMEZ — bayrak tam olarak bunu "
                  "onlemek icin var." % rc)
     try:
-        p = subprocess.run(["git", "show", "HEAD:urunler.json"], cwd=KOK,
+        p = subprocess.run(["git", "show", "%s:urunler.json" % sha], cwd=_KOD_KOK,
                            capture_output=True, text=True, timeout=120,
                            env=git_ortami())
     except Exception as e:                                        # noqa: BLE001

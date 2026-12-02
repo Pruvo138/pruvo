@@ -101,8 +101,10 @@ print("\n[A] AYIRT EDICI — gercek git fiksturunde commit'lenmemis urun")
 tmp = tempfile.mkdtemp(prefix="d1-kaynak-test-")
 kok_f, yol_f = fikstur_kur(tmp)
 _gercek_kok, _gercek_urunler = d1.KOK, d1.URUNLER
+_gercek_kod_kok = d1._KOD_KOK
 try:
     d1.KOK, d1.URUNLER = kok_f, yol_f
+    d1._KOD_KOK = kok_f
 
     agac = json.load(open(yol_f, encoding="utf-8"))
     dogrula("A1 FIKSTUR AYIRT EDICI: agacta 3 urun, commit'te 2 (fark TASINIYOR)",
@@ -167,8 +169,49 @@ try:
         dogrula("B3 kaynak DIZI degilse sys.exit (bicimsiz kaynakla senkron KOSMAZ)", True)
     dogrula("B4 gecerli --kaynak KABUL edilir ve benzersiz id sayar",
             d1.kaynak_dogrula(yol_f) == 3, str(d1.kaynak_dogrula(yol_f)))
+
+    # ══ W) WORKTREE'DEN PUSH — --head KODUN checkout'unun HEAD'i (2 Ara 2026) ════════
+    # MaCiT 30 Kas notu ③: pre-push worktree'den `--head` secince d1-sync HEAD'i VERI
+    # kokunden (ana kopya) okuyordu -> D1'e push edilen commit DEGIL, ana kopyanin ESKI
+    # katalogu gidiyordu ("0 yeni satir", push yesil). Fikstur: ana kopya HEAD 2 urun,
+    # worktree HEAD 3 urun (yeni-wt-4).
+    print("\n[W] WORKTREE — --head push edilen worktree HEAD'ini okur")
+    _git(kok_f, "checkout", "-q", "--", "urunler.json")
+    wt = os.path.join(tmp, "wt")
+    _git(kok_f, "worktree", "add", "-q", "-b", "wt", wt)
+    with open(os.path.join(wt, "urunler.json"), "w", encoding="utf-8") as f:
+        json.dump([_urun("yeni-wt-4", "D"), _urun("commitli-2", "B"),
+                   _urun("commitli-1", "A")], f, ensure_ascii=False)
+    _git(wt, "add", "urunler.json")
+    _git(wt, "commit", "-q", "-m", "worktree urunu")
+    wt_sha = _git(wt, "rev-parse", "HEAD").stdout.strip()
+    d1.KOK, d1._KOD_KOK = kok_f, wt          # veri = ana kopya, kod = worktree
+    yol_w, beyan_w, gecici_w = d1.kaynak_coz(None, True)
+    w_idler = [u["id"] for u in json.load(open(yol_w, encoding="utf-8"))]
+    dogrula("W1 🔴 worktree'den --head push edilen worktree HEAD'ini okur "
+            "(yeni-wt-4 VAR, ana kopyanin eski HEAD'i DEGIL): %s" % w_idler,
+            "yeni-wt-4" in w_idler and len(w_idler) == 3, str(w_idler))
+    dogrula("W2 beyan worktree HEAD sha'sini tasir: %s" % beyan_w,
+            wt_sha[:12] in beyan_w, beyan_w)
+    if gecici_w:
+        os.unlink(yol_w)
+    _onceki = os.environ.get("PRUVO_D1_PUSH_SHA")
+    os.environ["PRUVO_D1_PUSH_SHA"] = "0" * 40
+    try:
+        d1.kaynak_coz(None, True)
+        dogrula("W3 PRUVO_D1_PUSH_SHA HEAD'den FARKLIYSA --head DURUR (yanlis commit "
+                "D1'e gitmez)", False, "sys.exit ATILMADI")
+    except SystemExit:
+        dogrula("W3 PRUVO_D1_PUSH_SHA HEAD'den FARKLIYSA --head DURUR (yanlis commit "
+                "D1'e gitmez)", True)
+    finally:
+        if _onceki is None:
+            os.environ.pop("PRUVO_D1_PUSH_SHA", None)
+        else:
+            os.environ["PRUVO_D1_PUSH_SHA"] = _onceki
 finally:
     d1.KOK, d1.URUNLER = _gercek_kok, _gercek_urunler
+    d1._KOD_KOK = _gercek_kod_kok
 
 # ══ C) BAYRAKSIZ DAVRANIS BIREBIR AYNI ═══════════════════════════════════════════
 print("\n[C] BAYRAKSIZ DAVRANIS — kancalar buna bagli, DEGISMEMELI")

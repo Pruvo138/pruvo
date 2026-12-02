@@ -424,6 +424,22 @@ def v12_elektronik_sonek_diger_parca_ayni():
                  f"Elektronik='{title_e!r}'  Kamera='{title_k!r}'  Otomobil='{title_o!r}'")
 
 
+def v14_kesim_eğik_cizgide_bitmez():
+    """2 Ara 2026 (MaCiT 30 Kas notu ④): uyum listesi '/' ile ayrılan adda kesim
+    noktası '/' önüne düşünce başlık 'Citroen Relay / | PRUVO Yedek Parça' diye
+    bitiyordu. Kısaltılmış ad '/', '|', '&', '+' ile BİTMEZ."""
+    for ad, maks in (
+        ("Fiat Ducato / Citroen Relay / Peugeot Boxer Kapı Kolu Tamir Parçası", 30),
+        ("Ford Transit | Custom Tourneo Ayna Kapağı Klipsi Seti", 14),
+        ("Renault Clio & Symbol Torpido Kapak Menteşesi", 15),
+        ("Opel Astra + Zafira Tavan Lambası Klipsi", 13),
+    ):
+        kisa = build._ad_kelime_kisalt(ad, maks)
+        if not kisa or kisa[-1] in "/|&+ ":
+            return _vaka(False, f"maks={maks} -> {kisa!r}")
+    return _vaka(True, "4 ayraç sınıfı temiz")
+
+
 def v13_apostrof_gorunur_uzunluk():
     """Apostroflu ad: görünür başlık ≤60, ad kelime sınırında, kaçış bozulmamış.
     Vaka AYRIMCI olmalı: kaçışlı uzunluk >60 değilse bu vaka ölçüm farkını sınamıyor."""
@@ -572,6 +588,7 @@ VAKALAR = [
     ("V11_dalga1_turet_fallback_donmus", v11_dalga1_turet_fallback_donmus),
     ("V12_elektronik_sonek_diger_parca_ayni", v12_elektronik_sonek_diger_parca_ayni),
     ("V13_apostrof_gorunur_uzunluk", v13_apostrof_gorunur_uzunluk),
+    ("V14_kesim_egik_cizgide_bitmez", v14_kesim_eğik_cizgide_bitmez),
 ]
 MUTANTLAR = [
     ("M1_parca_listesi_degisti", mutant_liste_degisti),

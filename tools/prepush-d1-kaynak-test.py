@@ -123,6 +123,9 @@ spec.loader.exec_module(m)
 
 kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 m.KOK = kok
+# 2 Ara 2026: --head HEAD'i KODUN checkout'undan (_KOD_KOK) okur; gercek kancada arac
+# push eden deponun tools/'undadir -> stub da o depoyu gosterir.
+m._KOD_KOK = kok
 m.URUNLER = os.path.join(kok, "urunler.json")
 
 ap = argparse.ArgumentParser()

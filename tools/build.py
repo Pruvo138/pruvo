@@ -181,7 +181,9 @@ _BASLIK_SONEK_PARCA = " | PRUVO Yedek Parça"   # 23 kr
 _BASLIK_SONEK_DIGER = " | PRUVO"               # 8 kr
 _BASLIK_SONEK_UZUNLUK = {"parca": 23, "diger": 8}
 # Son karakter noktalama/bağlaç olmaz (sonda ; , . - — vs. bırakılmaz)
-_BASLIK_TRAIL_RE = re.compile(r"[\s,;:.!?\-—–]+$")
+# 2 Ara 2026 (MaCiT 30 Kas notu ④): uyum-listesi ayraçları (/ | & +) da sonda kalmaz —
+# 'Fiat Ducato / Citroen Relay / | PRUVO Yedek Parça' biçimli başlıklar doğuyordu.
+_BASLIK_TRAIL_RE = re.compile(r"[\s,;:.!?\-—–/|&+]+$")
 # Parantez içi ayrıntı yakalama: "(...)" veya " (...)" — sonda ya da ortada
 _BASLIK_PARANTEZ_RE = re.compile(r"\s*\([^)]*\)\s*")
 # Meta kesimi: önce cümle sınırı, yoksa kelime sınırı, "…" yok

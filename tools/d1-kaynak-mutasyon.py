@@ -36,7 +36,7 @@ MUTANTLAR = [
      "        yol, sha = head_katalogu()\n",
      "    if head:\n"
      "        yol, sha = URUNLER, ''\n",
-     ["A2a", "A2", "A4", "A5", "A6"],
+     ["A2a", "A2", "A4", "A5", "A6", "W1", "W2", "W3"],
      "SESSIZ ETKISIZLIK: --head verilince arac yine CALISMA AGACINDAN okur ama 'HEAD' "
      "der -> operator commit'lenmemis urunleri canliya yazarken yazmadigini sanir"),
     ("M2", "d1-sync.py",
@@ -94,6 +94,14 @@ MUTANTLAR = [
      '    u["D1_KATALOG_DISI"] = 0\n',
      ["D10"],
      "UZLASMA KORELIR: katalog disi D1 satirlari (silinmis urunun kalan linki) sifir gorunur"),
+    # 2 Ara 2026 (MaCiT 30 Kas notu ③): --head HEAD'i VERI kokunden (ana kopya) okursa
+    # worktree'den push'ta D1'e ana kopyanin ESKI katalogu gider.
+    ("M11", "d1-sync.py",
+     '        p = subprocess.run(["git", "rev-parse", "HEAD"], cwd=_KOD_KOK,\n',
+     '        p = subprocess.run(["git", "rev-parse", "HEAD"], cwd=KOK,\n',
+     ["W1", "W2"],
+     "WORKTREE PUSH'UNDA YANLIS HEAD: --head ana kopyanin HEAD'ini okur -> push edilen "
+     "worktree commit'i DEGIL, eski katalog D1'e yazilir ('0 yeni satir', push yesil)"),
     ("K1", "d1-sync.py",
      '        return yol, "--kaynak %s" % yol, False\n',
      '        return yol, "--kaynak {}".format(yol), False\n',
