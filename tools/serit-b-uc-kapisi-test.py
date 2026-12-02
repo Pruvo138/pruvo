@@ -202,7 +202,8 @@ def nabiz_env(ad, ek=None, log78=LOG_NABIZ, jobs=NABIZ_JOBS, main_jobs=NABIZ_JOB
         "SAHTE_GH_JSON": kosum(ad, conclusion="failure"),
         "SAHTE_GH_JOBS_" + RUN: jobs,
         "SAHTE_GH_LOG_77": LOG_GECTI,
-        "SAHTE_GH_RUNLIST": json.dumps([{"databaseId": MAIN_RUN}]),
+        # gercek gh databaseId'yi TAMSAYI dondurur (2 Ara kosum 46851277672 TypeError)
+        "SAHTE_GH_RUNLIST": json.dumps([{"databaseId": int(MAIN_RUN)}]),
         "SAHTE_GH_JOBS_" + MAIN_RUN: main_jobs,
     }
     if log78 is not None:

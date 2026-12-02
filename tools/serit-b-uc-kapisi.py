@@ -87,6 +87,9 @@ def is_akisi_adi():
 
 
 def kos(argv):
+    # gh JSON'undaki databaseId TAMSAYIDIR; argv'ye int girerse Popen TypeError atar
+    # ve kapi jetonsuz cokerdi (2 Ara 2026 kosum 46851277672).
+    argv = [str(a) for a in argv]
     try:
         p = subprocess.run(argv, capture_output=True, text=True, timeout=120, cwd=KOK)
     except (OSError, subprocess.TimeoutExpired):
