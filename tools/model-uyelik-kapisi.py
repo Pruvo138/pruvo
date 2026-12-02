@@ -53,6 +53,17 @@ def _modul(yol, ad):
     return mod
 
 
+def _capraz_yargisiz(capraz_cift, izin, deny, capraz_dsp, model_olmayan_mi):
+    """K19 YARGISIZ ÇİFT = ne allow'da ne deny'de, ve MODEL OLMAYAN ÇİFT de değil.
+    2 Ara 2026 (MaCiT 30 Kas notu ①): üretim model-olmayan çifte sayfa açmaz
+    (`marka_model_build.model_olmayan_cift_mi`), o yüzden sızıntı olamaz."""
+    mo = set(k for k in capraz_cift
+             if model_olmayan_mi(k.split("|", 1)[0],
+                                 capraz_dsp.get(k) or k.split("|", 1)[1]))
+    return sorted(set(capraz_cift) - set(izin) - set(deny)
+                  - mo)
+
+
 def _bagimsiz_kanon(s):
     """YANLIŞ-POZİTİF ekseni için BAĞIMSIZ normalleştirme (spec §4.4).
 
@@ -974,7 +985,22 @@ def olc(kok, modul_yolu=None):
         raise Olculemedi("tools/arama.py ROZET_CAPRAZ_IZINLI okunamadı: %r" % (e,))
     _deny_anahtar = set("%s|%s" % (mk, canon) for (mk, canon) in rozet_disi)
     # (1) YARGISIZ ÇİFT = SIZINTI: ne deny'de ne allow'da -> sessiz sayfa doğuyor.
-    capraz_yargisiz = sorted(capraz_cift - set(_izin) - _deny_anahtar)
+    # 🔴 2 ARA 2026 (MaCiT 30 Kas notu ①, KraL): MODEL OLMAYAN ÇİFT sayfa doğurmaz —
+    # üretimin sayfa kararı (`marka_model_build`, `model_olmayan_cift_mi`) onu hiç açmaz,
+    # yani "sızıntı" OLAMAZ. K19 ona rozet hükmü isteyince yayını DURDURUYORDU (30 Kas
+    # `Citroen|107`, Pages 46459933841 serit-a3, deploy atlandı). Çift yalnız YARGISIZ
+    # sayımından düşer; aday/çift kümesi, bayatlık ve çelişki eksenleri AYNEN kalır
+    # (envanterdeki mevcut hükümler bayatlamaz). Liste imzalı/donmuş (K12 deny_imza).
+    _capraz_dsp = {"%s|%s" % (_m, _c): _d
+                   for _c, _l in capraz_aday.items() for _m, _d, _n in _l}
+    capraz_yargisiz = _capraz_yargisiz(capraz_cift, _izin, _deny_anahtar, _capraz_dsp,
+                                       mm.model_olmayan_cift_mi)
+    # K19b FİKSTÜRÜ (30 Kas birebir): Citroen|107 model-olmayan → yargısız DEĞİL;
+    # Citroen|berlingo yargısız KALIR (yüklem her şeyi susturmuyor — pozitif kontrol).
+    capraz_mo_fikstur = _capraz_yargisiz(
+        {"Citroen|107", "Peugeot|107", "Citroen|berlingo"}, {"Peugeot|107": None}, set(),
+        {"Citroen|107": "107", "Peugeot|107": "107", "Citroen|berlingo": "Berlingo"},
+        mm.model_olmayan_cift_mi)
     # (2) ENVANTER BAYAT: allow'da duran ama artık ÇAPRAZ OLMAYAN kayıt (küme birebir).
     capraz_bayat = sorted(set(_izin) - capraz_cift)
     # (3) ÇELİŞKİ: aynı çift hem deny hem allow -> hangi hüküm geçerli belirsiz.
@@ -1528,6 +1554,7 @@ def olc(kok, modul_yolu=None):
                    "rozet_ihlal": rozet_ihlal, "rozet_elenen": rozet_elenen,
                    "rozet_kaybolan": rozet_kaybolan, "rozet_imza": rozet_imza,
                    "capraz_cift": sorted(capraz_cift), "capraz_yargisiz": capraz_yargisiz,
+                   "capraz_mo_fikstur": capraz_mo_fikstur,
                    "capraz_bayat": capraz_bayat, "capraz_celiski": capraz_celiski,
                    "capraz_bekler": capraz_bekler, "capraz_imza": capraz_imza,
                    "capraz_sinif_imza": capraz_sinif_imza,
@@ -1750,6 +1777,10 @@ def kabul(kok, dokum=False, modul_yolu=None, envanter=False):
             " · imza=%s beklenen=%s sayı=%d beklenen=%d · sınıf imza=%s beklenen=%s"
             % (a["capraz_yargisiz"] or "-", a["capraz_bayat"] or "-",
                a["capraz_celiski"] or "-", _ci[0], _ci[1], _ci[2], _ci[3], _cs[0], _cs[1]))
+    dogrula("K19b MODEL OLMAYAN ÇİFT YARGISIZ SAYILMAZ (30 Kas `Citroen|107` fikstürü; "
+            "Citroen|berlingo yargısız kalır)",
+            a["capraz_mo_fikstur"] == ["Citroen|berlingo"],
+            "yargisiz=%s beklenen=['Citroen|berlingo']" % (a["capraz_mo_fikstur"],))
     if a["capraz_bekler"]:
         print("  BILGI ÇAPRAZ-MARKA 'BEKLER' sınıfı — bugünkü CANLI sayfayı korumak için açık, "
               "rozet hükmü MİMAR/İŞLETME kararı (%d çift): %s"
@@ -2144,6 +2175,14 @@ MUTANTLAR = [
      '                capraz_aday.setdefault', "KIRMIZI",
      "M28 ÖLÇÜTÜ 'SAYFA DOĞDU MU'YA ÇEVİR -> deny'e alınan çift ölçümden DÜŞER, karşısındaki "
      "gerçek rozet tek başına kalır ve tablo KENDİ kanıtını siler (totoloji koruması)"),
+    # 🔴 2 Ara 2026 (MaCiT 30 Kas notu ①): ÇAPA İKİ SATIRLI — bu listede metin `\n` kaçışıyla
+    # durur, gerçek satır sonlu çapa yalnız fonksiyon gövdesine vurur.
+    ("tools/model-uyelik-kapisi.py",
+     "    return sorted(set(capraz_cift) - set(izin) - set(deny)\n"
+     "                  - mo)",
+     "    return sorted(set(capraz_cift) - set(izin) - set(deny))", "KIRMIZI",
+     "M-K19b MODEL OLMAYAN ÇİFT YÜKLEMİNİ KALDIR -> 30 Kas `Citroen|107` yeniden YARGISIZ "
+     "sayılır ve yayını durdurur; K19b fikstürü TEK BAŞINA kırmızı yakmalı"),
     # --- ÇIPLAK TEK HARF (SINIF 1) EKSENİ — K20 (4 Ağu, mimar hükmü) ---
     # 🔴 KANIT: bu mutantlar EKLENMEDEN ÖNCE batarya bu sınıfı GÖRMÜYORDU — BMW `K` (1 ürün)
     # ile `K Serisi` (1 ürün) AYRI kovalardı ve kapı 20/20 YEŞİL geçiyordu; `K` kovası ESIK'i
