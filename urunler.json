@@ -106267,23 +106267,6 @@
     }
   },
   {
-    "id": "bike-storage-tank-with-lock-no-supports",
-    "kategori": "Bisiklet",
-    "marka": [],
-    "baslik": "Kilitli Bisiklet Saklama Kutusu",
-    "aciklama": "Küçük eşyaları kilit altında taşımak için bisiklete monte edilebilen saklama kutusu.\nÖzel tasarım üretim: sipariş üzerine üretilir.\nSağlam ve hafif bir parça olarak teslim edilir.",
-    "fiyat": "200 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/mw768023-1.jpg",
-      "https://media.pruvo3d.com/urunler/mw768023-2.jpg",
-      "https://media.pruvo3d.com/urunler/mw768023-3.jpg"
-    ],
-    "lisans": {
-      "tasarimci": "koushgunda",
-      "tur": "CC BY 4.0"
-    }
-  },
-  {
     "id": "tamirat-kapak-mw234150",
     "kategori": "Tamirat",
     "marka": [],

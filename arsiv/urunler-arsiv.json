@@ -5262,5 +5262,13 @@
     "govde_sha256": "3b1e8af90641a1c33bb779c744d83d308abecc8a82504094fd0d428e2ed93921",
     "yazan": "panel-uygulayici",
     "kuyruk_id": 98
+  },
+  {
+    "id": "bike-storage-tank-with-lock-no-supports",
+    "silinme_ts": "2026-12-02T16:51:48Z",
+    "silme_commit": null,
+    "govde_sha256": "ee5bb9f1b5f099a52f6c10eb18ead68ba6a7597749eeecdc9d84f5dd7e4e638d",
+    "yazan": "panel-uygulayici",
+    "kuyruk_id": 100
   }
 ]
