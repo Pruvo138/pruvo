@@ -2358,6 +2358,25 @@ def _sayi_metni(v):
     return "%g" % v
 
 
+def _boy_select_html(boy_secenekleri):
+    """Boy varyant seçicisi — TEK KAYNAK (ürün sayfasının iki dalı da buradan üretir).
+
+    🔴 ÖN SEÇİM YOK (Okan, 3 Ara): "bu tür varyasyonlarda ön seçim olmamalı müşteri
+    yanlışlıkla sipariş verebilir." İlk option "Seçiniz" (value="" + selected +
+    disabled); diğer option'larda `selected` YOK. Seçim yapılmadan sepete eklenemez —
+    kapı sayfa scriptinde (build.py → eksikB kontrolü): satır titrer, kırmızı çerçeve
+    çıkar, metinli uyarı basılır."""
+    if not boy_secenekleri:
+        return ""
+    opts = ['<option value="" selected disabled>Seçiniz</option>']
+    for b in boy_secenekleri:
+        opts.append('<option value="%s">%s%s</option>' % (
+            esc(b.get("etiket") or ""), esc(b.get("etiket") or ""),
+            (" (+%d TL)" % b["fark_tl"]) if b.get("fark_tl") else ""))
+    return ('<div class="opsiyon-row"><label for="boySec">Boy</label>'
+            '<select id="boySec">%s</select></div>' % "".join(opts))
+
+
 def _konfigur_boy_html(konfigur):
     """Boy satırı: sayı kutusu (cm) + kaydırma çubuğu (cm) — sarı konfigüratörün alan
     dili (konf-row/konf-sayi/konf-kaydirici sınıfları AYNEN). Kaydırıcı görsel birincil
@@ -2775,6 +2794,8 @@ PAGE_CSS = """
   .titre{animation:pruvoTitre .4s ease-in-out}
   .hata-vurgu .fil-cip,.hata-vurgu .renk-btn{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
   .renk-ozel.hata{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+  .opsiyon-row.hata-vurgu{box-shadow:0 0 0 2px var(--red);border-radius:6px}
+  .opsiyon-row.hata-vurgu select{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
 
   .related{max-width:1100px;margin:0 auto;padding:0 20px 60px}
   .related h2{font-size:19px;font-weight:700;margin-bottom:16px}
@@ -3594,12 +3615,16 @@ function pv(el,src){{
   }}
   btn.addEventListener("click", function(){{{konf_klik_guard}
     /* Malzeme + renk seçilmeden sepete eklenemez (istemci 1. savunma; Worker 2. savunma).
-       "Diğer" renkte serbest metin kutusu da dolu olmalı. Eksik olan grup(lar) titrer. */
+       "Diğer" renkte serbest metin kutusu da dolu olmalı. Eksik olan grup(lar) titrer.
+       🔴 BOY ONCEKI (Okan, 3 Ara): boy varyasyonlu urunde secim YAPILMADAN sepete eklenemez —
+       ekleme denemesinde satır titrer, kirmizi cerceve cikar, METINLI uyari basilir.
+       Kontrol KART_SECIM blogunun DISINDA da calisir (boylu ama kart-secimsiz sayfa). */
+    var eksikB = !!boySec && !boySec.value;
     if(KART_SECIM){{
       var eksikM = !seciliMalzeme;
       var eksikR = !seciliRenk;
       var eksikO = seciliRenk === "Diğer" && renkOzel && !renkOzel.value.trim();
-      if(eksikM || eksikR || eksikO){{
+      if(eksikM || eksikR || eksikO || eksikB){{
         if(eksikM){{ titret(cipler); }}
         if(eksikR){{ titret(renkBtnlar); }}
         if(eksikO){{ titret(renkOzel); }}
@@ -3607,17 +3632,20 @@ function pv(el,src){{
         var eksikAd = [];
         if(eksikM){{ eksikAd.push("malzeme"); }}
         if(eksikR){{ eksikAd.push("renk"); }}
+        if(eksikB){{ titret(boySec.closest(".opsiyon-row") || boySec); eksikAd.push("boy"); }}
         hataGoster(eksikAd.length ? ("Sepete eklemek için " + eksikAd.join(" ve ") + " seçin.") : "Sepete eklemek için istediğiniz rengi yazın.");
-        var hedef = eksikM ? cipler : (eksikR ? renkBtnlar : renkOzel);
+        var hedef = eksikM ? cipler : (eksikR ? renkBtnlar : (eksikO ? renkOzel : (boySec.closest(".opsiyon-row") || boySec)));
         if(hedef){{
           try {{ hedef.scrollIntoView({{ behavior:"smooth", block:"center" }}); }} catch(e) {{}}
           var od = eksikO ? renkOzel
-            : (hedef.querySelector ? hedef.querySelector(".fil-cip,.renk-btn") : null);
+            : (eksikB ? boySec
+            : (hedef.querySelector ? hedef.querySelector(".fil-cip,.renk-btn") : null));
           if(od){{ od.focus(); }}
         }}
         return;
       }}
     }}
+    if(eksikB){{ titret(boySec.closest(".opsiyon-row") || boySec); hataGoster("Sepete eklemek için boy seçin."); try {{ boySec.scrollIntoView({{ behavior:"smooth", block:"center" }}); }} catch(e) {{}} try {{ boySec.focus(); }} catch(e) {{}} return; }}
     var c = PRUVO_SECENEK.sepetYukle();
     var satir = currentSatir();
     var anahtar = PRUVO_SECENEK.satirAnahtari(satir);
@@ -4188,15 +4216,7 @@ def render_product(p, all_products, chip_map=None):
         # Kart-secim (Okan, 16 Tem): malzeme dropdown YOK — malzeme aşağıdaki filament
         # KARTLARINDAN seçilir. Burada yalnız Renk + Adet + fiyat kalır. Önden seçili
         # malzeme yok; fiyat, seçim yapılana kadar "…'den başlayan" (taban PLA) gösterir.
-        boy_html = ""
-        if boy_secenekleri:
-            boy_opts = "".join(
-                '<option value="%s">%s%s</option>' % (
-                    esc(b.get("etiket") or ""), esc(b.get("etiket") or ""),
-                    (" (+%d TL)" % b["fark_tl"]) if b.get("fark_tl") else "")
-                for b in boy_secenekleri)
-            boy_html = ('<div class="opsiyon-row"><label for="boySec">Boy</label>'
-                        '<select id="boySec">%s</select></div>' % boy_opts)
+        boy_html = _boy_select_html(boy_secenekleri)
         # JS öncesi/JS'siz görünüm: fiyatlı üründe taban "…'den başlayan" (JS kuruşlu tazeler).
         # 🔴 ÖN-SEÇİM AÇIKKEN "başlayan" YOK: malzeme+renk zaten seçilidir, JS ilk render'da
         # KESİN tutarı yazar. Statik metin liste fiyatında bırakılsaydı sayfa açılışta düşük
@@ -4230,15 +4250,7 @@ def render_product(p, all_products, chip_map=None):
     elif fonksiyonel:
         # Parametrik ama şemasız (bugün böyle ürün YOK — 18/18 şemalı) fonksiyonel ürün için
         # güvenli geri dönüş: eski malzeme dropdown'lu düzen aynen korunur.
-        boy_html = ""
-        if boy_secenekleri:
-            boy_opts = "".join(
-                '<option value="%s">%s%s</option>' % (
-                    esc(b.get("etiket") or ""), esc(b.get("etiket") or ""),
-                    (" (+%d TL)" % b["fark_tl"]) if b.get("fark_tl") else "")
-                for b in boy_secenekleri)
-            boy_html = ('<div class="opsiyon-row"><label for="boySec">Boy</label>'
-                        '<select id="boySec">%s</select></div>' % boy_opts)
+        boy_html = _boy_select_html(boy_secenekleri)
         opsiyonlar_html = ("""
     <div class="opsiyonlar" id="opsiyonlar">
       {malzeme_renk}

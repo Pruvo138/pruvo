@@ -21,6 +21,7 @@ sys.path.insert(0, TOOLS)
 
 import arama
 import build
+import yayin_yuzey
 
 
 def modul_yukle(ad, yol):
@@ -165,15 +166,250 @@ def js_ekseni():
         shutil.rmtree(gecici, ignore_errors=True)
 
 
+# =============================================================================
+# 🔴 BOY ÖN SEÇİM YOK — ZORUNLU SEÇİM (Okan, 3 Ara) · B1/B2/B3 + BM1/BM2
+# Okan aynen: "bu tür varyasyonlarda ön seçim olmamalı müşteri yanlışlıkla sipariş
+# verebilir. varyasyon seçimi yapılmadan sepete eklemede bu bölge titreyerek kırmızı
+# çerçeveyle uyarılsın."
+# =============================================================================
+
+# Sayfa JS'i kalıbı: boySec boşsa eksik sayılır → satır titrer + "boy" metinli uyarı.
+BOY_JS_KALIBI = (
+    "var eksikB = !!boySec && !boySec.value;",
+    'titret(boySec.closest(".opsiyon-row") || boySec)',
+    'eksikAd.push("boy")',
+    'hataGoster("Sepete eklemek için boy seçin.");',
+)
+# Bu metin YALNIZCA KART_SECIM bloğunun DIŞındaki boy kapısında bulunur →
+# "KART_SECIM dışında da çalışır" iddiasının SAYFA üzerindeki kanıtı.
+BOY_JS_DIS_KAPI = 'hataGoster("Sepete eklemek için boy seçin.");'
+
+
+def _sayfa(mod, p, havuz):
+    """Sayfanın TAM hali: CSS/JS yerine konmuş. Sepet kapısının JS'i sayfa gövdesinde
+    değil /varlik/urun.js içindedir; govde() onu sayfaya gömer (sepet-secim-kapisi.py
+    ile aynı desen)."""
+    ham = mod.render_product(p, havuz, None)
+    return yayin_yuzey.govde(ham, mod.CIKTI_KOK)
+
+
+def boy_kontrol(mod):
+    """(b1, b2, b3, hatalar) — verilen build modulune göre ölçüm (yan etkisiz)."""
+    hatalar = []
+    tum = mod.load_products(mod.JSON_PATH)
+    boylu = [p for p in tum if p.get("boy_secenekleri")]
+
+    # --- B1: boylu ürün sayfasında boySec İLK option "Seçiniz" (value="" + selected
+    #         + disabled); diğer option'larda `selected` YOK (ön seçim YOK).
+    b1 = bool(boylu)
+    if not boylu:
+        hatalar.append("B1: katalogda boy_secenekli ürün YOK")
+    for p in boylu:
+        havuz = [x for x in tum if x.get("kategori") == p.get("kategori")][:12]
+        html = _sayfa(mod, p, havuz)
+        m = re.search(r'<select id="boySec">(.*?)</select>', html, re.S)
+        if not m:
+            b1 = False
+            hatalar.append("B1: %s sayfasında boySec YOK" % p.get("id"))
+            continue
+        opts = re.findall(r"<option\b[^>]*>.*?</option>", m.group(1), re.S)
+        if not opts:
+            b1 = False
+            hatalar.append("B1: %s sayfasında boySec option YOK" % p.get("id"))
+            continue
+        ilk = opts[0]
+        if not ('value=""' in ilk and "selected" in ilk and "disabled" in ilk
+                and ">Seçiniz<" in ilk):
+            b1 = False
+            hatalar.append("B1: %s ilk option 'Seçiniz' değil: %r"
+                          % (p.get("id"), ilk[:90]))
+        fazla = [o for o in opts[1:] if "selected" in o]
+        if fazla:
+            b1 = False
+            hatalar.append("B1: %s başka option'da selected VAR: %r"
+                          % (p.get("id"), fazla[:2]))
+
+    # --- B2: sayfa JS'i — boySec boş → titret + "boy" metinli uyarı; KART_SECIM dışı da.
+    b2 = False
+    if not boylu:
+        hatalar.append("B2: boylu ürün yok — ölçülemedi")
+    else:
+        p = boylu[0]
+        havuz = [x for x in tum if x.get("kategori") == p.get("kategori")][:12]
+        html = _sayfa(mod, p, havuz)
+        eksik = [k for k in BOY_JS_KALIBI if k not in html]
+        if eksik:
+            b2 = False
+            hatalar.append("B2: sayfa JS'inde boy kapısı eksik: %r" % (eksik[:2],))
+        elif BOY_JS_DIS_KAPI not in html:
+            b2 = False
+            hatalar.append("B2: KART_SECIM dışı boy kapısı sayfada YOK")
+        else:
+            b2 = True
+
+    # --- B3: boysuz ürün sayfasında boySec YOK + malzeme/renk sepet kapısı DEĞİŞMEDİ.
+    b3 = False
+    boysuz = None
+    for p in tum:
+        if not p.get("boy_secenekleri") and p.get("kategori") in mod.FONKSIYONEL_KATEGORILER:
+            boysuz = p
+            break
+    if boysuz is None:
+        hatalar.append("B3: boysuz fonksiyonel ürün bulunamadı")
+    else:
+        havuz = [x for x in tum if x.get("kategori") == boysuz.get("kategori")][:12]
+        html = _sayfa(mod, boysuz, havuz)
+        sorun = []
+        if 'id="boySec"' in html:
+            sorun.append("boysuz üründe boySec BASILI")
+        if "var eksikM = !seciliMalzeme;" not in html:
+            sorun.append("malzeme/renk sepet kapısı bozuldu")
+        if "hataGoster(eksikAd.length" not in html:
+            sorun.append("metinli uyarı kapısı bozuldu")
+        if sorun:
+            b3 = False
+            hatalar.append("B3: %s — %s" % (boysuz.get("id"), "; ".join(sorun)))
+        else:
+            b3 = True
+    return b1, b2, b3, hatalar
+
+
+# --- MUTANTLAR (izole kopya): BM1 placeholder kaldırıldı -> B1 KIRMIZI ·
+#     BM2 boy kontrolü kaldırıldı -> B2 KIRMIZI.
+MUTANT_BM1 = (
+    ('    opts = [\'<option value="" selected disabled>Seçiniz</option>\']',
+     "    opts = []"),
+)
+
+MUTANT_BM2 = (
+    ("    var eksikB = !!boySec && !boySec.value;",
+     "    var eksikB = false;"),
+    ('        if(eksikB){{ titret(boySec.closest(".opsiyon-row") || boySec); '
+     'eksikAd.push("boy"); }}\n', ""),
+    ('    if(eksikB){{ titret(boySec.closest(".opsiyon-row") || boySec); '
+     'hataGoster("Sepete eklemek için boy seçin."); '
+     'try {{ boySec.scrollIntoView({{ behavior:"smooth", block:"center" }}); }} catch(e) {{}} '
+     'try {{ boySec.focus(); }} catch(e) {{}} return; }}\n', ""),
+)
+
+
+def _izole_kopya():
+    """Mutant için izole kopya: tools/ GERÇEK kopyalanır, kökün geri kalanı symlink
+    (sepet-secim-kapisi.py ile aynı desen). Üreten temizler — temp dizin SİLİNİR."""
+    tmp = tempfile.mkdtemp(prefix="boy-mutant-")
+    shutil.copytree(TOOLS, os.path.join(tmp, "tools"), symlinks=True)
+    for ad in os.listdir(ROOT):
+        if ad in ("tools", ".git", "varlik", "urun", "_yayin"):
+            continue
+        os.symlink(os.path.join(ROOT, ad), os.path.join(tmp, ad))
+    return tmp
+
+
+def _build_modul(kok, mutasyon=()):
+    """(mod, hata) — izole kopyadaki build.py'yi mutasyona uğratıp modülü yükler."""
+    yol = os.path.join(kok, "tools", "build.py")
+    with open(yol, encoding="utf-8") as f:
+        kaynak = f.read()
+    for eski, yeni in mutasyon:
+        if eski not in kaynak:
+            return None, "mutasyon uygulanamadı: %r" % eski[:70]
+        kaynak = kaynak.replace(eski, yeni, 1)
+    with open(yol, "w", encoding="utf-8") as f:
+        f.write(kaynak)
+    spec = importlib.util.spec_from_file_location("build_mutant", yol)
+    mod = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, os.path.join(kok, "tools"))
+    try:
+        spec.loader.exec_module(mod)
+    finally:
+        sys.path.remove(os.path.join(kok, "tools"))
+    return mod, None
+
+
+def mutant_ekseni():
+    """(bm1, bm2, hatalar) — mutant beklenen KIRMIZI'yı veriyorsa YESIL sayılır."""
+    hatalar = []
+    bm1 = bm2 = False
+    for kod, mutasyon, hangi in (("BM1", MUTANT_BM1, 1), ("BM2", MUTANT_BM2, 2)):
+        tmp = _izole_kopya()
+        try:
+            mod, hata = _build_modul(tmp, mutasyon)
+            if hata:
+                hatalar.append("%s: %s" % (kod, hata))
+                continue
+            b1, b2, b3, _ = boy_kontrol(mod)
+            kirmizi = (not b1) if hangi == 1 else (not b2)
+            if kirmizi:
+                if hangi == 1:
+                    bm1 = True
+                else:
+                    bm2 = True
+            else:
+                hatalar.append("%s: mutant beklenen KIRMIZI'yı vermedi (ölçüm ölçmedi)"
+                               % kod)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    return bm1, bm2, hatalar
+
+
+def once_kirmizi_olc():
+    """Yeni vakaların ESKİ kodda KIRMIZI olduğunu ölçer. BİLGİ amaçlı — rc'ye ETKİ
+    ETMEZ: merge sonrası origin/main değişeceği için ASLA kapı değildir."""
+    try:
+        kaynak = subprocess.run(["git", "-C", ROOT, "show", "origin/main:tools/build.py"],
+                                capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError) as e:
+        return "OLCULEMEDI: %s" % e
+    if kaynak.returncode != 0:
+        return "OLCULEMEDI: origin/main:tools/build.py alinamadi"
+    tmp = _izole_kopya()
+    try:
+        with open(os.path.join(tmp, "tools", "build.py"), "w", encoding="utf-8") as f:
+            f.write(kaynak.stdout)
+        mod, hata = _build_modul(tmp)
+        if hata:
+            return "OLCULEMEDI: %s" % hata
+        b1, b2, _b3, _ = boy_kontrol(mod)
+        return "B1=%s B2=%s" % ("KIRMIZI" if not b1 else "YESIL",
+                                "KIRMIZI" if not b2 else "YESIL")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
     python_ekseni()
     edge_olculdu = dinamik_edge_ekseni()
     js_ekseni()
-    if edge_olculdu:
-        print("K59 BOY_SECENEKLERI KABUL: D1=1 EDGE=2 ODEME=4 TEST_RC=0")
-    else:
-        print("K59 BOY_SECENEKLERI KABUL: D1=1 EDGE=KAPSAM_DISI ODEME=4 TEST_RC=0")
+    # --- YENİ: boy ÖN SEÇİM YOK / zorunlu seçim (Okan, 3 Ara) — B1/B2/B3 + BM1/BM2
+    b1, b2, b3, hh = boy_kontrol(build)
+    for m in hh:
+        print("  x %s" % m)
+    print("B1 render (boylu urunde boySec ilk option 'Seciniz' + value=\"\" + selected + "
+          "disabled; baska option'da selected 0): %s" % ("YESIL" if b1 else "KIRMIZI"))
+    print("B2 JS (boySec bos -> titret + 'boy' metinli uyari; KART_SECIM disinda da): %s"
+          % ("YESIL" if b2 else "KIRMIZI"))
+    print("B3 boysuz urunde boySec YOK + malzeme/renk sepet kapisi degismedi: %s"
+          % ("YESIL" if b3 else "KIRMIZI"))
+    print("ONCE-KIRMIZI (eski kodda yeni vakalar): %s" % once_kirmizi_olc())
+    bm1, bm2, mh = mutant_ekseni()
+    for m in mh:
+        print("  x %s" % m)
+    print("BM1 mutant (placeholder kaldirildi -> B1 KIRMIZI): %s"
+          % ("YESIL" if bm1 else "KIRMIZI"))
+    print("BM2 mutant (boy kontrolu kaldirildi -> B2 KIRMIZI): %s"
+          % ("YESIL" if bm2 else "KIRMIZI"))
+    bayrak = "EDGE=2" if edge_olculdu else "EDGE=KAPSAM_DISI"
+    if b1 and b2 and b3 and bm1 and bm2:
+        print("K59 BOY_SECENEKLERI KABUL: D1=1 %s ODEME=4 BOY_B1=YESIL BOY_B2=YESIL "
+              "BOY_B3=YESIL BOY_BM1=YESIL BOY_BM2=YESIL TEST_RC=0" % bayrak)
+        return 0
+    print("K59 BOY_SECENEKLERI KABUL: D1=1 %s ODEME=4 BOY_B1=%s BOY_B2=%s BOY_B3=%s "
+          "BOY_BM1=%s BOY_BM2=%s TEST_RC=1"
+          % (bayrak, "YESIL" if b1 else "KIRMIZI", "YESIL" if b2 else "KIRMIZI",
+             "YESIL" if b3 else "KIRMIZI", "YESIL" if bm1 else "KIRMIZI",
+             "YESIL" if bm2 else "KIRMIZI"))
+    return 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
