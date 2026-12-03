@@ -5282,7 +5282,7 @@
   {
     "id": "citroen-2cv-emme-supabi-602cc",
     "silinme_ts": "2026-12-03T00:56:40Z",
-    "silme_commit": null,
+    "silme_commit": "c0e091c20e04c92368e677ac422695efe9236010",
     "govde_sha256": "57f9ee4b215fa59a88face0fcf7dbe04626ce092f3dcac54837790b38bf8e1b6",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5290,7 +5290,7 @@
   {
     "id": "citroen-2cv-krank-mili-602cc",
     "silinme_ts": "2026-12-03T00:56:41Z",
-    "silme_commit": null,
+    "silme_commit": "c0e091c20e04c92368e677ac422695efe9236010",
     "govde_sha256": "130ef8ee6634907688c7c6c23b550b759b09dc28c529123a38d505d127f374a6",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5298,7 +5298,7 @@
   {
     "id": "citroen-2cv-piston-435cc",
     "silinme_ts": "2026-12-03T00:56:42Z",
-    "silme_commit": null,
+    "silme_commit": "c0e091c20e04c92368e677ac422695efe9236010",
     "govde_sha256": "16d6ce906f1fc96e2ef7343761f53735b844c9b260785703d2e606005bede36f",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5306,7 +5306,7 @@
   {
     "id": "citroen-2cv-piston-pimi-602cc",
     "silinme_ts": "2026-12-03T00:56:43Z",
-    "silme_commit": null,
+    "silme_commit": "c0e091c20e04c92368e677ac422695efe9236010",
     "govde_sha256": "738fc9e55027d583067ae37d05c11c47be76c2cfd15f5a5946608c13db00c686",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5314,8 +5314,32 @@
   {
     "id": "citro-n-mehari-g-sterge-paneli-ve-direksiyon-seti",
     "silinme_ts": "2026-12-03T00:56:44Z",
-    "silme_commit": null,
+    "silme_commit": "c0e091c20e04c92368e677ac422695efe9236010",
     "govde_sha256": "63e407ecfe9fd4f2656c7847c692d8e28d340adf9783fdf716934f3809eb101e",
+    "yazan": "duzelt.py",
+    "kuyruk_id": null
+  },
+  {
+    "id": "bmw-68-mm-jant-g-bek-kapa",
+    "silinme_ts": "2026-12-03T09:09:12Z",
+    "silme_commit": null,
+    "govde_sha256": "b3606a48ba453a9b54a3c6d59b046dcc523e5f1b8884554c2e0d5caf736c2472",
+    "yazan": "duzelt.py",
+    "kuyruk_id": null
+  },
+  {
+    "id": "peugeot-206-jant-g-bek-kapa",
+    "silinme_ts": "2026-12-03T09:09:16Z",
+    "silme_commit": null,
+    "govde_sha256": "4260f335b10ec84c4d7239e38d8496a4fe91b797c7ef24d793b96130b318a979",
+    "yazan": "duzelt.py",
+    "kuyruk_id": null
+  },
+  {
+    "id": "ford-transit-mk7-cekme-baglanti-aparati",
+    "silinme_ts": "2026-12-03T09:09:17Z",
+    "silme_commit": null,
+    "govde_sha256": "8641fa0958919d901df3e67fa40e46ec4b680fd4501e33583079629037cb4dc1",
     "yazan": "duzelt.py",
     "kuyruk_id": null
   }

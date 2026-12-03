@@ -641129,30 +641129,6 @@
     ]
   },
   {
-    "id": "ford-transit-mk7-cekme-baglanti-aparati",
-    "kategori": "Otomobil",
-    "marka": [
-      "Ford",
-      "Transit"
-    ],
-    "baslik": "Ford Transit MK7 Çekme Bağlantı Aparatı",
-    "aciklama": "Ford Transit MK7 modelinde çekme amaçlı kullanılan küçük parçalardan oluşan bir aparat setidir.\nAraca ek donanım bağlamak isteyenler için pratik bir çözümdür.\nMevcut bağlantı noktasına uygun ölçülerde tasarlanmıştır.\nYaklaşık dış ölçüler: 61 × 41 × 16 mm.",
-    "fiyat": "300 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/pr1452483-1.jpg",
-      "https://media.pruvo3d.com/urunler/pr1452483-2.jpg",
-      "https://media.pruvo3d.com/urunler/pr1452483-3.jpg",
-      "https://media.pruvo3d.com/urunler/pr1452483-4.jpg"
-    ],
-    "altkategori": "Montaj Parçaları ve Klipsler",
-    "uyum": [
-      {
-        "marka": "Ford",
-        "model": "Transit"
-      }
-    ]
-  },
-  {
     "id": "ford-bardaklik-adaptoru",
     "kategori": "Otomobil",
     "marka": [
@@ -822267,29 +822243,6 @@
     ]
   },
   {
-    "id": "bmw-68-mm-jant-g-bek-kapa",
-    "kategori": "Otomobil",
-    "marka": [
-      "BMW"
-    ],
-    "baslik": "BMW 68 mm Jant Göbek Kapağı",
-    "aciklama": "BMW araçlarınızla uyumlu, şık ve dayanıklı jant göbek kapağı.\nKayıp veya yıpranmış orijinal kapaklarınızın yerine kullanabileceğiniz yüksek kaliteli bir yedek parçadır.\n\n- 68 mm dış çapı ile standart BMW jant yuvalarına tam uyum sağlar.\n- Özel tasarım üretim yöntemiyle, yüksek mukavemetli malzemeden üretilmiştir.\n- Tırnaklı yapısı sayesinde jant göbeğine kolayca oturur ve sıkıca tutunur.\n- Aracınıza estetik ve taze bir görünüm kazandırır.",
-    "fiyat": "350 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/bmw-68-mm-jant-g-bek-kapa-1.jpg"
-    ],
-    "altkategori": "Tekerlek ve Jant",
-    "uyum": [
-      {
-        "marka": "BMW"
-      }
-    ],
-    "lisans": {
-      "tur": "GPL",
-      "tasarimci": "minilogique"
-    }
-  },
-  {
     "id": "bmw-k1600-gt-gtl-yan-panel-seti",
     "kategori": "Motosiklet",
     "marka": [
@@ -830901,35 +830854,6 @@
       {
         "marka": "Peugeot",
         "model": "207"
-      }
-    ]
-  },
-  {
-    "id": "peugeot-206-jant-g-bek-kapa",
-    "kategori": "Otomobil",
-    "marka": [
-      "Peugeot",
-      "206"
-    ],
-    "baslik": "Peugeot 206 Jant Göbek Kapağı",
-    "aciklama": "Peugeot 206 model araçlarınızla uyumlu, estetik ve dayanıklı jant göbek kapağı. Aşınmış, kaybolmuş veya hasar görmüş orijinal kapakların yerine şık bir alternatif sunar.\n\n- Peugeot 206 jant tasarımlarına tam uyum sağlar.\n- Aracınızın jant estetiğini tamamlar ve temiz bir görünüm kazandırır.\n- Dayanıklı yapısı sayesinde yol ve hava koşullarına karşı dirençlidir.\n- Pratik tırnaklı yapısıyla kolayca monte edilir.\n- Özel tasarım üretim yöntemiyle yüksek kalitede üretilmiştir.\n\nYaklaşık dış ölçüler: 60 × 60 × 14 mm.",
-    "fiyat": "250 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/peugeot-206-jant-g-bek-kapa-1.jpg",
-      "https://media.pruvo3d.com/urunler/peugeot-206-jant-g-bek-kapa-2.jpg"
-    ],
-    "lisans": {
-      "tasarimci": "BuckramX",
-      "tur": "CC BY-ND 4.0"
-    },
-    "altkategori": "Tekerlek ve Jant",
-    "uyum": [
-      {
-        "marka": "Peugeot"
-      },
-      {
-        "marka": "Peugeot",
-        "model": "206"
       }
     ]
   },
