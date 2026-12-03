@@ -370,12 +370,21 @@ def k4_kapsam():
         return {"var": False, "sayi": None, "idler": []}
     with open(URUNLER, encoding="utf-8") as f:
         kat = json.load(f)
-    dusen = []
+    # 🔴 Okan 3 Ara 2026 penceresi ("5'ini de yayinla"): dar gorselsiz muafiyeti — kapinin
+    # KENDI kaynagi (okan_muaf.gorselsiz_idler, denetle() ayni listeyi okur). Kopya liste
+    # YOK; muaf kimlikler sayidan duser ama ADIYLA basilir (sessiz susturma degil).
+    om_spec = importlib.util.spec_from_file_location(
+        "om_olculen", os.path.join(os.path.dirname(KAPI), "okan_muaf.py"))
+    om = importlib.util.module_from_spec(om_spec)
+    om_spec.loader.exec_module(om)
+    muaf = set(om.gorselsiz_idler())
+    dusen, muaf_dusen = [], []
     for u in kat:
         kapi, _g = mod.kapi_gorselsiz(u)
         if kapi:
-            dusen.append(u.get("id"))
-    return {"var": True, "sayi": len(dusen), "idler": dusen[:50]}
+            (muaf_dusen if u.get("id") in muaf else dusen).append(u.get("id"))
+    return {"var": True, "sayi": len(dusen), "idler": dusen[:50],
+            "okan_muaf": sorted(muaf_dusen)}
 
 
 # --------------------------------------------------------------------------- main
@@ -474,6 +483,8 @@ def main():
                     % k4["sayi"])
                 if k4["idler"]:
                     yaz("  id'ler (ilk 50): %s" % ", ".join(str(x) for x in k4["idler"]))
+                yaz("  OKAN_MUAF (3 Ara penceresi, sayiya girmez) = %d: %s"
+                    % (len(k4["okan_muaf"]), ", ".join(k4["okan_muaf"]) or "-"))
                 yaz("  K4 = %s" % ("GECTI" if k4["sayi"] == 0
                                    else "MIMAR KAPISI — MERGE ETME, canli katalogu kirmiziya dusuruyor"))
                 if k4["sayi"] != 0:
