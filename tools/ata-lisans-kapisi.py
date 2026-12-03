@@ -128,6 +128,10 @@ DURUM_GECICI = "OLCULEMEDI-GECICI"
 # 🔴 D18: detayin SEKLI taninmadi -> "ata alani yok" DENEMEZ (iddia olculmemistir).
 # Yeniden deneme fayda etmez; cozum SEKLI OLCMEKTIR -> ELLE-BAK kuyruguna, rc 1.
 DURUM_SEKIL = "COZULEMEDI-SEKIL"
+# Okan 3 Ara 2026 emri: geri yuklenen kimlikler ADLI muaftir (liste: tools/okan_muaf.py).
+# Hukum HESAPLANIR ve `asil_durum`da GORUNUR kalir; yalniz cikis koduna girmez. Liste disi
+# kimlik aynen hukmunu alir (kapi gevsetilmez).
+DURUM_OKAN_MUAF = "MUAF-OKAN-3ARA"
 
 IHLAL_DURUMLARI = (DURUM_IHLAL, DURUM_ADAPTORSUZ, DURUM_KALICI, DURUM_SEKIL)   # rc 1
 OLCULEMEDI_DURUMLARI = (DURUM_GECICI,)                                         # rc 2
@@ -828,6 +832,24 @@ def kayit_yargi(urun_id, detay, defter, gs, kaynak_adaptor=None):
     return out
 
 
+def okan_muaf_idleri():
+    return _modul("okan_muaf.py", "ata_okan_muaf").idler()
+
+
+def okan_muaf_uygula(sonuclar, muaf):
+    """Listede ADI gecen urunun sonuclarini MUAF-OKAN-3ARA'ya cevirir (yerinde); asil
+    hukum `asil_durum` + gerekcede kalir. Doner: muaf tutulan sonuc sayisi."""
+    n = 0
+    for s in sonuclar:
+        if s.get("urun") in muaf and s.get("durum") != DURUM_OKAN_MUAF:
+            s["asil_durum"] = s.get("durum")
+            s["durum"] = DURUM_OKAN_MUAF
+            s["gerekce"] = "ADLI MUAF (Okan 3 Ara 2026 emri) — asil hukum %s: %s" % (
+                s["asil_durum"], s.get("gerekce"))
+            n += 1
+    return n
+
+
 def cikis_kodu(sonuclar, kapsam=None):
     """0 ihlal yok VE her sey olculdu · 1 ihlal/fail-closed · 2 OLCULEMEDI (yesil sayilmaz).
 
@@ -1311,7 +1333,7 @@ def tsv_yaz(sonuclar, yaz=None):
 
 
 # ---------------------------------------------------------------- kosum kipleri
-def fikstur_kosum(yol, defter=None, gs=None):
+def fikstur_kosum(yol, defter=None, gs=None, muaf=None):
     """Agsiz kosum. Fikstur sekli:
         {"adaptorler": [...sentetik defter (istege bagli)...],
          "kayitlar": {"<urun>": {...}}, "detaylar": {"<urun>": {<platform detay JSON>}}}
@@ -1329,6 +1351,7 @@ def fikstur_kosum(yol, defter=None, gs=None):
         kayit = kayitlar[urun_id] if isinstance(kayitlar[urun_id], dict) else {}
         kaynak_ad = adaptor_bul(host_coz(str(kayit.get("link") or "")), defter)
         sonuclar.extend(kayit_yargi(urun_id, detaylar.get(urun_id), defter, gs, kaynak_ad))
+    okan_muaf_uygula(sonuclar, okan_muaf_idleri() if muaf is None else muaf)
     return sonuclar, len(kayitlar)
 
 
@@ -1376,8 +1399,15 @@ def kuru_kosum(limit=40, kaynak_filtre=None, yaz=None):
         # 🔴 detay None/BOS kontrolu kayit_yargi'nin ICINDE (fail-closed) — burada
         # "detay yok -> ata yok" kisayolu YOKTUR (olculen sessiz gecis sinifi).
         sonuclar.extend(kayit_yargi(urun_id, detay, defter, genel_satilabilir, ad))
-    kapsam = {"olculmedi_adaptorlu": olc_adaptorlu,
-              "olculmedi_adaptorsuz": olc_adaptorsuz,
+    # Okan 3 Ara adli muafiyeti: hukum etiketlenir (sonuclarda GORUNUR); olculmemis
+    # kovadaki muaf kimlikler rc 2'ye cekmez ama SAYILARI ayrica basilir.
+    muaf = okan_muaf_idleri()
+    okan_muaf_uygula(sonuclar, muaf)
+    olc_muaf = [u for u in olc_adaptorlu + olc_adaptorsuz if u in muaf]
+    if olc_muaf:
+        yaz("  OLCULMEDI kovasinda Okan 3 Ara adli muaf: %d (rc'ye girmez)" % len(olc_muaf))
+    kapsam = {"olculmedi_adaptorlu": [u for u in olc_adaptorlu if u not in muaf],
+              "olculmedi_adaptorsuz": [u for u in olc_adaptorsuz if u not in muaf],
               "taranmadi": max(0, len(uygun) - taranan),
               "uygun": len(uygun)}
     return sonuclar, taranan, kapsam
