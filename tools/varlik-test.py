@@ -164,6 +164,40 @@ BILEREK_DEGISEN = (
      "ESKI: Diğer renk metni 30 karakterde kesiliyordu"),
     ('? renkOzel.value.trim().slice(0, 60) : "";',
      "YENI: Diğer renk metni 60 karakter — Worker siniriyla ayni (nobetci: filament-test.py TEST 17)"),
+    # 2026-12-03 — BOY ÖN SEÇİM YOK / ZORUNLU SEÇİM (Okan, 3 Ara): "bu tür varyasyonlarda
+    # ön seçim olmamalı müşteri yanlışlıkla sipariş verebilir. varyasyon seçimi yapılmadan
+    # sepete eklemede bu bölge titreyerek kırmızı çerçeveyle uyarılsın." Sepet kapısına
+    # boy kolu EKLENDİ (varlık-taşıma kaybı DEĞİL: malzeme/renk kolu yerinde durur).
+    # 🔴 SATIRLAR AYIRT EDİCİ SEÇİLDİ: yeni kod TEK satırlık kapanışlı yazıldı; jenerik
+    # `}` / `return;` satırı ÜRETİLMEDİ (jenerik satır beyan edilemez — gerçek bir kaybı
+    # maskelerdi). Hepsi bu satırı başka hiçbir satır taşımaz.
+    # 🔴 IDDIA TASINDI: tools/boy-secenekleri-kabul.py B1 (boySec ilk option "Seçiniz" +
+    # value="" + selected + disabled) · B2 (sayfa JS'inde boy kapısı + KART_SECIM dışı
+    # kapı) · B3 (boysuz sayfa değişmedi) fail-closed ölçülür; mutasyon kanıtı BM1/BM2.
+    ("if(eksikM || eksikR || eksikO){",
+     "ESKI: sepet kapısında boy kolu yoktu — eksiklik koşulu yalnız malzeme/renk"),
+    ("var hedef = eksikM ? cipler : (eksikR ? renkBtnlar : renkOzel);",
+     "ESKI: odak hedefi boy satırını bilmiyordu"),
+    (': (hedef.querySelector ? hedef.querySelector(".fil-cip,.renk-btn") : null);',
+     "ESKI: odak zinciri yalnız malzeme/renk kartlarını arıyordu"),
+    ("var eksikB = !!boySec && !boySec.value;",
+     "YENI: boy seçimi boşsa eksik sayılır (ön seçim yok)"),
+    ("if(eksikM || eksikR || eksikO || eksikB){",
+     "YENI: boy eksikliği de sepet kapısının koşulunda"),
+    ('if(eksikB){ titret(boySec.closest(".opsiyon-row") || boySec); eksikAd.push("boy"); }',
+     "YENI: boy satırı titrer + eksik listesine 'boy' girer"),
+    ('var hedef = eksikM ? cipler : (eksikR ? renkBtnlar : (eksikO ? renkOzel : '
+     '(boySec.closest(".opsiyon-row") || boySec)));',
+     "YENI: odak hedefi boy satırı olabilir"),
+    (": (eksikB ? boySec",
+     "YENI: odak boy seçicisine gider"),
+    (': (hedef.querySelector ? hedef.querySelector(".fil-cip,.renk-btn") : null));',
+     "YENI: odak zinciri boy kolunu da kapsar"),
+    ('if(eksikB){ titret(boySec.closest(".opsiyon-row") || boySec); '
+     'hataGoster("Sepete eklemek için boy seçin."); '
+     'try { boySec.scrollIntoView({ behavior:"smooth", block:"center" }); } catch(e) {} '
+     'try { boySec.focus(); } catch(e) {} return; }',
+     "YENI: KART_SECIM DIŞINDA da boy kapısı — titreme + kırmızı çerçeve + metinli uyarı"),
 )
 
 # TAM SATIR eslesmeli girisler. NEDEN AYRI: yukaridaki liste ALT DIZE arar; ayirt edici
@@ -618,6 +652,20 @@ BILEREK_DEGISEN_CSS = (
          "  .opsiyon-row .renk-ozel-not{margin:0}\n"
          "  #renkOzel[style*=\"none\"]+.renk-ozel-not{display:none}\n",
      "Diğer renk notu + kutu gizliyken not da gizli (nobetci: filament-test.py TEST 17)"),
+    # 2026-12-03 — BOY SATIRI KIRMIZI ÇERÇEVE (Okan, 3 Ara): boy seçimi yapılmadan
+    # sepete ekleme denemesinde "bu bölge titreyerek kırmızı çerçeveyle uyarılsın".
+    # Titreme `.titre` animasyonu ZATEN vardı; eksik olan ÇERÇEVE (satırın kendisi
+    # kırmızı) yeni eklendi — saf eklenti, hiçbir kural SİLİNMEDİ.
+    # 🔴 GİRİS KURALLARI AYNI: (ESKI "", YENI parça, gerekçe) üçlüsü; YENI parça
+    # AYIRT EDİCİ (>=12 görünür karakter + `{`); YENI->ESKI yönünde BİRER kez uygulanır,
+    # sonra TAM bayt eşitliği aranır. Yorum satırı ÜRETİLMEDİ (yorum soyucusu artık
+    # bayt bırakıyordu — 4 bayt kayma; kural metni olmadan yazıldı).
+    # 🔴 IDDIA TASINDI: tools/boy-secenekleri-kabul.py B2 (sayfa JS'inde boy kapısı:
+    # titret + "boy" metinli uyarı) fail-closed ölçülür; mutasyon kanıtı BM2.
+    ("", "  .opsiyon-row.hata-vurgu{box-shadow:0 0 0 2px var(--red);border-radius:6px}\n"
+         "  .opsiyon-row.hata-vurgu select{border-color:var(--red);"
+         "box-shadow:0 0 0 1px var(--red)}\n",
+     "boy satırı eksikse kırmızı çerçeve (nobetci: boy-secenekleri-kabul.py B2)"),
 )
 
 
