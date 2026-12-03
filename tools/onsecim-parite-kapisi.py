@@ -482,10 +482,18 @@ def bolum_2_3(gecici, urunler):
                 continue
             kontrol(not veri.get("scriptHatalari"),
                     "%s: sayfa scriptleri hatasiz kostu (%s)" % (ad, veri.get("scriptHatalari")))
+            # 🔴 Okan 3 Ara 2026: kart kolunda RENK onden secili DEGIL -> c1 (hic secim
+            # yapmadan tiklama) sepete EKLEMEZ; bu sepet-secim-kapisi'nin iddiasidir.
+            # Bu kapinin iddiasi MALZEME on-secimidir: musteri yalniz rengi secer (c1b),
+            # malzemeye DOKUNMAZ -> yazilan satir on-secimli malzemeyi tasimali.
             s1 = (veri["adimlar"]["c1"].get("sepet") or [])
+            adim = "hic secim yapmadan"
+            if not s1:
+                s1 = ((veri["adimlar"].get("c1b") or {}).get("sepet") or [])
+                adim = "yalniz renk secilip (malzemeye dokunmadan)"
             kontrol(len(s1) == 1 and s1[0].get("malzeme") == secim,
-                    "%s: hic secim yapmadan tiklama on-secimli satiri yazdi (%s)"
-                    % (ad, s1[0].get("malzeme") if s1 else "-"))
+                    "%s: %s tiklama on-secimli malzeme satirini yazdi (%s)"
+                    % (ad, adim, s1[0].get("malzeme") if s1 else "-"))
             kontrol(veri.get("istemciBirim") == ilan,
                     "%s: SEPET satiri = ilan tutari (%s vs %s)"
                     % (ad, veri.get("istemciBirim"), ilan))
