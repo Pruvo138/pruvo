@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""KABUL — `uyum-yil-kaynak-kapisi.py` capraz testi: 9 VARSA + 4 MUTANT.
+"""KABUL — `uyum-yil-kaynak-kapisi.py` capraz testi: 10 VAKA + 5 MUTANT.
 
   python3 tools/uyum-yil-kaynak-kapisi-test.py            # rc=0 olmali
   python3 tools/uyum-yil-kaynak-kapisi-test.py --rapor    # ayrintili (vaka/mutant)
@@ -18,11 +18,12 @@ VARSA SOZLESMESI
   Y6  bozuk JSONL satiri                     -> OLCULEMEDI rc2
   Y7  "2012-2019" satiri iki yili da kapsar  -> YESIL rc0 (yeni_yil=2 kapsanan=2)
   Y8  yeni id (tabanda yok)                 -> tum yillari yeni, YESIL rc0
-  Y9  ayni yil tabanda 1, hedefte 2 kez      -> 1 yeni (coklu kume -> tekil kume), YESIL rc0
+  Y9  ayni id+yil tabanda 1, hedefte 2 kez   -> 1 yeni (coklu kume), kaynakli YESIL rc0
+  Y10 ayni id+yil tabanda 1, hedefte 2, defter bos -> KIRMIZI rc1 (tekil kume kacirirdi)
 
 MUTANT SOZLESMESI (kapinin IZOLE kopyasinda metin degistirme)
   M1 taban dusumu kaldirildi · M2 kaynak bicim kontrolu kaldirildi
-  M3 id eslesmesi kaldirildi · M4 OLCULEMEDI -> rc0
+  M3 id eslesmesi kaldirildi · M4 OLCULEMEDI -> rc0 · M5 coklu kume -> tekil kume
   Her mutant EN AZ bir vakayi YANLIS hükme goturmelidir (yakalanmali).
 
 SAHTE REPO: `git init` YALNIZ tempfile dizininde kurulur. Gercek depo (~/dev/pruvo)
@@ -43,8 +44,8 @@ from git_ortami import git_ortami, sentetik_git  # noqa: E402
 
 GATE = os.path.join(HERE, "uyum-yil-kaynak-kapisi.py")
 
-VAKA_SAYISI = 9
-MUTANT_SAYISI = 4
+VAKA_SAYISI = 10
+MUTANT_SAYISI = 5
 
 
 def u(pid, aciklama):
@@ -126,19 +127,31 @@ VAKALAR = [
     },
     {
         "ad": "Y9",
-        "aciklama": "ayni yil tabanda 1, hedefte 2 kez -> 1 yeni (coklu kume -> tekil)",
+        "aciklama": "ayni id, ayni yil tabanda 1, hedefte 2 kez -> 1 yeni (coklu kume), kaynakli YESIL",
         "base": [u("p4", "Delta 2001 parca")],
-        "hedef": [u("p5", "Epsilon 2001 2001 parca")],
-        "defter": [{"id": "p5", "yil": "2001", "kaynak": kaynak("p5")}],
+        "hedef": [u("p4", "Delta 2001 parca. Uyum: Delta 2001")],
+        "defter": [{"id": "p4", "yil": "2001", "kaynak": kaynak("p4")}],
         "rc": 0, "sonuc": "YESIL", "yeni_yil": 1, "kapsanan": 1,
+    },
+    {
+        "ad": "Y10",
+        "aciklama": "ayni id, mevcut yilin yanina AYNI yil kaynaksiz eklendi -> KIRMIZI (tekil kume kacirirdi)",
+        "base": [u("p4", "Delta 2001 parca")],
+        "hedef": [u("p4", "Delta 2001 parca. Uyum: Delta 2001")],
+        "defter": [],
+        "rc": 1, "sonuc": "KIRMIZI", "kaynaksiz": 1,
+        "kaynaksiz_listesi": [("p4", "2001")],
     },
 ]
 
 # (ad, aciklama, degistirilecek TAM metin, yerine gelen metin)
 MUTANTLAR = [
     ("M1", "taban dusumu kaldirildi",
-     '        yeni = yillar - base.get(pid, set())',
+     '        yeni = yillar - base.get(pid, Counter())',
      '        yeni = yillar'),
+    ("M5", "coklu kume tekil kumeye indirildi",
+     '        yeni = yillar - base.get(pid, Counter())',
+     '        yeni = Counter(set(yillar) - set(base.get(pid, Counter())))'),
     ("M2", "kaynak bicim kontrolu kaldirildi",
      '    return bool(m) and "." in host',
      '    return True'),

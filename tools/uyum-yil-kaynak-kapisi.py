@@ -47,6 +47,7 @@ import os
 import re
 import subprocess
 import sys
+from collections import Counter
 
 sys.dont_write_bytecode = True
 TOOLS = os.path.dirname(os.path.abspath(__file__))
@@ -120,7 +121,8 @@ def urunleri_coz(metin, etiket):
 
 
 def yillari_uret(urunler):
-    """id -> yil jetonlari KUMESI (coklu kume -> tekil kume)."""
+    """id -> yil jetonlari COKLU KUMESI (Counter): mevcut bir yilin yanina ayni yili
+    kaynaksiz EKLEMEK de yeni jetondur (KraL 3 Ara; tekil kume bunu kacirirdi)."""
     harita = {}
     for kayit in urunler:
         pid = kayit.get("id")
@@ -129,7 +131,7 @@ def yillari_uret(urunler):
         aciklama = kayit.get("aciklama")
         if not isinstance(aciklama, str):
             continue
-        harita.setdefault(pid, set()).update(YIL_DESEN.findall(aciklama))
+        harita.setdefault(pid, Counter()).update(YIL_DESEN.findall(aciklama))
     return harita
 
 
@@ -196,11 +198,11 @@ def kapi(taban, hedef, defterler):
     kaynaksiz = []
     for pid in sorted(hedef_yillari):
         yillar = hedef_yillari[pid]
-        yeni = yillar - base.get(pid, set())
-        for yil in sorted(yeni):
-            yeni_sayi += 1
+        yeni = yillar - base.get(pid, Counter())
+        for yil, adet in sorted(yeni.items()):
+            yeni_sayi += adet
             if any(satir_kapsar(s, pid, yil) for s in satirlar):
-                kapsanan_sayi += 1
+                kapsanan_sayi += adet
             else:
                 kaynaksiz.append((pid, yil))
 

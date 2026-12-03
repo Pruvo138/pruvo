@@ -5500,6 +5500,15 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 tools/duzelt-uyum-test.py
 
+      # KAYNAKSIZ YIL KAPISI (Okan 3 Ara 2026: otomobil/motosiklet uyumunda kaynaksiz yil
+      # YAZILMAZ). tools/uyum-yil-kaynak-kapisi.py dal merge'unde elle kosulur: aciklamaya
+      # YENI eklenen her 19xx/20xx jetonu (coklu kume, tabanla fark) ayni id'li JSONL
+      # defter satirinda http(s) kaynakla kapsanmali. Test sentetik repoda 10 vaka +
+      # 5 mutant (taban dusumu, kaynak bicimi, id eslesmesi, OLCULEMEDI rc, coklu kume).
+      - name: "Kaynaksiz yil kapisi (uyum yili kaynak defteri, 10 vaka + 5 mutant)"
+        if: ${{ !cancelled() }}
+        run: python3 tools/uyum-yil-kaynak-kapisi-test.py
+
       - name: "Arama lazy yukleme (indexsiz fikstur + fail-closed genisleme)"
         if: ${{ !cancelled() }}
         run: python3 tools/arama-lazy-yukleme-test.py
