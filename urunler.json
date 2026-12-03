@@ -810008,25 +810008,6 @@
     ]
   },
   {
-    "id": "citro-n-ami-uyumlu-zel-tasar-m-yedek-par-a",
-    "kategori": "Otomobil",
-    "marka": [
-      "Citroen",
-      "Ami"
-    ],
-    "baslik": "Citroën Ami Uyumlu Özel Tasarım Yedek Parça",
-    "aciklama": "Citroën Ami model aracınız için özel olarak üretilen, dayanıklı ve tam uyumlu yedek parça.\nAracınızın orijinal yapısına zarar vermeden kolayca monte edilir.\nYüksek kaliteli malzemesi sayesinde uzun ömürlü kullanım sunar.\n- Model dosyası: 1 dosya, 3 parça (ana gövde 154 × 147 × 86 mm; 2 adet 33 × 30 × 27 mm)\n- Uyum: Citroën Ami; model yılı kaynakta belirtilmez, üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 154 × 147 × 86 mm.",
-    "fiyat": "650 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/citro-n-ami-uyumlu-zel-tasar-m-yedek-par-a-1.jpg"
-    ],
-    "lisans": {
-      "tasarimci": "lenny421",
-      "tur": "CC BY 4.0"
-    },
-    "altkategori": "Montaj Parçaları ve Klipsler"
-  },
-  {
     "id": "citroen-c4-picasso-tavan-bar-ara-aparat",
     "kategori": "Otomobil",
     "marka": [
