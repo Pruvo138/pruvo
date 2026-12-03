@@ -67,6 +67,17 @@ gorseller/
 /varlik/
 
 # >>> uretilen-icerik-dizinleri (otomatik — elle duzenleme; tools/gitignore-kapisi.py dogrular)
+/tekne-pervanesi-ozel-uretim/
+/trolling-motor-parcasi-ozel-uretim/
+/tekne-depo-kapagi-ve-yakit-sistemi-parcasi/
+/motosiklet-plaka-tutucu-ve-numaraplaka-parcasi/
+/motosiklet-hava-filtresi-ve-aku-kutusu-kapagi/
+/motosiklet-jikle-kolu-ve-karburator-kapagi/
+/mercedes-w205-s205-orta-ekran-telefon-tutucu/
+/vw-audi-skoda-orta-ekran-telefon-tutucu/
+/ford-focus-fiesta-orta-konsol-telefon-tutucu/
+/arac-kapi-hoparlor-adaptoru-ve-halkasi/
+/arac-dugme-kor-ve-vida-kapaklari/
 /arabanin-kirilan-klima-izgarasi-nereden-bulunur/
 /oto-klima-izgarasi-cercevesi-ve-montaj-tirnagi-yaptirma/
 /oto-yuvarlak-doner-klima-menfezi-yaptirma/

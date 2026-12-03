@@ -23232,7 +23232,483 @@ def _jant_gobek_kapagi_tirnagi_kirildi_ne_yapilir():
 
 
 
+def _tekne_pervanesi_ozel_uretim():
+    return _seo_md_to_html(u"""# Tekne Pervanesi: Çap, Kanat ve Mil Seçimi
+
+PRUVO, tekne pervanesi için katalogdaki hazır pervaneleri ve sitede ölçüsü seçilen bir pervane ailesini birlikte sunar. Pervanenin çapı, kanat sayısı, mil bağlantısı ve göbek biçimi tekne ile motorunuza göre seçilir; ürünü ürün sayfasından seçip kartla ödersiniz.
+
+Tekne pervanesi kırıldığında motor çalışır ama tekne ilerlemez; bozulan tek bir plastik parça yüzünden tekne haftalarca bekler. Hasarlı pervane zamanında değiştirilmediğinde hasar büyür, göbek çatlar, kanat kırılır ve mil yuvasında oynama başlar. Bazı durumlarda mil ya da göz aşınır, o zaman yalnız pervaneyi değiştirmek yetmez. Bu yüzden pervaneyi değiştirmeden önce milin ve gözün durumunu da kontrol etmek gerekir.
+
+## Üç ölçü birlikte doğru pervaneyi belirler
+
+**Çap.** Kanat uçları arasında ölçülen toplam dış çap, pervanenin en belirleyici ölçüsüdür. Yanlış çaplı pervane ya göbeğe oturmaz ya da takıldığı hâlde itmek yerine sürüklenme yapar. Katalogdaki vidalı tip tekne pervanesinde yaklaşık dış ölçü 190 × 190 × 46 mm olarak verilir; bu, vidalı tip bir kalemin ölçüsüdür ve her tekneye uymaz.
+
+**Kanat sayısı.** İki kanat küçük ve orta güçte motorlarda, üç kanat dengeli itki arayan küçük tekne motorlarında, dört ve üzeri kanat ise daha yüksek itki arayan uygulamalarda görülür. Yanlış kanat sayısı tek başına arıza sebebi değildir; ama motorun çalışma karakteristiğiyle uyuşmazsa tekne beklediğiniz gibi çekmez.
+
+**Mil bağlantısı.** Milin göze oturma biçimi belirleyicidir: düz silindir, kanallı, altıgen ya da D-lama. Katalogdaki ölçeklendirilebilir pervanenin kaydında mil deliğinin boş bırakıldığı yazar; mil çapını sitede sizin seçtiğiniz kalem ise aşağıda anlatılan ölçüsü seçilen pervane ailesidir.
+
+## Nasıl çalışır: hazır pervane mi, ölçüsü seçilen pervane mi
+
+Katalogda tekne pervanesi için hazır kalemler var: vidalı tip tekne pervanesi, 3 ve 4 kanatlı ölçeklendirilebilir tekne pervanesi, hidrodinamik dış motor pervanesi ve jet ski için yedek pervane. Motor tarafındaki diğer kalemler <a href="/tekne-motoru-kumanda-kolu-ve-gaz-kolu-plastik-parcasi-ozel-uretim/">tekne motoru kumanda ve gaz kolu</a> sayfasında, güverte altındaki su idaresi ise <a href="/tekne-sintine-pompasi-parcasi-ozel-uretim/">tekne sintine pompası parçası</a> sayfasında anlatılıyor.
+
+Sitede ölçüsü seçilen pervanede seçim sizin: çap 60 mm ile 300 mm arasında, kanat sayısı 2 ile 6 arasında, mil çapı 3 mm ile 12 mm arasında adım adım belirleniyor. Mil bağlantısını düz silindir, kanallı, altıgen ya da D-lama olarak seçebilirsiniz; göbek önündeki burun konisini yok, ogiv ya da parabolik olarak, kanatları çevreleyen dış halkayı da yok ya da var olarak belirlersiniz. Bu seçeneklerin tamamı ürün sayfasında kendi alanında durur; ölçüyü ve malzemeyi siz seçersiniz.
+
+Hazır kalem mi olacak, ölçüsü seçilen kalem mi olacak sorusu tekne ve motorunuzun durumuna bağlıdır. Mevcut pervaneniz hâlâ sağlamsa ya da aynı ölçüde bir kalem varsa katalogdaki ürünü doğrudan sipariş edersiniz. Katalogda teknenize uyan hazır bir kalem yoksa ve pervanenin çapını, kanat sayısını ve mil ölçüsünü biliyorsanız ölçüsü seçilen pervane ailesi doğru adrestir; bu değerleri ürün sayfasında siz seçersiniz. Bulunmayan kalemlerde tekne yedek parçası arayışının nasıl yürüdüğünü <a href="/tekne-yedek-parcasi-bulunamiyorsa-ozel-uretim/">tekne yedek parçası bulunamıyorsa</a> sayfasında anlattık; dış motor tarafındaki benzer durumlar için <a href="/distan-takma-deniz-motoru-plastik-parca-uretimi/">dıştan takma deniz motoru</a> rehberi, fan çarkı tarafı için de <a href="/fan-pervanesi-gobek-pulu-plastik-oem-parca-uretimi/">fan pervanesi ve göbek pulu</a> sayfası yazıldı.
+
+Pervane değişiminde sıra önemlidir. Önce motorun durduğunu ve pervanenin çıkarıldığını teyit edin; sonra mil ile gözde aşınma ya da çatlak olup olmadığını kontrol edin; en son pervaneyi takın. Milde aşınma varsa yeni pervaneyi takmadan önce mil ve göz değişimini birlikte planlayın, aksi halde taze bir pervane de kısa sürede zarar görür. Kanat uçlarında çatlak, göbekte deformasyon ya da milde oynama fark ederseniz pervaneyi sadece görsel olarak değil, elle de kontrol edin: elinizi kanat ucuna değdirdiğinizde fark edilmeyen bir çatlak bazen geçer.
+
+## Doğru malzeme: tekne pervanesi neden PETG ya da ASA ister
+
+Tekne pervanesi sürekli suda, tuzlu suda ve değişken sıcaklıkta çalışan bir parçadır. Plastik pervanelerde kırılma çoğu zaman kuvvetten değil malzemenin sertleşmesinden gelir: PLA sertleşip çatlar, ABS belirli sıcaklıkta yumuşar. Bu yüzden tekne pervanesinde PETG ve ASA önceliklidir; ASA'nın tuzlu su ve güneş altında daha iyi dayandığını görürsünüz. Devir ve darbe riski yüksek uygulamalar için karbon ya da cam fiber takviyeli PA-CF / PA-GF sitede seçilmez; bu malzemeyi WhatsApp hattımızdan özel talep olarak sorabilirsiniz. Renk tarafında siyah, gri ve beyaz seçenekleri vardır; başka bir ton istiyorsanız ürün sayfasındaki Diğer seçeneğinden tonu yazarsınız, uygunluğunu üretime geçmeden teyit ederiz. Isı tavanımız da bellidir: malzeme sınıfına göre sürekli 90-100 °C bandına kadar çıkabiliriz; üzeri bizim işimiz değildir.
+
+## Dürüst sınır: itme performansı ve güvenlik
+
+Pervanenin itme gücü yalnız çapla değil; kanat açısı, devir sayısı, göbek biçimi ve tekne gövdesinin direnciyle birlikte belirlenir. PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar; tekne için itme performansı ölçümü ya da sınıflandırma bizim işimiz değildir. Bu yüzden pervane değişikliğinde eski pervanenizin dış çapını, mil ölçüsünü ve kanat sayısını not etmek, beklentinizi gerçekçi tutmanın en işe yarar adımıdır.
+
+Pervane, mil, göbek ve pim tek bir bütündür. Pervane parçasını değiştirirken milde aşınma ya da göbekte çatlak varsa yalnız pervaneyi değiştirmek yetmez. Pervane dönen bir parçadır: kırık kanat ya da gevşek göbek motora ve gövdeye zarar verebilir; hasarlı bir pervaneyle denize çıkmak doğru uygulama değildir. Basınç gövdesi, yakıt hattı ve fren gibi ayrı sınırlar bu sayfanın konusu değildir; o kalemler bizim işimizin dışında kalır.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Teknenizin boyunu, motorunuzun marka ve model yılını, eski pervanenizin dış çapını ve mil ölçüsünü yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+
+def _trolling_motor_parcasi_ozel_uretim():
+    return _seo_md_to_html(u"""# Trolling Motor Parçaları: Kumanda, Gaz ve Montaj
+
+PRUVO, elektrikli trolling motorun kumandasına, gaz koluna, akü şarj soketine ve montaj parçalarına yönelik hazır yedek parçaları kataloğunda toplar. Parçayı marka-model sayfasından bulup ürün sayfasından malzeme ve renk seçimiyle kartla ödeme yaparak sipariş verirsiniz.
+
+Trolling motor bir bütün olarak çalışır: motor sağlamdır, kafa sağlamdır, pervaneyi döndürür; arıza çoğu zaman kumanda düğmesinde, gaz kolu kutusunda ya da akü şarj soketinin montaj plakasında çıkar. Bu küçük parçalar tek başına alındığında motorun tamamını değiştirmek gerekmez; bu yüzden ilk adım motoru değil, işe yaramayan kalemi doğru teşhis etmektir.
+
+Katalogdaki trolling motor parçalarının bir bölümü belirli marka ve modellere göre hazırlanmış kalemlerdir: eski tip bir Minn Kota kafa kumandasının düğmesi, bir Haswing modelinin dümeni, bir kayak trolling motorunun direksiyon montaj seti gibi. Bu kalemlerde marka ve model bilgisi doğru ürünü bulmanın anahtarıdır; marka-model eşleşmesi yoksa ürün kaydındaki ölçü ve uyum notunu kendi motorunuzdaki parçayla karşılaştırın.
+
+## Arıza hangi kalemde: dört ayrı grup
+
+**Kumanda ve gaz kumandası.** Kafadaki kumanda düğmesi, gaz kolu kutusu ve ileri-geri anahtarı aynı kutu içinde toplanır. Katalogda eski tip elektrikli Minn Kota kafa kumandası için hazır bir düğme, potansiyometreli gaz kolu ile anahtarı barındıran su geçirmez bir gaz kolu kutusu bulunuyor. Kutu nem aldığında gaz kolu sertleşir, düğme itmez ya da anahtar takılı kalır.
+
+**Akü ve şarj bağlantısı.** Trolling motor aküsü genelde tek başına iki sezon dayanır; bozulan akü, kumandadaki titreşimi ve tutarsız çalışmayı da açıklayabilir. Akü şarj soketini sabitleyen montaj plakası ise daha farklı bir arıza verir: soket yerinden oynar, kablo açılır, temas kopar.
+
+**Gövdeye bağlantı.** Trolling motor gövdesi kızak ya da ray sistemine bağlanır. Standart gövde çapına uygun bilyalı ray bağlantı adaptörü, farklı çaplara uygun ek parçalar ve el tutamağıyla birlikte gelen adaptör setleri katalogda yer alıyor.
+
+**Yönlendirme ve koruma.** Kayaklara takılan trolling motorlarda direksiyon montaj seti ve servo kol bağlantısı, motorun pervanesini yosun ve halat dolanmasına karşı koruyan kafes ise ayrı kalemlerdir.
+
+## Nasıl çalışır: doğru kalemi bulmak
+
+Motorun markası, modeli ve kaç hp olduğu biliniyorsa arama en hızlı yoldur; katalogda marka-model kırılımı vardır ve aradığınız kalem doğrudan listelenir. Model eskiyse ya da parça üretimden kalkmışsa önce katalogdaki benzer kalemlerin ürün kaydındaki ölçü ve uyum notlarına bakın; aradığınız kalemi sitede bulamazsanız WhatsApp hattımızdan yalnız sitede var mı diye sorabilirsiniz, varsa adresini paylaşırız, yoksa sitede bulunmadığını açıkça söyleriz.
+
+Kumanda düğmesi kafa gövdesindeki yuvaya oturur; gaz kolu kutusu su geçirmez muhafaza içindedir ve kablo rakoruyla çalışır; akü şarj soketi plakası vidalı montaj içindir; ray bağlantı adaptörü ise bilyalı ray sistemine kavrar. Motor tarafındaki diğer kalemler — kumanda kolu, gaz kolu, dış muhafaza kapağı — <a href="/tekne-motoru-kumanda-kolu-ve-gaz-kolu-plastik-parcasi-ozel-uretim/">tekne motoru kumanda ve gaz kolu</a> sayfasında toplandı. Deniz suyunun altında çalışan su idaresi tarafı <a href="/tekne-sintine-pompasi-parcasi-ozel-uretim/">tekne sintine pompası parçası</a> sayfasında; iskele tarafındaki elektrik ve su kolonu <a href="/marina-elektrik-ve-su-kolonu-plastik-parcasi-ozel-uretim/">marina elektrik ve su kolonu</a> sayfasında, av ekipmanı tarafı ise <a href="/tekne-kamis-tutucu-ve-olta-aparati-ozel-uretim/">tekne kamış tutucu ve olta aparatı</a> rehberinde anlatılıyor. Trolling motorun kendisiyle ilgili genel yedek parça arayışı için <a href="/tekne-yedek-parcasi-bulunamiyorsa-ozel-uretim/">tekne yedek parçası bulunamıyorsa</a> rehberine bakabilirsiniz.
+
+Belirtiyi kaleme bağlamak teşhisin yarısıdır. Kumanda düğmesine basınca motor tepki vermiyorsa sorun akü, kablo ya da kumanda düğmesidir; düğmeye basınca motor hızlanıyor ama gaz kolu boşta kalıyorsa gaz kolu kutusundaki hareket parçası ya da kumanda ünitesi arızalıdır; akü şarj soketi gevşekse sorun plakanın kendisindedir. Trolling motor kafasında titreşim ya da kablo üzerinde aşınma varsa elektrik tarafını bir ustaya bırakın. Doğru kalemi bu ayrımı yaparak seçtiğinizde katalogdaki ürün doğrudan çözüm verir; parça değişimi sonrası motorun çalışma karakteristiği değişmişse bu durum motor ayarıyla ilgilidir ve yine işin ustasının alanına girer.
+
+Kumanda düğmesini değiştirirken kafadaki yuvanın temizliği de unutulmamalıdır; kirli bir yuvaya oturan düğme tam oturmaz ve titreşimde çıkar. Aynı biçimde gaz kolu kutusundaki kablo rakorunun sıkılığı ve yuva contasının durumu kontrol edilmelidir. Parçayı takmadan önce mevcut parçanın yönünü ve vida sırasını not etmek, işi hızlandıran küçük ama etkili bir adımdır.
+
+## Doğru malzeme: deniz suyu ve güneş aynı anda çalışır
+
+Trolling motor parçaları hem güneş altında hem de tuzlu suda çalışır. Kumanda düğmesi ve gaz kolu kutusunda su geçirmezliğin korunması, kutu gövdesinin ve düğmenin tok olması önemlidir; bu yüzden PETG ve ASA öncelikli malzemelerdir. ASA'nın yüksek sıcaklıkta ve güneşte daha iyi dayandığını görürsünüz. Sürekli darbe alan montaj parçaları için karbon ya da cam fiber takviyeli PA-CF / PA-GF sitede seçilmez; bu malzemeyi WhatsApp hattımızdan özel talep olarak sorabilirsiniz. Renk tarafında siyah, gri ve beyaz seçenekleri vardır; ürün sayfasındaki Diğer seçeneğinden başka bir ton yazabilirsiniz, uygunluğunu üretime geçmeden teyit ederiz. Isı tavanımız da bellidir: malzeme sınıfına göre sürekli 90-100 °C bandına kadar çıkabiliriz; üzeri bizim işimiz değildir.
+
+## Dürüst sınır: elektrik ve suyun birlikte çalıştığı yerde
+
+Trolling motorun elektrik devresi, aküsü ve şarj bağlantısı bir bütündür. Kumanda düğmesi ya da gaz kolu kutusu değiştirilirken kablolama ve sigorta tarafı değişmez; elektrik devresinde yapılacak her müdahale işin ustasına bırakılmalıdır. Biz plastik kalemleri üretiriz; kablo yenileme, akü testi ya da elektrik hattı düzenleme bu sayfanın konusu değildir.
+
+Suyun altında çalışan bir parçayı seçerken çalışma derinliği ve tuzlu su koşulu birlikte düşünülmelidir. Tuzlu su ve sürekli ıslaklık gerektiren uygulamalarda malzeme seçimi tek başına yeterli değildir; parçanın yuva ve conta düzeni de sızdırmaz olmalıdır. Kontalar ve sızdırmazlık elemanları düşük ve orta basınçlı hatlar içindir; yüksek basınçlı hat parçası bu sayfanın konusu değildir. Deniz suyunun ve tuzun aşındırma etkisi için genel yaklaşımımız <a href="/deniz-suyuna-ve-tuza-dayanikli-plastik-parca-uretimi/">deniz suyuna ve tuza dayanıklı plastik parça</a> sayfasında.
+
+## Sipariş
+
+Hazır kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Motorunuzun markası, modeli, kaç hp olduğu, kaç akü kullandığı ve arıza yapan kalemin adını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+
+def _tekne_depo_kapagi_ve_yakit_sistemi_parcasi():
+    return _seo_md_to_html(u"""# Tekne Yakıt ve Su Deposu Kapağı Yedek Parça
+
+PRUVO, tekne yakıt ve su deposu kapağını, kapak anahtarını, el çarkını ve çevresindeki yardımcı kalemleri kataloğunda hazır yedek olarak toplar. Ürün sayfasından malzeme ve renk seçimini yapıp sepete ekleyerek kartla ödeme yaparsınız.
+
+Depo kapağı, üzerinde ne yazdığına bakılmadığı için sinsi bir arızadır. Kapak kaybolduğunda tankın üstü açık kalır, güneş ve tuzlu hava içeri girer; yağmurda su birikir, çevreye sızar ve kokunun kaynağı olur. Küçük bir plastik parça, tekne sezonunu kapatabilir.
+
+## Depo kapağı, kapak mandalı ve çevresindeki kalemler ayrı ayrı aranır
+
+**Kapağın kendisi.** Yamaha tekne yakıt deposu için güneşe, kire ve sıçramaya karşı koruyucu kapak; Yamaha FX, Cruiser, HO, SHO ve SVHO jet-skiler için 120 × 120 × 41 mm ölçülü depo kapağı; Honda deniz motoru gösterge panosu kapağı katalogda yer alıyor. Kapak oturduğu yuvaya sıkı geçmeli; gevşek bir kapak, açılıp kapanma sırasında menteşesinden kopar.
+
+**Kapağı açan kalem.** Depo kapağı elle açılmayan modellerde 8 mm altıgen profile uyumlu bir el çarkı işe yarar. Nable tipi yakıt ve su deposu kapakları için tasarlanmış kapak anahtarı da katalogda var; anahtar kapağın yuvasına oturur ve sıkışmış kapağı elle çekmeden açar.
+
+**Çevresindeki parçalar.** Tekne yan istralya koruma borusunun ucundaki kapak, jet-ski ve tekne gövdesindeki benzeri küçük koruyucu parçalarla aynı mantıkta çalışır: parça büyük değildir ama yerinde olmazsa bütün hattı etkiler.
+
+## Kapağı ölçerken nelere bakılır
+
+Depo kapağı için dört değer yeterlidir: kapağın en geniş dış çapı, yuvaya oturan iç çapı, kapağın yüksekliği ve mandalın ya da geçişin biçimi. El çarkı ya da anahtar kullanılıyorsa profili de not etmek gerekir; 8 mm altıgen geçmeyen bir kapak, el çarkıyla açılmaz. Katalogdaki kayıtlar yaklaşık dış ölçüyü verir; sizinkini karşılaştırmak ilk ve en belirleyici adımdır.
+
+## Nasıl çalışır: doğru kalemi ve ölçüyü bulmak
+
+Depo kapağı arayışında marka ve model bilgisi çoğu zaman tek başına yetmez; kapağın takıldığı depo tipi, kapağın çapı ve geçiş biçimi belirleyicidir. Kapak yerinde ama kapak mandalı ya da kapağın oturduğu yuva arızalıysa yeni kapak tek başına sorunu çözmez; önce yuvanın ve mandalın durumunu bir ustaya kontrol ettirin.
+
+Teknede yakıtla çalışan tüm kalemler bir araya geldiğinde hangi malzemenin nerede duracağı da önemlidir; yakıt teması olan parçalarda kullanılan yaklaşımımız <a href="/yakit-ve-benzin-temasli-plastik-parca-uretimi/">yakıt ve benzin temaslı plastik parça</a> sayfasında. Otomobil tarafındaki benzer yakıt kapağı ve kapakçığı işi <a href="/oto-yakit-kapagi-kapakcigi-ve-mentesesi-yaptirma/">oto yakıt kapağı ve kapakçığı</a> sayfasında anlatılıyor. Teknedeki elektrik panosu ve şalter tarafı <a href="/tekne-elektrik-panosu-ve-salter-paneli-plastik-parcasi-ozel-uretim/">tekne elektrik panosu ve şalter paneli</a> sayfasında, deniz ortamına dayanıklı malzeme yaklaşımı ise <a href="/deniz-suyuna-ve-tuza-dayanikli-plastik-parca-uretimi/">deniz suyuna ve tuza dayanıklı plastik parça</a> rehberinde. Depo kapağı çoğu zaman tek başına aranır; kapağın yanındaki diğer kalemleri de birlikte değerlendirmek isteyenler <a href="/tekne-yedek-parcasi-bulunamiyorsa-ozel-uretim/">tekne yedek parçası bulunamıyorsa</a> sayfasını okuyabilir.
+
+Depo kapağını bulamıyorsanız üç seçenek kalır. Birincisi kapağın kendisi kayıptır; bu durumda katalogda teknenizin ya da deponuzun markasına ait hazır kapağı ararsınız, yoksa WhatsApp hattımızdan yalnız sitede var mı diye sorabilirsiniz. İkincisi kapağın yerinde ama mandalı ya da tırnakları kırılmıştır; bu durumda parça değişimi tek başına yetmez, çünkü yeni kapak da aynı yuvada gevşek kalacaktır. Üçüncüsü deponun kendisi değişmiştir ya da kapağın oturduğu yuva bozulmuştur; o zaman önce yuva düzeltilir. Hangisi olduğunu bilmeden parça sipariş etmek, işi iki kez yapmak demektir.
+
+Kapağın görevi biraz daha geniştir: yalnız yağmuru değil, güneşi de tutar, çevreye koku yayılmasını yavaşlatır ve tankın içindeki sıvının seviyesini görmeye yardım eder. Teknede yağan yağmurun ve deniz suyunun tuzunun üzerinde bıraktığı izler, kapağın görevini bozmadığı anlamına gelmez. Kapağı arada bir kontrol edip, yılda birkaç kez çevresindeki birikintiyi almak uzun ömürlü bir çözüm sağlar. Aynı yaklaşım tekne elektrik panosu tarafında da geçerlidir; panosu ve şalter panelini <a href="/tekne-elektrik-panosu-ve-salter-paneli-plastik-parcasi-ozel-uretim/">tekne elektrik panosu ve şalter paneli</a> sayfasında ayrıntılı anlattık.
+
+## Doğru malzeme: üstü açık kalan tank
+
+Depo kapağı doğrudan güneş, yağmur ve tuzlu havayla karşı karşıyadır. Bu yüzden dış mekân parçalarında ASA önceliklidir; ASA güneşe ve hava koşullarına uzun süre dayanır, rengini daha iyi korur. Orta koşullarda PETG de seçilebilir. Kapağın oturduğu yuvayı ve kenar payını koruyan bir kapak için tok malzeme gerekir; kırılgan bir kenar, kapağın tekrar düşmesine yol açar. Renk tarafında siyah, gri ve beyaz seçenekleri vardır; ürün sayfasındaki Diğer seçeneğinden başka bir ton yazabilirsiniz, uygunluğunu üretime geçmeden teyit ederiz. Isı tavanımız da bellidir: malzeme sınıfına göre sürekli 90-100 °C bandına kadar çıkabiliriz; üzeri bizim işimiz değildir.
+
+## Dürüst sınır: kapağın tuttuğu yerde başlayan iş
+
+Kapağın kendisi, mandalı ve yuvası birbirine uymak zorundadır; yalnız kapağı değiştirmek yuvada kalıcı bir açık sorun bırakabilir. Bu yüzden parçayı değiştirmeden önce yuvanın ve mandalın durumunu kontrol edin. Depo kapağı bir emniyet elemanı değildir; yakıt hattının, hortumun ve bağlantı parçalarının sağlamlığı bu sayfanın konusu değildir. Yakıt hattı ve basınç gövdesi gibi ayrı sınırlar bizim işimizin dışında kalır.
+
+Depo kapağının çevresinde çalışırken elektrik bağlantısına dokunulmamalıdır; akü ve pano tarafındaki her işlem için yetkin bir teknisyene başvurulmalıdır. Aynı biçimde tekne üzerinde kapağa erişim için sökme işlemi yapılacaksa sızan yakıtın temizlenmesi ve yangın riskine karşı motorun durdurulması gerekir. Bu yüzden bizim rolümüz parçayı hazırlamaktır; sökme, montaj ve sızdırmazlık kontrolü işin ustasının işidir.
+
+## Sipariş
+
+Hazır kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Teknenizin markası ve modeli, deponun yerini (yakıt mı su mu), kapağın yaklaşık çapı ve kapağı elle mi açtığınızı yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+
+def _motosiklet_plaka_tutucu_ve_numaraplaka_parcasi():
+    return _seo_md_to_html(u"""# Motosiklet Plaka Tutucusu ve Numaraplaka Parçası
+
+PRUVO, motosiklet plaka tutucularını, plaka bağlantı braketlerini ve plaka ara parçalarını katalogda marka-model bazında hazır yedek olarak toplar. Doğru kalemi marka sayfasından bulup ürün sayfasından malzeme ve renk seçimiyle kartla ödeme yaparak sipariş verirsiniz.
+
+Plaka taşıyıcı, motosikletin en çok hasar gören plastik kalemlerinden biridir. Arka çamurluk sökülürken, zincir değişimi sırasında ya da bir kaza sonrasında tutucu eğilir, kırılır ya da tamamen kaybolur; plaka havada asılı kalır ve tutucu yuvasından kopar. Bu küçük parça olmadan motosiklet trafiğe çıkmaz.
+
+## Plaka taşıyıcı, plaka ve bağlantı elemanı ayrı kalemlerdir
+
+**Plaka tutucusu.** Numara plakasını taşıyan, çoğu zaman iki parçadan oluşan ana kalemdir. Katalogda TVS Ronin MX için 130 × 20 × 15 mm ölçülü bir plaka tutucusu, Vespa GTS plaka tutucusu ve KTM 350 EXC-F Six Days için 157 × 116 × 80 mm ölçülü mini plaka tutucusu var.
+
+**Kısa kuyruk tipi.** Yamaha XT660X için plaka ile sinyal grubunu birlikte taşıyan kısa kuyruk (tail tidy) parçası iki parçadan oluşan bir set olarak listeleniyor ve 3 mm cıvata delikleriyle monte ediliyor. Bu tür kalemlerde sinyal kolu bağlantısı da tutucuyla birlikte değerlendirildiği için uyum ölçüsü tek bir çapla sınırlı kalmaz.
+
+**Bağlantı braketi ve ara parça.** Benelli BN 125 için 135 × 115 × 90 mm ölçülü bağlantı braketi, KTM Duke 790 için ara parça (spacer) ve Husqvarna 701 Dual Sport için 125 × 68 × 63,8 mm ölçülü plaka tutucusu bu grupta yer alıyor.
+
+**Yerleşim ölçüsü.** Plaka tutucusu seçilirken kaç santimetre yükseklikte olacağı, plaka aydınlatma kablosunun geçip geçmediği ve bağlantı noktalarının sayısı belirleyicidir. Aynı modelin farklı yıllarında gövde değişebilir.
+
+## Nasıl çalışır: doğru kalemi bulmak
+
+Motosiklet markasını ve modelini bilmek aramayı hızlandırır; katalogda marka sayfasından model kırılımına inip ilgili kalemi doğrudan görürsünüz. Marka-model eşleşmesi yoksa ya da parça üretimden kalkmışsa aradığınız kalem sitede bulunmuyor olabilir; WhatsApp hattımızdan yalnız sitede var mı diye sorabilirsiniz, varsa adresini paylaşırız, yoksa sitede bulunmadığını açıkça söyleriz.
+
+Motosiklette en çok kaybolan kalemin pahalı bir parça değil küçük bir bağlantı elemanı olduğunu <a href="/motosiklet-plastik-parca-ozel-uretim/">motosiklet plastik parça özel üretim</a> sayfasında anlattık. Arka çanta ve bagaj kutusu kilitleriyle ilgili kalemler <a href="/motosiklet-arka-canta-ve-kutu-kilit-parcasi-ozel-uretim/">motosiklet arka çanta ve kutu kilit parçası</a> sayfasında; gidon ucu ile kumanda kutusu kapağı <a href="/motosiklet-gidon-ucu-ve-kumanda-kutusu-kapagi-ozel-uretim/">motosiklet gidon ucu ve kumanda kutusu kapağı</a> sayfasında. Tekerlek çamurluk tarafı <a href="/olcuye-ozel-motosiklet-camurluk-uretimi/">ölçüye özel motosiklet çamurluk</a> sayfasında, selenin arkasındaki bağlantı ve klips kalemleri ise <a href="/motosiklet-grenaj-klipsi-ve-sele-kilidi-yaptirma/">motosiklet grenaj klipsi ve sele kilidi</a> rehberinde.
+
+Plaka ölçüsü alırken üç değer yeterlidir: plakanın genişliği, plaka yüksekliği ve tutucunun arkasındaki bağlantı noktalarının aralığı. İlk ikisi katalogdaki kayıtlarla karşılaştırılabilir; üçüncüsü ancak tutucuyu sökerek anlaşılır. Tutucu hâlâ araç üzerindeyse, arka çamurluk ya da kuyruk bölümü sökülmeden ölçü almak çoğu zaman mümkün değildir. Sökme işlemi sırasında plaka aydınlatma kablosunu ayırmak gerekiyorsa elektrik tarafını işin ustasına bırakın.
+
+Kısa kuyruk tipi tutucularda ölçü tek başına yetmez: bu parçalar plaka ile birlikte sinyal grubunu da taşıdığı için sinyal kollarının konumu ve kablo geçişi de hesaba katılır. Yanlış gelen bir kısa kuyruk parçası, plaka oturmamasının yanında sinyal kolunun çalışmamasına da yol açabilir. Katalogdaki Yamaha XT660X kısa kuyruk seti bu yüzden sağ ve sol taraf için iki ayrı parça olarak tanımlanmış; tek parça aramak yerine set olarak değerlendirmek gerekir.
+
+Plaka taşıyıcının görevini anlamak, doğru kalemi seçmenin son adımıdır: taşıyıcı yalnız plakayı taşır, plaka aydınlatmasının devresi taşıyıcının görevinde değildir. Plaka taşıdığı için darbe ve titreşim altında çalışan bir kalem olduğu unutulmamalı; tek parça kırılması sadece plakayı değil, arkasındaki taşıma işlevini de ortadan kaldırır.
+
+## Doğru malzeme: yağmur, taş ve kırık kalem
+
+Plaka tutucusu sürekli yağmur, çamur ve taş sıçramasıyla karşı karşıyadır; ayrıca motosikletin arkasından gelen darbeler de tutucuya yansıyabilir. Bu yüzden dış mekân dayanımı olan ASA önceliklidir; ASA güneşe ve hava koşullarına uzun süre dayanır, rengini daha iyi korur. Orta koşullarda PETG de seçilebilir. Tutucu bir kırılma noktası olduğu için kırılgan malzeme yerine tok malzeme seçmek daha doğru bir tercihtir; yüksek mukavemet gereken bağlantı noktaları için karbon ya da cam fiber takviyeli PA-CF / PA-GF sitede seçilmez, WhatsApp hattımızdan özel talep olarak sorulur. Renk tarafında siyah, gri ve beyaz seçenekleri vardır; başka bir ton istiyorsanız ürün sayfasındaki Diğer seçeneğinden tonu yazarsınız, uygunluğunu üretime geçmeden teyit ederiz. Isı tavanımız da bellidir: malzeme sınıfına göre sürekli 90-100 °C bandına kadar çıkabiliriz; üzeri bizim işimiz değildir.
+
+## Dürüst sınır: plaka ve taşıyıcının sınırları
+
+Numara plakasının kendisi, plaka yazımı ve plaka basımı bu sayfanın konusu değildir; biz plastik taşıyıcıyı ve bağlantı parçalarını üretiyoruz. Tuttuğu plaka taşıma ve yol güvenliği açısından kritik bir kalem olduğu için uyum doğruluğu bize göre en önemli ölçüttür; ölçüsü tutmayan bir parçayı yola çıkarmak doğru uygulama değildir.
+
+Plaka aydınlatma bağlantısı, kablo demeti ve elektrik işlemleri bu sayfanın konusu değildir; bu tarafı işin ustasına bırakın. Plaka taşıyıcının arkasından geçen kablo varsa kabloyu kesme ya da sökme işlemi yaparken elektrik devresiyle ilgili bütün adımlar yetkin bir teknisyene yaptırılmalıdır. Trafik ve yasal işlemler tekne veya motosikletin kullanımına bağlı olarak farklılık gösterir; bu konuda yetkili kurumlara danışmak gerekir.
+
+## Sipariş
+
+Doğru kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Motosikletinizin markası, modeli, model yılı, tutucunun arıza yapan kısmı ve plaka yüksekliği bilgilerini yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+
+def _motosiklet_hava_filtresi_ve_aku_kutusu_kapagi():
+    return _seo_md_to_html(u"""# Motosiklet Hava Filtresi ve Akü Kutusu Kapağı
+
+PRUVO, motosikletlerin hava filtresi kutusu kapağı, akü kutusu kapağı ve motor üzerindeki benzeri plastik kapakları katalogda hazır yedek olarak toplar. Ürünü marka-model sayfasından bulup ürün sayfasından malzeme ve renk seçimiyle kartla ödeme yaparak sipariş verirsiniz.
+
+Motor üstündeki kapaklar, motosikletin en çok ısınan ama en çok konuşulmayan parçalarıdır. Hava filtresi kutusu kapağı motorun içindeki tozu dışarıda tutar, akü kutusu kapağı ise aküyü yağmurdan ve darbelerden korur; ikisi de kırıldığında arıza zincirleme ilerler: kir girer, nem çeker, korozyon başlar ve motorun sağlam olmasına rağmen çalışmaz.
+
+## Kapaklar hangi işi gördüğüne göre ayrılır
+
+**Hava filtresi kutusu kapağı.** Motorun hava alma tarafında, genelde silindir başının yanında duran kapaktır. Katalogda Yamaha 1978 Enduro için 1M1-21730-00-00 parça numaralı hava kutusu kapağı, Kawasaki KLF300 için 1999 modeline ait hava filtresi kutusu kapağı, Yamaha T-Max 500 ve 530 için hava filtresi kapağı, KTM SX, SXF ve EXC serilerinin 2007-2011 yıllarına ait hava filtresi kapağı ve Royal Enfield 650 için hava filtresi kapağı bulunuyor. Bu kalemler model yılına çok bağlıdır.
+
+**Akü kutusu kapağı.** Akünün üstünü örten ve aküyü koruyan kapaktır. Katalogda Yamaha TTR 125LE akü kutusu kapağı, Yamaha RD 500 akü kapağı ve Piaggio NRG MC3 akü kapağı var. Akü kutusu kapağı oturmazsa akü terminallerinde nem birikir ve korozyon başlar.
+
+**Motor üstü ve bagaj kapakları.** Bu grubun yanında Harley Davidson Touring için top-case kapağını açık tutan, kopan bağlantı parçasının (PN 53000141A) yedeği de katalogda; kapağın kendisi değil, kapağı taşıyan küçük bağlantı elemanıdır.
+
+## Nasıl çalışır: doğru kalemi bulmak
+
+Bu kalemlerde model yılı belirleyicidir; aynı modelin üç yıl sonraki kapağı farklı bir parçadır. Katalogdaki kayıtlarda parça numarası yazdığında işiniz kolaylaşır; kapağın üzerinde bir numara varsa onu not edin. Numara yoksa kapağın kendi ölçüsü, vida dizilimi ve kapak yüzeyinin şekli belirleyicidir.
+
+Katalogda ilgili motosiklet markasının sayfasından model kırılımına inip kalemi doğrudan görebilirsiniz. Otomobil tarafındaki benzer iş <a href="/oto-motor-kapagi-ve-hava-filtresi-kutusu-parcasi-yaptirma/">oto motor kapağı ve hava filtresi kutusu parçası</a> sayfasında; ızgaradan bağımsız, kendi çerçevesiyle çalışan filtre kaseleri ise <a href="/olcuye-ozel-plastik-hava-filtresi-cercevesi-ve-kaseti-uretimi/">ölçüye özel plastik hava filtresi çerçevesi ve kaseti</a> sayfasında anlatılıyor. Motosiklet tarafındaki genel yedek parça arayışı <a href="/motosiklet-plastik-parca-ozel-uretim/">motosiklet plastik parça özel üretim</a> sayfasında, bagaj ve kutu kilit tarafı <a href="/motosiklet-arka-canta-ve-kutu-kilit-parcasi-ozel-uretim/">motosiklet arka çanta ve kutu kilit parçası</a> rehberinde. Otomobilde sigorta kutusu kapağı ve röle yuvası nasıl seçiliyorsa <a href="/oto-sigorta-kutusu-kapagi-ve-role-yuvasi-yaptirma/">oto sigorta kutusu kapağı ve röle yuvası</a> sayfasındaki mantık burada da geçerlidir: yuva ve kapak birlikte düşünülür.
+
+Model yılı bu kalemlerde neden bu kadar önemlidir: motosikletlerde kasa üzerindeki kapaklar, motor bloğunun konumuna ve üreticinin o yıl yaptığı değişikliklere göre farklılık gösterir. Yamaha 1978 Enduro'nun hava kutusu kapağının parça numarası yazılıdır; KTM'nin 2007-2011 yılları için olan hava filtresi kapağı da yıl aralığıyla tanımlanmıştır. Model yılını bilmiyorsanız kapağın üzerindeki parça numarasını okumak, sökmeden önce yapılabilecek en pratik adımdır.
+
+Kutu kapağı oturmuyorsa sorun kapağın kendisinden çok yuvada olabilir. Gövde üzerinde çatlak, kapak kenarında deformasyon ya da montaj yuvasının kayması sık görülür; bu durumda yeni kapak da aynı şekilde gevşek kalır. Kapağı zorlamadan takmaya çalışmak, kapağın kenarından çatlamasına yol açabilir. Bu yüzden kapak değişimiyle birlikte yuvanın durumunu da kontrol etmek, ikinci bir arıza yaşamamanın en ucuz yoludur.
+
+Akü kutusu kapağı tarafında bir güvenlik notu var: akünün üstünü açık bırakmak, kısa devre riskini artırır. Aküyle ilgili her işlem — sökme, terminal bağlantısı, şarj — elektrik devresine dahil olduğu için yetkin bir teknisyene yaptırılmalıdır. Bizim rolümüz kapağı hazırlamakla sınırlıdır.
+
+## Doğru malzeme: motor sıcaklığı ve yağ teması
+
+Motor üstündeki kapaklar, motor bloğunun yakınında çalışır; yaz aylarında güneşte park edilmiş bir motosiklette bu bölge gölgedeki bir parçadan çok daha sıcaktır. Bu yüzden ısıya dayanıklı ASA önceliklidir; ASA yüksek sıcaklıkta yumuşamadan dayanır ve yıllar sonra da kapağın oturmasını korur. Orta koşullarda PETG kullanılabilir. Akü kutusu kapağı ise yağ ve nem temasına açıktır; bu yüzden yağa dayanıklı ve tok bir malzeme seçilir. Yüksek mukavemet istenen bağlantı noktaları için karbon ya da cam fiber takviyeli PA-CF / PA-GF sitede seçilmez; bu malzemeyi WhatsApp hattımızdan özel talep olarak sorabilirsiniz. Renk tarafında siyah, gri ve beyaz seçenekleri vardır; ürün sayfasındaki Diğer seçeneğinden başka bir ton yazabilirsiniz, uygunluğunu üretime geçmeden teyit ederiz. Isı tavanımız da bellidir: malzeme sınıfına göre sürekli 90-100 °C bandına kadar çıkabiliriz; üzeri bizim işimiz değildir.
+
+## Dürüst sınır: kapağın ötesindeki işler
+
+Kutu kapağı, kutunun içindeki parçanın yerinde kalmasını sağlar; filtrenin kendisi, akünün kendisi ve ateşleme düzeni bu sayfanın konusu değildir. Akü kutusu kapağını değiştirirken aküyü söklemek, kablo bağlantılarını sökmek ve elektrik devresine dokunmak işin ustasının işidir; kısa devre ve yangın riski nedeniyle bu adımları kendiniz yapmamanız gerekir.
+
+Hava filtresi kutusu kapağını sökmeden önce kutunun içinde kir ve nem birikmiş olabilir; kutunun temizliği ve filtrenin kontrolü de ayrı bir iş kalemidir. Yakıt sistemi parçaları bu sayfanın konusu değildir. Isıya dayanıklılık konusunda sınırımız nettir: malzeme sınıfına göre sürekli 90-100 °C bandına kadar çıkabiliriz, üzeri bizim işimiz değildir.
+
+## Sipariş
+
+Hazır kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Motosikletinizin markası, modeli, model yılı ve kapağın üzerindeki parça numarasını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+
+def _motosiklet_jikle_kolu_ve_karburator_kapagi():
+    return _seo_md_to_html(u"""# Motosiklet Jikle Kolu ve Karbüratör Kapağı
+
+PRUVO, motosikletlerin jikle (choke) kollarını, karbüratör kapaklarını ve emme tarafındaki conta, manşon ve lastik parçalarını katalogda hazır yedek olarak toplar. Doğru kalemi marka-model sayfasından bulup ürün sayfasından malzeme ve renk seçimiyle kartla ödeme yaparak sipariş verirsiniz.
+
+Bu kalemler küçük görünür ama işlevi büyüktür: jikle kolu soğuk marşı, karbüratör toz kapağı temizliği, emme manşonu ise hava akışını sağlar. Karbüratörlü bir motosiklette bunlardan biri kaybolduğunda ya da çatladığında motor çalışır ama doğru karışıma girmez; güç düşer, rölanti düzensizleşir ve yakıt tüketimi artar.
+
+## Kalemi doğru teşhis etmek: dört ayrı grup
+
+**Jikle kolu ve tutucusu.** Yamaha R6 için jikle kolu ve R6 RJ03 için jikle kolu, Aprilia ile Husqvarna modelleri için jikle kolu, Kymco scooterlarda kış marşı için tasarlanan jikle kapağı ve tutucusu, Yamaha Grizzly 660 için jikle kolu tapası bu grupta. Jikle kolu, tutucu ve kapak aynı işlevin üç ayrı parçasıdır; hepsi birden gitmemiş olabilir.
+
+**Karbüratör toz kapağı.** Dellorto FRD 34B gibi karbüratörlerin emiş ağzına takılan toz kapağı, motorun tamamlanana kadar bekleme süresinde karbüratörün toz almasını önler. Parça küçüktür ama karbüratörün temiz kalmasıyla motorun ömrü arasındaki ilişki doğrudandır.
+
+**Emme tarafı contası, manşon ve lastik.** Triumph Bonneville için 30 mm karbüratör emme contası, Harley Davidson Sportster için karbüratör emme manşonu ve Yamaha YZ250 için 38 mm karbüratör emme lastiği bu grupta. Bu parçaların hepsi conta ya da elastomer iş görür; malzeme seçimi burada işlevin kendisidir.
+
+**Sökme yardımcısı.** Yamaha XJ900'un Mikuni BS35 karbüratörlerinde kelebek vidalarının ezilmeden sökülmesini sağlayan araç, katalogdaki kalemler arasında.
+
+## Nasıl çalışır: doğru kalemi bulmak
+
+Karbüratör tipi ve modeli bilmek seçimi hızlandırır; katalogda marka sayfasından modele inip ilgili kalemi görebilirsiniz. Parça numarası yazılı kalemlerde numara doğrudan eşleşmedir. Eşleşme yoksa o kalem sitede bulunmuyor olabilir; aradığınız yalnızca yuvarlak bir O-ring ya da halka biçimli bir conta ise ölçüsü sitede seçilen conta ailesinde iç çapı, kesit kalınlığını ve profili siz seçersiniz; flanşlı ya da delikli contalar ve diğer kalemler için WhatsApp hattımızdan yalnız sitede var mı diye sorabilirsiniz. Emme manşonu ve conta gibi kalemlerde dış çapın yanı sıra kalınlık ve geçiş biçimi de önemlidir.
+
+Motosikletin genelinde hangi kalemin nerede durduğu <a href="/motosiklet-plastik-parca-ozel-uretim/">motosiklet plastik parça özel üretim</a> sayfasında anlatılıyor. Gidon ucu ve kumanda kutusu kapağıyla ilgili kalemler <a href="/motosiklet-gidon-ucu-ve-kumanda-kutusu-kapagi-ozel-uretim/">motosiklet gidon ucu ve kumanda kutusu kapağı</a> sayfasında; selenin arkasındaki kilit ve klips kalemleri <a href="/motosiklet-grenaj-klipsi-ve-sele-kilidi-yaptirma/">motosiklet grenaj klipsi ve sele kilidi</a> rehberinde. Yakıtla temas eden parçalarda malzeme yaklaşımı <a href="/yakit-ve-benzin-temasli-plastik-parca-uretimi/">yakıt ve benzin temaslı plastik parça</a> sayfasında, sıvı taşıyan hatta uygun kapak ve musluk çözümleri ise <a href="/olcuye-ozel-plastik-vana-musluk-kolu-uretimi/">ölçüye özel plastik vana ve musluk kolu</a> sayfasında anlatılıyor.
+
+Jikle kolu kırıldığında soğuk marş sorunu başlar: motor çalışır ama rölanti yüksek kalır, ısınma gecikir. Bu belirti tek başına jikle kolunu göstermez; karbüratör ayarı da aynı tabloyu üretebilir. Bu yüzden parça değiştirmeden önce kolun hareket edip etmediğine bakmak ve kolun gerçekten arızalı olduğundan emin olmak gerekir. Biz ürün hazırlarız; motorun ayarı ve jikle işleyişi ise ayar işidir.
+
+Karbüratör toz kapağının görevi, motor üzerinde bekleyen günlerde emiş ağzının toz almamasını sağlamaktır. Kapağın oturduğu yuva kirliyse ya da conta eskemişse kapağın kendisi yerinde olsa bile işlevini kaybetmiş olur. Bu yüzden kapağı takmadan önce yuvayı temizlemek, kalemi yenilemek kadar önemlidir.
+
+Emme manşonu ve conta tarafında ise esneklik kadar sıkı geçme de aranır. Manşonun hem conta gibi sızdırmaz hem de hareket eden kolda çatlamaması gerekir; fazla sert bir malzeme burada çalışmaz. Katı ve sıcak bir yerde kalan emme lastiği zamanla sertleşip çatlar. Bu yüzden bu grubun malzemesi, işlevi gereği diğer kalemlerden farklı düşünülmelidir.
+
+## Doğru malzeme: conta ile kova aynı seçim değil
+
+Bu sayfadaki kalemler iki farklı malzeme ailesine ayrılır. Sert plastik gövdeli parçalarda — jikle kolu, tutucu, toz kapağı, sökme yardımcısı — tok ve darbeye dayanıklı bir malzeme istenir; ASA ısıya ve kimyasallara dayanıklılığıyla, PETG dengeli dayanımlılığıyla tercih edilir. Sürekli hareket eden bir kol için karbon ya da cam fiber takviyeli PA-CF / PA-GF istiyorsanız bu malzeme sitede seçilmez; WhatsApp hattımızdan özel talep olarak sorabilirsiniz.
+
+Elastomer görev üstlenen parçalarda — emme lastiği, conta, manşon — malzeme esnekliğiyle seçilir; TPU ve esnek conta ailesi bu iş için uygundur. Burada sertlik kadar sıkı geçme de önemlidir; conta, sıkı geçerken de hareket ettiği yerde çatlamamalıdır. Renk tarafında siyah, gri ve beyaz seçenekleri vardır; ürün sayfasındaki Diğer seçeneğinden başka bir ton yazabilirsiniz, uygunluğunu üretime geçmeden teyit ederiz. Isı tavanımız da bellidir: malzeme sınıfına göre sürekli 90-100 °C bandına kadar çıkabiliriz; üzeri bizim işimiz değildir.
+
+## Dürüst sınır: yakıt ve ateşleme bize ait değil
+
+Karbüratörün ayarı, iğne yüksekliği, jet ayarı ve ateşleme sistemi bu sayfanın konusu değildir; bunlar ayar işidir ve işin ustasına bırakılmalıdır. Yakıt hattı parçaları da bizim işimizin dışındadır: hat, hortum, rakor ve akü tarafı başka kalemlerdir.
+
+Contalar ve emme manşonu düşük ve orta basınçlı hatlar içindir; yüksek basınçlı bir hatta kullanılacak bir parça bu sayfanın konusu değildir ve bu tür uygulamalarda bize danışmayın. Bir de açık konuşalım: sökülen bir karbüratörü yeniden takmak işi, sadece kapağın değişmesinden çok daha kapsamlıdır. Biz plastik kalemi hazırlarız; motorun yeniden çalışır duruma gelmesi işi ustanın işidir. Hasarlı ya da eski bir kaçak varsa önce kaçağın giderilmesi gerekir, parça değişimi tek başına yetmez.
+
+## Sipariş
+
+Hazır kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Motosikletinizin markası, modeli, model yılı, karbüratör markası ve arıza yapan kalemin adını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+
+def _mercedes_w205_s205_orta_ekran_telefon_tutucu():
+    return _seo_md_to_html(u"""# Mercedes W205 Orta Ekran Telefon Tutucu
+
+PRUVO, Mercedes W205 ve S205 araçlarda kullanılan orta ekran telefon tutucusu, MagSafe şarj braketi ve tutucu ailesinin hazır yedeklerini katalogda toplar. Doğru kalemi marka sayfasından bulup ürün sayfasından malzeme ve renk seçimiyle kartla ödeme yaparak sipariş verirsiniz.
+
+C sınıfı W205'te telefonu tutan parça genellikle tek başına değildir: bir tutucu tabanı, bir tutucu kolu ya da başlığı ve ekranın çevresini saran bir yuva birlikte çalışır. Bu yüzden "telefon tutucusu" denildiğinde akla gelen tek bir kalem değil, birbirine bağlı birkaç parça gelir. PRUVO'da bu parçaların W205'e uyumlu hazır kalemleri bulunur; kırılan ya da kaybolan parçayı tek başına değiştirmek mümkündür.
+
+## W205'te hangi kalem ne işe yarar
+
+**Orta ekran telefon tutucu aparatı.** Katalogda Mercedes W205 Orta Ekran Telefon Tutucu Aparatı adıyla listelenen kalem, ekranın yanındaki bağlantı noktasına oturan ana parçadır. Tutucunun arkasındaki bağlantı yuvasının dolu olup olmadığı, montajın sağlamlığını belirler.
+
+**MagSafe şarj braketi.** Mercedes W205, S205 ve C205 için kablosuz MagSafe şarj aparatı destekli braket çözümü katalogda var. Şarj destekli tutucularda hem telefon tutma hem de kablosuz şarj işlevi bir aradadır; pil ömrüyle uğraşanlar için pratik bir fark yaratır.
+
+**QI şarj braketi.** Mercedes C sınıfı W205 için hızlı QI şarj entegrasyon parçası bulunuyor. Bu kalem, telefonun güvenli konumda kalması için özel bir yuva bırakan ve şarj aparatını taşıyan bir gövdedir.
+
+**Küçük ekran tutucusu.** Mercedes C-Klasse W205 ve GLC X253 araçlarında SA kodlu küçük ekranda kullanılan iPhone 8 telefon tutucusu, orta ekrandan farklı bir yuva ölçüsüne sahiptir; ekran boyutu farklı olan araçlarda bu ayrım önemlidir.
+
+**Bardaklık ve tutucu yuvaları.** Mercedes C ve E serisi W205, W213 için çift gözlü telefon yuvalı bardaklık; W205, W213, W253 ve X253 için güçlendirilmiş bardaklık yuvası da katalogda. Bu kalemler doğrudan telefon tutucusu değildir ama telefonu tutacak alanı oluşturur.
+
+## Nasıl çalışır: doğru kalemi bulmak
+
+Mercedes marka sayfasından model kırılımına inip W205 ile S205 arasındaki farkı kontrol ederek ilgili kalemi doğrudan görürsünüz. Model yılına göre ekran yuvası ve konsol düzeni değişebildiği için yıl bilgisi aramayı netleştirir. Eşleşme yoksa aradığınız kalem sitede bulunmuyor olabilir; WhatsApp hattımızdan yalnız sitede var mı diye sorabilirsiniz, varsa adresini paylaşırız, yoksa sitede bulunmadığını açıkça söyleriz.
+
+Tutucunun kırılması çoğu zaman tek başına bir sorun değildir. Sıkışan bir kelepçe, üstüne yüklenen ağırlık ya da montaj sırasında yanlış yönde takılma, önce tabanı ya da kolu yorar. Tutucu tabandan kopup ekranın üstüne düşerse durum ciddidir; hasarı büyütmemek için önce telefonu çıkarıp ekranı korumak gerekir. Tutucu onarımı ve kırılan parçayla ne yapılacağı <a href="/telefon-tutucu-kirdigi-klima-izgarasi-ne-yapilir/">telefon tutucu kırdıysa</a> sayfasında anlatılıyor. İç mekânda konsolun düzeni ve kapak çözümleri <a href="/oto-bardaklik-ve-konsol-kapagi-yaptirma/">oto bardaklık ve konsol kapağı</a> sayfasında, vites topuzu tarafındaki komşu kalemler <a href="/oto-vites-topuzu-ve-kol-kapagi-yaptirma/">oto vites topuzu ve kol kapağı</a> rehberinde. Mercedes uyumlu diğer yedek parçalar için <a href="/mercedes-uyumlu-jant-gobek-kapagi-yaptirma/">Mercedes uyumlu jant göbek kapağı</a> sayfası örnek verebilir; konsol içindeki düğme ve kapak kalemleri ise <a href="/oto-kapi-kolcagi-ve-dugme-paneli-yaptirma/">oto kapı kolcağı ve düğme paneli</a> sayfasında toplandı.
+
+W205 sedan, S205 station wagon ve C205 kupe gövdeleri arasında konsol üstü kapak ve ekran çerçevesinde farklar olabilir; sipariş öncesi yıl ve gövde tipini yazmak doğru kalemin bulunmasında işe yarar. Orta ekran tutucusu ile küçük ekran tutucusu arasındaki fark da aynı şekilde önemlidir: biri geniş ekran yuvasına, diğeri SA kodlu küçük ekrana uyarlanmıştır.
+
+## Doğru malzeme: ekranın arkasındaki sıcaklık
+
+W205'in orta ekranı güneş altında kapalı araçta oldukça ısınır; tutucunun oturduğu bölge bu ısıyı doğrudan alır. Bu yüzden tutucu gövdesinde ısıya dayanıklı ASA önceliklidir; ASA yüksek sıcaklıkta yumuşamaz, yıllar sonra da kelepçesini ve tabanını bırakmaz. Orta koşullarda PETG de kullanılabilir. Tabanın araç içinde sık dokunulan bir noktada, yani konsol ve torpido gibi elle değen yüzeylerde tok malzeme daha iyi sonuç verir. Renk tarafında siyah, gri ve beyaz seçenekleri vardır; ürün sayfasındaki Diğer seçeneğinden başka bir ton yazabilirsiniz, uygunluğunu üretime geçmeden teyit ederiz. Isı tavanımız da bellidir: malzeme sınıfına göre sürekli 90-100 °C bandına kadar çıkabiliriz; üzeri bizim işimiz değildir.
+
+## Dürüst sınır: ekran, montaj ve güvenlik
+
+Telefon tutucusu bir montaj elemanıdır; ekranın kendisi, ekran üstü yazılımı ve araç elektriği bu sayfanın konusu değildir. Kablosuz şarj braketlerinde telefonun manyetik halkaya uygun kılıfla kullanılması gerekir; kılıfsız ya da uyumsuz bir kılıfla şarj performansı düşer. Adaptörlerin marka ve model için uyumu katalog kaydında belirtilmiştir; katalogda olmayan bir uyumluluk bizce uydurulmaz, uyumu doğrulanamayan bir kalem önerilmez.
+
+Konsolun içine ya da ekranın arkasına vida ile müdahale etmek gerektiğinde elektrik devresiyle ilgili bütün adımlar işin ustasına bırakılmalıdır. Fren, direksiyon, yakıt hattı ve basınç gövdesi gibi ayrı sınırlar bizim işimizin dışında kalır. Bir de şu açık olsun: hasarlı bir montaj noktasını zorlamak, ekran çerçevesine zarar verebilir; montaj yüzeyi kırılmışsa önce araç tarafı onarılmalıdır.
+
+## Sipariş
+
+Doğru kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Aracınızın modelini, model yılını, ekran boyutunu ve hangi parçanın arıza yaptığını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+
+def _vw_audi_skoda_orta_ekran_telefon_tutucu():
+    return _seo_md_to_html(u"""# VW, Audi ve Skoda Telefon Tutucu Yedekleri
+
+PRUVO, Volkswagen, Audi ve Skoda araçlarda kullanılan telefon tutucularını katalogda marka-model bazında hazır yedek olarak toplar. Doğru kalemi marka sayfasından bulup ürün sayfasından malzeme ve renk seçimiyle kartla ödeme yaparak sipariş verirsiniz.
+
+Alman markası grubunda telefon tutucusu çoğu zaman tek bir parça değildir. Tutucu ya havalandırma ızgarasına kelepçeyle oturur ya da bir konsol yuvasına ya da CD yuvasına geçer; kalan işi bir kol, bir taban ya da bir klips yapar. Bu yüzden "telefon tutucusu" arayışında ilk soru tutucunun nereye takıldığıdır, ikinci soru ise arıza yapan parçanın kendisidir.
+
+## Hangi noktaya takılıyor: dört aile
+
+**Havalandırma ızgarasına takılanlar.** VW Caddy için havalandırmaya takılan telefon tutucu, Audi A3 8P için 77 × 30 × 26 mm ölçülü havalandırma telefon tutucusu ve Skoda Octavia 3 için hava kanatçığına takılan telefon tutucu bu aileden. Tutucu, ızgara kanatlarının arasına kelepçelenir; ızgara kanat aralığı dar olan araçlarda kelepçe gevşek kalabilir.
+
+**CD ve kaset yuvasına oturanlar.** Audi ve VW uyumlu CD yuvası telefon tutucusu, Ford Fiesta MK7 için CD yuvası telefon tutucusu gibi kalemler yuvanın içine oturur. Bu tip tutucularda telefonun yanlış yönde oturması ya da kabloyu yuvanın içinde sıkıştırması sık görülür.
+
+**Konsol ve bardaklığa bağlananlar.** Audi A3 8P ve 8V için universal telefon tutucusu, Skoda Fabia I için bardak ve telefon tutucu, Skoda Octavia ve Superb için bardaklık ve telefon düzenleyicisi, Skoda Octavia MK3 için bardaklık telefon inserti bu grupta.
+
+**Vida ile sabitlenenler ve ekran yuvasına geçenler.** Audi A6 için vidalı telefon tutucusu 53 × 43 × 40 mm ölçülüdür; Audi A4 B9 için ekran telefon yuvası ise 299 × 65 × 33 mm ölçüyle ekranın bir parçasıdır. Skoda Kodiaq için telefon tutucu plakası orijinal konsol tutucu yuvasına oturur; Skoda Enyaq için temel telefon tutucusu ise havalandırma ızgarasına takılan klipsli bir kalemdir.
+
+## Nasıl çalışır: doğru kalemi bulmak
+
+Marka sayfasından model kırılımına inmek en hızlı yoldur; VW, Audi ve Skoda için ayrı ayrı marka sayfaları var ve modele göre liste daralıyor. Model yılı burada da belirleyicidir: aynı modelin farklı yıllarında hem ekran hem konsol düzeni değişebiliyor. Eşleşme yoksa aradığınız kalem sitede bulunmuyor olabilir; WhatsApp hattımızdan yalnız sitede var mı diye sorabilirsiniz, varsa adresini paylaşırız, yoksa sitede bulunmadığını açıkça söyleriz.
+
+Tutucu kırıldığında önce hangi parçanın arıza yaptığını ayırmak gerekir: kelepçe mi gevşemiş, taban mı çatlamış, yoksa klips mi kırılmış. Parçayı değiştirmek yetmezse montaj noktasında da sorun olabilir. Tutucuyla birlikte konsolu ya da ızgarayı da kontrol edin; kırık bir konsol kenarı, yeni tutucuyu da kısa sürede bozar. Tutucu onarımı ve sökme sırasında izlenecek yol <a href="/telefon-tutucu-kirdigi-klima-izgarasi-ne-yapilir/">telefon tutucu kırdıysa</a> sayfasında anlatılıyor.
+
+İç mekânın komşu kalemleri <a href="/oto-bardaklik-ve-konsol-kapagi-yaptirma/">oto bardaklık ve konsol kapağı</a> sayfasında, konsol üstündeki düğme ve kapak çözümleri <a href="/oto-kapi-kolcagi-ve-dugme-paneli-yaptirma/">oto kapı kolcağı ve düğme paneli</a> sayfasında; direksiyon kolonu tarafındaki montaj parçaları ise <a href="/oto-direksiyon-kolonu-ve-sinyal-kolu-kapagi-yaptirma/">oto direksiyon kolonu ve sinyal kolu kapağı</a> rehberinde. Aynı gruptaki markalara ait diğer yedek parçalara örnek olarak <a href="/vw-skoda-audi-uyumlu-jant-gobek-kapagi-yaptirma/">VW, Skoda ve Audi uyumlu jant göbek kapağı</a> sayfası bakılabilir.
+
+Aynı grupta üç ayrı montaj yöntemi bulunduğu için ilk adım yöntemi netleştirmektir: kelepçeli montajda ızgara kanat aralığı, yuvaya oturan montajda yuva ölçüsü, vidalı montajda ise vida düzeni ve gövde malzemesi belirleyicidir. Bu yüzden aynı araçta birden fazla tutucu tipi görülebilir ve hangisinin gerektiği ancak montaj yerine bakılarak anlaşılır.
+
+## Doğru malzeme: ızgara kelepçesi ve konsol yuvası
+
+Bir telefon tutucusu günde en az on kez elle dokunulan bir parçadır; kelepçe ve taban bu yüzden darbe ve sürtünme altında kalır. Dış mekân ve sıcaklıkta kullanılan modellerde ASA önceliklidir; ASA yüksek sıcaklıkta yumuşamaz, yıllar sonra da kelepçesini bırakmaz. Orta koşullarda PETG de kullanılabilir. Tabanın araç içinde sık açılıp kapandığı bir noktada tok malzeme daha iyi sonuç verir; yüksek mukavemet gereken bağlantı noktaları için karbon ya da cam fiber takviyeli PA-CF / PA-GF sitede seçilmez, WhatsApp hattımızdan özel talep olarak sorulur. Renk tarafında siyah, gri ve beyaz seçenekleri vardır; ürün sayfasındaki Diğer seçeneğinden başka bir ton yazabilirsiniz, uygunluğunu üretime geçmeden teyit ederiz. Isı tavanımız da bellidir: malzeme sınıfına göre sürekli 90-100 °C bandına kadar çıkabiliriz; üzeri bizim işimiz değildir.
+
+## Dürüst sınır: uyum iddiası ve montaj işi
+
+Marka-model uyumu, ilgili aracın belirli bir kasa ve donanım paketine göre verilir. Aynı modelin farklı trim seviyelerinde ekran ya da konsol farklı olabilir; bizce uyumu doğrulanamayan bir kalem önerilmez. Klipsli ya da kelepçeli tutucularda ürün kaydındaki yaklaşık dış ölçüyü kendi ızgara kanatlarınızla karşılaştırın; ölçü tutmazsa kelepçe zamanla gevşer.
+
+Konsolun içine vida ile müdahale gerektiğinde elektrik devresine dokunan bütün adımlar işin ustasına bırakılmalıdır. Fren, direksiyon, yakıt hattı ve basınç gövdesi gibi ayrı sınırlar bizim işimizin dışında kalır. Ekranın kendisi, ekran yazılımı ve multimedya sistemi bu sayfanın konusu değildir; biz yalnız tutucu tarafındaki plastik kalemleri hazırlarız.
+
+## Sipariş
+
+Doğru kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Aracınızın markasını, modelini, model yılını, tutucunun nereye takıldığını ve arıza yapan parçanın adını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+
+def _ford_focus_fiesta_orta_konsol_telefon_tutucu():
+    return _seo_md_to_html(u"""# Ford Focus ve Fiesta Telefon Tutucu
+
+PRUVO, Ford Focus, Fiesta, Mondeo, Transit ve F-150 araçlarda kullanılan telefon tutucularını katalogda marka-model bazında hazır yedek olarak toplar. Doğru kalemi marka sayfasından bulup ürün sayfasından malzeme ve renk seçimiyle kartla ödeme yaparak sipariş verirsiniz.
+
+Ford'da telefon tutucusu arayışının zor kısmı ürün sayısı değil, konumun fazla olmasıdır. Aynı araçta havalandırma ızgarasına takılan bir tutucu, bardaklığa oturan bir tutucu, orta konsol çekmecesine gömülü bir tutucu ve torpido cebi kenarına klipslenen bir taban bir arada bulunabilir. Arıza yaşanan yer tutucunun kendisi değil, onu taşıyan bağlantı elemanı olabilir.
+
+## Ford'da telefon tutucusu hangi noktaya gidiyor
+
+**Havalandırma ızgarası tutucuları.** Ford Focus 2013 için havalandırma ızgarasına takılan telefon tutucu, Ford Transit ve Transit Custom için havalandırma ızgarasına takılan telefon montaj tutucusu, Ford F-150 için havalandırma ızgarası telefon tutucusu ve Ford Fusion ile Mondeo için esnek telefon tutucusu bu aileden. Tutucu ızgaraya kelepçelenir; ızgara kanat aralığı ve kelepçe genişliği önemlidir.
+
+**Konsol ve tepsi tutucuları.** Ford Focus Mk3 için orta konsola oturan akıllı telefon tepsisi, Ford Explorer için orta konsol telefon tutucusu, Ford F-150 için konsol altı telefon ve ekran tutucusu ve Ford'da orta konsol düzenleyicileri bu grupta. Tepsi tipi tutucular, telefonu düz konumda tuttuğu için ekran açısını ayarlamak isteyenler için pratiktir.
+
+**Bardaklık ve taban tutucuları.** Ford bardaklığına oturan geniş tip telefon tutucusu, Ford F-150 için bozuk para gözünü telefon tutucu bağlantısına çeviren adaptör ve 2025 Ford Transit için torpido cebi kenarına klipslenen telefon tutucu tabanı bu aileden. Bu kalemlerde yuva ölçüsü belirleyicidir.
+
+**Bilyalı sistem ve yuva değiştiren adaptörler.** Ford Transit Custom için RAM bilyalı telefon montaj adaptörü, sabit bir telefon tutucusu yerine geçer; Ford Focus için tasarlanmış telefon tutucu ayağı ise manyetik tutucularla uyumlu, hafif açılı bir yüzey sunar.
+
+## Nasıl çalışır: doğru kalemi bulmak
+
+Ford marka sayfasından model kırılımına inip ilgili kalemi doğrudan görürsünüz; model yılı tutucunun konumunu ve yuvasını belirlediği için en iyi filtreleme aracıdır. Eşleşme yoksa aradığınız kalem sitede bulunmuyor olabilir; WhatsApp hattımızdan yalnız sitede var mı diye sorabilirsiniz, varsa adresini paylaşırız, yoksa sitede bulunmadığını açıkça söyleriz.
+
+Ford'da telefon tutucusunun kırılma sebebi çoğu zaman mekanik değil, yanlış montajdır. Izgaraya takılan tutucuda kelepçe çok sıkılırsa ızgara kanatları çatlar; fazla gevşek bırakılırsa yol titreşimiyle tutucu düşer. Konsol tepsilerinde telefonu elinizle çekerken düşürmek sık görülür. Tespit ettikten sonra, parçayı değiştirmeden önce montaj yüzeyinin sağlam olduğundan emin olun; hasarlı bir konsol kenarına yeni tutucu da düzgün oturmaz. Tutucu onarımı ve sökme sırasındaki sıralama <a href="/telefon-tutucu-kirdigi-klima-izgarasi-ne-yapilir/">telefon tutucu kırdıysa</a> sayfasında anlatılıyor.
+
+İç mekânın komşu kalemleri <a href="/oto-bardaklik-ve-konsol-kapagi-yaptirma/">oto bardaklık ve konsol kapağı</a> sayfasında, konsol üstü düğme ve kapak çözümleri <a href="/oto-kapi-kolcagi-ve-dugme-paneli-yaptirma/">oto kapı kolcağı ve düğme paneli</a> sayfasında; vites topuzu tarafındaki tutucu ve kapak kalemleri <a href="/oto-vites-topuzu-ve-kol-kapagi-yaptirma/">oto vites topuzu ve kol kapağı</a> rehberinde. Araç içindeki bağlantı elemanlarının genel mantığı <a href="/oto-tampon-baglanti-klipsi-yaptirma/">oto tampon bağlantı klipsi</a> sayfasında anlatılıyor.
+
+Ford'da ayrıca kasa tipi ayrımı vardır: Focus Mk3 konsol tepsisi, Explorer konsol telefon tutucusu ve F-150 konsol altı tutucusu birbirinden tamamen farklı kalemlerdir; marka aynı olsa da model yılı ve kasa tipi birlikte verilmelidir. Ford Ranger için telefon ve tablet şarj montaj aparatı ise orta konsola ya da havalandırma ızgarasına takılır; montaj yerini ürün kaydından kontrol edin. Bu ayrımları bilmek, katalogda doğru kalemi birkaç tıkla bulmayı sağlar.
+
+## Doğru malzeme: günde on kez dokunulan parça
+
+Telefon tutucusu günde en az on kez elle dokunulan bir parçadır; kelepçe, taban ve klips darbe ve sürtünme altında kalır. Kapalı araçta güneş altında kalan bir konsolda PETG iyi bir denge sağlar; ASA ise yüksek sıcaklığa ve güneşe daha iyi dayanır. Tabanın gövdeye bağlandığı noktalarda tok malzeme tercih edilir; yüksek mukavemet gereken bağlantı yerleri için karbon ya da cam fiber takviyeli PA-CF / PA-GF sitede seçilmez, WhatsApp hattımızdan özel talep olarak sorulur. Renk tarafında siyah, gri ve beyaz seçenekleri vardır; ürün sayfasındaki Diğer seçeneğinden başka bir ton yazabilirsiniz, uygunluğunu üretime geçmeden teyit ederiz. Isı tavanımız da bellidir: malzeme sınıfına göre sürekli 90-100 °C bandına kadar çıkabiliriz; üzeri bizim işimiz değildir.
+
+## Dürüst sınır: uyum, montaj ve emniyet
+
+Model uyumu, belirli kasa ve donanım paketine göre verilir; aynı modelin farklı trim seviyelerinde konsol düzeni değişebilir. Katalogda olmayan bir uyumluluk bizce uydurulmaz; uyumu doğrulanamayan bir kalem önerilmez. Tutan kalemin değiştirilmesi, tutucunun taşıyıcı yüzeyiyle birlikte değerlendirilmelidir.
+
+Torpido cebi kenarına ya da konsol içine klipslenen tutucularda montaj, ürün sayfasında yazan montaj noktası ve vida ölçüsüne göre yapılmalıdır. Elektrik devresine ya da hava yastığı tarafına müdahale gerektiğinde bu adımlar işin ustasına bırakılmalıdır. Fren, direksiyon, yakıt hattı ve basınç gövdesi gibi ayrı sınırlar bizim işimizin dışında kalır. Sürüş sırasında telefonu tutucunun üzerinden kurcalamak da güvenli bir kullanım değildir; tutucu sabit bir yerde durmalı, telefon görüş alanını kapatmamalıdır.
+
+## Sipariş
+
+Doğru kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Aracınızın modelini, model yılını, telefon tutucusunun nereye takıldığını ve arıza yapan parçanın adını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+
+def _arac_kapi_hoparlor_adaptoru_ve_halkasi():
+    return _seo_md_to_html(u"""# Araç Kapı Hoparlör Adaptörü ve Ara Halka
+
+PRUVO, araç kapı hoparlörlerinin yuvasına oturan adaptör halkalarını, ara plakalarını ve kapaklarını katalogda marka-model bazında hazır yedek olarak toplar. Doğru kalemi marka sayfasından bulup ürün sayfasından malzeme ve renk seçimiyle kartla ödeme yaparak sipariş verirsiniz.
+
+Hoparlör arızası çoğu zaman hoparlörün kendisinden değil, çevresindeki plastikten gelir. Araçta hoparlörün kenarından hava kaçıyorsa, ses kısık çıkıyorsa ya da hoparlör yuvasında oynuyorsa bakılacak ilk yer adaptör halkası ve kapaktır. Bu kalemler küçük, ucuz ve kırılgan oldukları için otomobilde en çok ihtiyaç duyulan yedek parçalar arasındadır.
+
+## Adaptör, halka, kapak ve conta ayrı işler
+
+**Uyum adaptörü.** Kapıdaki yuvanın çapı standart hoparlör çapıyla uyuşmayınca araya bir adaptör halkası girer. Chery Tiggo 4 ve 5x için on altı santimlik hoparlör modellenmiş, gözüğün çapı farklıysa iç açıklık 145 milimetreden kesilip yeniden ölçülen yuvarlak bir adaptör; MINI Cooper R50, R52 ve R54 için 166 × 165 × 18 mm ölçülü ön kapı adaptörü ve MINI Cooper ön tiz için Hertz K165 setine uyarlanmış 64 × 57 × 20 mm ölçülü adaptör bu grupta.
+
+**Ara halka.** Hoparlör ile kapı kapağı arasındaki boşluğu kapatır. Jeep CJ için 152 × 152 × 13 mm ölçülü ara halkalar ve Haval F7 2025 için 165 milimetrelik ara halkalar bu aileden; halkaların yüksekliği, hoparlörün yuvasına tam oturup oturmamasını belirler.
+
+**Adaptör plakası.** MG TF için 189 × 174 × 20 mm ölçülü hoparlör adaptör plakası, hoparlörün bağlanması için gereken düz yüzeyi sağlar.
+
+**Kapak ve conta.** Porsche 944 ve 924S için orta hoparlör kapağı, MINI R56 için hoparlör kapağı tapası ve Pioneer 6x9 için 235 × 164 × 2 mm ölçülü hoparlör contası bu gruptadır. Conta, hoparlörle kapı arasındaki hava kaçağını kapatır; kapağın görevi ise yuvanın görünür tarafını bitirmektir.
+
+**Kutu tipi çözüm.** Jeep Wrangler YJ için roll bar'a kelepçelenen dört inçlik hoparlör kutusu, hoparlörün nereye konacağı sorusunu farklı bir yönden çözer.
+
+## Nasıl çalışır: doğru kalemi bulmak
+
+Marka sayfasından model kırılımına inmek en hızlı yoldur; model yılı ve donanım paketi yuvanın çapını değiştirebildiği için yıl bilgisi aramayı netleştirir. Eşleşme yoksa aradığınız kalem sitede bulunmuyor olabilir; WhatsApp hattımızdan yalnız sitede var mı diye sorabilirsiniz, varsa adresini paylaşırız, yoksa sitede bulunmadığını açıkça söyleriz.
+
+Ölçü alırken iki değeri birlikte not edin: hoparlörün kendi çapı ve kapıdaki yuvanın iç çapı. Adaptörün işi bu ikisini birbirine bağlamaktır. Yuvaya tam uymayan bir adaptör, hoparlörün yuvasında dönmesine ve titreşimde gevşemesine yol açabilir; bu yüzden siparişten önce ürün kaydındaki yaklaşık dış ölçüyü kendi yuvanızla karşılaştırın. Kapı döşemesi ya da trim sökülecekse bu işi işin ustasına bırakın; kapı içindeki kablo demeti ve cam yükseltme mekanizmasıyla ilgili bütün adımlar yetkin bir teknisyene aittir.
+
+İç trim ve bağlantı elemanlarının genel mantığı <a href="/oto-kapi-kolcagi-ve-dugme-paneli-yaptirma/">oto kapı kolcağı ve düğme paneli</a> sayfasında anlatılıyor. Izgara tarafındaki tutucu ve klips kalemleri <a href="/oto-havalandirma-izgara-klipsi-yaptirma/">oto havalandırma ızgarası klipsi</a> sayfasında, dış panelde küçük bağlantı elemanları <a href="/oto-tampon-baglanti-klipsi-yaptirma/">oto tampon bağlantı klipsi</a> rehberinde. Kapı içinde su ve kir birikmesini önleyen kalemler <a href="/oto-kapi-su-kanali-fitil-tutucusu-ve-oluk-parcasi-yaptirma/">oto kapı su kanalı fitil tutucusu ve oluk parçası</a> sayfasında, gövde üzerindeki başka kutular ise <a href="/oto-sigorta-kutusu-kapagi-ve-role-yuvasi-yaptirma/">oto sigorta kutusu kapağı ve röle yuvası</a> sayfasında anlatılıyor.
+
+Kapı içi hoparlör yuvaları aynı zamanda su ve toz geçirmezliğin de sınırıdır; kapak ya da conta eksik kaldığında kabin içine nem sızar. Bu yüzden conta ve kapak kalemlerinde esnek malzeme, adaptör halkalarında ise tok malzeme birbirinin alternatifi değil, birbirini tamamlayan iki ayrı tercihtir.
+
+## Doğru malzeme: titreşim ve sıcaklık
+
+Kapı içi adaptörler sürekli titreşim altında ve sıcaklık değişimi olan bir ortamda çalışır; yazın kabin ısınır, kışın soğur. Bu yüzden bu grupta PETG dengeli bir seçimdir; yüksek sıcaklık riski olan araçlarda ASA daha iyi dayanır. Adaptör halkasının kenarı titreşimle kırılmamalı, tok bir malzeme kullanılmalıdır. Contalar esnek bir malzeme ailesine girer; TPU ve conta ailesi bu iş için uygundur, çünkü hem sıkı geçer hem de titreşimle çatlamaz. Renk tarafında siyah, gri ve beyaz seçenekleri vardır; ürün sayfasındaki Diğer seçeneğinden başka bir ton yazabilirsiniz, uygunluğunu üretime geçmeden teyit ederiz. Isı tavanımız da bellidir: malzeme sınıfına göre sürekli 90-100 °C bandına kadar çıkabiliriz; üzeri bizim işimiz değildir.
+
+## Dürüst sınır: hoparlörün kendisi ve kablo işi
+
+Hoparlörün kendisi, hoparlör kablosu, amplifikatör ve ses sistemi bu sayfanın konusu değildir; biz yalnız yuvanın çevresindeki plastik kalemleri hazırlarız. Kablo bağlantısı, hoparlörün takılması ve ses ayarı işin ustasının işidir. Elektrik devresine dokunan her adım yetkin bir teknisyene bırakılmalıdır.
+
+Bir de şunu açıkça söyleyelim: yeni bir adaptör, kapı yuvasında ölçü hatası varsa sorunu çözmez. Yuvanın çapı yanlış ölçülürse yeni halka da oturmaz; tersi bir durumda ise hoparlörün gövdesi sıkışır ve hoparlör zarar görebilir. Fren, direksiyon, yakıt hattı ve basınç gövdesi gibi ayrı sınırlar bizim işimizin dışında kalır.
+
+## Sipariş
+
+Doğru kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Aracınızın markası, modeli, model yılı, hoparlörün çapı ve yuvanın iç çapını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+
+def _arac_dugme_kor_ve_vida_kapaklari():
+    return _seo_md_to_html(u"""# Araç Düğme, Kör Kapak ve Vida Kapağı
+
+PRUVO, araç konsolundaki boş düğme yuvalarını, kör kapakları, gösterge paneli boşluk kapaklarını ve vida kapaklarını katalogda marka-model bazında hazır yedek olarak toplar. Doğru kalemi marka sayfasından bulup ürün sayfasından malzeme ve renk seçimiyle kartla ödeme yaparak sipariş verirsiniz.
+
+Bu kalemler en ufak parçalardır; ama bir konsolda açık kalan bir delik ya da eksik bir vida kapağı, aracın kullanılmış gibi görünmesine yol açar. Kapaklar genelde çok ucuz kalemlerdir ve toplu alındığında biriktirilir; tek başına arandığında bulunması zordur, çünkü çoğu kişi adını bilmez. İşte bu sayfa, o adı bilmediğiniz kalemin adını bulmanın yolunu anlatıyor.
+
+## Dört aile, dört işlev
+
+**Boş düğme yuvası kapakları.** Konsolda opsiyonel düğmelerin bulunduğu ve hiç takılmayan yuvaları kapatan tapalar bu aileden. Suzuki Sidekick ve Geo Tracker konsolundaki boş düğme kapağı 42 × 24 milimetre ölçülüdür ve düğme deliğine bastırarak oturan bir yapıdadır. Lamborghini dokunmatik marş düğme kapağı 37 × 37 × 6 mm ölçülüdür ve düğmenin çevresindeki yuvaya geçer. Isuzu D-Max 4x4 için 72 × 72 × 42 mm ölçülü bir düğme kapağı ise konsoldaki sürüş modu düğmesinin üzerine oturur.
+
+**Anahtar yuvası ve boşluk kapakları.** Isuzu Trooper için dörtlü ve tekli anahtar boşluk kapağı, Jeep Cherokee XJ için 1984-1996 yıllarına ait 44 × 25 × 13 mm ölçülü anahtar boşluk kapağı ve Lada Niva için DVR düğme kapağı bu grupta. Bu kapakların görevi yuvayı kapatmak ve yuvanın kenarını düzeltmektir.
+
+**Gövde boşluğu kapakları.** MG Midget 1500 için alt çamurluk boşluk kapağı, sinyal lambası boşluk kapağı ve arka stop lambası boşluk kapağı; paneldeki kesik boşluğu kaplar ve yüzeyi düzleştirir. Sinyal lambası boşluk kapağının LED delikli, tamamen kapalı ve LED deliksiz olmak üzere üç ayrı sürümü vardır.
+
+**Vida ve somun kapakları.** Skoda Octavia 3 için emniyetli bijon somun kapağı, Audi silecek kolu somun kapağı ve Lexus RX300 iç kapı paneli vida kapağı bu aileden. Bu kapaklar, vida başının görünür olmasını önler; yuvanın içinde korozyon birikmesini de engeller.
+
+## Nasıl çalışır: adını bilmediğiniz kalemi bulmak
+
+İlk adım, eksik olan kalemin nerede olduğunu tam olarak tarif etmektir: konsolda mı, kapı panelinde mi, ön çamurlukta mı, yoksa bir vidanın başında mı. Tarif netleşince katalog araması hızlanır; marka sayfasından modele inip ilgili kalemi doğrudan görebilirsiniz. Eşleşme yoksa aradığınız kalem sitede bulunmuyor olabilir; WhatsApp hattımızdan yalnız sitede var mı diye sorabilirsiniz, varsa adresini paylaşırız, yoksa sitede bulunmadığını açıkça söyleriz.
+
+Küçük kapaklarda ölçü alırken dış çapın yanı sıra yuva derinliği ve geçiş biçimi gerekir. Bastırmalı bir kapak ile geçmeli bir kapağın montajı farklıdır; bastırmalı olanlarda kapağın çapı yuvanın çapından biraz büyük olmalıdır. Volkswagen Transporter T5 düğme yuvası kör kapağı iki boyda listelenir: Tekli boy tek düğme yuvasını, Uzun boy yan yana iki düğme yuvasını kapatır; bu yüzden kaç yuvanın boş olduğunu saymak doğru boyu seçmenin ilk adımıdır.
+
+Konsol ve paneldeki bu kalemler, komşu parçalarla birlikte çalışır. Düğme paneli ve kapı kolcağı tarafı <a href="/oto-kapi-kolcagi-ve-dugme-paneli-yaptirma/">oto kapı kolcağı ve düğme paneli</a> sayfasında, direksiyon kolonu ve sinyal kolu kapakları <a href="/oto-direksiyon-kolonu-ve-sinyal-kolu-kapagi-yaptirma/">oto direksiyon kolonu ve sinyal kolu kapağı</a> rehberinde. Kapı altındaki su birikmesini önleyen kalemler <a href="/oto-kapi-su-kanali-fitil-tutucusu-ve-oluk-parcasi-yaptirma/">oto kapı su kanalı fitil tutucusu ve oluk parçası</a> sayfasında, dış aynanın gövdesi ise <a href="/oto-yan-ayna-kapagi-govdesi-yaptirma/">oto yan ayna kapağı gövdesi</a> sayfasında anlatılıyor.
+
+Kapakların toplandığı konsol yüzeyi, araçta en sık dokunulan ve en çok ısınan bölgedir; üstüne bırakılan eşyalar kapağın üstünde beklerken kalır. Bu yüzden bu grupta ASA, PETG'den bir adım önde gelir. Vida kapağı gibi kısa ömürlü kalemlerde ise kırılmaya karşı tok malzeme daha doğru bir tercihtir.
+
+## Doğru malzeme: gösterge panelinin sıcaklığı
+
+Gösterge paneli ve konsol, kapalı araçta güneş altında en çok ısınan yüzeylerdir; yaz aylarında üzerine konan telefonu bırakmayın, bu parçalar da yumuşar. Bu yüzden ASA önceliklidir; ASA yüksek sıcaklıkta kırılmaz, kapağın oturmasını korur. Orta koşullarda PETG de kullanılabilir. Vida kapaklarında kısa ömürlü ama yoğun kullanılan bir parça olduğu için tok malzeme tercih edilir; vida başını sıkmak zorunda kaldığınızda kırılgan bir kapak ilk çatlağın yeridir. Renk tarafında siyah, gri ve beyaz seçenekleri vardır; ürün sayfasındaki Diğer seçeneğinden başka bir ton yazabilirsiniz, uygunluğunu üretime geçmeden teyit ederiz. Isı tavanımız da bellidir: malzeme sınıfına göre sürekli 90-100 °C bandına kadar çıkabiliriz; üzeri bizim işimiz değildir.
+
+## Dürüst sınır: kapak ve düğme
+
+Bu sayfada üretilen malzemeler kapak, tapa ve çerçevedir. Düğmenin elektroniği, gösterge panelinin içindeki devre, hava yastığı ve airbag bağlantısı bu sayfanın konusu değildir; bizim işimizin dışında kalır. Özellikle hava yastığı bulunan bölgelerdeki müdahaleler, ekran ve airbag modülü sökülmeden yapılmamalıdır; bu işi işin ustasına bırakın.
+
+Panelin arkasındaki kablo demeti ve elektrik devresi de kapsam dışıdır; kablo sökme ya da bağlantı işlemi yapılacaksa elektrik devresiyle ilgili bütün adımlar yetkin bir teknisyene aittir. Fren, direksiyon, yakıt hattı ve basınç gövdesi gibi ayrı sınırlar da bizim işimizin dışında kalır.
+
+Konsol yüzeyinde kullanılan bardaklık ve konsol kapakları <a href="/oto-bardaklik-ve-konsol-kapagi-yaptirma/">oto bardaklık ve konsol kapağı</a> sayfasında anlatılıyor.
+
+## Sipariş
+
+Doğru kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Aracınızın markası, modeli, model yılı, eksik kalemin yeri ve dış ölçüsü bilgilerini yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+
 CONTENT_PAGES = [
+# --- wave-63 (11 landing) ---
+    ("tekne-pervanesi-ozel-uretim", "Tekne Pervanesi: Çap, Kanat ve Mil Seçimi", "Tekne pervanesi kırıldı ya da kayboldu mu? PRUVO'da hazır pervaneler ve sitede ölçüsü seçilen pervane ailesi: çap, kanat sayısı, mil bağlantısı ve malzeme.", _tekne_pervanesi_ozel_uretim),
+    ("trolling-motor-parcasi-ozel-uretim", "Trolling Motor Parçaları: Kumanda, Gaz ve Montaj", "Trolling motorun kumanda düğmesi, gaz kolu kutusu ya da akü şarj soketi montaj plakası arıza yaptı mı? PRUVO'da hazır trolling motor parçaları ve malzeme seçimi.", _trolling_motor_parcasi_ozel_uretim),
+    ("tekne-depo-kapagi-ve-yakit-sistemi-parcasi", "Tekne Yakıt ve Su Deposu Kapağı Yedek Parça", "Teknede yakıt ya da su deposu kapağı kayboldu mu? PRUVO'da Yamaha depo kapağı ve koruyucu kapak, Nable tipi kapak anahtarı ve 8 mm altıgen el çarkı seçenekleri var.", _tekne_depo_kapagi_ve_yakit_sistemi_parcasi),
+    ("motosiklet-plaka-tutucu-ve-numaraplaka-parcasi", "Motosiklet Plaka Tutucusu ve Numaraplaka Parçası", "Motosiklet plaka tutucusu kırıldı ya da kayboldu mu? PRUVO'da TVS, KTM, Yamaha, Vespa, Husqvarna ve Harley uyumlu plaka tutucu yedek parçaları ve braketleri var.", _motosiklet_plaka_tutucu_ve_numaraplaka_parcasi),
+    ("motosiklet-hava-filtresi-ve-aku-kutusu-kapagi", "Motosiklet Hava Filtresi ve Akü Kutusu Kapağı", "Motosiklet hava filtresi kutusu ya da akü kutusu kapağı çatladı mı? PRUVO'da Yamaha, Kawasaki, KTM, Royal Enfield ve Piaggio uyumlu kapak yedekleri var.", _motosiklet_hava_filtresi_ve_aku_kutusu_kapagi),
+    ("motosiklet-jikle-kolu-ve-karburator-kapagi", "Motosiklet Jikle Kolu ve Karbüratör Kapağı", "Motosiklet jikle kolu ya da karbüratör kapağı arıza yaptı mı? PRUVO'da Yamaha, Aprilia, Kymco, Triumph ve Harley uyumlu jikle, conta ve emme parçaları var.", _motosiklet_jikle_kolu_ve_karburator_kapagi),
+    ("mercedes-w205-s205-orta-ekran-telefon-tutucu", "Mercedes W205 Orta Ekran Telefon Tutucu", "Mercedes W205 orta ekran telefon tutucusu arıza yaptı mı? PRUVO'da W205 ve S205 uyumlu telefon tutucu, MagSafe şarj braketi ve iPad tutucu seçenekleri var.", _mercedes_w205_s205_orta_ekran_telefon_tutucu),
+    ("vw-audi-skoda-orta-ekran-telefon-tutucu", "VW, Audi ve Skoda Telefon Tutucu Yedekleri", "Volkswagen, Audi ve Skoda telefon tutucusu kırıldı mı? PRUVO'da havalandırma ızgarası, CD yuvası ve ekran üstü uyumlu telefon tutucu yedekleri marka bazında var.", _vw_audi_skoda_orta_ekran_telefon_tutucu),
+    ("ford-focus-fiesta-orta-konsol-telefon-tutucu", "Ford Focus ve Fiesta Telefon Tutucu", "Ford Focus, Fiesta ve Transit telefon tutucusu arıza yaptı mı? PRUVO'da orta konsol, havalandırma ızgarası ve bardaklık uyumlu telefon tutucu seçenekleri var.", _ford_focus_fiesta_orta_konsol_telefon_tutucu),
+    ("arac-kapi-hoparlor-adaptoru-ve-halkasi", "Araç Kapı Hoparlör Adaptörü ve Ara Halka", "Araç kapı hoparlör adaptörü ya da ara halkası kırıldı mı? PRUVO'da MINI, Jeep, Chery, Toyota ve Haval uyumlu hoparlör adaptör, ara halka ve kapak yedekleri var.", _arac_kapi_hoparlor_adaptoru_ve_halkasi),
+    ("arac-dugme-kor-ve-vida-kapaklari", "Araç Düğme, Kör Kapak ve Vida Kapağı", "Araç konsolundaki boş düğme yuvası, kör kapak ya da vida kapağı kayboldu mu? PRUVO'da Suzuki, Isuzu, Jeep, MG ve Skoda uyumlu kapak ve tapa yedekleri var.", _arac_dugme_kor_ve_vida_kapaklari),
+
 # --- wave-61 (11 landing) ---
     ("arabanin-kirilan-klima-izgarasi-nereden-bulunur", "Arabanın Kırılan Klima Izgarası Nereden Bulunur?", "Kırılan araba klima ızgarası için servis, çıkma parça, pazaryeri ve katalog yolları; doğru malzeme ve sıcaklık sınırı.", _arabanin_kirilan_klima_izgarasi_nereden_bulunur),
     ("oto-klima-izgarasi-cercevesi-ve-montaj-tirnagi-yaptirma", "Oto Klima Izgarası Çerçevesi ve Montaj Tırnağı", "Klima ızgarası yuvasından sarkıyorsa zayıf olan yer dış çerçeve ya da montaj tırnağıdır: belirtiye göre teşhis, oturmayı belirleyen ölçüler, doğru malzeme, sökme ve takma ipuçları, katalogdaki hazır seçenekler.", _oto_klima_izgarasi_cercevesi_ve_montaj_tirnagi_yaptirma),
