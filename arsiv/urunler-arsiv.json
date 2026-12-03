@@ -5274,8 +5274,48 @@
   {
     "id": "citro-n-ami-uyumlu-zel-tasar-m-yedek-par-a",
     "silinme_ts": "2026-12-03T00:32:21Z",
-    "silme_commit": null,
+    "silme_commit": "258faadf28f96e5697f52273e62ea3b519020acd",
     "govde_sha256": "6ade001326bbda654ad0894d83cd8c50ccd75b0589297dc61743add739271c0e",
+    "yazan": "duzelt.py",
+    "kuyruk_id": null
+  },
+  {
+    "id": "citroen-2cv-emme-supabi-602cc",
+    "silinme_ts": "2026-12-03T00:56:40Z",
+    "silme_commit": null,
+    "govde_sha256": "57f9ee4b215fa59a88face0fcf7dbe04626ce092f3dcac54837790b38bf8e1b6",
+    "yazan": "duzelt.py",
+    "kuyruk_id": null
+  },
+  {
+    "id": "citroen-2cv-krank-mili-602cc",
+    "silinme_ts": "2026-12-03T00:56:41Z",
+    "silme_commit": null,
+    "govde_sha256": "130ef8ee6634907688c7c6c23b550b759b09dc28c529123a38d505d127f374a6",
+    "yazan": "duzelt.py",
+    "kuyruk_id": null
+  },
+  {
+    "id": "citroen-2cv-piston-435cc",
+    "silinme_ts": "2026-12-03T00:56:42Z",
+    "silme_commit": null,
+    "govde_sha256": "16d6ce906f1fc96e2ef7343761f53735b844c9b260785703d2e606005bede36f",
+    "yazan": "duzelt.py",
+    "kuyruk_id": null
+  },
+  {
+    "id": "citroen-2cv-piston-pimi-602cc",
+    "silinme_ts": "2026-12-03T00:56:43Z",
+    "silme_commit": null,
+    "govde_sha256": "738fc9e55027d583067ae37d05c11c47be76c2cfd15f5a5946608c13db00c686",
+    "yazan": "duzelt.py",
+    "kuyruk_id": null
+  },
+  {
+    "id": "citro-n-mehari-g-sterge-paneli-ve-direksiyon-seti",
+    "silinme_ts": "2026-12-03T00:56:44Z",
+    "silme_commit": null,
+    "govde_sha256": "63e407ecfe9fd4f2656c7847c692d8e28d340adf9783fdf716934f3809eb101e",
     "yazan": "duzelt.py",
     "kuyruk_id": null
   }

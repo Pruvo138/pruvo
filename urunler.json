@@ -331446,24 +331446,6 @@
     }
   },
   {
-    "id": "citroen-2cv-emme-supabi-602cc",
-    "kategori": "Otomobil",
-    "marka": [
-      "Citroen",
-      "2CV"
-    ],
-    "baslik": "Citroën 2CV 602cc Motor Emme Supabı (Maket/Referans)",
-    "aciklama": "Citroën 2CV 602cc motorun emme supabının ölçü referansı olarak kullanılabilecek 3D modeli. Orijinal ölçülerin birebir yansıması garanti edilmez; gerçek metal supap yerine geçmez.\n\nİnceleme ve ölçü referansı amaçlı üretilir. Dayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 88 × 40 × 40 mm.",
-    "fiyat": "250 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/th4200332-1.jpg"
-    ],
-    "lisans": {
-      "tasarimci": "tedd3d",
-      "tur": "CC BY 4.0"
-    }
-  },
-  {
     "id": "citroen-sm-din-radyo-adaptoru",
     "kategori": "Otomobil",
     "marka": [
@@ -331779,25 +331761,6 @@
     "tavsiyeFilament": [
       "ABS"
     ]
-  },
-  {
-    "id": "citroen-2cv-krank-mili-602cc",
-    "kategori": "Otomobil",
-    "marka": [
-      "Citroen",
-      "2CV"
-    ],
-    "baslik": "Citroën 2CV 602cc Krank Mili (Maket/Referans)",
-    "aciklama": "Citroën 2CV 602cc motorun krank milinin ölçü referansı olarak kullanılabilecek 3D modeli. Orijinal ölçülerin birebir yansıması garanti edilmez; gerçek metal krank mili yerine geçmez.\n\nİnceleme ve ölçü referansı amaçlı üretilir. Dayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 260 × 150 × 111 mm.",
-    "fiyat": "300 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/th4137116-1.jpg",
-      "https://media.pruvo3d.com/urunler/th4137116-2.jpg"
-    ],
-    "lisans": {
-      "tasarimci": "tedd3d",
-      "tur": "CC BY 4.0"
-    }
   },
   {
     "id": "citroen-2cv-kalorifer-fan-adaptoru",
@@ -332500,26 +332463,6 @@
     }
   },
   {
-    "id": "citroen-2cv-piston-435cc",
-    "kategori": "Otomobil",
-    "marka": [
-      "Citroen",
-      "2CV"
-    ],
-    "baslik": "Citroën 2CV 435cc Motor Pistonu (Maket/Referans)",
-    "aciklama": "Citroën 2CV4 435cc motorun pistonunun ölçü referansı olarak kullanılabilecek 3D modeli. Orijinal ölçülerin birebir yansıması garanti edilmez; gerçek metal piston yerine geçmez.\n\nİnceleme ve ölçü referansı amaçlı üretilir. Dayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 74 × 68 × 68 mm.",
-    "fiyat": "300 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/th4154667-1.jpg",
-      "https://media.pruvo3d.com/urunler/th4154667-2.jpg",
-      "https://media.pruvo3d.com/urunler/th4154667-3.jpg"
-    ],
-    "lisans": {
-      "tasarimci": "tedd3d",
-      "tur": "CC BY 4.0"
-    }
-  },
-  {
     "id": "citroen-2cv-kapi-mandali-pulu",
     "kategori": "Otomobil",
     "marka": [
@@ -332836,24 +332779,6 @@
     "tavsiyeFilament": [
       "ABS"
     ]
-  },
-  {
-    "id": "citroen-2cv-piston-pimi-602cc",
-    "kategori": "Otomobil",
-    "marka": [
-      "Citroen",
-      "2CV"
-    ],
-    "baslik": "Citroën 2CV 602cc Piston Pimi (Maket/Referans)",
-    "aciklama": "Citroën 2CV 602cc motorun piston piminin ölçü referansı olarak kullanılabilecek 3D modeli. Orijinal ölçülerin birebir yansıması garanti edilmez; gerçek metal parça yerine geçmez.\n\nİnceleme ve ölçü referansı amaçlı üretilir. Dayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 66 × 20 × 20 mm.",
-    "fiyat": "250 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/th4132817-1.jpg"
-    ],
-    "lisans": {
-      "tasarimci": "tedd3d",
-      "tur": "CC BY 4.0"
-    }
   },
   {
     "id": "citroen-xsara-voltmetre-yuvasi",
@@ -813638,34 +813563,6 @@
     ],
     "tavsiyeFilament": [
       "ABS"
-    ]
-  },
-  {
-    "id": "citro-n-mehari-g-sterge-paneli-ve-direksiyon-seti",
-    "kategori": "Otomobil",
-    "marka": [
-      "Citroen",
-      "Mehari"
-    ],
-    "baslik": "Citroën Mehari Gösterge Paneli ve Direksiyon Seti",
-    "aciklama": "Klasik Citroën Mehari araçları için özel tasarlanmış gösterge paneli ve direksiyon setidir. Restorasyon projelerinizde veya eksik parçaların tamamlanmasında mükemmel uyum sağlar.\n\nYüksek kaliteli malzemeden özel tasarım olarak üretilir.\nOrijinal Mehari konsol hatlarına ve direksiyon formuna sadık kalınarak hazırlanmıştır.\nMontajı kolaydır, boyamaya ve kişiselleştirmeye uygun yüzey yapısına sahiptir.\n\nYaklaşık dış ölçüler: 155 × 32 × 18 mm.",
-    "fiyat": "650 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/citro-n-mehari-g-sterge-paneli-ve-direksiyon-seti-1.jpg",
-      "https://media.pruvo3d.com/urunler/citro-n-mehari-g-sterge-paneli-ve-direksiyon-seti-2.jpg",
-      "https://media.pruvo3d.com/urunler/citro-n-mehari-g-sterge-paneli-ve-direksiyon-seti-3.jpg",
-      "https://media.pruvo3d.com/urunler/citro-n-mehari-g-sterge-paneli-ve-direksiyon-seti-4.jpg"
-    ],
-    "lisans": {
-      "tasarimci": "minialand57",
-      "tur": "CC BY 4.0"
-    },
-    "altkategori": "Sürüş Kumandaları",
-    "uyum": [
-      {
-        "marka": "Citroen",
-        "model": "Mehari"
-      }
     ]
   },
   {
