@@ -247905,7 +247905,17 @@
     "lisans": {
       "tasarimci": "krikz",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ]
   },
   {
     "id": "toyota-camry-bardaklik-ayraci",
