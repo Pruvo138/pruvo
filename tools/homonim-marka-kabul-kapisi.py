@@ -39,7 +39,11 @@ KAPALI = frozenset({"Mini", "Rover", "Alpine", "Sigma"})
 LITERAL = 'var BASLIK_KOLU_KAPALI = ["Mini", "Rover", "Alpine", "Sigma"];'
 # OLCULDU 26 Eki 2026 (dal kral/homonim-marka, katalog 40925): sayfa = uyelik = arama.
 # 21 Kas 2026: Mini 138 -> 139 (74b2c957 MINI R53 ayna dugmesi; gercek Mini uyesi, baslik-yalniz 0).
-SAYILAR = {"Mini": 139, "Rover": 3, "Alpine": 8, "Sigma": 4}
+# 4 Ara 2026: Mini 139 -> 143 (Okan 3 Ara geri yukleme zinciri 54c136bba, katalog 42312; GIREN 4
+#   gercek Mini uyesi: mini-cooper-r50-r53-telefon-topuz-tek-parca · mini-cooper-r55-r56-debriyaj-
+#   merkezleme-aleti · mini-f56-telefon-tutucu-kol-braketi · mini-r53-vites-korugu-tutucu-v7;
+#   CIKAN 0; Alpine/Rover/Sigma DEGISMEDI; baslik-yalniz 0). Pages 47210061434 serit-a2 adim 39.
+SAYILAR = {"Mini": 143, "Rover": 3, "Alpine": 8, "Sigma": 4}
 VERI = {"Alpine": ("renault-alpine-a310-koltuk-kolu-kilavuzu",
                    "renault-alpine-a310-on-far-contasi",
                    "renault-alpine-a310-kapi-kolu-kilavuz-burcu"),
