@@ -4149,7 +4149,7 @@ def render_product(p, all_products, chip_map=None):
     """).format(fiyat_metni=konf_fiyat_metni,
                 onizleme=onizleme_html,
                 malzeme=panel_malzeme_html(p),
-                renk=_renk_butonlari_html(secili=VARSAYILAN_RENK),
+                renk=_renk_butonlari_html(secili=None),
                 hata=SECIM_HATA_HTML,
                 adet=ADET_IKON_HTML % (
                     ADET_EN_AZ, ADET_EN_COK,
@@ -4238,7 +4238,9 @@ def render_product(p, all_products, chip_map=None):
       {fiyat_blok}
     </div>
     """).format(malzeme=panel_malzeme_html(p),
-                renk=_renk_butonlari_html(secili=VARSAYILAN_RENK), boy=boy_html,
+                # Okan 3 Ara 2026: renk ONDEN SECILI DEGIL (varyasyonda on secim yok;
+                # secimsiz sepete ekleme sepet kapisinda gorunur "renk secin" uyarisi).
+                renk=_renk_butonlari_html(secili=None), boy=boy_html,
                 hata=SECIM_HATA_HTML,
                 adet=ADET_IKON_HTML % (
                     ADET_EN_AZ, ADET_EN_COK,

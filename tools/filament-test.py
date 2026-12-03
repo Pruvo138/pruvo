@@ -1066,13 +1066,16 @@ def main():
         # yapilmadan tiklanan "Sepete Ekle" hicbir hata METNI basmadan dusuyordu ve sepet
         # bos kaliyordu ([[test-hatali-davranisi-kutsar]]). Artik varsayilan renk onden
         # secilidir ve DEGERI secenekler.js bosSatir()'dan turer (fiyat carpani 1,00).
+        # 🔴 3 ARA 2026 (Okan aynen: "bu tur varyasyonlarda on secim olmamali musteri
+        # yanlislikla siparis verebilir"; renkli+boylu ekran goruntusuyle "varyasyonlar neden
+        # hala onden secmeli"): renk YENIDEN SECIMSIZ acilir. 11 Agu'daki sessiz-sepet
+        # arizasi bu kez KAPALI: secimsiz tiklama GORUNUR "renk secin" metni basar —
+        # tools/sepet-secim-kapisi.py c1/c1b node:vm'de KOSARAK olcer.
         h16 = []
         sec_renk = re.findall(r'class="renk-btn secili" data-renk="([^"]+)"', fs)
-        m_bos = re.search(r'renk\s*:\s*"([^"]*)"',
-                          re.search(r"function\s+bosSatir\s*\([^)]*\)\s*\{\s*return\s*\{(.*?)\}\s*;",
-                                    sec_js, re.S).group(1))
-        if sec_renk != [m_bos.group(1)]:
-            h16.append("acilista secili renk %r degil: %r" % (m_bos.group(1), sec_renk))
+        if sec_renk:
+            h16.append("acilista renk SECILI geliyor (Okan 3 Ara: secimsiz olmali): %r"
+                       % sec_renk)
         # Baslangic durumu SAYFADAN okunur (JS'te ikinci varsayilan listesi TUTULMAZ)
         if 'var seciliRenk = _ilkSecim(renkBtnlar, ".renk-btn.secili", "data-renk");' not in fs:
             h16.append("seciliRenk baslangici sayfadaki .secili butondan okunmuyor")
@@ -1080,7 +1083,7 @@ def main():
         m16 = re.search(r'id="renkOzel"[^>]*style="display:none"', fs)
         if not m16:
             h16.append("renkOzel kutusu acilista gizli degil")
-        kayit(16, "(h) acilista renk ONDEN SECILI (bosSatir varsayilani) + renkOzel gizli",
+        kayit(16, "(h) acilista renk SECIMSIZ (Okan 3 Ara) + renkOzel gizli",
               not h16, "; ".join(h16) or "temiz")
 
         # ---- 17 (i) Diger seçince metin kutusu görünür + boşken sepete eklenmez

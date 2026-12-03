@@ -14,13 +14,15 @@ olculdu (pruvo3d.com/urun/bmw-kaput-a-ma-kolu/ ve /urun/olcuye-ozel-cerceve/): i
 sayfada da #filCipler, #cartBtn'den SONRA geliyordu ve onden secili cip/buton YOKTU.
 
 KAPININ IDDIASI (uc ayak, hepsi KOSULARAK olculur):
-  (a) YAPISAL  — secici butondan ONCE basiliyor; #filCipler TEK; varsayilan malzeme+renk
+  (a) YAPISAL  — secici butondan ONCE basiliyor; #filCipler TEK; onerilen malzeme
                  onden `secili`; #secimHata kutusu sayfada var.
   (b) FIYAT    — on-secim bir ARAYUZ varsayilanidir, fiyat mantigina DOKUNMAZ: secilen
                  varsayilanlar secenekler.js bosSatir() degerlerinin TA KENDISIDIR,
                  malzeme farki %0 ve renk "Diğer" degil -> carpanlar 1,00.
   (c) DAVRANIS — uretilen sayfanin KENDI JS'i node:vm'de KOSTURULUR (kod kopyalanmaz):
-                 c1 hic secim yapmadan tiklama -> sepet DOLU (kurus = liste fiyati),
+                 c1 hic secim yapmadan tiklama -> kart kolunda sepete EKLEMEZ + "renk"
+                    uyarisi (Okan 3 Ara: renk onden secili degil); c1b renk secilince
+                    sepet DOLU (kurus = liste fiyati); konfigur kolunda c1 dogrudan DOLU,
                  c2 secim eksiltilince tiklama -> GORUNUR hata metni (sessiz yol YOK),
                  c3 eksik giderilince tiklama -> sepet buyuyor, hata kutusu kapaniyor.
   (d) SUNUCU   — c1'in localStorage'a YAZDIGI satir, shop worker'in sunucu fiyat kolundan
@@ -141,11 +143,13 @@ def bolum_a(sayfalar):
         # KAYNAKTAN okunur.
         bek_m = ((p.get("konfigur") or {}).get("varsayilanMalzeme")
                  if fx["kol"] == "konfigur" else build.on_secim_malzeme(p))
-        bek_r = (build._konfigur_varsayilan_renk(p["konfigur"])
-                 if fx["kol"] == "konfigur" else build.VARSAYILAN_RENK)
+        # 🔴 Okan 3 Ara 2026: kart kolunda renk ONDEN SECILI DEGIL (musteri secer);
+        # konfigur (dekor) kolu ana gorselle eslesen rengi secili tutar (gorsel = durum).
+        bek_r = ([build._konfigur_varsayilan_renk(p["konfigur"])]
+                 if fx["kol"] == "konfigur" else [])
         kontrol(secili_m == [bek_m],
                 "%s: onden secili malzeme = %r (olculen: %r)" % (ad, bek_m, secili_m))
-        kontrol(secili_r == [bek_r],
+        kontrol(secili_r == bek_r,
                 "%s: onden secili renk = %r (olculen: %r)" % (ad, bek_r, secili_r))
         kontrol(("var URUN_KART_SECIM = true" in h) == fx["kart_secim"],
                 "%s: KART_SECIM bayragi beklenen halde (%s)" % (ad, fx["kart_secim"]))
@@ -412,6 +416,19 @@ sonuc.konfigurGecerli = ctx.PRUVO_KONFIGUR && ctx.PRUVO_KONFIGUR.hazir
 if (cart) { cart.click(); }
 sonuc.adimlar.c1 = { sepet: sepet(), hata: hataDurumu() };
 
+/* c1b — RENK ONDEN SECILI DEGIL (Okan 3 Ara 2026): kart kolunda c1 sepete EKLEMEMELI;
+   ilk standart rengi secip tekrar tikla -> sepet dolar (musteri secimiyle). */
+let c1b = null;
+if (ctx.URUN_KART_SECIM && renkler && (sonuc.adimlar.c1.sepet || []).length === 0) {
+  const ilkR = renkler.querySelectorAll(".renk-btn")
+    .find((e) => e.getAttribute("data-renk") !== "Diğer");
+  if (ilkR) { ilkR.click(); }
+  if (cart) { cart.click(); }
+  c1b = { sepet: sepet(), hata: hataDurumu(),
+          renk: ilkR ? ilkR.getAttribute("data-renk") : null };
+}
+sonuc.adimlar.c1b = c1b;
+
 /* c2 — sepeti bosalt, secimi EKSILT ve tekrar tikla -> GORUNUR hata bekleniyor.
    kart kolu : rengi "Diğer"e cek, serbest metin kutusunu BOS birak.
    konfigur  : sayfanin gordugu gecerlilik hukmunu false'a sabitle (guard'in KENDISI olculur;
@@ -445,7 +462,8 @@ sonuc.adimlar.c3 = { sepet: sepet(), hata: hataDurumu() };
 
 /* istemcinin GORDUGU kurus — c1 satiri icin (URUN sayfadaki gercek veri) */
 try {
-  const s1 = (sonuc.adimlar.c1.sepet || [])[0];
+  const s1 = (sonuc.adimlar.c1.sepet || [])[0]
+    || ((sonuc.adimlar.c1b || {}).sepet || [])[0];
   if (s1 && ctx.PRUVO_SECENEK && ctx.URUN) {
     const oz = ctx.PRUVO_SECENEK.satirOzeti(ctx.URUN, s1);
     sonuc.istemciKurus = oz ? oz.kurus : null;
@@ -511,14 +529,31 @@ def bolum_c(gecici, sayfalar):
                     % (ad, b.get("seciliMalzeme")))
         c1 = veri["adimlar"]["c1"]
         s1 = c1.get("sepet") or []
-        kontrol(len(s1) == 1,
-                "%s: c1 — hic secim yapmadan tiklama SEPETI DOLDURDU (satir: %d)"
-                % (ad, len(s1)))
-        if s1 and fx["kol"] == "kart":
-            kontrol(s1[0].get("malzeme") == build.on_secim_malzeme(urun_ix[pid])
-                    and s1[0].get("renk") == build.VARSAYILAN_RENK,
-                    "%s: c1 satiri ONDEN SECILI malzemeyi + varsayilan rengi tasiyor (%s/%s)"
-                    % (ad, s1[0].get("malzeme"), s1[0].get("renk")))
+        if fx["kol"] == "kart":
+            # 🔴 Okan 3 Ara 2026: "varyasyonlarda on secim olmamali musteri yanlislikla
+            # siparis verebilir" -> renk ONDEN SECILI DEGIL; secimsiz tiklama EKLEMEZ.
+            kontrol(b.get("seciliRenk") == [],
+                    "%s: sayfa yuklenince renk SECILI DEGIL (olculen: %r)"
+                    % (ad, b.get("seciliRenk")))
+            kontrol(len(s1) == 0,
+                    "%s: c1 — renk secmeden tiklama sepete EKLEMEDI (satir: %d)"
+                    % (ad, len(s1)))
+            h1 = c1.get("hata") or {}
+            kontrol(bool(h1.get("gorunur")) and "renk" in (h1.get("metin") or ""),
+                    "%s: c1 — GORUNUR 'renk' uyarisi cikti (%r)" % (ad, h1.get("metin")))
+            c1b = veri["adimlar"].get("c1b") or {}
+            s1 = c1b.get("sepet") or []
+            kontrol(len(s1) == 1,
+                    "%s: c1b — renk SECILINCE ekleme basarili (satir: %d)" % (ad, len(s1)))
+            if s1:
+                kontrol(s1[0].get("malzeme") == build.on_secim_malzeme(urun_ix[pid])
+                        and s1[0].get("renk") == c1b.get("renk"),
+                        "%s: c1b satiri onerilen malzemeyi + MUSTERININ sectigi rengi "
+                        "tasiyor (%s/%s)" % (ad, s1[0].get("malzeme"), s1[0].get("renk")))
+        else:
+            kontrol(len(s1) == 1,
+                    "%s: c1 — hic secim yapmadan tiklama SEPETI DOLDURDU (satir: %d)"
+                    % (ad, len(s1)))
         if s1 and fx["kol"] == "konfigur":
             bek_r = build._konfigur_varsayilan_renk(urun_ix[pid]["konfigur"])
             kontrol(s1[0].get("renk") == bek_r
@@ -587,9 +622,10 @@ def bolum_d(gecici, olcumler):
     if not veri:
         olculemedi("%s davranis olcumu yok — sunucu paritesi olculemedi" % pid)
         return
-    satir = (veri["adimlar"]["c1"].get("sepet") or [None])[0]
+    satir = ((veri["adimlar"]["c1"].get("sepet") or [None])[0]
+             or ((veri["adimlar"].get("c1b") or {}).get("sepet") or [None])[0])
     if not satir:
-        kontrol(False, "sunucu paritesi: c1 sepeti BOS — olculecek satir yok")
+        kontrol(False, "sunucu paritesi: c1/c1b sepeti BOS — olculecek satir yok")
         return
     urun = {p["id"]: p for p in _urunler()}[pid]
     girdi = {
