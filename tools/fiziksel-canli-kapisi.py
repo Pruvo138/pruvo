@@ -644,6 +644,12 @@ def rapor(durum, satirlar, problar, uc, sessiz=False):
         print("    1) REPO-KIRIK satiri VARSA once KODU duzelt (deploy bir sey duzeltmez).")
         print("    2) shop dizininden Worker'i yeniden yayinla.")
         print("    3) bu kapiyi tekrar kostur -> YESIL olmali.")
+    elif durum == "SINIF-YOK":
+        # 🔴 Okan 6 Eki 2026: fiziksel sinif SILINDI -> carpan sorusu konusuz; olculen
+        # iddia "sinif geri gelmedi"dir (rc 0). Bu bir OLCULEMEDI DEGIL: `else` koluna
+        # dusmesi (yanlis) "parite KANITLANMADI" yaziyordu. DURUM_ETIKET/DURUM_KOD/
+        # damga kosulu DEGISTIRILMEZ (yalnizca metin).
+        print("SONUC: YESIL ✅  — " + OZET_BASLIK["SINIF-YOK"] + "  [SINIF-YOK]")
     else:
         print("SONUC: ⚪ OLCULEMEDI — parite KANITLANMADI (sessiz yesil verilmez).")
         print("  Ag/uc/node erisilemedi, hiz sinirina takildi ya da orneklem BOS; tekrar kostur.")
@@ -969,6 +975,26 @@ def kendini_test(node=None):
     _e, y0 = gh_yaz(d_p, s_p, problar, "http://ornek/uc", {})
     iddia("E8 ortam degiskeni yokken HICBIR dosya yazilmaz (yerel kosum yan etkisiz)",
           y0 == 0, y0)
+
+    # ---- (F) SINIF-YOK RAPORU: OLCULEMEDI DEGIL, YESIL (Okan 6 Eki 2026)
+    # `rapor()`'in `else` koluna dusmesi "SONUC: ⚪ OLCULEMEDI" basiyordu — yanlis:
+    # fiziksel sinif SILINDIYSE (Okan 6 Eki) carpan sorusu konusuz ve olculen iddia
+    # "sinif geri gelmedi"dir. Rapor metni OLCULEMEDI DEMEZ, SINIF der.
+    ham.append("  (F) SINIF-YOK RAPORU")
+    _buf = io.StringIO()
+    _eski_stdout = sys.stdout
+    sys.stdout = _buf
+    try:
+        _rc = rapor("SINIF-YOK", [], [], "http://ornek/uc")
+    finally:
+        sys.stdout = _eski_stdout
+    _rapor = _buf.getvalue()
+    iddia("F1 SINIF-YOK raporu 'OLCULEMEDI' icermez (parite kanitlanmadi demiyor)",
+          "OLCULEMEDI" not in _rapor, _rapor)
+    iddia("F2 SINIF-YOK raporu 'SINIF' icerir (sinif geri gelmedi iddiasi gorunur)",
+          "SINIF" in _rapor, _rapor)
+    iddia("F3 SINIF-YOK raporu YESIL der ve rc 0 (DURUM_KOD degismedi)",
+          "YESIL" in _rapor and _rc == 0 and DURUM_KOD["SINIF-YOK"] == 0, _rapor)
 
     print("\n".join(ham))
     print("-" * 70)

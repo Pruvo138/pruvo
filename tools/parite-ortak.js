@@ -1211,7 +1211,7 @@ function siniflandir({ bekIds: hamBekIds, alinan, toplam, limit, yerelIdKume, ge
  * (olculdu: B1 118 kirmiziyken, A13/A14 11 kirmiziyken -> yeni kod 3, eski kod 1).
  */
 function sonucYaz({ etiket, gecti, atlandi, hatalar, onKosul, sayac, sn, fazlaKume, olculemedi,
-  olculemeyenPencere }) {
+  olculemeyenPencere, veriSenkron }) {
   const olc = []
     .concat((onKosul && onKosul.olculemedi) || [])
     .concat(olculemedi || []);
@@ -1219,8 +1219,9 @@ function sonucYaz({ etiket, gecti, atlandi, hatalar, onKosul, sayac, sn, fazlaKu
   const aciklananLar = hatalar.filter((h) => h.sinif === SINIF_ACIKLANAN);
 
   console.log("");
-  console.log("gecti: %d | ACIKLANAMAYAN: %d | ACIKLANAN(senkron): %d | atlandi: %d | %s sn",
-    gecti, kirmiziLar.length, aciklananLar.length, atlandi || 0, sn);
+  console.log("gecti: %d | ACIKLANAMAYAN: %d | ACIKLANAN(senkron): %d | " +
+    "ACIKLANAN(veri-senkron): %d | atlandi: %d | %s sn",
+    gecti, kirmiziLar.length, aciklananLar.length, veriSenkron || 0, atlandi || 0, sn);
   console.log("canli istek: %d (429: %d | yeniden deneme: %d | supurme partisi: %d | D1 yogun: %d)",
     sayac.istek, sayac.r429 || 0, sayac.yenidenDeneme || 0, sayac.supurmeParti || 0, sayac.d1Yogun || 0);
   // Fren DEVREYE GIRDIYSE gorunur olsun: "test neden 14 dk surdu" sorusu ciktidan
