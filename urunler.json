@@ -330064,7 +330064,7 @@
       "Combo"
     ],
     "baslik": "Citroën Berlingo / Peugeot Partner Taban Altı Kutu Mandalı",
-    "aciklama": "Citroën Berlingo, Peugeot Partner ve Opel Combo Life'ta taban altı saklama kutusunun kapağını kilitleyen mandalın özel üretim yedeği. Mandal kırıldığında kapak kapalı kalmaz.\n\nOrijinal yuvaya birebir oturacak şekilde ölçülendirilmiştir.\nYaklaşık dış ölçüler: 20 × 14 × 13 mm.",
+    "aciklama": "Citroën Berlingo, Peugeot Partner ve Opel Combo Life'ta taban altı saklama kutusunun kapağını kilitleyen mandalın özel üretim yedeği. Mandal kırıldığında kapak kapalı kalmaz.\n\nOrijinal yuvaya birebir oturacak şekilde ölçülendirilmiştir.\n- Model dosyası: 1 dosya, 1 parça (20 × 13,5 × 12,9 mm)\n- Uyum: Kaynakta B9 kasa kodu belirtilir (Berlingo B9 üretim yılları 2008-2018); Peugeot Partner ve Opel Combo Life için üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 20 × 14 × 13 mm.",
     "fiyat": "250 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6068710-1.jpg",
@@ -330568,7 +330568,7 @@
       "Partner"
     ],
     "baslik": "Citroën Berlingo / Peugeot Partner Arka Çamurluk Astarı Klipsi",
-    "aciklama": "Citroën Berlingo ve Peugeot Partner (1. nesil) modellerinde arka çamurluk astarını gövdeye tutturan klipsin özel üretim yedeği. Klips kırıldığında astar gevşer ve sürüş sırasında ses/titreşim yapar.\n\nOrijinal yuvaya birebir oturacak şekilde ölçülendirilmiştir.\nYaklaşık dış ölçüler: 25 × 25 × 3 mm.",
+    "aciklama": "Citroën Berlingo ve Peugeot Partner (1. nesil) modellerinde arka çamurluk astarını gövdeye tutturan klipsin özel üretim yedeği. Klips kırıldığında astar gevşer ve sürüş sırasında ses/titreşim yapar.\n\nOrijinal yuvaya birebir oturacak şekilde ölçülendirilmiştir.\n- Model dosyası: 1 dosya, 1 parça (25 × 25 × 3 mm)\n- Uyum: Citroën Berlingo ve Peugeot Partner 1. nesil (model üretim yılları 1996-2008)\nYaklaşık dış ölçüler: 25 × 25 × 3 mm.",
     "fiyat": "250 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6623721-1.jpg",
@@ -331446,24 +331446,6 @@
     }
   },
   {
-    "id": "citroen-2cv-emme-supabi-602cc",
-    "kategori": "Otomobil",
-    "marka": [
-      "Citroen",
-      "2CV"
-    ],
-    "baslik": "Citroën 2CV 602cc Motor Emme Supabı (Maket/Referans)",
-    "aciklama": "Citroën 2CV 602cc motorun emme supabının ölçü referansı olarak kullanılabilecek 3D modeli. Orijinal ölçülerin birebir yansıması garanti edilmez; gerçek metal supap yerine geçmez.\n\nİnceleme ve ölçü referansı amaçlı üretilir. Dayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 88 × 40 × 40 mm.",
-    "fiyat": "250 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/th4200332-1.jpg"
-    ],
-    "lisans": {
-      "tasarimci": "tedd3d",
-      "tur": "CC BY 4.0"
-    }
-  },
-  {
     "id": "citroen-sm-din-radyo-adaptoru",
     "kategori": "Otomobil",
     "marka": [
@@ -331779,25 +331761,6 @@
     "tavsiyeFilament": [
       "ABS"
     ]
-  },
-  {
-    "id": "citroen-2cv-krank-mili-602cc",
-    "kategori": "Otomobil",
-    "marka": [
-      "Citroen",
-      "2CV"
-    ],
-    "baslik": "Citroën 2CV 602cc Krank Mili (Maket/Referans)",
-    "aciklama": "Citroën 2CV 602cc motorun krank milinin ölçü referansı olarak kullanılabilecek 3D modeli. Orijinal ölçülerin birebir yansıması garanti edilmez; gerçek metal krank mili yerine geçmez.\n\nİnceleme ve ölçü referansı amaçlı üretilir. Dayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 260 × 150 × 111 mm.",
-    "fiyat": "300 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/th4137116-1.jpg",
-      "https://media.pruvo3d.com/urunler/th4137116-2.jpg"
-    ],
-    "lisans": {
-      "tasarimci": "tedd3d",
-      "tur": "CC BY 4.0"
-    }
   },
   {
     "id": "citroen-2cv-kalorifer-fan-adaptoru",
@@ -332500,26 +332463,6 @@
     }
   },
   {
-    "id": "citroen-2cv-piston-435cc",
-    "kategori": "Otomobil",
-    "marka": [
-      "Citroen",
-      "2CV"
-    ],
-    "baslik": "Citroën 2CV 435cc Motor Pistonu (Maket/Referans)",
-    "aciklama": "Citroën 2CV4 435cc motorun pistonunun ölçü referansı olarak kullanılabilecek 3D modeli. Orijinal ölçülerin birebir yansıması garanti edilmez; gerçek metal piston yerine geçmez.\n\nİnceleme ve ölçü referansı amaçlı üretilir. Dayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 74 × 68 × 68 mm.",
-    "fiyat": "300 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/th4154667-1.jpg",
-      "https://media.pruvo3d.com/urunler/th4154667-2.jpg",
-      "https://media.pruvo3d.com/urunler/th4154667-3.jpg"
-    ],
-    "lisans": {
-      "tasarimci": "tedd3d",
-      "tur": "CC BY 4.0"
-    }
-  },
-  {
     "id": "citroen-2cv-kapi-mandali-pulu",
     "kategori": "Otomobil",
     "marka": [
@@ -332723,7 +332666,7 @@
       "Jumper"
     ],
     "baslik": "Camper Van Ocak Davlumbazı (Citroën Jumper / Fiat Ducato / Peugeot Boxer)",
-    "aciklama": "Citroën Jumper, Fiat Ducato ve Peugeot Boxer tabanlı camper (karavan dönüşümü) araçlar için küçük ocak davlumbazı. Camper mutfaklarında fabrika davlumbazı bulunmaz.\n\nTavana veya uygun bir yüzeye 4 vida ile monte edilir, 50mm çaplı havalandırma borularıyla uyumludur. Dayanıklı malzemeyle özel olarak üretilir.",
+    "aciklama": "Citroën Jumper, Fiat Ducato ve Peugeot Boxer tabanlı camper (karavan dönüşümü) araçlar için küçük ocak davlumbazı. Camper mutfaklarında fabrika davlumbazı bulunmaz.\n\nTavana veya uygun bir yüzeye 4 vida ile monte edilir, 50mm çaplı havalandırma borularıyla uyumludur. Dayanıklı malzemeyle özel olarak üretilir.\n- Model dosyası: 1 dosya, 1 parça (179,5 × 98,6 × 70 mm)\n- Uyum: Kaynakta Fiat Ducato için 2007 ve sonrası etiketi bulunur; Citroën Jumper ve Peugeot Boxer için üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 180 × 99 × 70 mm.",
     "fiyat": "350 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th7232855-1.jpg"
@@ -332836,24 +332779,6 @@
     "tavsiyeFilament": [
       "ABS"
     ]
-  },
-  {
-    "id": "citroen-2cv-piston-pimi-602cc",
-    "kategori": "Otomobil",
-    "marka": [
-      "Citroen",
-      "2CV"
-    ],
-    "baslik": "Citroën 2CV 602cc Piston Pimi (Maket/Referans)",
-    "aciklama": "Citroën 2CV 602cc motorun piston piminin ölçü referansı olarak kullanılabilecek 3D modeli. Orijinal ölçülerin birebir yansıması garanti edilmez; gerçek metal parça yerine geçmez.\n\nİnceleme ve ölçü referansı amaçlı üretilir. Dayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 66 × 20 × 20 mm.",
-    "fiyat": "250 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/th4132817-1.jpg"
-    ],
-    "lisans": {
-      "tasarimci": "tedd3d",
-      "tur": "CC BY 4.0"
-    }
   },
   {
     "id": "citroen-xsara-voltmetre-yuvasi",
@@ -730716,7 +730641,7 @@
       "Citroen"
     ],
     "baslik": "Citroën buz kazıyıcı",
-    "aciklama": "Citroën için tasarlanmış buz kazıyıcı. Cam yüzeyindeki buz ve kırağıyı temizlemek için pratik bir özel tasarım üründür.\n- Kışın ön cam ve yan camlarda kullanılır.\n- Kompakt formu torpido gözünde ya da kapı ceplerinde taşımaya uygundur.\n- Özel siparişle üretilen yedek parça/aksesuar mantığına uygundur.\nYaklaşık dış ölçüler: 142 × 75 × 14 mm.",
+    "aciklama": "Citroën için tasarlanmış buz kazıyıcı. Cam yüzeyindeki buz ve kırağıyı temizlemek için pratik bir özel tasarım üründür.\n- Kışın ön cam ve yan camlarda kullanılır.\n- Kompakt formu torpido gözünde ya da kapı ceplerinde taşımaya uygundur.\n- Özel siparişle üretilen yedek parça/aksesuar mantığına uygundur.\n- Model dosyası: 1 dosya, 1 parça (142 × 75 × 13,5 mm)\n- Uyum: Citroën (model belirtilmemiş); üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 142 × 75 × 14 mm.",
     "fiyat": "250 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr296698-1.jpg"
@@ -731206,7 +731131,7 @@
       "2CV"
     ],
     "baslik": "Citroën 2CV bobin tutucu",
-    "aciklama": "Citroën 2CV için özel tasarım üretilen bobin tutucu parça. Motor bölümünde bobinin daha düzenli ve sabit taşınmasına yardımcı olur.\n- Bobini uygun konumda tutmak için kullanılır.\n- Araca uyumlu özel parça olarak değerlendirilir.\n- Montaj, ilgili 2CV yerleşimine göre yapılır.\nYaklaşık dış ölçüler: 65 × 39 × 16 mm.",
+    "aciklama": "Citroën 2CV için özel tasarım üretilen bobin tutucu parça. Motor bölümünde bobinin daha düzenli ve sabit taşınmasına yardımcı olur.\n- Bobini uygun konumda tutmak için kullanılır.\n- Araca uyumlu özel parça olarak değerlendirilir.\n- Montaj, ilgili 2CV yerleşimine göre yapılır.\n- Model dosyası: 1 dosya, 1 parça (64,5 × 39 × 16 mm)\n- Uyum: Citroën 2CV (model üretim yılları 1948-1990)\nYaklaşık dış ölçüler: 65 × 39 × 16 mm.",
     "fiyat": "400 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr49210-1.jpg"
@@ -806416,7 +806341,7 @@
       "2CV"
     ],
     "baslik": "Citroën 2CV Şanzıman Yağı Dolum Hunisi",
-    "aciklama": "Citroën 2CV araçların şanzıman yağı dolum işlemlerini zahmetsiz ve temiz bir şekilde yapabilmeniz için özel olarak tasarlanmış dolum hunisi.\nDar alanlarda çalışmayı kolaylaştıran ergonomik yapısı sayesinde yağ sızıntılarını ve dökülmeleri önler.\nDayanıklı yapısıyla uzun ömürlü kullanım sunar ve doğrudan şanzıman dolum ağzına uyum sağlar.\nYaklaşık dış ölçüler: 97 × 53 × 48 mm.",
+    "aciklama": "Citroën 2CV araçların şanzıman yağı dolum işlemlerini zahmetsiz ve temiz bir şekilde yapabilmeniz için özel olarak tasarlanmış dolum hunisi.\nDar alanlarda çalışmayı kolaylaştıran ergonomik yapısı sayesinde yağ sızıntılarını ve dökülmeleri önler.\nDayanıklı yapısıyla uzun ömürlü kullanım sunar ve doğrudan şanzıman dolum ağzına uyum sağlar.\n- Model dosyası: 1 dosya, 1 parça (97,2 × 52,8 × 48 mm)\n- Uyum: Citroën 2CV (model üretim yılları 1948-1990)\nYaklaşık dış ölçüler: 97 × 53 × 48 mm.",
     "fiyat": "350 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/citro-n-2cv-anz-man-ya-dolum-hunisi-1.jpg",
@@ -806656,7 +806581,7 @@
       "2CV"
     ],
     "baslik": "Citroën 2CV Kampana Fren Ayar Aparatı Seti",
-    "aciklama": "Citroën 2CV klasik araçların kampanalı fren sistemlerinde hassas ayar yapabilmeniz için tasarlanmış özel aparat setidir. Fren balatalarının kampana yüzeyine doğru açıyla oturmasını sağlayarak güvenli bir frenleme sunar.\n\n- Citroën 2CV modelleriyle tam uyumlu özel tasarım üretim\n- Kampana fren ayarlarını pratik ve doğru şekilde yapmanızı sağlar\n- Dayanıklı endüstriyel malzeme kalitesiyle uzun ömürlü kullanım\n- Set halinde tüm gerekli yardımcı aparatları içerir\n\nYaklaşık dış ölçüler: 139 × 40 × 20 mm.",
+    "aciklama": "Citroën 2CV klasik araçların kampanalı fren sistemlerinde hassas ayar yapabilmeniz için tasarlanmış özel aparat setidir. Fren balatalarının kampana yüzeyine doğru açıyla oturmasını sağlayarak güvenli bir frenleme sunar.\n\n- Citroën 2CV modelleriyle tam uyumlu özel tasarım üretim\n- Kampana fren ayarlarını pratik ve doğru şekilde yapmanızı sağlar\n- Dayanıklı endüstriyel malzeme kalitesiyle uzun ömürlü kullanım\n- Set halinde tüm gerekli yardımcı aparatları içerir\n- Model dosyası: 4 dosya, 4 parça (parça 1: 120 × 30 × 20,8 mm; parça 2: 90 × 47,2 × 47,2 mm; parça 3: 52 × 35 × 35 mm; parça 4: 139,4 × 40 × 20 mm)\n- Uyum: Citroën 2CV (model üretim yılları 1948-1990)\n\nYaklaşık dış ölçüler: 139 × 40 × 20 mm.",
     "fiyat": "650 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/citro-n-2cv-kampana-fren-ayar-aparat-seti-1.jpg",
@@ -806714,7 +806639,7 @@
       "2CV"
     ],
     "baslik": "Citroën 2CV Ateşleme Bobini Montaj Aparatı",
-    "aciklama": "Citroën 2CV araçlar için özel olarak tasarlanmış dayanıklı ateşleme bobini montaj aparatıdır. Bobinin güvenli ve stabil bir şekilde konumlandırılmasını sağlar.\n\nYüksek sıcaklık dayanımına sahip malzemeden özel tasarım üretilmiştir.\nMotor bölmesindeki sarsıntılara karşı tam uyum ve yüksek mukavemet sağlar.\nKolay montaj yapısı sayesinde doğrudan uygulanabilir.\n\nYaklaşık dış ölçüler: 71 × 57 × 35 mm.",
+    "aciklama": "Citroën 2CV araçlar için özel olarak tasarlanmış dayanıklı ateşleme bobini montaj aparatıdır. Bobinin güvenli ve stabil bir şekilde konumlandırılmasını sağlar.\n\nYüksek sıcaklık dayanımına sahip malzemeden özel tasarım üretilmiştir.\nMotor bölmesindeki sarsıntılara karşı tam uyum ve yüksek mukavemet sağlar.\nKolay montaj yapısı sayesinde doğrudan uygulanabilir.\n- Model dosyası: 2 dosya, 2 parça (bobine: 68,4 × 54,4 × 26,7 mm; bobine smooth: 70,8 × 57,5 × 35,4 mm)\n- Uyum: Citroën 2CV (model üretim yılları 1948-1990)\n\nYaklaşık dış ölçüler: 71 × 57 × 35 mm.",
     "fiyat": "350 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/citro-n-2cv-ate-leme-bobini-montaj-aparat-1.jpg",
@@ -806842,7 +806767,7 @@
       "2CV"
     ],
     "baslik": "Citroën 2CV Far ve Havalandırma Ayar Düğmesi",
-    "aciklama": "Citroën 2CV araçlar için özel olarak üretilen far yükseklik veya havalandırma klapesi ayar düğmesi (tırtıklı somun).\nZamanla eskiyen, çatlayan veya kaybolan orijinal düğmenin yerine birebir uyum sağlar.\nTırtıklı yapısı sayesinde kolay kavranır ve rahatça döndürülür.\nYüksek dayanımlı malzemeden özel tasarım olarak üretilmiştir.\nKolayca monte edilir, ekstra bir tadilat gerektirmez.\n\nYaklaşık dış ölçüler: 51 × 50 × 15 mm.",
+    "aciklama": "Citroën 2CV araçlar için özel olarak üretilen far yükseklik veya havalandırma klapesi ayar düğmesi (tırtıklı somun).\nZamanla eskiyen, çatlayan veya kaybolan orijinal düğmenin yerine birebir uyum sağlar.\nTırtıklı yapısı sayesinde kolay kavranır ve rahatça döndürülür.\nYüksek dayanımlı malzemeden özel tasarım olarak üretilmiştir.\nKolayca monte edilir, ekstra bir tadilat gerektirmez.\n- Model dosyası: 1 dosya, 1 parça (51 × 50 × 15 mm)\n- Uyum: Citroën 2CV (model üretim yılları 1948-1990)\n\nYaklaşık dış ölçüler: 51 × 50 × 15 mm.",
     "fiyat": "250 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/citro-n-2cv-far-ve-havaland-rma-ayar-d-mesi-1.jpg"
@@ -807105,7 +807030,7 @@
       "Partner"
     ],
     "baslik": "Berlingo / Partner Cam Mekanizması Kablo Tapası",
-    "aciklama": "Citroen Berlingo ve Peugeot Partner araçların cam mekanizmalarında zamanla aşınan veya kaybolan kablo tapası için özel tasarım üretim yedek parça.\nOrijinal ölçülerine sadık kalınarak dayanıklı malzemeden üretilmiştir.\nCam kaldırma mekanizmasındaki kablo sabitleme yuvasına tam uyum sağlar.\nAşınmaya karşı dirençli yapısıyla uzun ömürlü bir onarım çözümü sunar.\nYaklaşık dış ölçüler: 18 × 12 × 12 mm.",
+    "aciklama": "Citroen Berlingo ve Peugeot Partner araçların cam mekanizmalarında zamanla aşınan veya kaybolan kablo tapası için özel tasarım üretim yedek parça.\nOrijinal ölçülerine sadık kalınarak dayanıklı malzemeden üretilmiştir.\nCam kaldırma mekanizmasındaki kablo sabitleme yuvasına tam uyum sağlar.\nAşınmaya karşı dirençli yapısıyla uzun ömürlü bir onarım çözümü sunar.\n- Model dosyası: 1 dosya, 1 parça (18,5 × 12 × 11,9 mm)\n- Uyum: Citroën Berlingo ve Peugeot Partner; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 18 × 12 × 12 mm.",
     "fiyat": "250 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/berlingo-partner-cam-mekanizmas-kablo-tapas-1.jpg"
@@ -810008,25 +809933,6 @@
     ]
   },
   {
-    "id": "citro-n-ami-uyumlu-zel-tasar-m-yedek-par-a",
-    "kategori": "Otomobil",
-    "marka": [
-      "Citroen",
-      "Ami"
-    ],
-    "baslik": "Citroën Ami Uyumlu Özel Tasarım Yedek Parça",
-    "aciklama": "Citroën Ami model aracınız için özel olarak üretilen, dayanıklı ve tam uyumlu yedek parça.\nAracınızın orijinal yapısına zarar vermeden kolayca monte edilir.\nYüksek kaliteli malzemesi sayesinde uzun ömürlü kullanım sunar.\n\nYaklaşık dış ölçüler: 154 × 147 × 86 mm.",
-    "fiyat": "650 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/citro-n-ami-uyumlu-zel-tasar-m-yedek-par-a-1.jpg"
-    ],
-    "lisans": {
-      "tasarimci": "lenny421",
-      "tur": "CC BY 4.0"
-    },
-    "altkategori": "Montaj Parçaları ve Klipsler"
-  },
-  {
     "id": "citroen-c4-picasso-tavan-bar-ara-aparat",
     "kategori": "Otomobil",
     "marka": [
@@ -810548,7 +810454,7 @@
       "Ami"
     ],
     "baslik": "Citroën Ami Oto Radyo Destek Aparatı",
-    "aciklama": "Citroën Ami model aracınız için özel olarak tasarlanmış oto radyo destek aparatıdır. Aracınızın iç konsol yapısına tam uyum sağlayarak radyonuzun güvenli ve stabil bir şekilde durmasını kolaylaştırır.\n- Citroën Ami konsol yapısına özel tasarım üretim\n- Kolay montaj ve pratik kullanım\n- Dayanıklı yapısıyla uzun ömürlü kullanım sunar\nYaklaşık dış ölçüler: 55 × 45 × 34 mm.",
+    "aciklama": "Citroën Ami model aracınız için özel olarak tasarlanmış oto radyo destek aparatıdır. Aracınızın iç konsol yapısına tam uyum sağlayarak radyonuzun güvenli ve stabil bir şekilde durmasını kolaylaştırır.\n- Citroën Ami konsol yapısına özel tasarım üretim\n- Kolay montaj ve pratik kullanım\n- Dayanıklı yapısıyla uzun ömürlü kullanım sunar\n- Model dosyası: 1 dosya, 1 parça (55 × 45 × 34,2 mm)\n- Uyum: Citroën Ami elektrikli (kaynakta elektrikli olarak belirtilir; model 2020'den itibaren üretilir)\nYaklaşık dış ölçüler: 55 × 45 × 34 mm.",
     "fiyat": "350 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/citro-n-ami-oto-radyo-destek-aparat-1.jpg"
@@ -810960,7 +810866,7 @@
       "3CV"
     ],
     "baslik": "Citroën 3CV Kalorifer Kontrol Düğmesi",
-    "aciklama": "Citroën 3CV model araçlar için özel olarak tasarlanmış kalorifer kontrol düğmesi. Aşınan veya kaybolan orijinal düğmenin yerine mükemmel uyum sağlar.\n\n- Dayanıklı malzemeden özel tasarım üretim yöntemiyle imal edilmiştir.\n- Kolay montaj imkanı sunar, doğrudan yerine takılabilir.\n- Ergonomik yapısıyla konforlu bir kullanım sağlar.\n\nYaklaşık dış ölçüler: 16 × 16 × 14 mm.",
+    "aciklama": "Citroën 3CV model araçlar için özel olarak tasarlanmış kalorifer kontrol düğmesi. Aşınan veya kaybolan orijinal düğmenin yerine mükemmel uyum sağlar.\n\n- Dayanıklı malzemeden özel tasarım üretim yöntemiyle imal edilmiştir.\n- Kolay montaj imkanı sunar, doğrudan yerine takılabilir.\n- Ergonomik yapısıyla konforlu bir kullanım sağlar.\n- Model dosyası: 1 dosya, 1 parça (16 × 16 × 13,7 mm)\n- Uyum: Citroën 3CV; üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 16 × 16 × 14 mm.",
     "fiyat": "250 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/citro-n-3cv-kalorifer-kontrol-d-mesi-1.jpg"
@@ -810985,7 +810891,7 @@
       "3CV"
     ],
     "baslik": "Citroën 3CV Kalorifer Kontrol Kablo Kılavuzu",
-    "aciklama": "Citroën 3CV model araçlar için özel olarak tasarlanmış kalorifer kontrol kablo kılavuzudur. Zamanla aşınan veya kaybolan orijinal parçanın yerine mükemmel uyum sağlayacak şekilde özel üretilir.\n\n- Citroën 3CV kalorifer kontrol mekanizması ile tam uyumludur.\n- Kontrol kablosunun düzgün ve sürtünmesiz çalışmasını sağlar.\n- Dayanıklı yapısıyla uzun ömürlü bir kullanım sunar.\n- Kolayca monte edilebilir ve orijinal yuvasına tam oturur.\n\nYaklaşık dış ölçüler: 12 × 12 × 10 mm.",
+    "aciklama": "Citroën 3CV model araçlar için özel olarak tasarlanmış kalorifer kontrol kablo kılavuzudur. Zamanla aşınan veya kaybolan orijinal parçanın yerine mükemmel uyum sağlayacak şekilde özel üretilir.\n\n- Citroën 3CV kalorifer kontrol mekanizması ile tam uyumludur.\n- Kontrol kablosunun düzgün ve sürtünmesiz çalışmasını sağlar.\n- Dayanıklı yapısıyla uzun ömürlü bir kullanım sunar.\n- Kolayca monte edilebilir ve orijinal yuvasına tam oturur.\n- Model dosyası: 1 dosya, 1 parça (12 × 12 × 10 mm)\n- Uyum: Citroën 3CV; üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 12 × 12 × 10 mm.",
     "fiyat": "250 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/citro-n-3cv-kalorifer-kontrol-kablo-k-lavuzu-1.jpg"
@@ -811490,7 +811396,7 @@
       "2CV"
     ],
     "baslik": "Citroën 2CV Kapı Kilidi Açma Kolu / Düğmesi",
-    "aciklama": "Klasik Citroën 2CV araçlar için özel olarak tasarlanmış kapı kilidi açma kolu düğmesi.\nZamanla eskiyen, kırılan veya kaybolan orijinal kapı kollarınızı yenilemek için mükemmel bir alternatiftir.\n\n- Citroën 2CV modelleriyle birebir uyumlu tasarım\n- Dayanıklı yapısı sayesinde uzun ömürlü kullanım sunar\n- Kolay montaj imkanı ile aracınızın iç mekan restorasyonunu tamamlar\n- Özel tasarım üretim yöntemiyle yüksek kalitede üretilmiştir\n\nYaklaşık dış ölçüler: 27 × 22 × 15 mm.",
+    "aciklama": "Klasik Citroën 2CV araçlar için özel olarak tasarlanmış kapı kilidi açma kolu düğmesi.\nZamanla eskiyen, kırılan veya kaybolan orijinal kapı kollarınızı yenilemek için mükemmel bir alternatiftir.\n\n- Citroën 2CV modelleriyle birebir uyumlu tasarım\n- Dayanıklı yapısı sayesinde uzun ömürlü kullanım sunar\n- Kolay montaj imkanı ile aracınızın iç mekan restorasyonunu tamamlar\n- Özel tasarım üretim yöntemiyle yüksek kalitede üretilmiştir\n- Model dosyası: 1 dosya, 1 parça (27,5 × 22,4 × 15,4 mm)\n- Uyum: Citroën 2CV (model üretim yılları 1948-1990)\n\nYaklaşık dış ölçüler: 27 × 22 × 15 mm.",
     "fiyat": "250 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/citro-n-2cv-kap-kilidi-a-ma-kolu-d-mesi-1.jpg",
@@ -812106,7 +812012,7 @@
       "AMI"
     ],
     "baslik": "Citroën AMI Kapı Çekme Kayışı Halkası",
-    "aciklama": "Citroën AMI araçlar için özel olarak tasarlanmış kapı çekme kayışı halkasıdır. Zamanla yıpranan veya kırılan orijinal halkanın yerine mükemmel uyum sağlar.\n\n- Dayanıklı yapısıyla uzun ömürlü kullanım sunar.\n- Citroën AMI kapı kayış mekanizması ile birebir uyumludur.\n- Kolay montajı sayesinde hızlıca aracınıza uygulayabilirsiniz.\n- Özel tasarım üretim yöntemiyle yüksek kalitede üretilmiştir.\n\nYaklaşık dış ölçüler: 48 × 38 × 15 mm.",
+    "aciklama": "Citroën AMI araçlar için özel olarak tasarlanmış kapı çekme kayışı halkasıdır. Zamanla yıpranan veya kırılan orijinal halkanın yerine mükemmel uyum sağlar.\n\n- Dayanıklı yapısıyla uzun ömürlü kullanım sunar.\n- Citroën AMI kapı kayış mekanizması ile birebir uyumludur.\n- Kolay montajı sayesinde hızlıca aracınıza uygulayabilirsiniz.\n- Özel tasarım üretim yöntemiyle yüksek kalitede üretilmiştir.\n- Model dosyası: 1 dosya, 1 parça (48,1 × 38,1 × 14,6 mm)\n- Uyum: Citroën Ami elektrikli (kaynakta elektrikli olarak belirtilir; model 2020'den itibaren üretilir)\n\nYaklaşık dış ölçüler: 48 × 38 × 15 mm.",
     "fiyat": "250 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/citro-n-ami-kap-ekme-kay-halkas-1.jpg"
@@ -812771,7 +812677,7 @@
       "2CV"
     ],
     "baslik": "Citroën 2CV Sinyal Kolu",
-    "aciklama": "Klasik Citroën 2CV araçlar için özel tasarım sinyal kolu yedek parçasıdır. Aşınmış veya kırılmış orijinal kolun yerine kullanılmak üzere yüksek dayanımlı malzemeden üretilmiştir.\n\n- Citroën 2CV modelleriyle tam uyumludur.\n- Ergonomik tasarımı ve sağlam yapısıyla uzun ömürlü kullanım sunar.\n- Kolayca monte edilebilir ve orijinal mekanizmaya tam oturur.\n\nYaklaşık dış ölçüler: 116 × 30 × 12 mm.",
+    "aciklama": "Klasik Citroën 2CV araçlar için özel tasarım sinyal kolu yedek parçasıdır. Aşınmış veya kırılmış orijinal kolun yerine kullanılmak üzere yüksek dayanımlı malzemeden üretilmiştir.\n\n- Citroën 2CV modelleriyle tam uyumludur.\n- Ergonomik tasarımı ve sağlam yapısıyla uzun ömürlü kullanım sunar.\n- Kolayca monte edilebilir ve orijinal mekanizmaya tam oturur.\n- Model dosyası: 1 dosya, 1 parça (116,2 × 29,8 × 12 mm)\n- Uyum: Citroën 2CV (model üretim yılları 1948-1990)\n\nYaklaşık dış ölçüler: 116 × 30 × 12 mm.",
     "fiyat": "350 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/citro-n-2cv-sinyal-kolu-1.jpg"
@@ -813045,7 +812951,7 @@
       "2CV"
     ],
     "baslik": "Citroën 2CV Duvar Anahtarlığı",
-    "aciklama": "Klasik Citroën 2CV tutkunları için özel olarak tasarlanmış, şık ve kullanışlı duvar anahtarlığı.\nEv veya ofis girişinizde anahtarlarınızı düzenli tutarken retro bir hava katar.\nDayanıklı yapısıyla uzun ömürlü kullanım sunar.\nMontajı son derece kolaydır ve duvara güvenle sabitlenebilir.\nYaklaşık dış ölçüler: 100 × 71 × 50 mm.",
+    "aciklama": "Klasik Citroën 2CV tutkunları için özel olarak tasarlanmış, şık ve kullanışlı duvar anahtarlığı.\nEv veya ofis girişinizde anahtarlarınızı düzenli tutarken retro bir hava katar.\nDayanıklı yapısıyla uzun ömürlü kullanım sunar.\nMontajı son derece kolaydır ve duvara güvenle sabitlenebilir.\n- Model dosyası: 1 dosya, 1 parça (100 × 71,3 × 50 mm)\nYaklaşık dış ölçüler: 100 × 71 × 50 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/citro-n-2cv-duvar-anahtarl-1.jpg"
@@ -813126,7 +813032,7 @@
       "Ami"
     ],
     "baslik": "Citroën Ami Oto Radyo Konsol Braketi",
-    "aciklama": "Citroën Ami aracınız için özel olarak tasarlanmış oto radyo montaj braketi.\n\n- Aracın konsol yapısına tam uyum sağlar ve radyonun güvenli bir şekilde sabitlenmesine yardımcı olur.\n- Dayanıklı yapısıyla uzun ömürlü kullanım sunar.\n- Kolay montaj imkanıyla aracınızın iç mekan düzenini tamamlar.\n\nYaklaşık dış ölçüler: 192 × 63 × 50 mm.",
+    "aciklama": "Citroën Ami aracınız için özel olarak tasarlanmış oto radyo montaj braketi.\n\n- Aracın konsol yapısına tam uyum sağlar ve radyonun güvenli bir şekilde sabitlenmesine yardımcı olur.\n- Dayanıklı yapısıyla uzun ömürlü kullanım sunar.\n- Kolay montaj imkanıyla aracınızın iç mekan düzenini tamamlar.\n- Model dosyası: 1 dosya, 1 parça (192 × 63 × 50 mm)\n- Uyum: Citroën Ami (kaynak etiketi Ami 2020 modelini gösterir; model 2020'den itibaren üretilir)\n\nYaklaşık dış ölçüler: 192 × 63 × 50 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/citro-n-ami-oto-radyo-konsol-braketi-1.jpg",
@@ -813657,34 +813563,6 @@
     ],
     "tavsiyeFilament": [
       "ABS"
-    ]
-  },
-  {
-    "id": "citro-n-mehari-g-sterge-paneli-ve-direksiyon-seti",
-    "kategori": "Otomobil",
-    "marka": [
-      "Citroen",
-      "Mehari"
-    ],
-    "baslik": "Citroën Mehari Gösterge Paneli ve Direksiyon Seti",
-    "aciklama": "Klasik Citroën Mehari araçları için özel tasarlanmış gösterge paneli ve direksiyon setidir. Restorasyon projelerinizde veya eksik parçaların tamamlanmasında mükemmel uyum sağlar.\n\nYüksek kaliteli malzemeden özel tasarım olarak üretilir.\nOrijinal Mehari konsol hatlarına ve direksiyon formuna sadık kalınarak hazırlanmıştır.\nMontajı kolaydır, boyamaya ve kişiselleştirmeye uygun yüzey yapısına sahiptir.\n\nYaklaşık dış ölçüler: 155 × 32 × 18 mm.",
-    "fiyat": "650 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/citro-n-mehari-g-sterge-paneli-ve-direksiyon-seti-1.jpg",
-      "https://media.pruvo3d.com/urunler/citro-n-mehari-g-sterge-paneli-ve-direksiyon-seti-2.jpg",
-      "https://media.pruvo3d.com/urunler/citro-n-mehari-g-sterge-paneli-ve-direksiyon-seti-3.jpg",
-      "https://media.pruvo3d.com/urunler/citro-n-mehari-g-sterge-paneli-ve-direksiyon-seti-4.jpg"
-    ],
-    "lisans": {
-      "tasarimci": "minialand57",
-      "tur": "CC BY 4.0"
-    },
-    "altkategori": "Sürüş Kumandaları",
-    "uyum": [
-      {
-        "marka": "Citroen",
-        "model": "Mehari"
-      }
     ]
   },
   {
@@ -829129,7 +829007,7 @@
       "Peugeot"
     ],
     "baslik": "Alfa Romeo, Fiat, Peugeot ve Citroen Uyumlu Hoparlör Konnektörü",
-    "aciklama": "Aracınızın ses sistemini yenilerken orijinal kablo tesisatına zarar vermeden bağlantı yapmanızı sağlayan özel tasarım hoparlör konnektörüdür. Alfa Romeo, Citroen, Fiat, Lancia ve Peugeot marka araçların orijinal hoparlör soketleriyle tam uyum sağlar.\n\nOrijinal soket yapısına birebir uyum gösterir.\nKablo kesme veya ekleme yapmadan kolayca monte edilir.\nDayanıklı yapısıyla güvenli ve kesintisiz ses iletimi sunar.\nYaklaşık dış ölçüler: 16 × 14 × 13 mm.",
+    "aciklama": "Aracınızın ses sistemini yenilerken orijinal kablo tesisatına zarar vermeden bağlantı yapmanızı sağlayan özel tasarım hoparlör konnektörüdür. Kaynakta Alfa Romeo 156 için tasarlandığı belirtilir; Citroen, Fiat, Lancia ve Peugeot araçlara muhtemelen uyabilir, siparişten önce aracınızdaki soketi karşılaştırın.\n\nKablo kesme veya ekleme yapmadan kolayca monte edilir.\nDayanıklı yapısıyla güvenli ve kesintisiz ses iletimi sunar.\n- Model dosyası: 1 dosya, 1 parça (16 × 14,4 × 12,9 mm)\n- Uyum: Alfa Romeo 156 (model üretim yılları 1996-2007); diğer markalar için üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 16 × 14 × 13 mm.",
     "fiyat": "250 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/alfa-romeo-fiat-peugeot-ve-citroen-uyumlu-hoparl-r-konnekt-r-1.jpg",
