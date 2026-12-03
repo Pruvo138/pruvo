@@ -3698,7 +3698,7 @@ IZIN_LISTESI = {
         "girdisi MaCiT parti dali ref'i + hasat deposundaki (CI'da YOK) "
         "`kalibrasyon/uyum-kaynak-<parti>.jsonl` defteri; defter verilmeden kosunca "
         "OLCULEMEDI rc 2 (fail-closed), CI'da sabit dal/defter cifti YOKTUR. Kabul "
-        "bataryasi CI'da adiyla kosar: nobet.yml `serit-b` -> "
+        "bataryasi CI'da adiyla kosar: nobet.yml `hijyen-a3` -> "
         "`tools/uyum-yil-kaynak-kapisi-test.py` (sentetik repo, 10 vaka + M1-M5 "
         "mutant, izole kopya)."),
     # (KraL-KapiSupurmesi-29Agu: nobet-gorev-jeton-kapisi muafiyeti kaldirildi —
