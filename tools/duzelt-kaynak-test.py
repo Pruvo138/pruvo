@@ -259,6 +259,69 @@ def damga_vakalari():
     VAKA[0] = "k"
 
 
+def damga_kaldir_vakalari():
+    """`--kaynak-damga-kaldir ID.. --gerekce METIN` (Okan 3 Ara 2026 geri yukleme):
+    `silindi` + `geri_cekildi` kalkar, kaydin diger alanlari ve komsu kayitlar bayt-esit."""
+    tpl = {"g-1": {"link": "https://g1", "lisans": "CC BY", "silindi": "lisans: ata RED"},
+           "g-2": {"link": "https://g2", "geri_cekildi": True, "silindi": "x"},
+           "g-3": {"link": "https://g3", "silindi": "dokunulmaz komsu"},
+           "g-4": {"link": "https://g4"}}
+
+    VAKA[0] = "kaldir"
+    print("\n[kaldir] — once damgali (once-kirmizi), sonra damgalar kalkar, rc=0")
+    repo = sahte_repo(kaynaklar=json.loads(json.dumps(tpl)), urunler=[_urun("u-var")])
+    try:
+        urun_once = _oku(repo, "urunler.json")
+        k0 = _kaynak(repo)
+        kontrol("silindi" in k0["g-1"] and "geri_cekildi" in k0["g-2"],
+                "ONCE: g-1/g-2 damgali (fikstur once-kirmizi)")
+        rc, out, err = cagir(repo, "--kaynak-damga-kaldir", "g-1", "g-2", "g-4",
+                             "--gerekce", "Okan 3 Ara geri yukleme")
+        kontrol(rc == 0, "rc=0", "rc=%d err=%r" % (rc, err[-200:]))
+        kontrol(out.strip() == "KAYNAK_DAMGA_KALDIR kaldirildi=2 zaten=1 yok=0",
+                "cikti tek satir kaldirildi=2 zaten=1", "out=%r" % out)
+        k = _kaynak(repo)
+        kontrol(k["g-1"] == {"link": "https://g1", "lisans": "CC BY"},
+                "g-1 yalniz silindi kalkti, diger alanlar ayni", k["g-1"])
+        kontrol(k["g-2"] == {"link": "https://g2"}, "g-2 silindi+geri_cekildi kalkti", k["g-2"])
+        kontrol(k["g-3"] == tpl["g-3"], "listede olmayan g-3 damgasi KORUNDU")
+        kontrol(k["g-4"] == tpl["g-4"], "damgasiz g-4 aynen")
+        kontrol(_oku(repo, "urunler.json") == urun_once, "urunler.json bayt-esit")
+        kontrol("https://g1" not in out and "ata RED" not in out, "ciktida kayit govdesi yok")
+    finally:
+        temizle(repo)
+
+    VAKA[0] = "kaldir-yok"
+    print("\n[kaldir-yok] — defterde olmayan id kayit YARATMAZ, rc=3; digerleri yine uygulanir")
+    repo = sahte_repo(kaynaklar=json.loads(json.dumps(tpl)), urunler=[_urun("u-var")])
+    try:
+        rc, out, _ = cagir(repo, "--kaynak-damga-kaldir", "g-1", "z-yok", "--gerekce", "t")
+        k = _kaynak(repo)
+        kontrol(rc == 3, "rc=3", "rc=%d" % rc)
+        kontrol("z-yok" not in k, "z-yok kaydi YARATILMADI")
+        kontrol("silindi" not in k["g-1"], "g-1 yine de kaldirildi")
+    finally:
+        temizle(repo)
+
+    VAKA[0] = "kaldir-arg"
+    print("\n[kaldir-arg] — gerekcesiz / karisik arguman RED, dosya bayt-esit")
+    repo = sahte_repo(kaynaklar=json.loads(json.dumps(tpl)), urunler=[_urun("u-var")])
+    try:
+        once = _oku(repo, ".urun-kaynaklari.json")
+        for argv, ad in ((["--kaynak-damga-kaldir", "g-1"], "gerekcesiz"),
+                         (["--kaynak-damga-kaldir", "g-1", "--gerekce", "  "], "bos-gerekce"),
+                         (["--kaynak-damga-kaldir", "g-1", "--gerekce", "t", "--kaynak-durum"],
+                          "kaynak-durum"),
+                         (["u-var", "--alan", "fiyat", "--deger", "300 TL",
+                           "--kaynak-damga-kaldir", "g-1", "--gerekce", "t"], "alan")):
+            rc, _, _ = cagir(repo, *argv)
+            kontrol(rc == 2, "%s -> rc=2" % ad, "rc=%d" % rc)
+        kontrol(_oku(repo, ".urun-kaynaklari.json") == once, "defter bayt-esit")
+    finally:
+        temizle(repo)
+    VAKA[0] = "k"
+
+
 def tasarimci_vakalari():
     """`--kaynak-tasarimci ID DEGER`: yalniz YER TUTUCU `tasarimci` doldurulur.
     Her vaka KENDI `t-*` etiketiyle kirmizi yanar (mutasyon bataryasi kumeyi birebir olcer).
@@ -575,6 +638,7 @@ def main():
         temizle(repo)
 
     damga_vakalari()
+    damga_kaldir_vakalari()
     tasarimci_vakalari()
 
     print("\n" + ("-" * 78))

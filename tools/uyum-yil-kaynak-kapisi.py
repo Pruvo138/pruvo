@@ -166,6 +166,25 @@ def defter_oku(yollar):
     return satirlar
 
 
+def _okan_muaf_idleri():
+    import okan_muaf                     # TEK kaynak liste (tools/okan_muaf.py)
+    return okan_muaf.idler()
+
+
+def okan_muaf_ayir(kaynaksiz, muaf, taban_ids):
+    """Okan 3 Ara 2026 geri yukleme emri: listede ADI gecen VE tabanda OLMAYAN (yani bu
+    dalda GERI YUKLENEN) kimligin yillari git gecmisindeki govdeden AYNEN gelir -> adli
+    muaf, GORUNUR basilir. Tabanda zaten var olan kimlige sonradan eklenen yil MUAF DEGIL
+    (sonraki her parti kaynak ister). Doner: (kaynaksiz_kalan, okan_muaf)."""
+    kalan, ayrilan = [], []
+    for pid, yil in kaynaksiz:
+        if pid in muaf and pid not in taban_ids:
+            ayrilan.append((pid, yil))
+        else:
+            kalan.append((pid, yil))
+    return kalan, ayrilan
+
+
 def kapi(taban, hedef, defterler):
     """(rc, ...) -> hüküm. 0=YESIL, 1=KIRMIZI."""
     if not taban:
@@ -206,6 +225,10 @@ def kapi(taban, hedef, defterler):
             else:
                 kaynaksiz.append((pid, yil))
 
+    kaynaksiz, okan_muaf = okan_muaf_ayir(
+        kaynaksiz, _okan_muaf_idleri(), {k.get("id") for k in taban_urunler})
+    for pid, yil in sorted(okan_muaf):
+        print("MUAF_OKAN_3ARA id=%s yil=%s" % (pid, yil))
     for pid, yil in sorted(kaynaksiz):
         print("KAYNAKSIZ id=%s yil=%s" % (pid, yil))
     if kaynaksiz:
