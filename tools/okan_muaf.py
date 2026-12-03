@@ -20,15 +20,35 @@ YOL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "okan-geri-yuklem
 DAYANAK = "Okan 3 Ara 2026 emri (adli muafiyet)"
 
 
-def idler(yol=None):
+def _liste(yol, anahtar, zorunlu):
     yol = yol or YOL
     if not os.path.exists(yol):
         return frozenset()
     with open(yol, encoding="utf-8") as f:
         veri = json.load(f)
-    liste = veri.get("idler") if isinstance(veri, dict) else None
+    if not isinstance(veri, dict):
+        raise ValueError("okan muafiyet listesi bozuk (%s): kok sozluk degil" % yol)
+    if anahtar not in veri and not zorunlu:
+        return frozenset()
+    liste = veri.get(anahtar)
     if (not isinstance(liste, list) or not liste
             or not all(isinstance(x, str) and x.strip() for x in liste)):
-        raise ValueError("okan muafiyet listesi bozuk (%s): 'idler' bos olmayan dizge "
-                         "listesi olmali" % yol)
+        raise ValueError("okan muafiyet listesi bozuk (%s): '%s' bos olmayan dizge "
+                         "listesi olmali" % (yol, anahtar))
     return frozenset(liste)
+
+
+def idler(yol=None):
+    """Geri yuklenen 614 kimlik (SILME eksenleri muafiyeti)."""
+    return _liste(yol, "idler", zorunlu=True)
+
+
+def gorselsiz_idler(yol=None):
+    """Okan 3 Ara penceresi ("5'ini de yayinla"): YALNIZ gorselsiz ihlalinden muaf 3 kimlik.
+    `idler`in ALT kumesi olmak ZORUNDA (geri yukleme disi urune gorselsiz muafiyeti YOK)."""
+    g = _liste(yol, "gorselsiz_idler", zorunlu=False)
+    disarida = g - idler(yol)
+    if disarida:
+        raise ValueError("gorselsiz_idler geri yukleme listesi DISINDA kimlik tasiyor: %s"
+                         % sorted(disarida))
+    return g

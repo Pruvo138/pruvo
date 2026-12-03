@@ -71,6 +71,26 @@ def batarya(dk, al, yk=None):
     ihlal_c = [i for i in sonra["ihlal"] if i["id"] == "muaf-c" and i["kapi"] == "fiyat"]
     ol("D4 muaf kimligin IHLAL'i (fiyat tabani) MUAF DEGIL", bool(ihlal_c), sonra["ihlal"])
 
+    # ── denetim: gorselsiz — Okan 3 Ara penceresi ("5'ini de yayinla"), DAR liste ──────
+    gs = [dict(_urun("gs-muaf", baslik="Yağ Hunisi"), gorseller=[]),
+          dict(_urun("gs-disi", baslik="Tutuş Klipsi"), gorseller=[]),
+          dict(_urun("gs-fiyat", baslik="Tablet Tutucu", fiyat="50 TL"), gorseller=[])]
+    gy = {"gs-muaf", "gs-disi", "gs-fiyat"}
+    kayg = {u: {"tur": "satin-alma"} for u in gy}
+    g0 = dk.denetle(gs, gy, set(), kayg, muaf=frozenset(gy), gorselsiz_muaf=frozenset())
+    g0_ids = {i["id"] for i in g0["ihlal"] if i["kapi"] == "gorselsiz"}
+    ol("S0 ONCE-KIRMIZI: dar liste bosken 3/3 gorselsiz IHLAL", g0_ids == gy, g0["ihlal"])
+    g1 = dk.denetle(gs, gy, set(), kayg, muaf=frozenset(gy),
+                    gorselsiz_muaf=frozenset({"gs-muaf", "gs-fiyat"}))
+    g1_gs = {i["id"] for i in g1["ihlal"] if i["kapi"] == "gorselsiz"}
+    ol("S1 dar listedeki gs-muaf gorselsiz IHLAL'den cikti + okan_muaf'ta gorunur",
+       "gs-muaf" not in g1_gs and any(a["id"] == "gs-muaf" and a["kapi"] == "gorselsiz"
+                                      for a in g1["okan_muaf"]), g1["ihlal"])
+    ol("S2 dar liste DISI gs-disi aynen gorselsiz IHLAL (614'te olsa bile)",
+       "gs-disi" in g1_gs, g1["ihlal"])
+    ol("S3 dar listedeki kimligin FIYAT ihlali MUAF DEGIL",
+       any(i["id"] == "gs-fiyat" and i["kapi"] == "fiyat" for i in g1["ihlal"]), g1["ihlal"])
+
     # ── denetim: dedup — muaf yeni urun + katalogdaki MEVCUT ikiz -> hicbiri silinmez ──
     kay = {"muaf-d": {"tur": "satin-alma"}, "eski-e": {"tur": "satin-alma"},
            "yeni-f": {"tur": "satin-alma"}, "eski-g": {"tur": "satin-alma"}}
@@ -166,6 +186,23 @@ def gercek_liste():
     r.append(("G2 Okan onayli 2 kimlik (4bea1533c) listede YOK", not (ids & haric), ""))
     r.append(("G3 dayanak metni Okan 3 Ara emrini adlandirir",
               "Okan 3 Ara 2026" in str(v.get("dayanak")), ""))
+    gsz = OM.gorselsiz_idler()
+    r.append(("G4 gorselsiz dar liste 3 kimlik, 614'un alt kumesi, penceresi adli",
+              len(gsz) == 3 and gsz <= ids and "5ini de yayinla" in str(v.get("gorselsiz_dayanak")),
+              sorted(gsz)))
+    tmp = tempfile.mkdtemp(prefix="okan-muaf-g5-")
+    try:
+        y = os.path.join(tmp, "l.json")
+        with open(y, "w", encoding="utf-8") as f:
+            json.dump({"idler": ["a"], "gorselsiz_idler": ["a", "disarida"]}, f)
+        try:
+            OM.gorselsiz_idler(y)
+            g5 = False
+        except ValueError:
+            g5 = True
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    r.append(("G5 614 disindaki kimlige gorselsiz muafiyeti -> ValueError", g5, ""))
     return r
 
 
@@ -227,7 +264,33 @@ def _m_yil_taban_bakmaz(dk, al):
     return lambda: setattr(YK, "okan_muaf_ayir", eski)
 
 
-MUTANTLAR = (("M6 yil kapisi tabana bakmaz", _m_yil_taban_bakmaz),
+def _m_gorselsiz_her_ihlal(dk, al):
+    # dar listedeki kimligin TUM ihlallerini (fiyat dahil) yutan genis surum
+    eski = dk.denetle
+
+    def genis(u, y, h, k, muaf=None, gorselsiz_muaf=None):
+        r = eski(u, y, h, k, muaf=muaf, gorselsiz_muaf=gorselsiz_muaf)
+        if gorselsiz_muaf:
+            r["ihlal"] = [i for i in r["ihlal"] if i["id"] not in gorselsiz_muaf]
+        return r
+    dk.denetle = genis
+    return lambda: setattr(dk, "denetle", eski)
+
+
+def _m_gorselsiz_liste_disi(dk, al):
+    # dar listeyi yok sayip 614'un tamamini gorselsiz muaf sayan surum
+    eski = dk.denetle
+
+    def genis(u, y, h, k, muaf=None, gorselsiz_muaf=None):
+        return eski(u, y, h, k, muaf=muaf,
+                    gorselsiz_muaf=(muaf if gorselsiz_muaf is not None else None))
+    dk.denetle = genis
+    return lambda: setattr(dk, "denetle", eski)
+
+
+MUTANTLAR = (("M7 gorselsiz muafiyeti her ihlali yutar", _m_gorselsiz_her_ihlal),
+             ("M8 gorselsiz muafiyeti dar liste disina tasar", _m_gorselsiz_liste_disi),
+             ("M6 yil kapisi tabana bakmaz", _m_yil_taban_bakmaz),
              ("M1 denetim muafiyeti hic uygulanmaz", _m_hic_ayirma),
              ("M2 denetim herkesi muaf sayar", _m_herkesi_ayir),
              ("M3 ata-lisans herkesi muaf sayar", _m_ata_herkes_muaf),

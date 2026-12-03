@@ -5513,7 +5513,7 @@ jobs:
       # denetim-kapisi (auto_sil/dedup) + ata-lisans-kapisi + kaynaksiz yil kapisi bu
       # kimlikleri tools/okan-geri-yukleme-3ara.json listesiyle ADLI muaf tutar (liste
       # disi aynen RED). Once-kirmizi fikstur + 6 mutant; gercek liste 614.
-      - name: "Okan 3 Ara adli muafiyet (once-kirmizi fikstur + 6 mutant)"
+      - name: "Okan 3 Ara adli muafiyet (once-kirmizi fikstur + 8 mutant)"
         if: ${{ !cancelled() }}
         run: python3 tools/okan-muaf-test.py
 

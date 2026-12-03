@@ -1693,11 +1693,14 @@ def okan_muaf_ayir(auto_sil, dedup, eskalasyon, muaf):
 # =============================================================================
 # orkestrator
 # =============================================================================
-def denetle(urunler, yeni_ids, head_ids, kaynaklar, muaf=None):
+def denetle(urunler, yeni_ids, head_ids, kaynaklar, muaf=None, gorselsiz_muaf=None):
     """Tum kapilari calistirip yapilandirilmis rapor sozlugu dondurur (saf; dosya yazmaz).
-    muaf=None -> Okan 3 Ara adli muafiyet listesi dosyadan okunur."""
+    muaf=None -> Okan 3 Ara adli muafiyet listesi dosyadan okunur.
+    gorselsiz_muaf=None -> Okan 3 Ara penceresinin dar gorselsiz listesi dosyadan okunur."""
     if muaf is None:
         muaf = okan_muaf_idleri()
+    if gorselsiz_muaf is None:
+        gorselsiz_muaf = _om.gorselsiz_idler()
     yeni = [u for u in urunler if isinstance(u, dict) and u.get("id") in yeni_ids]
     auto_sil, eskalasyon, marka_kirli = [], [], []
     ihlal = []                                    # KAPI 7/8: BLOKLAR ama SILMEZ (duzeltilir)
@@ -1779,6 +1782,16 @@ def denetle(urunler, yeni_ids, head_ids, kaynaklar, muaf=None):
             gerekce_map.setdefault(sid, "dedup: '%s' ikizi (tut: %s)" % (d["baslik"], d["tut"]))
 
     auto_sil, dedup, dedup_sil, okan_muaf = okan_muaf_ayir(auto_sil, dedup, eskalasyon, muaf)
+    # Okan 3 Ara penceresi ("5'ini de yayinla"): YALNIZ `gorselsiz` ihlali, YALNIZ dar
+    # listedeki kimlik icin ayrilir; fiyat/ifsa/ascii/feed/sema ihlali MUAF DEGIL.
+    kalan_ihlal = []
+    for it in ihlal:
+        if it.get("kapi") == "gorselsiz" and it.get("id") in gorselsiz_muaf:
+            okan_muaf.append(dict(it, dayanak="Okan 3 Ara 2026 penceresi: 5'ini de yayinla "
+                                              "(gorselsiz, yer tutucu kapak)"))
+        else:
+            kalan_ihlal.append(it)
+    ihlal = kalan_ihlal
 
     sil_ids = sorted(set([a["id"] for a in auto_sil] + dedup_sil))
     return {
