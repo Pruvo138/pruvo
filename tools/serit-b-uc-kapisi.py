@@ -44,6 +44,23 @@ Biri tutmazsa ya da ÖLÇÜLEMEZSE (gh/git hatası, log okunamadı, jeton yok) �
 `SERIT_UC=RED sebep=basarisiz` rc 1 olur; hangi şartın düştüğü stderr'e yazılır.
 Satır 3 mevcut PARITE satırıdır; rc DEĞİŞMEZ (ESIT = 0).
 
+A4 "elle" ALT HALI (3 Ara 2026, BaBa 11:3x ⓐ′ hükmü): ⓑ'in izinli kümesi {A0,A3,A5}
+genişler → {A0,A3,A5,A4}. A4 listede YOKSA davranış VE çıktı AYNEN (eski NABIZ satırı).
+A4 listede VARSA ⓑ1 ve ⓑ2 BİRLİKTE tutmalı:
+  ⓑ1 `cron-nabzi` logundaki `🔴 A4 PAKET ->` satırı A4_SABLON["elle"] halidir —
+     eşleşme regex'i ŞABLONDAN TÜRETİLİR (tools/cron-nabiz-kapisi.py importlib ile
+     yüklenir; metin KOPYALANMAZ). `bayat`/`yok` hali → RED.
+  ⓑ2 satırdaki damga yaşı (ilk %.1f) + cron-nabzi job'ının completedAt'inden kapı
+     anına geçen saat ≤ PAKET_BAYATLIK_TAVAN_SAAT (sabit aynı modülden; 9 yazılmaz).
+Biri tutmaz/ölçülemezse AYNEN `SERIT_UC=RED sebep=basarisiz`. Tutarsa:
+  SERIT_NABIZ=KIRMIZI sebep=teslim+elle-olcum kapanis=main-nobeti elle_kosum=<koşum no> yas_saat=<toplam>
+ⓐ ⓒ ⓓ DEĞİŞMEZ; A1/A2 ve diğer kodlar RED kalır.
+
+SAHTE IKILI (3 Ara 2026, ArTisT 08:2x ④): `PRUVO_SERIT_GH` / `PRUVO_SERIT_GIT` YALNIZ
+test içindir. Değişkenlerden biri set ise kapının bastığı HER hüküm satırı `TEST `
+önekiyle başlar ve stderr'e `SAHTE_IKILI=<yol>` yazılır; rc anlamı AYNI kalır.
+Gerçek çağrıda (değişken yok) çıktı AYNEN bugünkü gibi.
+
 Test icin `PRUVO_SERIT_GH` / `PRUVO_SERIT_GIT` sahte ikiliye yonlendirir (ag YOK).
 """
 import json
@@ -51,6 +68,7 @@ import os
 import re
 import subprocess
 import sys
+from datetime import datetime, timezone
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOBET_YML = os.path.join(KOK, ".github", "workflows", "nobet.yml")
@@ -58,14 +76,39 @@ REPO = "Pruvo138/pruvo"
 GH = os.environ.get("PRUVO_SERIT_GH", "gh")
 GIT = os.environ.get("PRUVO_SERIT_GIT", "git")
 
+# 🔴 SAHTE IKILI DELIGI (3 Ara 2026, ArTisT 08:2x ④ — "PRUVO_SERIT_GH ile gercek gh'a
+# dolanmayi not etti"): bu iki degisken YALNIZ test icindir; bir isci gercek gh yerine
+# sahte ikili koyup ESIT URETEBILIR. Kural: degiskenlerden biri set ise kapinin bastigi
+# HER hukum satiri `TEST ` onekiyle baslar ve stderr'e `SAHTE_IKILI=<yol>` yazilir.
+# rc ANLAMI AYNI kalir; gercek cagri (degisken yok) cikti AYNEN bugunku gibi.
+SAHTE_IKALI = bool(os.environ.get("PRUVO_SERIT_GH") or os.environ.get("PRUVO_SERIT_GIT"))
+
+
+def hk(satir):
+    """Hukum satiri basar: sahte ikili ile kosulduysa `TEST ` oneki ONCE gelir."""
+    if SAHTE_IKALI:
+        print("TEST " + satir)
+    else:
+        print(satir)
+
+
+def sahte_ikali_bildir():
+    """stderr'e `SAHTE_IKALI=<yol>` (sahte ikili ile kosulduysa)."""
+    if not SAHTE_IKALI:
+        return
+    for v in ("PRUVO_SERIT_GH", "PRUVO_SERIT_GIT"):
+        yol = os.environ.get(v)
+        if yol:
+            print("SAHTE_IKILI=%s" % yol, file=sys.stderr)
+
 
 def olculemedi(sebep):
-    print(f"SERIT_UC=OLCULEMEDI sebep={sebep}")
+    hk(f"SERIT_UC=OLCULEMEDI sebep={sebep}")
     return 2
 
 
 def red(sebep, ayrinti):
-    print(f"SERIT_UC=RED sebep={sebep}")
+    hk(f"SERIT_UC=RED sebep={sebep}")
     print(f"  {ayrinti}", file=sys.stderr)
     return 1
 
@@ -138,8 +181,13 @@ def parite_satiri(run_id):
 # KAPSAM DAR: dört şarttan biri tutmazsa/ölçülemezse çıktı AYNEN RED kalır.
 NABIZ_JOB = "cron-nabzi"
 NABIZ_SATIR = "SERIT_NABIZ=KIRMIZI sebep=teslim kapanis=main-nobeti"
+# A4 "elle" alt hali: teslim ekseni elle ölçümle de kapanır (koşum no + toplam yaş).
+NABIZ_SATIR_A4 = ("SERIT_NABIZ=KIRMIZI sebep=teslim+elle-olcum kapanis=main-nobeti"
+                  " elle_kosum=%s yas_saat=%.1f")
 # Teslim ekseni: A0 (damga/sessizlik) · A3 (cron teslimi) · A5 (pencere sayimi).
-# A4 = PAKET bayatligi, A1/A2 = baska eksenler: bu sinifa GIRMEZ (RED kalir).
+# A1/A2 = baska eksenler: bu sinifa GIRMEZ (RED kalir). A4 = PAKET bayatligi: 3 Ara
+# 2026'da "elle" ALT HALI ile bu sinifa GIRER (yalniz ⓑ1 elle eslesmesi + ⓑ2 yas
+# tavani tutarsa; aksi RED).
 IZINLI_EKSENLER = ("A0", "A3", "A5")
 # GitHub log satiri: '<ISO damga>Z SONUC: ...' (damgasiz yerel kosum da kabul)
 SONUC_SATIRI = re.compile(r"^(?:\S+Z )?SONUC: ")
@@ -149,6 +197,129 @@ KRON_CAPASI = (".github/workflows/d1-uzlastirici.yml",
 EXIT_KOD = re.compile(r"exit code\s+(\d+)")
 HUNK_BAS = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
 KRON_ONERI = ("on:", "schedule:", "- cron:", "cron:")
+
+# ── A4 "elle" ALT HALI (3 Ara 2026, BaBa 11:3x ⓐ′) ─────────────────────────────
+# ⓑ'in izinli kumesi {A0,A3,A5} genişler → {A0,A3,A5,A4}. A4 listede YOKSA davranış ve
+# çıktı AYNEN (eski NABIZ satırı). A4 listede VARSA ⓑ1 (elle eşleşmesi) ve ⓑ2 (yaş
+# tavanı) BİRLİKTE tutmalı; biri tutmaz/ölçülemezse AYNEN RED.
+A4_EKSEN = "A4"
+# GitHub log satırı: '<ISO damga>Z   🔴 A4 PAKET -> ...' (rapor(): "  " + satır)
+A4_SATIR_BAS = re.compile(r"^(?:\S+Z )?\s*🔴 A4 PAKET -> ")
+CRON_NABIZ_YOL = os.path.join(KOK, "tools", "cron-nabiz-kapisi.py")
+# A4_SABLON["elle"] içindeki yer tutucular sırayla: %.1f (yaş) · %s (koşum no) · %d.
+YER_TUTUCU = re.compile(r"%%|%\.\df|%s|%d")
+
+
+def _sablon_regexi(sablon):
+    """A4_SABLON["elle"] → regex. YER TUTUCU TÜRETİLİR: %.1f → sayı grubu · %s → (.+?) ·
+    %d → (\\d+) · %% → % · GERİ KALAN re.escape. Metin KOPYALANMAZ."""
+    def degis(m):
+        t = m.group(0)
+        if t == "%%":
+            return "%"
+        if t == "%.1f":
+            return r"([0-9]+\.[0-9]+)"
+        if t == "%s":
+            return r"(.+?)"
+        return r"(\d+)"
+
+    parcalar = []
+    son = 0
+    for m in YER_TUTUCU.finditer(sablon):
+        parcalar.append(re.escape(sablon[son:m.start()]))
+        parcalar.append(degis(m))
+        son = m.end()
+    parcalar.append(re.escape(sablon[son:]))
+    return re.compile("".join(parcalar))
+
+
+def _cron_nabiz_modulu():
+    """tools/cron-nabiz-kapisi.py'yi importlib ile yükler (TEK KAYNAK: A4_SABLON +
+    PAKET_BAYATLIK_TAVAN_SAAT)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("cron_nabiz_kapisi", CRON_NABIZ_YOL)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _a4_tavan(mod):
+    """PAKET_BAYATLIK_TAVAN_SAAT — sabit cron-nabiz-kapisi.py'den (9 YAZILMAZ)."""
+    return mod.PAKET_BAYATLIK_TAVAN_SAAT
+
+
+def _iso_ayir(ts):
+    """ISO damga metnini datetime'e çevirir (okunamazsa None)."""
+    if not isinstance(ts, str) or not ts.strip():
+        return None
+    s = ts.strip()
+    if s.endswith("Z"):
+        s = s[:-1] + "+00:00"
+    try:
+        d = datetime.fromisoformat(s)
+    except ValueError:
+        return None
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=timezone.utc)
+    return d
+
+
+def _a4_elle_satiri(log, sablon_re):
+    """(ok, yas, kosum, sebep) — logdaki `🔴 A4 PAKET ->` satırı 'elle' hali mi?
+
+    Birden çok A4 satırı varsa SONUNCU alınır: cron-nabzi logunda kendini-test adımı
+    önce, GERÇEK rapor sonra yazılır (`SONUC:` satırında aynı kural uygulanır)."""
+    aday = None
+    for satir in log.splitlines():
+        m = A4_SATIR_BAS.match(satir)
+        if m:
+            aday = satir[m.end():]
+    if aday is None:
+        return False, 0.0, "", "a4-satiri-yok"
+    mm = sablon_re.fullmatch(aday)
+    if mm is None:
+        return False, 0.0, "", "a4-elle-degil"
+    return True, float(mm.group(1)), mm.group(2), ""
+
+
+def _a4_job_completed_at(job_id):
+    """(iso_metni, sebep) — cron-nabzi job'ının completed_at damgası (GitHub REST)."""
+    meta = kos([GH, "api", f"repos/{REPO}/actions/jobs/{job_id}"])
+    if meta is None:
+        return None, "a4-job-meta-okunamadi"
+    try:
+        return json.loads(meta)["completed_at"], ""
+    except (ValueError, KeyError, TypeError):
+        return None, "a4-completed-at-yok"
+
+
+def _a4_kosullari(log, job_id):
+    """(ok, sebep, kosum, toplam_yas) — ⓑ1 (elle eşleşmesi) + ⓑ2 (yaş tavanı).
+
+    Şablon VE tavan `tools/cron-nabiz-kapisi.py`'den gelir (importlib) — metin/sabit
+    KOPYALANMAZ. ⓑ2: satırdaki damga yaşı + job'ın completedAt'inden kapı anına geçen
+    saat ≤ tavan. Saat kayması (completedAt > şimdi) ölçüm hatasıdır: 0 (EN KÖTÜ YANLI
+    YÖN) kabul edilir — yaş zaten logdan gelir."""
+    try:
+        mod = _cron_nabiz_modulu()
+        sablon = mod.A4_SABLON["elle"]
+        tavan = _a4_tavan(mod)
+    except Exception:
+        return False, "a4-sablon-okunamadi", "", 0.0
+    ok, yas, kosum, sebep = _a4_elle_satiri(log, _sablon_regexi(sablon))
+    if not ok:
+        return False, sebep, "", 0.0
+    tamam, sebep = _a4_job_completed_at(job_id)
+    if tamam is None:
+        return False, sebep, "", 0.0
+    dt = _iso_ayir(tamam)
+    if dt is None:
+        return False, "a4-completed-at-okunamadi", "", 0.0
+    gecen = max(0.0, (datetime.now(timezone.utc) - dt).total_seconds() / 3600.0)
+    toplam = yas + gecen
+    if toplam > tavan:
+        return False, "a4-yas-tavan", "", 0.0
+    return True, "", kosum, toplam
 
 
 def _gh_joblar(run_id):
@@ -230,8 +401,11 @@ def _dusen_kol_kodlari(log):
     return None, "alarm-satiri-yok"
 
 
-def _sart_b(joblar):
-    """(ok, sebep) — cron-nabzi logu: exit code 1 + DUSEN KOL yalniz A0/A3/A5."""
+def _sart_b(joblar, ek=None):
+    """(ok, sebep) — cron-nabzi logu: exit code 1 + DUSEN KOL yalniz A0/A3/A5 (+A4).
+
+    A4 DUSEN KOL listesinde varsa ⓑ1/ⓑ2 (elle eşleşmesi + yaş tavanı) da tutmalıdır;
+    tutarsa `ek` sözlüğüne `elle_kosum`/`yas_saat` yazılır (NABIZ satırı bunları taşır)."""
     job_id = next((j.get("databaseId") for j in joblar
                    if isinstance(j, dict) and j.get("name") == NABIZ_JOB), None)
     if job_id is None:
@@ -247,9 +421,16 @@ def _sart_b(joblar):
         return False, sebep
     if not eksenler:
         return False, "dusen-kol-bos"
-    yasak = [k for k in eksenler if k not in IZINLI_EKSENLER]
+    yasak = [k for k in eksenler if k not in IZINLI_EKSENLER and k != A4_EKSEN]
     if yasak:
         return False, "dusen-kol:" + ",".join(yasak)
+    if A4_EKSEN in eksenler:
+        ok, sebep, kosum, toplam = _a4_kosullari(log, job_id)
+        if not ok:
+            return False, sebep
+        if ek is not None:
+            ek["elle_kosum"] = kosum
+            ek["yas_saat"] = toplam
     return True, ""
 
 
@@ -378,7 +559,8 @@ def nabiz_satiri(run_id, dal):
     ok, sebep = _sart_a(joblar)
     if not ok:
         return None, "sart-a:" + sebep
-    ok, sebep = _sart_b(joblar)
+    ek = {}
+    ok, sebep = _sart_b(joblar, ek)
     if not ok:
         return None, "sart-b:" + sebep
     ok, sebep = _sart_c(run_id)
@@ -387,10 +569,13 @@ def nabiz_satiri(run_id, dal):
     ok, sebep = _sart_d(dal)
     if not ok:
         return None, "sart-d:" + sebep
+    if ek:
+        return NABIZ_SATIR_A4 % (ek["elle_kosum"], ek["yas_saat"]), ""
     return NABIZ_SATIR, ""
 
 
 def main(argv):
+    sahte_ikali_bildir()
     if len(argv) != 3:
         print("kullanim: serit-b-uc-kapisi.py <dal> <run_id>", file=sys.stderr)
         return olculemedi("arguman")
@@ -435,8 +620,8 @@ def main(argv):
     if durum != "completed":
         return red("surmekte", f"status={durum}")
     if sonuc == "success":
-        print(f"SERIT_UC=ESIT run={run_id} sha={uc[:12]}")
-        print(parite_satiri(run_id))
+        hk(f"SERIT_UC=ESIT run={run_id} sha={uc[:12]}")
+        hk(parite_satiri(run_id))
         return 0
     if sonuc == "failure":
         # NABIZ SINIFI: dort sart tutarsa ESIT + KIRMIZI teslim satiri; tutmazsa
@@ -444,9 +629,9 @@ def main(argv):
         satir, sebep = nabiz_satiri(run_id, dal)
         if satir is None:
             return red("basarisiz", f"nabiz: {sebep}")
-        print(f"SERIT_UC=ESIT run={run_id} sha={uc[:12]}")
-        print(satir)
-        print(parite_satiri(run_id))
+        hk(f"SERIT_UC=ESIT run={run_id} sha={uc[:12]}")
+        hk(satir)
+        hk(parite_satiri(run_id))
         return 0
     return red("basarisiz", f"conclusion={sonuc}")
 
