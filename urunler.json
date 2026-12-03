@@ -262239,7 +262239,7 @@
       "Audi"
     ],
     "baslik": "Audi Bagaj Kapağı Bağlantı Parçası (8W9868954/8W9868953)",
-    "aciklama": "Audi bagaj kapağı iç mekanizmasında kullanılan, orijinal kodu 8W9868954/8W9868953 olan bağlantı parçasının yeniden üretilmiş hâli.\n\nMevcut mekanizmaya doğrudan takılır.\n\nSipariş verirken sepette notlara SAĞ veya SOL yazın.\n- Model dosyası: 1 dosya, 2 parça (2 adet 33 × 29 × 14 mm)\n- Uyum: Audi; üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 33 × 30 × 29 mm.",
+    "aciklama": "Audi bagaj kapağı iç mekanizmasında kullanılan, orijinal kodu 8W9868954/8W9868953 olan bağlantı parçasının yeniden üretilmiş hâli.\n\nMevcut mekanizmaya doğrudan takılır.\n- Model dosyası: 1 dosya, 2 parça (2 adet 33 × 29 × 14 mm)\n- Uyum: Audi; üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 33 × 30 × 29 mm.",
     "fiyat": "200 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th4516914-1.jpg"
@@ -262247,7 +262247,17 @@
     "lisans": {
       "tasarimci": "wesselww",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ]
   },
   {
     "id": "audi-100-a6-c4-n-hoparl-r-adapt-r",
