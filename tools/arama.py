@@ -2498,10 +2498,20 @@ ROZET_CAPRAZ_IZINLI = {
                              "(bardak tutucu, on panel trim klipsi, hoparlor adaptoru vb., "
                              "cogu Boxster 986 ile ortak). Ducati'deki 996 ile IKIZ DEGIL "
                              "— yalniz AD cakismasi"),
+    # 3 Ara 2026 (KraL hukmu, Okan 3 Ara geri yukleme emri): geri yuklenen hafif ticari
+    # urunleri (Berlingo/Rifter/Combo ortak aksesuarlari) `Opel|combo` + `Peugeot|rifter`
+    # ciftini esigin ustune cikardi -> K19 YARGISIZ. Ikisi de markanin KENDI rozetidir
+    # (Opel Combo; Peugeot Rifter = Partner'in 2018 sonrasi binek adi). Deny tarafindaki
+    # `Citroen|Combo` / `Citroen|Rifter` / `Peugeot|Combo` satirlari ZATEN bu iki sayfayi
+    # gercek adres diye gosteriyor; katlama ACILMADI (Combo C/D Berlingo ikizi degil).
+    "Opel|combo": ("ROZET", "Opel Combo Opel'in kendi rozeti (Combo E kusagi Berlingo/Rifter "
+                            "ikizi; Combo C/D degil) — katlama YOK"),
+    "Peugeot|rifter": ("ROZET", "Peugeot Rifter Peugeot'nun kendi rozeti (Partner'in binek "
+                                "surumu, Berlingo/Combo E ikizi) — katlama YOK"),
 }
 
-ROZET_CAPRAZ_IZINLI_SAYISI = 72
-ROZET_CAPRAZ_IZINLI_IMZA = "7bb74531035e1b58"  # 25 Eki (3): TANINMIS PARTI 1 -> BMW|m3 Leica|m3 Kia|k5 Pentax|k5 (68->72), kapinin hesabiyla
+ROZET_CAPRAZ_IZINLI_SAYISI = 74
+ROZET_CAPRAZ_IZINLI_IMZA = "8c1bb57c2736a2cc"  # 3 Ara 2026: + Opel|combo Peugeot|rifter (72->74), kapinin hesabiyla (Okan 3 Ara geri yukleme)
 
 
 def rozet_capraz_imzasi():
@@ -2521,7 +2531,7 @@ def rozet_capraz_imzasi():
 # (yargisiz cift) olcer, bu eksen HUKMUN KENDISINI olcer; ikisi AYRI kalir cunku tek
 # imzaya baglansaydi sinif mutanti anahtar imzasina sirtini dayardi (yukaridaki not).
 # GEREKCE METNI IMZAYA GIRMEZ: yazim duzeltmesi kapiyi yakmasin, HUKUM degisimi yaksin.
-ROZET_CAPRAZ_SINIF_IMZA = "91a49ca3ecf3865f"  # 25 Eki (3): + BMW|m3 Leica|m3 Kia|k5 Pentax|k5 ROZET, kapinin hesabiyla
+ROZET_CAPRAZ_SINIF_IMZA = "a60cad3aacf08565"  # 3 Ara 2026: + Opel|combo Peugeot|rifter ROZET, kapinin hesabiyla
 
 
 def rozet_capraz_sinif_imzasi():
