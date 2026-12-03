@@ -243,6 +243,12 @@ def parite_sebep_ayikla(cikti):
     if "sebep=kod-senkron" in c:
         return ("olculemedi: sebep=kod-senkron — uc origin/main sitesiyle birebir, dal "
                 "arama semantigi ileride; parite BELGELENMEDI, deploy nobetinde kapanir")
+    # VERİ-SENKRON (3 Ara 2026, KraL): dal yalniz VERI degistirdi (urun metni) -> uc
+    # (D1 = main verisi) main VERISIYLE kurulan referansa birebir; arama kodu ayni.
+    # Kirmizi varsa cikis 1 olurdu. Kapalı (kod farkı / git show hatası) -> KIRMIZI kalir.
+    if "sebep=veri-senkron" in c:
+        return ("olculemedi: sebep=veri-senkron — uc origin/main VERISIYLE birebir, dal "
+                "verisi ileride; parite BELGELENMEDI, deploy nobetinde kapanir")
     # TEK DENEME (BaBa 21 Eki 22:4x): canli < yerel + yayin hali okunamadi -> beklenmez.
     if "sebep=yayin-kuyrugu" in c:
         return ("olculemedi: sebep=yayin-kuyrugu — canli sayi yerelin altinda, TEK deneme "
@@ -299,6 +305,7 @@ def parite_jetonu(etiket, sebep):
         return "PARITE_TEST5=OLCULEMEDI sebep=%s" % (
             "yayin-kuyrugu" if "sebep=yayin-kuyrugu" in s else
             "kod-senkron" if "sebep=kod-senkron" in s else
+            "veri-senkron" if "sebep=veri-senkron" in s else
             "429" if "hiz siniri (429)" in s else
             "supurme" if "sebep=supurme" in s else "diger")
     return "PARITE_TEST5=KIRMIZI"
@@ -501,6 +508,19 @@ def parite_eslem_testi():
         "exit 3 (kod-senkron) -> ATLANDI + sebep=kod-senkron")
     ona(parite_jetonu(et, sb) == "PARITE_TEST5=OLCULEMEDI sebep=kod-senkron",
         "kod-senkron jetonu: PARITE_TEST5=OLCULEMEDI sebep=kod-senkron")
+    # VERİ-SENKRON (3 Ara 2026): dal yalniz VERI degistirdi -> uc main VERISIYLE birebir;
+    # ayrica ACIKLANAMAYAN varsa cikis 1 KIRMIZI kalir (sinif kirmiziyi MASKELEMEZ).
+    ok, et, sb = parite_exit_yorumla(
+        3, "   • VERİ-SENKRON: 2 sorgu yalniz dal VERİSİ ile ayrisiyor (uc = origin/main "
+           "verisi) -> parite BELGELENMEDI sebep=veri-senkron kapanis=deploy-nobeti")
+    ona(ok and et == PARITE_ATLANDI and "sebep=veri-senkron" in sb,
+        "exit 3 (veri-senkron) -> ATLANDI + sebep=veri-senkron")
+    ona(parite_jetonu(et, sb) == "PARITE_TEST5=OLCULEMEDI sebep=veri-senkron",
+        "veri-senkron jetonu: PARITE_TEST5=OLCULEMEDI sebep=veri-senkron")
+    ok, et, sb = parite_exit_yorumla(
+        1, "VERİ-SENKRON (2 sorgu) ...\nSONUC: PARITE YOK ❌ (1 aciklanamayan / 300 sorgu)")
+    ona((not ok) and et == PARITE_KIRMIZI,
+        "TERS YON: veri-senkron + aciklanamayan -> exit 1 KIRMIZI (sinif kirmiziyi MASKELEMEZ)")
     # SUPURME (27 Eki, BaBa tik 258 A): SERIT B 40490950948 vakasi ADIYLA, 'diger' DEGIL.
     # Hata basi kasten TAVAN/ZAMAN ASIMI sozu tasir: supurme kolu onlardan ONCE okunmali.
     ok, et, sb = parite_exit_yorumla(

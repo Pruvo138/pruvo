@@ -27,6 +27,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 const ortak = require("./parite-ortak.js");
 
 const KOK = path.dirname(__dirname);
@@ -200,6 +201,98 @@ function farkUrunuKur(urunHaritasi, dalKanon, anaKanon, baslikFark) {
   };
 }
 
+// ── VERİ-SENKRON SINIFI (3 Ara 2026, KraL) ──────────────────────────────────────
+// OLCULEN VAKA: dal yalnız VERİ değiştirince (ürün açıklaması/başlığı/markası...)
+// yerel arama canlı D1'den (main verisi) ayrışır → "D1 EKSİK" → AÇIKLANAMAYAN →
+// çıkış 1 (KIRMIZI). Oysa farkın TEK sebebi veridir: D1 main verisini taşıyor, dal
+// verisi ileride. HUKUM: ayrışan sorgu, uç cevabı `origin/main` VERİSİYLE kurulan
+// referansa BİREBİR uyuyorsa VE farkın HER ürününü veri farkı açıklıyorsa ayrışma
+// VERİ-SENKRON'dur → ÖLÇÜLEMEDİ (çıkış 3) + `sebep=veri-senkron kapanis=deploy-nobeti`.
+//
+// DÖRT ŞART (hepsi birlikte; biri eksikse sınıfa GİRMEZ):
+//   ① Uç cevabı, `origin/main` VERİSİYLE (dal arama koduyla `ref()`) kurulan referansa
+//     BİREBİR: `siniflandir({bekIds: bekMainIds, alinan: uç id'leri})` sonucu SINIF_GECTI.
+//   ② Dal yerel cevabı (bekIds) ile main-veri cevabı (bekMainIds) GERÇEKTEN farklı
+//     (küme ya da sıra).
+//   ③ Simetrik farktaki HER ürün: ya main'de var dalda yok (silindi), ya dalda var
+//     main'de yok (eklendi), ya iki tarafta da var ve ARANABİLİR METNİ (aramanın
+//     kullandığı haystack; `ref()`in haystack fonksiyonu — ikinci tanım YAZMA) dal ile
+//     main arasında FARKLI. Tek bir fark-dışı ürün sınıfı KAPATIR (KIRMIZI kalır).
+//   ④ Simetrik fark BOŞ iken (yalnız sıra farkı) sınıfa GİRMEZ → KIRMIZI.
+//
+// KAPI (en dar yorum): arama KODU da değişmişse veri-senkron KAPALI — iki sınıf birbirini
+// örtmez. Kod farkı `REFERANS.anaReferans()` ile ÖLÇÜLÜR: ana referans kurulamazsa
+// (hata) ya da `ayni` DEĞİLSE kapı kapalı. `git show`/JSON bozuk → kapalı (fail-closed):
+// ayrışmalar KIRMIZI kalır.
+function veriSenkronMu({ sinif, anaVeriSinif, bekIds, bekMainIds, dalHarita, mainHarita,
+  haystackAl }) {
+  if (sinif !== ortak.SINIF_ACIKLANAMAYAN) return false;
+  // MUT-VM2 — ① uç cevabı main-veri referansına BİREBİR olmalı
+  if (anaVeriSinif !== ortak.SINIF_GECTI) return false;
+  const dal = bekIds || [];
+  const ana = bekMainIds || [];
+  // ② dal ↔ main-veri cevabı gerçekten farklı (küme ya da sıra)
+  if (dal.length === ana.length && dal.every((id, i) => ana[i] === id)) return false;
+  const A = new Set(dal), B = new Set(ana);
+  const sim = [...A].filter((id) => !B.has(id)).concat([...B].filter((id) => !A.has(id)));
+  // MUT-VM3 — ④ simetrik fark BOŞ (yalnız sıra farkı) → sınıfa GİRMEZ
+  if (!sim.length) return false;
+  // ③ simetrik farktaki HER ürün veri farkıyla açıklanmalı
+  return sim.every((id) => {
+    const pd = (dalHarita || new Map()).get(id);
+    const pm = (mainHarita || new Map()).get(id);
+    if (!pd || !pm) return true;   // eklendi (yalnız dal) / silindi (yalnız main)
+    // MUT-VM1 — ③ aranabilir metin dal ↔ main arasında FARKLI olmalı
+    return haystackAl(pd) !== haystackAl(pm);
+  });
+}
+
+// ── MAIN VERİSİ (origin/main:urunler.json) ───────────────────────────────────────
+// VERİ-SENKRON sınıfının referansı: D1'nin TAŞIDIĞI veri (main) + DALIN arama kodu.
+// `git show` okunamazsa / JSON bozuksa → hata → sınıf KAPALI (fail-closed): ayrışma
+// KIRMIZI kalır (sessiz YESIL/3 YOK).
+let _MAIN_VERI = null;
+function mainVeriYukle() {
+  if (_MAIN_VERI !== null) return _MAIN_VERI;
+  const kok = process.env.PARITE_INDEX_KOK || KOK;
+  const hedef = process.env.PARITE_KOD_SENKRON_REF || "origin/main";
+  // 🔴 KAPSAM KOŞULU: main VERİSİ, yerel (checkout) KATALOGUYLA AYNI dosya ailesinden
+  // olmalı — sınıf "bu checkout'un main'deki hali"ni karşılaştırır, başka bir katalogu
+  // DEĞİL. Fikstur/mutasyon harness'inde yerel katalog geçici bir dosyadır, main verisi
+  // ise deponun GERÇEK 32 MB'lık kataloğu: karşılaştırma ANLAMSIZ olurdu ve 32 MB her
+  // ÇOCUK süreçte yeniden ayrıştırılırdı (olculdu: mutasyon bataryası ~28 dk uzadı).
+  // Kapalı → sınıf DEVRE DIŞI → ayrışma KIRMIZI kalır (fail-closed).
+  if (path.resolve(URUNLER_YOLU) !== path.resolve(path.join(kok, "urunler.json"))) {
+    _MAIN_VERI = { hata: "yerel katalog main verisiyle aynı ağaçta değil (kapsam koşulu)" };
+    return _MAIN_VERI;
+  }
+  try {
+    const ham = execFileSync("git", ["-C", kok, "show", hedef + ":urunler.json"],
+      { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
+    const j = JSON.parse(ham);
+    if (!Array.isArray(j)) throw new Error("urunler.json dizi DEĞİL");
+    _MAIN_VERI = { urunler: j.filter((p) => !p.gizli) };
+  } catch (e) {
+    _MAIN_VERI = { hata: "main VERİSİ okunamadı (" + (e && e.message) + ")" };
+  }
+  return _MAIN_VERI;
+}
+
+/** VERİ-SENKRON KAPI: (a) arama KODU dal ↔ main aynı mı, (b) main VERİSİ okunabiliyor mu? */
+function veriKapisiDurumu() {
+  const A = REFERANS.anaReferans();
+  /* MUT-VM4:BAS — kod-farkı kapısı (kaldırılırsa VS6 yanlış yeşil olur) */
+  if (!A || A.hata) return { acik: false, sebep: "main referansı kurulamadı (" + ((A && A.hata) || "yok") + ")" };
+  if (!A.ayni) return { acik: false, sebep: "arama KODU dal ↔ main farklı" };
+  /* MUT-VM4:BIT */
+  const M = mainVeriYukle();
+  if (M.hata) return { acik: false, sebep: M.hata };
+  if (process.env.PARITE_VS_TANI === "1") {
+    console.log("  VS-TANI KAPI ACIK: main verisi %d urun", M.urunler.length);
+  }
+  return { acik: true, urunler: M.urunler };
+}
+
 // TEMBEL YUKLEME: bu dosya `require` edildiginde (fikstur/mutasyon harness'i) 11 MB'lik
 // katalogu OKUMAK GEREKMEZ — ve izole bir temp dizinde kopyasi kosarken orada urunler.json
 // olmadigi icin ANINDA COKERDI. Katalog yalniz gercekten gerektiginde okunur.
@@ -346,6 +439,7 @@ async function araSor({ q, kat, marka }, nonce) {
 module.exports = {
   norm, aramaKok, haystack, filtered, sorgulariUret, urunleriYukle,
   ucEtiketiTuret, KOK, LIMIT, kodSenkronMu, farkUrunuKur, anaUrunKopyasi, baslikUrunuKur,
+  veriSenkronMu, mainVeriYukle, veriKapisiDurumu,
 };
 
 if (require.main === module) (async () => {
@@ -497,6 +591,58 @@ if (require.main === module) (async () => {
   const fazlaKume = new Set();
   let sirada = 0;
   let olcumArizasi = null;
+
+  // ── VERİ-SENKRON REFERANSI (3 Ara 2026) ───────────────────────────────────────
+  // Uç cevabının main VERİSİYLE (dal arama koduyla) kurulan referansa BİREBİR olup
+  // olmadığını ve farkın her ürününü veri farkının açıklayıp açıklamadığını ölçer.
+  // Kapı kapalıysa (arama kodu farklı / main verisi okunamadı) sınıf DEVRE DIŞI → ayrışma
+  // KIRMIZI kalır (fail-closed).
+  const veriSenkron = [];
+  let _veriKapisi = null;
+  const veriKapisi = () => (_veriKapisi = _veriKapisi || veriKapisiDurumu());
+  let _mainUrunler = null, _mainHarita = null, _dalHarita = null, _mainIdKume = null;
+  function veriSenkronSinifi(k, s, g, bekIds) {
+    try {
+      const kap = veriKapisi();
+      if (!kap.acik) return null;
+      if (!_mainUrunler) {
+        _mainUrunler = kap.urunler;
+        _mainHarita = new Map(_mainUrunler.map((p) => [p.id, p]));
+        _mainIdKume = new Set(_mainUrunler.map((p) => p.id));
+        _dalHarita = new Map(PRODUCTS.map((p) => [p.id, p]));
+      }
+      // Marka-cip ekseni: main verisi için DALIN marka kanonu kullanılır (kanon DAL
+      // kataloğundan türer; main'e ÖZGÜ kanon haritası üretmek 32 MB'lık katalogu diske
+      // YAZMAYI gerektirirdi — diskte iz bırakma yasağı). Main'e özgü bir ürün kanonda
+      // yoksa referans onu TUTMAZ → ① tutmaz → sınıf KAPALI (KIRMIZI). Bu yön güvenli.
+      const uye = SINIF.uyeMiKur(ref(), SINIF.markaSinifi(PRODUCTS).markaKanon);
+      const bekMainIds = filtered(_mainUrunler, s.q, s.kat, s.marka, ref(), uye)
+        .map((p) => p.id);
+      const kAnaVeri = ortak.siniflandir({
+        bekIds: bekMainIds,
+        alinan: (g.urunler || []).map((u) => u.id),
+        toplam: g.toplam,
+        limit: LIMIT,
+        yerelIdKume: _mainIdKume,
+        gecikmeModu: onKosul.gecikmeModu,
+        taslakKume: onKosul.taslakIdler,
+      });
+      if (process.env.PARITE_VS_TANI === "1") {
+        console.log("  VS-TANI q=%j kat=%j marka=%j dal=%d main=%d anaSinif=%s dalIds=%s mainIds=%s",
+          s.q, s.kat, s.marka, bekIds.length, bekMainIds.length, kAnaVeri.sinif,
+          bekIds.slice(0, 6).join(","), bekMainIds.slice(0, 6).join(","));
+      }
+      if (!veriSenkronMu({ sinif: k.sinif, anaVeriSinif: kAnaVeri.sinif,
+        bekIds, bekMainIds, dalHarita: _dalHarita, mainHarita: _mainHarita,
+        haystackAl: (p) => ref().haystack(p) })) return null;
+      return { dal: bekIds.length, main: bekMainIds.length };
+    } catch (e) {
+      if (process.env.PARITE_VS_TANI === "1") {
+        console.log("  VS-TANI HATA: %s", (e && e.stack ? e.stack : e));
+      }
+      return null;   // ölçülemedi -> sınıf kapalı -> ayrışma KIRMIZI kalır
+    }
+  }
   // Pencere ucun ilan ettigi toplami KAPSAMAYAN sorgu sayisi: o sorgularda pencere
   // disindaki yerel id'ler OLCULMEDI -> nihai metin kesin hukum BASMAZ (durustluk kapisi).
   let olculemeyenPencere = 0;
@@ -586,6 +732,14 @@ if (require.main === module) (async () => {
             sim.length, red.length, red.slice(0, 5));
         }
       }
+      // ── VERİ-SENKRON: dal VERİSİ ilerideyse ayrışma "açıklanamayan" değildir ──────
+      if (k.sinif === ortak.SINIF_ACIKLANAMAYAN) {
+        const vs = veriSenkronSinifi(k, s, g, bekIds);
+        if (vs) {
+          veriSenkron.push({ ...s, dal: vs.dal, main: vs.main, uc: g.toplam });
+          continue;
+        }
+      }
       hatalar.push({ ...s, sinif: k.sinif, sebep: k.sebep });
     }
   }
@@ -615,6 +769,18 @@ if (require.main === module) (async () => {
 
   console.log("MARKA_DUSUS_YENIDEN=%d eslesti=%d", markaDusus.yeniden, markaDusus.eslesti);
 
+  if (veriSenkron.length) {
+    console.log("\nVERİ-SENKRON (%d sorgu) — uç cevabı origin/main VERİSİYLE birebir " +
+      "(dal verisi ileride, D1 merge build'inde yenilenir):", veriSenkron.length);
+    for (const h of veriSenkron.slice(0, 25)) {
+      console.log("  q=%j kat=%j marka=%j -> dal=%d main=%d uc=%s", h.q, h.kat, h.marka,
+        h.dal, h.main, h.uc);
+    }
+    OLCULEMEDI.push("VERİ-SENKRON: " + veriSenkron.length + " sorgu yalnız dal VERİSİ ile " +
+      "ayrışıyor (uç = origin/main verisi) -> parite BELGELENMEDİ sebep=veri-senkron " +
+      "kapanis=deploy-nobeti");
+  }
+
   // Aciklama GORULEN fazlaligi tasiyabiliyor mu? Tasimiyorsa (yetim satir) COKER -> KIRMIZI.
   const t = ortak.fazlalikTeshis(fazlaKume, onKosul.acik);
   if (t.kirmizi) {
@@ -624,7 +790,7 @@ if (require.main === module) (async () => {
 
   const kod = ortak.sonucYaz({
     etiket: UC_ETIKETI, gecti, atlandi, hatalar, onKosul, sayac: SAYAC, sn, fazlaKume,
-    olculemedi: OLCULEMEDI, olculemeyenPencere,
+    olculemedi: OLCULEMEDI, olculemeyenPencere, veriSenkron: veriSenkron.length,
   });
   if (kod === ortak.CIKIS_GECTI) {
     console.log("\nSONUC: BIREBIR PARITE ✅ (%d sorgu, %s ile ayni)", gecti, UC_ETIKETI);

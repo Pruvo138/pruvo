@@ -5140,6 +5140,13 @@ jobs:
         run: |
           node tools/parite-kod-senkron-test.js
           python3 tools/filament-test.py --parite-eslem-testi
+      # VERİ-SENKRON KOLU (3 Ara 2026, KraL): dal yalniz VERİ degistirdiginde (urun metni)
+      # ayrisma "aciklanamayan" sayilmaz — uc cevabi origin/main VERISIYLE kurulan
+      # referansa birebirdir (uc = origin/main evreninde, dal verisi ileride). Ayni job
+      # (origin/main burada da var) · AGSIZ · sahte uc ile 7 vaka + 4 mutant.
+      - name: Parite VERİ-SENKRON sinifi kabul (dal verisi ileride; AGSIZ)
+        if: ${{ !cancelled() }}
+        run: node tools/parite-veri-senkron-test.js
       - name: SERIT B katalog aynasi GERI (urunler.json HEAD haline)
         if: ${{ always() }}
         run: python3 tools/serit-b-katalog-aynasi.py --geri
