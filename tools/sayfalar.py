@@ -23269,7 +23269,7 @@ Pervane, mil, göbek ve pim tek bir bütündür. Pervane parçasını değiştir
 
 ## Sipariş
 
-Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Teknenizin boyunu, motorunuzun marka ve model yılını, eski pervanenizin dış çapını ve mil ölçüsünü yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, """ + AYIP_HAKLARI_CUMLESI + """ Ön teyit için WhatsApp hattımız +90 545 138 6526. Teknenizin boyunu, motorunuzun marka ve model yılını, eski pervanenizin dış çapını ve mil ölçüsünü yazarsanız ilk değerlendirme çok hızlı ilerler.""")
 
 def _trolling_motor_parcasi_ozel_uretim():
     return _seo_md_to_html(u"""# Trolling Motor Parçaları: Kumanda, Gaz ve Montaj
@@ -23312,7 +23312,7 @@ Suyun altında çalışan bir parçayı seçerken çalışma derinliği ve tuzlu
 
 ## Sipariş
 
-Hazır kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Motorunuzun markası, modeli, kaç hp olduğu, kaç akü kullandığı ve arıza yapan kalemin adını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+Hazır kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, """ + AYIP_HAKLARI_CUMLESI + """ Ön teyit için WhatsApp hattımız +90 545 138 6526. Motorunuzun markası, modeli, kaç hp olduğu, kaç akü kullandığı ve arıza yapan kalemin adını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
 
 def _tekne_depo_kapagi_ve_yakit_sistemi_parcasi():
     return _seo_md_to_html(u"""# Tekne Yakıt ve Su Deposu Kapağı Yedek Parça
@@ -23355,7 +23355,7 @@ Depo kapağının çevresinde çalışırken elektrik bağlantısına dokunulmam
 
 ## Sipariş
 
-Hazır kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Teknenizin markası ve modeli, deponun yerini (yakıt mı su mu), kapağın yaklaşık çapı ve kapağı elle mi açtığınızı yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+Hazır kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, """ + AYIP_HAKLARI_CUMLESI + """ Ön teyit için WhatsApp hattımız +90 545 138 6526. Teknenizin markası ve modeli, deponun yerini (yakıt mı su mu), kapağın yaklaşık çapı ve kapağı elle mi açtığınızı yazarsanız ilk değerlendirme çok hızlı ilerler.""")
 
 def _motosiklet_plaka_tutucu_ve_numaraplaka_parcasi():
     return _seo_md_to_html(u"""# Motosiklet Plaka Tutucusu ve Numaraplaka Parçası
@@ -23398,7 +23398,7 @@ Plaka aydınlatma bağlantısı, kablo demeti ve elektrik işlemleri bu sayfanı
 
 ## Sipariş
 
-Doğru kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Motosikletinizin markası, modeli, model yılı, tutucunun arıza yapan kısmı ve plaka yüksekliği bilgilerini yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+Doğru kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, """ + AYIP_HAKLARI_CUMLESI + """ Ön teyit için WhatsApp hattımız +90 545 138 6526. Motosikletinizin markası, modeli, model yılı, tutucunun arıza yapan kısmı ve plaka yüksekliği bilgilerini yazarsanız ilk değerlendirme çok hızlı ilerler.""")
 
 def _motosiklet_hava_filtresi_ve_aku_kutusu_kapagi():
     return _seo_md_to_html(u"""# Motosiklet Hava Filtresi ve Akü Kutusu Kapağı
@@ -23439,7 +23439,7 @@ Hava filtresi kutusu kapağını sökmeden önce kutunun içinde kir ve nem biri
 
 ## Sipariş
 
-Hazır kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Motosikletinizin markası, modeli, model yılı ve kapağın üzerindeki parça numarasını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+Hazır kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, """ + AYIP_HAKLARI_CUMLESI + """ Ön teyit için WhatsApp hattımız +90 545 138 6526. Motosikletinizin markası, modeli, model yılı ve kapağın üzerindeki parça numarasını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
 
 def _motosiklet_jikle_kolu_ve_karburator_kapagi():
     return _seo_md_to_html(u"""# Motosiklet Jikle Kolu ve Karbüratör Kapağı
@@ -23484,7 +23484,7 @@ Contalar ve emme manşonu düşük ve orta basınçlı hatlar içindir; yüksek 
 
 ## Sipariş
 
-Hazır kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Motosikletinizin markası, modeli, model yılı, karbüratör markası ve arıza yapan kalemin adını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+Hazır kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, """ + AYIP_HAKLARI_CUMLESI + """ Ön teyit için WhatsApp hattımız +90 545 138 6526. Motosikletinizin markası, modeli, model yılı, karbüratör markası ve arıza yapan kalemin adını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
 
 def _mercedes_w205_s205_orta_ekran_telefon_tutucu():
     return _seo_md_to_html(u"""# Mercedes W205 Orta Ekran Telefon Tutucu
@@ -23525,7 +23525,7 @@ Konsolun içine ya da ekranın arkasına vida ile müdahale etmek gerektiğinde 
 
 ## Sipariş
 
-Doğru kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Aracınızın modelini, model yılını, ekran boyutunu ve hangi parçanın arıza yaptığını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+Doğru kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, """ + AYIP_HAKLARI_CUMLESI + """ Ön teyit için WhatsApp hattımız +90 545 138 6526. Aracınızın modelini, model yılını, ekran boyutunu ve hangi parçanın arıza yaptığını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
 
 def _vw_audi_skoda_orta_ekran_telefon_tutucu():
     return _seo_md_to_html(u"""# VW, Audi ve Skoda Telefon Tutucu Yedekleri
@@ -23566,7 +23566,7 @@ Konsolun içine vida ile müdahale gerektiğinde elektrik devresine dokunan büt
 
 ## Sipariş
 
-Doğru kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Aracınızın markasını, modelini, model yılını, tutucunun nereye takıldığını ve arıza yapan parçanın adını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+Doğru kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, """ + AYIP_HAKLARI_CUMLESI + """ Ön teyit için WhatsApp hattımız +90 545 138 6526. Aracınızın markasını, modelini, model yılını, tutucunun nereye takıldığını ve arıza yapan parçanın adını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
 
 def _ford_focus_fiesta_orta_konsol_telefon_tutucu():
     return _seo_md_to_html(u"""# Ford Focus ve Fiesta Telefon Tutucu
@@ -23607,7 +23607,7 @@ Torpido cebi kenarına ya da konsol içine klipslenen tutucularda montaj, ürün
 
 ## Sipariş
 
-Doğru kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Aracınızın modelini, model yılını, telefon tutucusunun nereye takıldığını ve arıza yapan parçanın adını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+Doğru kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, """ + AYIP_HAKLARI_CUMLESI + """ Ön teyit için WhatsApp hattımız +90 545 138 6526. Aracınızın modelini, model yılını, telefon tutucusunun nereye takıldığını ve arıza yapan parçanın adını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
 
 def _arac_kapi_hoparlor_adaptoru_ve_halkasi():
     return _seo_md_to_html(u"""# Araç Kapı Hoparlör Adaptörü ve Ara Halka
@@ -23650,7 +23650,7 @@ Bir de şunu açıkça söyleyelim: yeni bir adaptör, kapı yuvasında ölçü 
 
 ## Sipariş
 
-Doğru kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Aracınızın markası, modeli, model yılı, hoparlörün çapı ve yuvanın iç çapını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+Doğru kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, """ + AYIP_HAKLARI_CUMLESI + """ Ön teyit için WhatsApp hattımız +90 545 138 6526. Aracınızın markası, modeli, model yılı, hoparlörün çapı ve yuvanın iç çapını yazarsanız ilk değerlendirme çok hızlı ilerler.""")
 
 def _arac_dugme_kor_ve_vida_kapaklari():
     return _seo_md_to_html(u"""# Araç Düğme, Kör Kapak ve Vida Kapağı
@@ -23693,7 +23693,7 @@ Konsol yüzeyinde kullanılan bardaklık ve konsol kapakları <a href="/oto-bard
 
 ## Sipariş
 
-Doğru kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, ayıplı üründe 6502 sayılı Kanun'dan doğan haklarınız aynen durur. Ön teyit için WhatsApp hattımız +90 545 138 6526. Aracınızın markası, modeli, model yılı, eksik kalemin yeri ve dış ölçüsü bilgilerini yazarsanız ilk değerlendirme çok hızlı ilerler.""")
+Doğru kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, """ + AYIP_HAKLARI_CUMLESI + """ Ön teyit için WhatsApp hattımız +90 545 138 6526. Aracınızın markası, modeli, model yılı, eksik kalemin yeri ve dış ölçüsü bilgilerini yazarsanız ilk değerlendirme çok hızlı ilerler.""")
 
 CONTENT_PAGES = [
 # --- wave-63 (11 landing) ---
