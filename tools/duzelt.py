@@ -906,6 +906,59 @@ def _kaynak_damga(idler, metin):
     return 0
 
 
+GERI_YUKLEME_DAMGALARI = ("silindi", "geri_cekildi")
+
+
+def _kaynak_damga_kaldir(idler, gerekce):
+    """`--kaynak-damga-kaldir ID.. --gerekce METIN`: geri yuklenen urunun gizli kaynak
+    kaydindan yeniden-hasat kilidini (`silindi`) ve `geri_cekildi` damgasini KALDIRIR;
+    kaydin diger alanlarina ve urunler.json'a DOKUNMAZ. `_kaynak_damga`nin tersi.
+
+    Ayni flock altinda defter YENIDEN okunur, tek atomik yazim yapilir.
+      yok      : id defterde yok -> kayit YARATILMAZ (rc=3)
+      zaten    : kayitta kaldirilacak damga yok -> dokunulmaz
+      kaldirildi: en az bir damga kaldirildi; hic kaldirilmadiysa dosya YENIDEN YAZILMAZ.
+    Kaldirilan damga metinleri gerekceyle birlikte guard log'una yazilir (iz kalir).
+    GIZLILIK: ciktiya yalniz sayi basilir; kayit govdesi YAZILMAZ.
+    """
+    lockf = open(LOCK, "w")
+    fcntl.flock(lockf, fcntl.LOCK_EX)
+    iz = []
+    try:
+        try:
+            kaynaklar = _kaynak_yukle_guvenli(zorunlu=True)
+        except ValueError as e:
+            print("OLCULEMEDI: %s" % e, file=sys.stderr)
+            return 1
+        kaldirildi = zaten = yok = 0
+        for uid in dict.fromkeys(idler):
+            if uid not in kaynaklar:                # kayit YARATILMAZ
+                yok += 1
+                continue
+            kayit = kaynaklar[uid]
+            if not isinstance(kayit, dict):
+                print("HATA: geri yukleme: kaynak kaydi dict degil: %s (hicbir sey "
+                      "yazilmadi)" % uid, file=sys.stderr)
+                return 1
+            dusen = [a for a in GERI_YUKLEME_DAMGALARI if a in kayit]
+            if not dusen:
+                zaten += 1
+                continue
+            for a in dusen:
+                iz.append("%s#%s=%r" % (uid, a, kayit.pop(a)))
+            kaldirildi += 1
+        if kaldirildi:
+            _atomic_write(KAYNAKLAR, kaynaklar)
+    finally:
+        fcntl.flock(lockf, fcntl.LOCK_UN)
+        lockf.close()
+    if kaldirildi:
+        _log("kaynak-damga-kaldir: kaldirildi=%d zaten=%d yok=%d gerekce=%s | %s"
+             % (kaldirildi, zaten, yok, gerekce.strip(), " ; ".join(iz)))
+    print("KAYNAK_DAMGA_KALDIR kaldirildi=%d zaten=%d yok=%d" % (kaldirildi, zaten, yok))
+    return 3 if yok else 0
+
+
 def _tasarimci_yer_tutucu(v):
     """Gizli defterde `tasarimci` YER TUTUCU mu: alan yok/None, "", bosluk, "?"."""
     return v is None or (isinstance(v, str) and v.strip() in ("", "?"))
@@ -1454,6 +1507,11 @@ def main():
                          "damgasi yaz (--silindi ile ZORUNLU; baska argumanla kullanilmaz)")
     ap.add_argument("--silindi", metavar="METIN",
                     help="--kaynak-damga ile: yazilacak `silindi` metni (bos olamaz)")
+    ap.add_argument("--kaynak-damga-kaldir", nargs="+", metavar="ID",
+                    dest="kaynak_damga_kaldir",
+                    help="gizli kaynak defterinde VAR olan kayitlardan `silindi` ve "
+                         "`geri_cekildi` damgalarini kaldir (GERI YUKLEME; --gerekce "
+                         "ZORUNLU; baska islem argumaniyla kullanilmaz)")
     ap.add_argument("--kaynak-tasarimci", nargs=2, metavar=("ID", "DEGER"),
                     help="gizli kaynak defterinde VAR olan kaydin YER TUTUCU `tasarimci` "
                          "alanini doldur (gercek ad uzerine yazilmaz; baska argumanla "
@@ -1465,7 +1523,8 @@ def main():
         if (args.id or args.toplu is not None or args.alan or args.deger
                 or args.sil is not None or args.alan_sil or args.gerekce is not None
                 or args.yeni_id is not None or args.kaynak_temizle or args.kaynak_durum
-                or args.kaynak_damga is not None or args.silindi is not None):
+                or args.kaynak_damga is not None or args.silindi is not None
+                or args.kaynak_damga_kaldir is not None):
             print("HATA: --kaynak-tasarimci baska islem argumanlariyla birlikte "
                   "kullanilamaz.", file=sys.stderr)
             return 2
@@ -1486,7 +1545,8 @@ def main():
             return 2
         if (args.id or args.toplu is not None or args.alan or args.deger
                 or args.sil is not None or args.alan_sil or args.gerekce is not None
-                or args.yeni_id is not None or args.kaynak_temizle or args.kaynak_durum):
+                or args.yeni_id is not None or args.kaynak_temizle or args.kaynak_durum
+                or args.kaynak_damga_kaldir is not None):
             print("HATA: --kaynak-damga baska islem argumanlariyla birlikte kullanilamaz.",
                   file=sys.stderr)
             return 2
@@ -1498,6 +1558,23 @@ def main():
             print("HATA: --kaynak-damga bos id kabul etmez.", file=sys.stderr)
             return 2
         return _kaynak_damga(args.kaynak_damga, args.silindi)
+
+    # --kaynak-damga-kaldir: kendi dispens; --gerekce zorunlu, diger her arguman yasak.
+    if args.kaynak_damga_kaldir is not None:
+        if (args.id or args.toplu is not None or args.alan or args.deger
+                or args.sil is not None or args.alan_sil or args.yeni_id is not None
+                or args.kaynak_temizle or args.kaynak_durum):
+            print("HATA: --kaynak-damga-kaldir baska islem argumanlariyla birlikte "
+                  "kullanilamaz (yalniz --gerekce).", file=sys.stderr)
+            return 2
+        if args.gerekce is None or not args.gerekce.strip():
+            print("HATA: --kaynak-damga-kaldir icin bos olmayan --gerekce zorunlu.",
+                  file=sys.stderr)
+            return 2
+        if any(not i.strip() for i in args.kaynak_damga_kaldir):
+            print("HATA: --kaynak-damga-kaldir bos id kabul etmez.", file=sys.stderr)
+            return 2
+        return _kaynak_damga_kaldir(args.kaynak_damga_kaldir, args.gerekce)
 
     # --kaynak-durum: kendi dispens, tum diger argumanlarla mutually exclusive.
     # Once kontrol edilir: hata durumunu erkenden vermek + diger is kollarina

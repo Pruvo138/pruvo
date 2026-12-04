@@ -31,6 +31,12 @@ kancasi D1 senkronunu, CI deploy sitemap/feed/sayfa uretimini kendisi yapar.
 
 KIPLER:
   python3 tools/urun-geri-yukle.py <id> [--gerekce "kisa gerekce"]
+  python3 tools/urun-geri-yukle.py <id> --silme-commit <SHA> [--gerekce ...]
+      YALNIZ arsiv girisi OLMAYAN silme icin (arsiv sekli oncesi, or. 6 Agu 2026):
+      govde <SHA>^:urunler.json'dan; SHA HEAD'in atasi olmali ve urunu DUSURMELI
+      (ebeveynde var, commit'te yok) — degilse hicbir sey yazilmaz. Arsivde kayitli
+      id'ye verilirse RED (ARSIVDE_VAR): arsiv yolu tektir. (Okan 3 Ara 2026 geri
+      yukleme emri: 6 arsivsiz urun.)
   python3 tools/urun-geri-yukle.py --kendini-test
 
 TEST DIKISI (canli kosumda KAPALI): URUN_GERI_KOK=<yol> repo koku yerine fikstur
@@ -75,7 +81,31 @@ def simdi_utc():
     return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def geri_yukle(uid, gerekce):
+def _arsivsiz_govde(kok, ua, uid, silme_commit):
+    """ARSIV GIRISI OLMAYAN silme (arsiv sekli oncesi, or. 6 Agu 2026 commitleri) icin
+    govde: `<silme_commit>^:urunler.json`. Parmak izi arsivde olmadigindan dogrulama GIT
+    uzerinden yapilir: commit HEAD'in atasi olmali, id ebeveynde VAR ve commit'te YOK
+    olmali (= bu commit urunu dusurdu). Aksi -> (None, sebep). Doner: (govde, tam_sha)."""
+    p = subprocess.run(["git", "-C", kok, "rev-parse", "--verify", "--quiet",
+                        silme_commit + "^{commit}"], capture_output=True, text=True)
+    tam = p.stdout.strip()
+    if p.returncode != 0 or len(tam) != 40:
+        return None, "commit cozulemedi: %r" % silme_commit
+    p = subprocess.run(["git", "-C", kok, "merge-base", "--is-ancestor", tam, "HEAD"],
+                       capture_output=True)
+    if p.returncode != 0:
+        return None, "%s HEAD'in atasi DEGIL" % tam[:12]
+    once = ua._katalog_kaydi(kok, tam + "^", uid)
+    if once is None:
+        return None, "%s^:urunler.json'da '%s' YOK" % (tam[:12], uid)
+    # silme_dogrula: ebeveyndeki govde parmak izine esit VE commit'te id YOK (TEK kaynak).
+    govde = ua.silme_dogrula(kok, uid, ua.govde_sha256(once), tam)
+    if govde is None:
+        return None, "%s '%s'i DUSURMUYOR (commit'te hala var)" % (tam[:12], uid)
+    return govde, tam
+
+
+def geri_yukle(uid, gerekce, silme_commit_arg=None):
     kok = os.environ.get("URUN_GERI_KOK") or VARSAYILAN_KOK
     arsiv_yolu = os.path.join(kok, ARSIV_GORELI)
     urunler_yolu = os.path.join(kok, "urunler.json")
@@ -89,16 +119,31 @@ def geri_yukle(uid, gerekce):
         arsiv = json.load(f)
     ua = _urun_arsivi()
     adaylar = [e for e in arsiv if ua.giris_id(e) == uid]
-    if not adaylar:
-        print("HATA: ARSIVDE_YOK — '%s' arsivde bulunamadi (%d kayit tarandi)."
+    if adaylar and silme_commit_arg:
+        print("HATA: ARSIVDE_VAR — '%s' arsivde kayitli; --silme-commit yalniz arsiv "
+              "girisi OLMAYAN silme icindir (arsiv yolu dogrulamali ve tektir)." % uid,
+              file=sys.stderr)
+        return 1
+    if not adaylar and not silme_commit_arg:
+        print("HATA: ARSIVDE_YOK — '%s' arsivde bulunamadi (%d kayit tarandi). Arsiv "
+              "sekli oncesi silme ise: --silme-commit <urunu dusuren commit>."
               % (uid, len(arsiv)), file=sys.stderr)
         return 1
-    aday = adaylar[-1]  # ayni id birden fazla silinmisse EN YENI silinen kazanir
-    try:
-        govde, silme_commit = ua.govde_getir(kok, aday)
-    except ua.ArsivHatasi as e:
-        print("HATA: GOVDE_DOGRULANAMADI — %s; hicbir sey yazilmadi." % e, file=sys.stderr)
-        return 1
+    if adaylar:
+        aday = adaylar[-1]  # ayni id birden fazla silinmisse EN YENI silinen kazanir
+        try:
+            govde, silme_commit = ua.govde_getir(kok, aday)
+        except ua.ArsivHatasi as e:
+            print("HATA: GOVDE_DOGRULANAMADI — %s; hicbir sey yazilmadi." % e,
+                  file=sys.stderr)
+            return 1
+    else:
+        govde, silme_commit = _arsivsiz_govde(kok, ua, uid, silme_commit_arg)
+        if govde is None:
+            print("HATA: GOVDE_DOGRULANAMADI — arsivsiz yol: %s; hicbir sey yazilmadi."
+                  % silme_commit, file=sys.stderr)
+            return 1
+        aday = {"silinme_ts": "arsivsiz", "kuyruk_id": "arsivsiz"}
 
     dz = _duzelt()
     lockf = open(kilit_yolu, "w")
@@ -144,12 +189,13 @@ def geri_yukle(uid, gerekce):
 
 # ── kendini-test ─────────────────────────────────────────────────────────────────
 
-def _kos(uid, kok, gerekce=None):
+def _kos(uid, kok, gerekce=None, ek=None):
     ort = dict(os.environ)
     ort["URUN_GERI_KOK"] = kok
     komut = [sys.executable, ARAC_YOLU, uid]
     if gerekce:
         komut += ["--gerekce", gerekce]
+    komut += list(ek or ())
     p = subprocess.run(komut, env=ort, capture_output=True, text=True)
     return p.returncode, p.stdout + p.stderr
 
@@ -280,6 +326,40 @@ def kendini_test():
         ol("V5 silme_commit dolu -> govde %s^:urunler.json (ESKI surum)" % sil1[:8],
            rc == 0 and taban5[0] == KAYIT_ESKI, cikti)
 
+        # V6-V9: ARSIV GIRISI OLMAYAN silme (arsiv sekli oncesi) — --silme-commit yolu.
+        ARSIVSIZ = {"id": "arsivsiz-x", "kategori": "Ofis", "baslik": "Arsivsiz",
+                    "aciklama": "x", "fiyat": "250 TL", "marka": [], "uyum": [],
+                    "gorseller": ["https://media.pruvo3d.com/urunler/ax-1.jpg"]}
+        _jyaz(uyol, [ARSIVSIZ] + KALAN)
+        _fg(kok, "add", "-A")
+        _fg(kok, "commit", "-q", "-m", "arsivsiz ekle")
+        ekle_c = _fg(kok, "rev-parse", "HEAD")
+        _jyaz(uyol, KALAN)
+        _fg(kok, "add", "-A")
+        _fg(kok, "commit", "-q", "-m", "arsivsiz sil (arsiv girisi YOK)")
+        silx = _fg(kok, "rev-parse", "HEAD")
+        with open(uyol, "rb") as f:
+            v6_once = f.read()
+        rc, cikti = _kos("arsivsiz-x", kok)
+        ol("V6 bayraksiz arsivsiz id -> ARSIVDE_YOK rc!=0 (+ --silme-commit ipucu)",
+           rc != 0 and "ARSIVDE_YOK" in cikti and "--silme-commit" in cikti, cikti)
+        rc, cikti = _kos("arsivsiz-x", kok, ek=["--silme-commit", ekle_c[:10]])
+        with open(uyol, "rb") as f:
+            v7_sonra = f.read()
+        ol("V7 urunu DUSURMEYEN commit -> GOVDE_DOGRULANAMADI rc!=0 + taban byte-esit",
+           rc != 0 and "GOVDE_DOGRULANAMADI" in cikti and v7_sonra == v6_once, cikti)
+        rc, cikti = _kos("test-sil", kok, ek=["--silme-commit", silx])
+        ol("V8 arsivde KAYITLI id + --silme-commit -> ARSIVDE_VAR rc!=0",
+           rc != 0 and "ARSIVDE_VAR" in cikti, cikti)
+        rc, cikti = _kos("arsivsiz-x", kok, "arsivsiz prova", ek=["--silme-commit", silx[:12]])
+        with open(uyol, encoding="utf-8") as f:
+            taban9 = json.load(f)
+        with open(os.path.join(kok, ".diriltme-izin.json"), encoding="utf-8") as f:
+            izin9 = json.load(f)
+        ol("V9 --silme-commit ile govde %s^'den dizi basina + beyan" % silx[:8],
+           rc == 0 and taban9[0] == ARSIVSIZ and "arsivsiz-x" in izin9
+           and "kuyruk_id=arsivsiz" in izin9["arsivsiz-x"], cikti)
+
         print("SONUC: VAKA=%d DUSEN=%d" % (vaka, len(dusen)))
         return 0 if not dusen else 1
     finally:
@@ -290,6 +370,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("id", nargs="?", help="geri yuklenecek urun id'si")
     ap.add_argument("--gerekce", default="", help="beyana eklenecek kisa gerekce")
+    ap.add_argument("--silme-commit", default=None, metavar="SHA",
+                    help="YALNIZ arsiv girisi OLMAYAN silme icin: urunu dusuren commit; "
+                         "govde <SHA>^:urunler.json'dan, git ile dogrulanir")
     ap.add_argument("--kendini-test", action="store_true")
     a = ap.parse_args()
     if a.kendini_test:
@@ -297,7 +380,7 @@ def main():
     if not a.id:
         ap.print_help()
         return 2
-    return geri_yukle(a.id, a.gerekce)
+    return geri_yukle(a.id, a.gerekce, a.silme_commit)
 
 
 if __name__ == "__main__":

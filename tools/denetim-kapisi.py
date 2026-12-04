@@ -1639,10 +1639,68 @@ def kapi_parametrik_sema(urun):
 
 
 # =============================================================================
+# OKAN 3 ARA 2026 ADLI MUAFIYETI (geri yukleme)
+# =============================================================================
+# Okan 3 Ara 2026 emri: ata lisansiyla kaldirilan urunlerin HEPSI geri yuklenir; "toplu
+# silme YALNIZ Okan onayiyla". Bu kapi o kimlikleri bir sonraki `--uygula`da (auto_sil /
+# dedup) YENIDEN silerse emir sessizce geri alinmis olur. KAPI GEVSETILMEZ: muafiyet
+# yalniz SILME eksenlerinde (auto_sil + dedup.sil) ve yalniz ADI listede gecen kimlige
+# uygulanir; liste disi urun aynen RED kalir. `ihlal` (fiyat/ifsa/gorselsiz...) MUAF
+# DEGILDIR — onlar silme degil duzeltme ister. Muaf tutulan her bulgu `okan_muaf`
+# kovasinda GORUNUR kalir (sessiz yutma yok). Liste dosyasi YOKSA muafiyet bostur (daha
+# siki = guvenli); BOZUKSA kapi COKER (sessiz-bos muafiyet yok). Liste+yukleyici TEK
+# kaynak: tools/okan_muaf.py (ata-lisans-kapisi da ayni modulu okur).
+_omspec = importlib.util.spec_from_file_location(
+    "okan_muaf", os.path.join(os.path.dirname(os.path.abspath(__file__)), "okan_muaf.py"))
+_om = importlib.util.module_from_spec(_omspec)
+_omspec.loader.exec_module(_om)
+OKAN_MUAF_YOLU = _om.YOL
+
+
+def okan_muaf_idleri(yol=None):
+    return _om.idler(yol)
+
+
+def okan_muaf_ayir(auto_sil, dedup, eskalasyon, muaf):
+    """auto_sil + dedup gruplarindan ADLI muaf kimlikleri ayirir.
+    Doner: (auto_sil_kalan, dedup_kalan, dedup_sil_kalan, okan_muaf).
+    Dedup grubunda (tut ya da sil) muaf kimlik varsa grubun HICBIR uyesi silinmez: aksi
+    halde geri yuklenen urun yuzunden katalogdaki MEVCUT ikiz silinebilirdi -> grup
+    eskalasyona (mimar) duser."""
+    okan_muaf, kalan = [], []
+    for a in auto_sil:
+        if a.get("id") in muaf:
+            okan_muaf.append(dict(a, dayanak=_om.DAYANAK))
+        else:
+            kalan.append(a)
+    dedup_kalan = []
+    for d in dedup:
+        uyeler = {d.get("tut")} | set(d.get("sil") or ())
+        if uyeler & muaf:
+            okan_muaf.append({"id": d.get("tut"), "kapi": "dedup",
+                              "gerekce": "dedup '%s' (sil: %s) — grupta adli muaf kimlik var"
+                                         % (d.get("baslik"), ", ".join(d.get("sil") or ())),
+                              "dayanak": _om.DAYANAK})
+            eskalasyon.append({"id": d.get("tut"), "kapi": "dedup-okan-muaf",
+                               "neden": "ikiz grubunda Okan 3 Ara geri yukleme kimligi var; "
+                                        "silme YOK, karar mimarda (%s)" % d.get("baslik")})
+        else:
+            dedup_kalan.append(d)
+    dedup_sil = [s for d in dedup_kalan for s in (d.get("sil") or ())]
+    return kalan, dedup_kalan, dedup_sil, okan_muaf
+
+
+# =============================================================================
 # orkestrator
 # =============================================================================
-def denetle(urunler, yeni_ids, head_ids, kaynaklar):
-    """Tum kapilari calistirip yapilandirilmis rapor sozlugu dondurur (saf; dosya yazmaz)."""
+def denetle(urunler, yeni_ids, head_ids, kaynaklar, muaf=None, gorselsiz_muaf=None):
+    """Tum kapilari calistirip yapilandirilmis rapor sozlugu dondurur (saf; dosya yazmaz).
+    muaf=None -> Okan 3 Ara adli muafiyet listesi dosyadan okunur.
+    gorselsiz_muaf=None -> Okan 3 Ara penceresinin dar gorselsiz listesi dosyadan okunur."""
+    if muaf is None:
+        muaf = okan_muaf_idleri()
+    if gorselsiz_muaf is None:
+        gorselsiz_muaf = _om.gorselsiz_idler()
     yeni = [u for u in urunler if isinstance(u, dict) and u.get("id") in yeni_ids]
     auto_sil, eskalasyon, marka_kirli = [], [], []
     ihlal = []                                    # KAPI 7/8: BLOKLAR ama SILMEZ (duzeltilir)
@@ -1723,6 +1781,18 @@ def denetle(urunler, yeni_ids, head_ids, kaynaklar):
         for sid in d["sil"]:
             gerekce_map.setdefault(sid, "dedup: '%s' ikizi (tut: %s)" % (d["baslik"], d["tut"]))
 
+    auto_sil, dedup, dedup_sil, okan_muaf = okan_muaf_ayir(auto_sil, dedup, eskalasyon, muaf)
+    # Okan 3 Ara penceresi ("5'ini de yayinla"): YALNIZ `gorselsiz` ihlali, YALNIZ dar
+    # listedeki kimlik icin ayrilir; fiyat/ifsa/ascii/feed/sema ihlali MUAF DEGIL.
+    kalan_ihlal = []
+    for it in ihlal:
+        if it.get("kapi") == "gorselsiz" and it.get("id") in gorselsiz_muaf:
+            okan_muaf.append(dict(it, dayanak="Okan 3 Ara 2026 penceresi: 5'ini de yayinla "
+                                              "(gorselsiz, yer tutucu kapak)"))
+        else:
+            kalan_ihlal.append(it)
+    ihlal = kalan_ihlal
+
     sil_ids = sorted(set([a["id"] for a in auto_sil] + dedup_sil))
     return {
         "yeni_sayi": len(yeni),
@@ -1732,6 +1802,7 @@ def denetle(urunler, yeni_ids, head_ids, kaynaklar):
         "marka_kirli": marka_kirli,
         "ihlal": ihlal,
         "ifsa_muaf": ifsa_muaf,
+        "okan_muaf": okan_muaf,
         "_sil_ids": sil_ids,
         "_gerekce": gerekce_map,
     }
@@ -3155,6 +3226,8 @@ def main():
           % (len(rapor["ihlal"]), " — RAPORLAR, BLOKLAMAZ" if args.envanter else " — BLOKLAR"))
     print("  ifsa muaf    : %d (eslesti ama CIHAZ SOZLUGU gerekcesiyle dusuruldu)"
           % len(rapor.get("ifsa_muaf") or ()))
+    print("  okan muaf    : %d (Okan 3 Ara 2026 emri — adli muafiyet, SILINMEZ; liste: %s)"
+          % (len(rapor.get("okan_muaf") or ()), os.path.basename(OKAN_MUAF_YOLU)))
     if args.commit_farki:
         print("  onceden var  : %d (HEAD^'te de vardi — bu itme GETIRMEDI, bloklamaz; "
               "ayri temizlik isi)" % len(onceden))

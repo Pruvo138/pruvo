@@ -5509,6 +5509,14 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 tools/uyum-yil-kaynak-kapisi-test.py
 
+      # OKAN 3 ARA 2026 ADLI MUAFIYETI: ata lisansiyla kaldirilan 614 urun geri yuklendi;
+      # denetim-kapisi (auto_sil/dedup) + ata-lisans-kapisi + kaynaksiz yil kapisi bu
+      # kimlikleri tools/okan-geri-yukleme-3ara.json listesiyle ADLI muaf tutar (liste
+      # disi aynen RED). Once-kirmizi fikstur + 6 mutant; gercek liste 614.
+      - name: "Okan 3 Ara adli muafiyet (once-kirmizi fikstur + 8 mutant)"
+        if: ${{ !cancelled() }}
+        run: python3 tools/okan-muaf-test.py
+
       - name: "Arama lazy yukleme (indexsiz fikstur + fail-closed genisleme)"
         if: ${{ !cancelled() }}
         run: python3 tools/arama-lazy-yukleme-test.py
