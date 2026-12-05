@@ -23695,7 +23695,471 @@ Konsol yüzeyinde kullanılan bardaklık ve konsol kapakları <a href="/oto-bard
 
 Doğru kalemi ürün sayfasından seçip malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız.  İade koşulları ürünün sınıfına göre değişir: ölçüye özel hazırlanan üründe cayma hakkı bulunmaz, """ + AYIP_HAKLARI_CUMLESI + """ Ön teyit için WhatsApp hattımız +90 545 138 6526. Aracınızın markası, modeli, model yılı, eksik kalemin yeri ve dış ölçüsü bilgilerini yazarsanız ilk değerlendirme çok hızlı ilerler.""")
 
+
+# --- wave-65 (11 landing) ---
+def _toyota_hilux_orta_konsol_telefon_tutucu():
+    return _seo_md_to_html(u"""# Toyota Telefon Tutucusu: Hilux, Corolla, RAV4
+
+PRUVO, Toyota araçların telefon tutucusu ihtiyacını katalogdaki hazır kalemlerle karşılar: orta konsola, havalandırma önüne ve bardaklığa oturan tutucular, MagSafe ve Quad Lock uyumlu tabanlar, telefon yuvası ve montaj aparatı. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+Toyota'da telefon tutucusu bulamamanın tek nedeni eksik parça değildir. Aynı araçta konsolun içine gömülen bir yuva, havalandırma önüne oturan bir adaptör ve bardaklığa geçen bir tutucu birbirinin yerine geçmez; hangisinin doğru olduğu aracın yılına, konsolun yapısına ve telefonun genişliğine bağlıdır. Kırılan parça çoğu zaman gövdenin kendisi değil, onu yuvaya tutan küçük klips veya mandaldır. Toyota'da bu yüzden doğru yaklaşım ölçü uydurmak değil, aracın konumuna uygun hazır kalemi seçmektir.
+
+## Toyota'da dört ayrı telefon tutucusu yuvası var
+
+**Orta konsol yuvası.** Vites kolunun yanındaki gömme yuvaya oturan tutucular en yaygın tercihtir; ekranı dikey tutarlar, konsolun kenarına zarf vermezler. Telefon Tutucu (Toyota Auris 2015) orta konsol konumuna, Toyota Hilux Telefon Tutucu ses sistemi bölgesine oturur.
+
+**Gösterge üstü tutucular.** Toyota Corolla 2015 katlanır tutucusu ve RAV4 3. nesil tutucusu gösterge bölgesine oturur; Corolla kaleminde telefon takılıyken hız göstergesinin büyük kısmı kapanır, kullanılmadığında katlanır.
+
+**Havalandırma önü tutucusu.** Klima ızgarasının üstüne geçen adaptörler ekranı göz hizasına yaklaştırır; Toyota Tacoma Havalandırma Telefon Tutucusu 2018 Tacoma'nın menfezine ve üst göstergesine uyar, Toyota Kluger 2010 Orta Menfez Telefon Montajı ise orta menfeze takılır. Bu montaj noktası ızgaranın dışına taştığı için kablonun geçeceği boşluğun açık olması gerekir.
+
+**Bardaklık tutucusu.** Bardaklık yuvasına oturan modeller geniş bir tabana oturur ve araçta titreşim yüksekse daha iyi tutar; Toyota Hilux Bardaklık Telefon Şarj Tutucusu bu sınıfdadır. Direksiyon simidine ya da kolonuna takılan tutucu önermiyoruz.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda Toyota'ya özgü telefon tutucuları var: Toyota Landcruiser 80 Serisi RAM Montajlı Telefon Tutucu, Toyota Tacoma MagSafe Telefon Tutucu, Toyota RAV4 Telefon Tutucu (3. Nesil), Toyota 4Runner 5. Nesil Telefon Tutucu (Cubby), Katlanır Telefon Tutucu (Toyota Corolla 2015 Uyumlu), Toyota Hilux Telefon Tutucu ve Toyota Hilux Bardaklık Telefon Şarj Tutucusu gibi kalemler. Aracınızın yılı ve tutucunun oturacağı yer katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve renk seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Genel telefon tutucusu mantığını <a href="/telefon-tutucu-ve-tablet-standi-plastik-parcasi-yaptirma/">telefon tutucu ve tablet standı</a> sayfasında, aynı eksende başka marka çözümlerini <a href="/ford-focus-fiesta-orta-konsol-telefon-tutucu/">Ford Focus ve Fiesta orta konsol telefon tutucusu</a> ile <a href="/vw-audi-skoda-orta-ekran-telefon-tutucu/">VW, Audi ve Škoda orta ekran telefon tutucusu</a> sayfalarında bulabilirsiniz; aynı yaklaşımın farklı bir uygulaması <a href="/mercedes-w205-s205-orta-ekran-telefon-tutucu/">Mercedes W205 ve S205 orta ekran telefon tutucusu</a> sayfasında anlatılıyor.
+
+Bir tutucuyu seçerken üç şeyi birlikte düşünmek gerekir: ekranın araçta kalacağı açı, tutucunun gövdesinin montaj yüzeyine tam oturması ve kablo geçişi. Toyota'nın konsol yapısı yıla göre değiştiği için aynı modelin farklı yılı için tasarlanmış bir tutucu, vida aralığı tutmasa bile gözle uygun görünebilir. Montaj noktasıyla ilgili tereddütünüz varsa konsolun içi <a href="/oto-bardaklik-ve-konsol-kapagi-yaptirma/">oto bardaklık ve konsol kapağı</a> sayfasında, kapı içindeki bağlantı parçaları ise <a href="/oto-kapi-kolcagi-ve-dugme-paneli-yaptirma/">oto kapı kolcağı ve düğme paneli</a> sayfasında ele alınıyor.
+
+## Doğru malzeme: telefon tutucusu hangi koşulda çalışıyor
+
+Telefon tutucusu doğrudan güneş, sıcaklık ve titreşimle karşılaşan bir parçadır. Araç içi sıcaklık yaz aylarında PLA için fazladır; PLA sertleşip kırılganlaşır, tutucu ekranı taşıyan kollarından çatlayabilir. Bu yüzden iç mekân tutucularında PETG ve ASA önceliklidir. ASA, güneş ve sıcaklıkta PLA'ya göre daha dayanıklıdır; PETG ise darbeye iyi karşılık verir ve günlük kullanımda uzun ömürlü bir seçimdir. Karbon katkılı malzeme standart seçeneklerimizin dışındadır ve sitede satılmaz; bu sayfadaki kalemler ürün sayfasında seçilebilen malzemelerle hazırlanır. Renk tarafında siyah, gri ve beyaz seçenekleri bulunuyor; başka bir ton istiyorsanız ürün sayfasındaki Diğer seçeneğinden yazarsınız, uygunluğu üretime geçmeden teyit ederiz.
+
+## Dürüst sınır: telefon tutucusu neyi çözer, neyi çözmez
+
+PRUVO parçayı, ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Telefon tutucusu bir taşıyıcıdır; ekranın titreşimle titremesini, kablonun sarkmasını ya da telefonun kaymasını önler. Cihazın kendisine ya da aracın elektrik sistemine dokunmaz, kablosuz şarj gücü sağlamaz, şarj kablosu ya da manyetik adaptör PRUVO ürünü değildir. Manyetik tutucularda hizalama, telefonun kendi manyetik halkasına ve adaptörün konumuna bağlıdır; araçta tek elle tutulan telefon için manyetik bir yuva, düşük seviye tutuş sağlar.
+
+İkinci sınır montaj güvenliğiyle ilgili: tutucu, üzerine geldiği yüzeyin taşıma kapasitesiyle sınırlıdır. İç trim üzerine yapıştırılan ya da vida ile tutulan bir parça, sökülürken çevresindeki kapak veya döşemeye zarar verebilir. Direksiyon simidine ya da kolonuna takılan tutucu önermiyoruz; sürüş sırasında tutuşu rahatsız edebilir ve konsol tarafına yönelmek daha doğrudur. Fren, direksiyon, yakıt hattı ve basınç gövdesi gibi ayrı sınırlar bu sayfanın konusu değildir; o kalemler bizim işimizin dışında kalır.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + """ Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan montaj soruları için WhatsApp hattımız +90 545 138 6526. Aracınızın markasını, modelini ve yılını yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _mazda_mx5_telefon_tutucusu():
+    return _seo_md_to_html(u"""# Mazda MX-5 Telefon Tutucusu: Orta Konsol Seçimi
+
+PRUVO, Mazda MX-5 ve Miata için telefon tutucuları katalogdaki hazır kalemlerle birlikte sunar: orta konsola gömülen yuvalar, teyp gözüne oturan tutucular, bardaklık yuvası parçaları, MagSafe ve Quad Lock uyumlu tabanlar. Doğru kalemi ürün sayfasından seçer, malzeme ve rengi orada belirler, sepete ekleyip kartla online ödeme yaparsınız.
+
+MX-5'te telefon tutucusu meselesi diğer araçlardan farklıdır, çünkü aracın içi küçüktür ve her santimetre konsol yüzeyi başka bir işe ayrılmıştır. Direksiyonun yanında ekran alanı azdır; ekranı yukarıda tutan bir kol her zaman rahat değildir. Aynı sebeple tutucunun gövdesi küçük, hafif ve sertleşmeye dayanıklı olmak zorundadır. Bu yüzden MX-5 için üretilmiş bir kalem başka bir araca uymaz; montaj noktası ve vida aralığı modele özeldir.
+
+## MX-5'te telefon tutucusu için dört mantıklı yer
+
+**Orta konsol yuvası.** MX-5 NB/NBFL için sağ direksiyonlu araçlarda ayrı bir orta konsol telefon tutucusu katalogda bulunuyor. Bu kalem konsolun içine gömülür, ekranı dikey tutar ve konsol yüzeyinde görünür bir yükselti bırakmaz. Direksiyon tarafı belirtilmeyen Mazda Miata MX-5 NA Orta Konsol Telefon Oyuğu (NA, 1989-1997; siparişte sürüm belirtilir) ve Mazda MX-5 NC Konsol Klips Telefon Tutucu (NC, vidasız klipsle tutulur) kalemleri de katalogda; sol direksiyon uyumunu sipariş öncesi WhatsApp'tan sorun. Konsolun içine oturan bir tutucu ön camın görüş alanını kapatmaz; telefonu sürüşten önce ayarlayın.
+
+**Teyp gözü tutucusu.** MX-5 NB'de teypin altındaki gözü kullanan, yaylı kollu bu tutucu farklı genişlikteki telefonları kavrar ve torpidoya aparat takmayı gerektirmez. Gözün üzerine oturduğu için konsolun üstünde ekran alanı bırakır.
+
+**Bardaklık yuvası tutucusu.** MX-5 NA için bardaklık yuvasına oturan telefon tutucu kalemi, konsolun ve teyp gözünün kullanılabilir kalmadığı araçlarda işe yarar. Tabanı geniş olduğu için araçta titreşim olan bir yolculukta tutuş daha güvenilirdir.
+
+**Menfez ve manyetik tutucular.** Ön menfezin üstüne geçen tutucular ile MagSafe uyumlu gövdeler, kablosuz şarj destekli telefonlarda pratik olur. Manyetik halka, telefonun kendi donanımına dayanır; şarj halkası PRUVO parçası değildir.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Katalogda MX-5'e özgü hazır kalemler var: Mazda NB Miata Telefon Tutucu (S22 Ultra Uyumlu), Mazda MX-5 NA/NB Menfez Telefon Tutucusu, Mazda MX-5 NA Bardaklık Yuvası Telefon Tutucu, Mazda MX-5 NA MagSafe Telefon Tutucu, Mazda MX-5 NB Teyp Gözü Telefon Tutucu, Mazda MX-5 NB/NBFL Orta Konsol Telefon Tutucusu (Sağ Direksiyon), Mazda Miata ND MagSafe Şarj Telefon Tutucusu, Mazda Miata MX-5 NA Orta Konsol Telefon Oyuğu, Mazda MX-5 NC Konsol Klips Telefon Tutucu ve Mazda MX-5 Quad Lock Telefon Tutucusu. Model yılınız ve istediğiniz montaj noktası bu kalemlerle örtüşüyorsa hazır ürün doğru adrestir; ürün sayfasından malzeme ve renk seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Genel telefon tutucusu mantığını <a href="/telefon-tutucu-ve-tablet-standi-plastik-parcasi-yaptirma/">telefon tutucu ve tablet standı</a> sayfasında, aynı konsol mantığının başka markadaki uygulamasını <a href="/ford-focus-fiesta-orta-konsol-telefon-tutucu/">Ford Focus ve Fiesta orta konsol telefon tutucusu</a> sayfasında bulabilirsiniz; orta ekran yaklaşımı ise <a href="/mercedes-w205-s205-orta-ekran-telefon-tutucu/">Mercedes W205 ve S205 orta ekran telefon tutucusu</a> sayfasında anlatılıyor.
+
+İkinci bir seçenek, aracın kokpitinde başka bir işe yarayan bir parçayla birlikte çalışan tutucu tasarımlarıdır; MX-5'te vites kolu ve <a href="/oto-vites-topuzu-ve-kol-kapagi-yaptirma/">oto vites topuzu ve kol kapağı</a> çalışmaları bu tür kombinasyonlar için örnek verir. Kablonun sarkmasını önlemek istiyorsanız konsol kenarındaki geçişler <a href="/oto-havalandirma-izgara-klipsi-yaptirma/">oto havalandırma ızgarası klipsi</a> sayfasında, gövdenin konsolla bütünleşmesini istiyorsanız <a href="/oto-bardaklik-ve-konsol-kapagi-yaptirma/">oto bardaklık ve konsol kapağı</a> sayfasında ele alınıyor.
+
+## Doğru malzeme: küçük gövde, yüksek güneş
+
+MX-5 bir açık araçtır; kullanıcı küçük bir yüzeyi güneş altında ısınan bir kabin içinde kullanır. Gövdesi küçük olduğu için PLA'nın sertleşip çatlaması bu parçada çok daha erken görünür: gövdenin kırılması, ekranın düşmesi anlamına gelir. Bu nedenle MX-5 telefon tutucusunda PETG ve ASA önceliklidir. ASA, kapandı park edilmiş araçta biriken sıcaklığa ve güneşe daha iyi dayanır; PETG darbe kırılmasına dirençlidir. Karbon katkılı malzeme standart seçeneklerimizin dışındadır ve sitede satılmaz; bu sayfadaki kalemler ürün sayfasında seçilebilen malzemelerle hazırlanır. Renk seçenekleri siyah, gri ve beyaz ile sınırlıdır; farklı bir ton istiyorsanız ürün sayfasındaki Diğer seçeneğinden yazarsınız, uygunluğu üretime geçmeden teyit ederiz.
+
+## Dürüst sınır: konfor, güvenlik ve parçanın rolü
+
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Telefon tutucusu bir taşıyıcıdır; ekranın sallanmasını ve telefonun kaymasını önler. Görüş alanını kapatmayacak konumda seçilmelidir; kablosuz şarj gücü sağlamaz, telefonun kendi kasasını korumaz. Tutucu gövdesinin sağlam olması, aracın yol yapısına ve araca çarpan darbeye bağlıdır; sertleşmiş bir PLA gövde çarpma sonrası kırılabilir.
+
+İkinci sınır montaj yüzeyiyle ilgili. MX-5'in konsol yüzeyi ve ekran çerçevesi yumuşak dokulu parçalardan oluşur; vida ile tutulan bir parça sökülürken bu yüzeyde iz bırakabilir. Teypin altındaki göze oturan tutucu konsol içinde alçakta durur; telefonu sürüşten önce ayarlayın, sürüş sırasında telefonla uğraşmayın. Fren, direksiyon ve yakıt hattı gibi ayrı sınırlar bu sayfanın konusu değildir; o kalemler bizim işimizin dışında kalır.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + """ Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Modelinizi ve yılınızı yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _motosiklet_gidon_telefon_tutucusu():
+    return _seo_md_to_html(u"""# Motosiklet Telefon Tutucusu: Gidon Montajı
+
+PRUVO, motosiklet gidonuna takılan telefon tutucularını katalogdaki hazır kalemlerle sunar: modele özgü montaj parçaları, gidon ortası tabanlar, çift bantlı tutucular, Quad Lock adaptörleri ve telefon yuvaları. Sipariş akışı basittir: ürün sayfasından malzeme ve renk seçilir, kalem sepete eklenir, ödeme kartla online tamamlanır.
+
+Motosiklet telefon tutucusu, otomobildekinden farklı olarak bir güvenlik meselesidir. Yazılı yolda gidonun üstüne takılan yüksek bir tutucu, dönüşte eli gidonun üstüne götürmeyi gerektirir; sürücünün parmakları ekrana uzanıyorsa kontrol kaybolur. Tutucunun gövdesi bu yüzden kompakt, alçak ve kırılmaya dirençli olmalıdır. Kırılan parça çoğu zaman kıskaç ya da kelepçe gövdesidir; kıskaç, gidonun üzerine sıkıldığı için yol sarsıntısında zamanla gevşeyip düşebilir.
+
+## Motosiklette dört farklı tutucu tipi
+
+**Gidon ortası taban.** Tutan kollar gidonun üstüne, ekran ise kıskaçların arasına oturur. Gidon ortası tabanlarda gidon kesiti belirleyicidir; kilit mekanizmalı genel tutucu kaydında 22 mm ve 25 mm gidon çapına uygun olduğu yazılıdır, modele özel kalemlerde uyum ürün sayfasında belirtilir. Geniş gövdeli telefonlar kolların arasında rahat durmaz; bu durumda daha küçük bir gövde ya da farklı bir montaj gerekir.
+
+**Bantlı ve kelepçeli tutucular.** Gidonu saran bant, gövdeyi gidonun üstüne değil etrafına bağlar. Montajı kolaydır ve gidon bölümünün değişmesini gerektirmez. Buna karşılık titreşimde gövde biraz daha fazla oynar; uzun yol şoförleri için bantlı çözümler çoğu zaman daha kullanışlıdır.
+
+**Modele özgü montaj parçaları.** Yamaha Tenere 700 Telefon Tutucu Montaj Parçası ve Yamaha Tenere 700 Rally Bar Telefon Tutucusu gibi kalemler, aracın kendi tampon ve kaidesi üzerine oturur. Honda CRF300L, Kawasaki Ninja 650 ve Kawasaki Versys 650 için modele özgü parçalar katalogda bulunuyor. Bu tip kalemler tutucunun kendisi değil, tutucuyu motosiklete bağlayan montaj parçasıdır.
+
+**Quad Lock ve adaptörlü tutucular.** BMW R1200RS / R1250RS Telefon Tutucu Adaptörü ve Yamaha XSR900 Quadlock Telefon Tutucusu gibi kalemler, Quad Lock tipi döner kilitli tutucuların ya da fabrika navigasyon yuvasının üzerine oturan uyumlu adaptörlerdir; tutucunun kendisi ürüne dahil değildir.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Katalogda motosiklet için hazır tutucular var: Yamaha Tenere 700 Rally Bar Telefon Tutucusu, Honda CRF300L Telefon Tutucusu, Kawasaki Ninja 650 Gidon Ortası Telefon Tutucu Tabanı, Kawasaki Versys 650 Telefon Tutucu Seti, Yamaha XSR900 Quadlock Telefon Tutucusu, BMW R1200RS / R1250RS Telefon Tutucu Adaptörü ve kilit mekanizmalı genel model gibi kalemler. Modeliniz ve gidon ölçünüz bu kalemlerle örtüşüyorsa hazır ürün doğru adrestir; ürün sayfasından malzeme ve renk seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Motosiklet tarafındaki genel yaklaşım <a href="/motosiklet-plastik-parca-ozel-uretim/">motosiklet plastik parça özel üretim</a> sayfasında, tutucunun oturduğu bölümün parçaları ise <a href="/motosiklet-gidon-ucu-ve-kumanda-kutusu-kapagi-ozel-uretim/">motosiklet gidon ucu ve kumanda kutusu kapağı</a> sayfasında anlatılıyor.
+
+Tutucuyla birlikte düşünülen başka kalemler de var. Motosikletin kumanda ve gösterge tarafı <a href="/motosiklet-hava-filtresi-ve-aku-kutusu-kapagi/">motosiklet hava filtresi ve akü kutusu kapağı</a> sayfasında, plaka taşıma tarafı <a href="/motosiklet-plaka-tutucu-ve-numaraplaka-parcasi/">motosiklet plaka tutucu ve numaraplaka parçası</a> sayfasında; telefon tutucusuyla aynı mantıkta çalışan genel taşıyıcı çözümler ise <a href="/telefon-tutucu-ve-tablet-standi-plastik-parcasi-yaptirma/">telefon tutucu ve tablet standı</a> sayfasında duruyor.
+
+## Doğru malzeme: titreşim, güneş ve kırılma
+
+Motosiklet parçaları en sert koşulla karşılaşan grubun içindedir. Motor titreşimi sürekli bir yük bindirir, gövde yolda ve güneşte ısınır, yol sarsıntısıyla çarpar. Bu nedenle motosiklet tutucusunda PLA uygun değildir; PLA bu koşullarda sertleşir ve kırılganlaşır, gövde kollarından çatlar. PETG ve ASA bu işin taban malzemeleridir. ASA güneşe ve sıcaklığa, PETG ise darbeye ve titreşime daha iyi karşılık verir. Karbon katkılı malzeme standart seçeneklerimizin dışındadır ve sitede satılmaz; bu sayfadaki kalemler ürün sayfasında seçilebilen malzemelerle hazırlanır. Renk seçenekleri siyah, gri ve beyaz ile sınırlıdır; farklı bir ton istiyorsanız ürün sayfasındaki Diğer seçeneğinden yazarsınız.
+
+## Dürüst sınır: telefon tutucusu sürüş güvenliğinin yerine geçmez
+
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Tutucu bir taşıyıcıdır; telefonun gidon üzerinde sabit durmasını sağlar, navigasyonu gösterir, şarj kablosunu taşır. Sürüş sırasında ekrana dokunma, ekranı görme açısını ayarlama ya da telefonla uğraşma bu sayfanın konusu değildir. Tutucu, sürücünün parmaklarının ekrana uzanmasını gerektirecek biçimde monte edilmemelidir.
+
+İkinci sınır kablonun yoludur. Tutucuya bağlanan şarj kablosu gidonu ya da kumandayı dolanıyorsa, kablo kıskaçtan ve gidon tutucudan geçirilmelidir; aksi halde kablo frene ya da debriyaja müdahale edebilir. Üçüncü sınır montaj yüzeyidir: tutucu, gidonun boyasını ya da kaplamasını zedeleyebilir, alüminyum gövdeli gidonlarda sıkma gücü yüzeyde iz bırakabilir. Fren, direksiyon ve yakıt hattı gibi ayrı sınırlar bu sayfanın konusu değildir; o kalemler bizim işimizin dışında kalır.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + """ Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Motosikletinizin markasını, modelini ve yılını yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _honda_africa_twin_navigasyon_ve_aksesuar_tutucusu():
+    return _seo_md_to_html(u"""# Honda Africa Twin Navigasyon Tutucusu
+
+PRUVO, Honda Africa Twin ve CRF1000 serisi için navigasyon ve aksesuar tutucularını katalogdaki hazır kalemlerle birlikte sunar: kokpit navigasyon tutucusu, ekran ve ekipman braketleri, aksesuar kelepçeleri, kokpit yan kapağı ve zincir kapağı. Ürünü ürün sayfasından seçer, malzeme ve rengi orada belirler, sepete ekleyip kartla online ödeme yaparsınız.
+
+Africa Twin'da navigasyon cihazı taşıma sorunu tek bir noktadan gelmez. Motosikletin kokpiti hazır bir telefon yuvasıyla gelmez; ekranı ya da GPS'i taşıyan bir parça genellikle eklenir, ama eklenen parça kabloyu ve montaj noktasını da beraberinde getirir. Bu yüzden "hangi tutucu" sorusunun cevabı, önce cihazın hangi noktada duracağıyla ilgilidir: direksiyon üstü, kokpit üstü ya da gidon çubuğu üzerinde. Yanlış noktaya takılan bir tutucu, doğru parçanın bile kullanımını zorlaştırır.
+
+## Africa Twin'de dört farklı taşıma noktası
+
+**Kokpit navigasyon tutucusu.** Honda Africa Twin Navigasyon Cihazı Tutucusu ve Honda Africa Twin Kokpit Navigasyon Tutucusu, kokpit üstüne cihazın oturacağı bir kaide sağlar. Kaide, cihazın ekran açısını gösterge paneliyle uyumlu tutacak biçimde şekillendirilir; gösterge ile ekran arasında yarım metre varsa navigasyon kullanımı zorlaşır.
+
+**Ekran ve ekipman braketi.** Honda CRF1000L Africa Twin Ekran / Navigasyon Braketi, daha geniş ekranlı cihazlar ve farklı montaj yükseklikleri için tasarlanmış parçalardır. Burada belirleyici olan ekranın boyutu ve ağırlığıdır; ağır bir cihazın taşıyıcı parçası, ince bir plase yerine daha kısa ve geniş bir gövde olmalıdır.
+
+**Aksesuar kelepçesi ve montaj adaptörü.** Honda CRF1000 Africa Twin Aksesuar Tutucu Kelepçesi ile Honda Africa Twin 12mm Aksesuar Montaj Adaptörü, tutucu gövdesi hazır olmayan durumlar için taban noktasıdır. Bir kablo düzenleyici, bir aydınlatma aparatı ya da küçük bir ekipman bu adaptör üzerine eklenebilir.
+
+**Gövde kapakları.** Honda Africa Twin RD04 Kokpit Yan Kapağı ve Honda Africa Twin Zincir Kapağı açıkta kalan yüzeyi kapatır. Kokpit yan kapağı motosikletin yan yüzeyine oturan kavisli bir gövdedir; zincir kapağı ise zincir halkalarının ön tarafında kalan bölümü örter. Fren ve fren devresi kalemleri bu sayfanın konusu değildir.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Katalogda Africa Twin için hazır kalemler var: Honda Africa Twin Navigasyon Cihazı Tutucusu, Honda Africa Twin Kokpit Navigasyon Tutucusu, Honda CRF1000L Africa Twin Ekran / Navigasyon Braketi, Honda CRF1000 Africa Twin Aksesuar Tutucu Kelepçesi, Honda Africa Twin 12mm Aksesuar Montaj Adaptörü, Honda Africa Twin RD04 Kokpit Yan Kapağı ve Honda Africa Twin Zincir Kapağı. Model yılınız ve ihtiyacınız bu kalemlerle örtüşüyorsa hazır ürün doğru adrestir; ürün sayfasından malzeme ve renk seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Motosiklet tarafındaki genel yaklaşım <a href="/motosiklet-plastik-parca-ozel-uretim/">motosiklet plastik parça özel üretim</a> sayfasında, gidon ve kumanda tarafının parçaları <a href="/motosiklet-gidon-ucu-ve-kumanda-kutusu-kapagi-ozel-uretim/">motosiklet gidon ucu ve kumanda kutusu kapağı</a> sayfasında anlatılıyor.
+
+Aynı model ailesinde birbirine benzeyen ama farklı işe yarayan kalemler birbirine karıştırılmamalıdır. Emme tarafındaki parçalar <a href="/motosiklet-jikle-kolu-ve-karburator-kapagi/">motosiklet jikle kolu ve karbüratör kapağı</a> sayfasında, motor üstü kutular <a href="/motosiklet-hava-filtresi-ve-aku-kutusu-kapagi/">motosiklet hava filtresi ve akü kutusu kapağı</a> sayfasında; aracın dışında kalan taşıma parçaları ise <a href="/motosiklet-plaka-tutucu-ve-numaraplaka-parcasi/">motosiklet plaka tutucu ve numaraplaka parçası</a> sayfasında duruyor.
+
+## Doğru malzeme: toz, çamur ve güneş
+
+Africa Twin tipi bir motosiklet toz ve çamur yükünü yüksek taşır; çamurluk ve zincir bölgesindeki parçalar çamurlu suyla, tozla ve kış aylarında yol tuzuyla temas eder. Kokpit ve tutucu tarafındaki parçalarda ise asıl yük güneş ve sıcaklıktır: kapaklı bir motosiklette bırakılan bir tutucu, gün içinde ölçülebilir sıcaklığa ulaşabilir. Bu yüzden PLA uygun değildir; sertleşip kırılganlaşan bir gövde montaj noktasından kopabilir. PETG ve ASA bu işin taban malzemeleridir: PETG darbeye, ASA güneş ve sıcaklığa daha iyi dayanır. Karbon katkılı malzeme standart seçeneklerimizin dışındadır ve sitede satılmaz; bu sayfadaki kalemler ürün sayfasında seçilebilen malzemelerle hazırlanır. Renk seçenekleri siyah, gri ve beyaz ile sınırlıdır; başka bir ton istiyorsanız ürün sayfasındaki Diğer seçeneğinden yazarsınız.
+
+## Dürüst sınır: tutucu neyi taşır, neyi taşımaz
+
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Tutucu bir taşıyıcıdır; cihazın araç üzerinde sabit durmasını sağlar ve kabloyu yönlendirir. Cihazın elektriğini, şarjunu ya da yazılımını sağlamaz; manyetik halka kullanan çözümlerde halka telefonun kendi donanımına dayanır. Navigasyon cihazı, ekranın parlak güneşte okunabilirliği de donanımın kendisiyle ilgilidir; tutucu görüş açısını iyileştirir, ekranı aydınlatmaz.
+
+İkinci sınır montaj yüzeyiyle ilgili. Kokpit üzerindeki tutucular gösterge camına ya da kumandaya yakın takıldığında kumandaya erişimi kısabilir; gösterge ile tutucu arasında kalan açı, ekranın görünürlüğünü belirler. Üçüncü sınır bir ağırlık sınırıdır: taşınan cihazın ağırlığı arttıkça tutucu gövdesi ve montaj noktası birlikte zorlanır. Fren, direksiyon ve yakıt hattı gibi ayrı sınırlar bu sayfanın konusu değildir; o kalemler bizim işimizin dışında kalır.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + """ Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Motosikletinizin model yılını yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _harley_davidson_touring_plastik_parcasi():
+    return _seo_md_to_html(u"""# Harley-Davidson Plastik Parça: Tur ve Sportster
+
+PRUVO, Harley-Davidson Touring ve Sportster serileriyle uyumlu plastik parçaları PRUVO kataloğunda hazır kalemler olarak sunar: alt kaporta hoparlör muhafazası, alet kutusu, depo kapağı, çamurluk ucu, bagaj kapağı bağlantı parçası ve gidon tutucu adaptörü. Seçim ürün sayfasında yapılır; malzeme ve renk orada belirlenir, sepete ekleme ve kartla online ödeme aynı sayfadan tamamlanır.
+
+Harley-Davidson parçalarının katalogda en çok zorlanan tarafı metal ve mekanizma ağırlığıdır; şasi, kaide, kilit ve bağlantı elemanlarının çoğu metalden gelir. Plastik parça ise genellikle üç işe yarar: kırılan bir kapağın yerine geçmek, taşıma yüzeyi oluşturmak ya da bir ekipmanı taşımak. Bu yüzden uyumluluk iddiası ince bir çizgide durur: parça, belirli bir yıl ve modelin ölçüsüne göre hazırlanır ve aynı işi gören ama farklı ölçüdeki bir parçayla birebir yerine geçmez.
+
+## Touring ve Sportster için en çok sorulan dört kalem
+
+**Alet kutusu.** Harley Davidson Touring Alet Kutusu (2009-2013) kalemi, sigorta kutusu yanındaki boşluğa yerleşen bir saklama kutusudur; yedek anahtar ve küçük malzeme taşımaya uygundur. Gövde daralmaları ve kalınlığı doğru kalmalıdır; aksi halde kapak yerine oturmaz. Kutu yağmur ve toz içinde kalıyorsa gövde hattının su tutmaması ayrıca önem taşır.
+
+**Depo kapağı.** Harley Davidson Depo Kapağı (Tank Cover) kalemi, depo üstünü örten kapak gövdesidir. İçeriğin ısısı ve benzin buharı bu parçayı zorlar; kapağın çıkarılabilir olması ve parçanın yüzeyinde birikmiş kirin temizlenebilmesi beklenir.
+
+**Çamurluk ve bagaj bağlantısı.** Harley Davidson Sportster Çamurluk Ucu, Sportster 883 arka çamurluğu için uç kapağıdır. Harley Davidson Sportster Çatal Kapağı ön çatal borularını kaplayan esnek koruma kapağıdır; Harley Davidson Touring Bagaj Kapağı Bağlantı Parçası, top-case kapağını açıkken tutan kopmuş bağlantının yedeğidir, kapağı kilitlemez.
+
+**Gidon ve tutucu parçaları.** Harley Davidson Gidon Telefon Tutucu Top Adaptörü, 1 inç gidona oturup telefon tutucusunun konumunu yükseltir; gidonu sabitleyen yükseltici, burç ve kelepçe gibi parçaları önermiyoruz. Harley Davidson Sportster Ters Anahtar Gövdesi ise kumanda tarafının bir parçasıdır.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Katalogda Harley-Davidson ile uyumlu hazır kalemler var: Harley-Davidson Touring Alt Kaporta Hoparlör Muhafazası (76000497), Harley Davidson Touring Alet Kutusu (2009-2013), Harley Davidson Poker Fişi ve Anahtarlık Tutucusu, Harley Davidson Depo Kapağı (Tank Cover), Harley Davidson Sportster Çatal Kapağı, Harley Davidson Sportster Çamurluk Ucu, Harley Davidson Touring Bagaj Kapağı Bağlantı Parçası, Harley Davidson Gidon Telefon Tutucu Top Adaptörü ve Harley Davidson Sportster Ters Anahtar Gövdesi. Model yılınız ve ihtiyacınız bu kalemlerle örtüşüyorsa hazır ürün doğru adrestir; ürün sayfasından malzeme ve renk seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Motosiklet tarafındaki genel yaklaşım <a href="/motosiklet-plastik-parca-ozel-uretim/">motosiklet plastik parça özel üretim</a> sayfasında, arka yük taşıma parçaları <a href="/motosiklet-arka-canta-ve-kutu-kilit-parcasi-ozel-uretim/">motosiklet arka çanta ve kutu kilit parçası</a> sayfasında anlatılıyor.
+
+Aynı araçta birbirine benzeyen ama işlevi farklı kalemler birbirine karıştırılmamalıdır. Gövde ve kapak tarafı <a href="/motosiklet-gidon-ucu-ve-kumanda-kutusu-kapagi-ozel-uretim/">motosiklet gidon ucu ve kumanda kutusu kapağı</a> sayfasında, sele ve şanzıman tarafı <a href="/motosiklet-grenaj-klipsi-ve-sele-kilidi-yaptirma/">motosiklet grenaj klipsi ve sele kilidi</a> sayfasında; dış tarafta kalan çamurluk ve ekipman parçaları <a href="/olcuye-ozel-motosiklet-camurluk-uretimi/">ölçüye özel motosiklet çamurluk</a> sayfasında duruyor.
+
+## Doğru malzeme: güneş, yol tuzu ve yağ
+
+Harley-Davidson tipi ağır araçlarda plastik parça iki zıtlı yükle karşılaşır: dış tarafta güneş ve yol tuzu, iç tarafta ise motor ve şanzıman kaynaklı ısı. Alet kutusu ve çamurluk ucu gibi dış parçalarda PETG ve ASA bu işin taban malzemeleridir; ASA, güneşte ve sıcak yüzeylerde PLA'ya göre daha dayanıklıdır, PETG ise çarpma ve darbede daha iyi davranır. Karbon katkılı malzeme standart seçeneklerimizin dışındadır ve sitede satılmaz; bu sayfadaki kalemler ürün sayfasında seçilebilen malzemelerle hazırlanır. Depo kapağı ve hoparlör muhafazası gibi yakıt ya da yağ buharına yakın parçalarda malzeme seçimi daha da önemlidir; uygunluğu üretime geçmeden teyit ederiz. Renk seçenekleri siyah, gri ve beyaz ile sınırlıdır; başka bir ton istiyorsanız ürün sayfasındaki Diğer seçeneğinden yazarsınız.
+
+## Dürüst sınır: uyumlu parça, orijinal ekipman değildir
+
+PRUVO'nun bu sayfadaki ürünleri orijinal Harley-Davidson ekipmanı değildir; belirli model yılı ölçüsüne göre hazırlanmış uyumlu plastik parçalardır. Bu ayrım işlevsel olarak önemlidir: katalogdaki kalemlerin bir bölümü kapağın birebir yerine geçer, bir bölümü ise aynı işi gören ve genel olarak geçerli bir çözümdür. İkinci gruptaki parçalarda montaj deliklerinin birebir örtüşmesi beklenmez; kablo geçişi ya da vida aralığı farkı olabilir. Uyum bilgisi her ürünün kendi açıklamasında yazılıdır; açıklamada model yılı geçmiyorsa sipariş öncesi WhatsApp'tan sorun.
+
+İkinci sınır yük sınırıdır: bu sayfadaki kalemler kapak, saklama ve tutucu parçalarıdır; sürüş güvenliğine ya da taşınan yükün emniyetine dayanan bir görev üstlenmez. Üçüncü sınır montaj güvenliğidir: parça, üzerine oturduğu yüzeyi zedeleyebilir; vida ile tutulan bir kapak sökülürken çevresindeki boya veya kaplama zarar görebilir. Fren, direksiyon ve yakıt hattı gibi ayrı sınırlar bu sayfanın konusu değildir; o kalemler bizim işimizin dışında kalır.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + """ Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Motosikletinizin yılını ve serisini yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _volvo_penta_tekne_motoru_plastik_parcasi():
+    return _seo_md_to_html(u"""# Volvo Penta Uyumlu Tekne Motoru Plastik Parçaları
+
+PRUVO, Volvo Penta ile uyumlu plastik parçaları katalogdaki hazır kalemlerle sunar: kumanda paneli tutucuları, Power Trim paneli, gösterge paneli çerçevesi ve halkaları, motor kontrol kutusu yedek gövdesi ve devir göstergesi koruma kapağı. Hazır ürünü ürün sayfasından seçer, malzeme ve rengi orada belirler, sepete ekleyip kartla online ödeme yaparsınız.
+
+Volvo Penta parçaları piyasada en zor bulunan tekne motoru yedek parçaları arasındadır. Sebep yalnızca markanın yaygınlığı değil, motorun tekne üzerindeki kurulum biçimidir: kumanda teknesi, dış motor kapağı üstü, motor kutusu ve göstergeler birbirine bağlı çalışır ve bunların çoğu tek bir model yılına bağlıdır. Bu nedenle "Volvo Penta" yazmak yetmez; motor modeli, üretim yılı ve parçanın hangi görevi gördüğü birlikte bilinmelidir.
+
+## Penta'da en çok aranan dört grup
+
+**Kumanda paneli tutucuları.** Volvo Penta Xact Top Mount Tek Kumanda Paneli Tutucusu, Volvo Penta Xact Side Mount Kumanda Paneli Tutucusu ve Volvo Penta Xact Top Mount Twin Kumanda Paneli Tutucusu, kumanda ünitesinin tekne üzerindeki kaidesine oturmasını sağlayan parçalardır. Tek ve çift kumanda arasındaki fark yalnızca kaide genişliğinde değildir; kumanda kolunun açıklığı da gövdeye göre şekillendirilir.
+
+**Power Trim ve gösterge çerçevesi.** Volvo Penta Power Trim Paneli ve Arka Plaka, trim kontrol düğmelerini pano üzerinde sabit tutan panel ve montaj plakasıdır; Volvo Penta Gösterge Paneli Çerçevesi ise kırılan orijinal gösterge çerçevesinin yerine geçer.
+
+**Gösterge halkaları ve kapakları.** Volvo Penta/VDO Takometre İçin Küçük ve Büyük Halkalar ve Volvo Penta Devir Göstergesi Koruma Kapağı, ölçüm göstergelerinin çerçeve ve muhafaza tarafını karşılar. Halka takımında küçük ve büyük iki boy birlikte gelir; halkalar VDO takometre gövdesinin çevresine geçen dekoratif ve koruyucu parçalardır, göstergeyi taşımaz.
+
+**Motor kontrol kutusu gövdesi.** Volvo Penta Motor Kontrol Kutusu Yedek Gövdesi, elektronik kartın içine yerleştiği muhafazadır; kart ve devre ürüne dahil değildir.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Katalogda Volvo Penta için hazır kalemler var: Volvo Penta Power Trim Paneli ve Arka Plaka, üç farklı Xact kumanda paneli tutucusu, Volvo Penta/VDO Takometre İçin Küçük ve Büyük Halkalar, Volvo Penta Motor Kontrol Kutusu Yedek Gövdesi, Volvo Penta Gösterge Paneli Çerçevesi, Volvo Penta Devir Göstergesi Koruma Kapağı. Motor modeliniz ve yılınız bu kalemlerle örtüşüyorsa hazır ürün doğru adrestir; ürün sayfasından malzeme ve renk seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Dış motor tarafındaki genel yaklaşım <a href="/distan-takma-deniz-motoru-plastik-parca-uretimi/">dıştan takma deniz motoru plastik parça</a> sayfasında, kumanda ve gaz kolu tarafı <a href="/tekne-motoru-kumanda-kolu-ve-gaz-kolu-plastik-parcasi-ozel-uretim/">tekne motoru kumanda kolu ve gaz kolu</a> sayfasında anlatılıyor.
+
+Motorun iç tarafındaki parçalarla tekne donanımı karıştırılmamalıdır. Suyun altında çalışan pompa ve çark tarafı <a href="/tekne-sintine-pompasi-parcasi-ozel-uretim/">tekne sintine pompası parçası</a> sayfasında, motorun itiş tarafı ise <a href="/tekne-pervanesi-ozel-uretim/">tekne pervanesi</a> sayfasında ele alınıyor. Tekne üzerindeki yakıt ve depo tarafı <a href="/tekne-depo-kapagi-ve-yakit-sistemi-parcasi/">tekne depo kapağı ve yakıt sistemi parçası</a> sayfasında; katalogda karşılığı çıkmayan bir kalemde arama yöntemi ise <a href="/tekne-yedek-parcasi-bulunamiyorsa-ozel-uretim/">tekne yedek parçası bulunamıyorsa</a> sayfasında anlatılıyor.
+
+## Doğru malzeme: tuzlu su, güneş ve motor ısısı
+
+Penta parçaları iki farklı ortamın arasında yaşar. Kumanda ve gösterge tarafı açık havada, güneş altında ve deniz neminde; motor kutusu ve kapak tarafı ise motorun çalışma sıcaklığına yakın bir ortamdadır. Bu nedenle PLA uygun değildir; PLA, hem güneşte sertleşip kırılganlaşır hem de ılıman bir ortamda bile yeterli dayanımı vermez. PETG ve ASA bu işin taban malzemeleridir. Deniz suyu ve tuzla temas eden yüzeylerde tuz ve çamur birikimini göz önünde bulunduran, temizlenebilir bir yüzey tercih edilir; gerekirse uygunluğu üretime geçmeden teyit ederiz. Deniz ortamına özel çözümler <a href="/deniz-suyuna-ve-tuza-dayanikli-plastik-parca-uretimi/">deniz suyuna ve tuza dayanıklı plastik parça</a> sayfasında anlatılıyor.
+
+## Dürüst sınır: motor parçası ile güvenlik sınırı
+
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Bu sayfadaki kalemler gösterge, panel, kaide, kapak ve kutu muhafazası gibi dış gövde ve tutucu parçalardır. Motorun çalışma parçaları, kuil içi veya yakıt sistemi gibi basınçlı ve sıcak ortamlarda çalışan parçalar bu sayfanın konusu değildir. Kumanda panelleri kumandayı taşır ama kumandanın kumandaki elektronik işlevini taşımaz; elektrik bağlantısı, sensör ve devre tarafı bu sayfada üretilen kalemlerin işi değildir.
+
+İkinci sınır montaj hassasiyetidir. Gösterge çerçevesi ve halka gibi parçaların gösterge yüzeyine tam oturması, yalnızca doğru ölçüde üretilmiş olmalarıyla mümkündür. Üçüncü sınır yüzey görünümüyle ilgilidir: kapak yüzeyleri orijinal yüzeyle birebir aynı dokuyu taşımaz; işlevsel olarak aynı görevi görür, görünüm olarak yakın bir çözüm sunar. Basınç gövdesi, yakıt hattı ve fren gibi ayrı sınırlar bu sayfanın konusu değildir; o kalemler bizim işimizin dışında kalır.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + """ Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Motor modelinizi ve üretim yılınızı yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _raymarine_garmin_furuno_tekne_cihaz_koruma_parcasi():
+    return _seo_md_to_html(u"""# Tekne Cihaz Koruma ve Montaj Parçaları
+
+Tekne üzerindeki Raymarine, Garmin, Furuno ve Lowrance cihazlarının koruyucu kapak, muhafaza, tutucu ve montaj parçalarını PRUVO hazır kataloğunda sunar: gösterge koruyucu kapakları, telsiz koruyucu kapakları, rüzgâr transduseri kase setleri, montaj kutuları ve güneşlik kapakları. Doğru parçayı seçmek için ürün sayfası açılır; malzeme ve renk orada belirlenir, sepete ekleme ve kartla ödeme tek akışta tamamlanır.
+
+Tekne elektroniğinin en zor tarafı cihazın kendisi değil, cihazı taşıyan parçadır. Bir VHF telsiz ya da bir gösterge ünitesi doğru ölçüde hazırlanmış bir kaideye oturmazsa cihaz yerinden oynar; üzerindeki koruyucu kapak kayarsa cihaz açıkta kalır. Bu yüzden bu sayfanın konusu cihazın kendisi değil, onun çevresindeki plastik koruma ve taşıma parçalarıdır.
+
+## Tekne cihazlarının başlıca koruma kalemleri
+
+**Rüzgâr transduseri kasesi.** Raymarine ST50-60 Rüzgar Transduseri İçin Kase Seti, direk tepesindeki rüzgâr ölçüm mekanizmasının kırılan kaselerinin yerine geçer. Direğin tepesinde duran bu parça, cihazın gövdesine oturan kutu ve kapak türünden kalemlerle aynı aileden değildir.
+
+**Gösterge koruyucu kapakları ve muhafazaları.** Raymarine ST60 Göstergesi İçin Koruyucu Enstrüman Kapağı, Raymarine ST-40 Göstergesi İçin Muhafaza Kutusu ve Furuno 3500 Seyir Bilgisayarı (Chart Plotter) Kapağı, ekipmanın üstüne ya da arkasına oturan kapak ve kutu parçalarıdır. Denizde gün boyu açıkta kalan bir gösterge, güneş ve çamur birikimi nedeniyle zamanla bozulur; koruyucu kapak bu yüzden işlevsel bir parçadır, süs değil.
+
+**Montaj kutuları ve braketler.** Raymarine ST60 Göstergeleri İçin Eğimli Montaj Kutusu ve Lowrance Ram ve Ray Montaj Braketi, cihazı tekne üzerinde belirli bir açı ve yükseklikte tutar. Montaj noktasının açısı, göstergenin gece görülebilirliğini doğrudan etkiler.
+
+**Telsiz ve güneşlik kapakları.** Raymarine Ray 54E VHF Telsiz İçin Koruyucu Kapak, Lowrance Hook 5 Güneşlik Kapağı ve Garmin 74 Balık Bulucu Güneş Siperi, cihazın kullanılmayan dönemlerde kapalı tutulmasını ve güneşin ekranı okunurluğunu bozmasını engeller.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Katalogda hazır kalemler var: Raymarine ST60 Göstergesi İçin Koruyucu Enstrüman Kapağı, Raymarine ST60 Göstergeleri İçin Eğimli Montaj Kutusu, Raymarine Ray 54E VHF Telsiz İçin Koruyucu Kapak, Raymarine ST50-60 Rüzgar Transduseri İçin Kase Seti, Raymarine ST-40 Göstergesi İçin Muhafaza Kutusu, Lowrance Hook 5 Güneşlik Kapağı, Lowrance Ram ve Ray Montaj Braketi, Furuno 3500 Seyir Bilgisayarı (Chart Plotter) Kapağı ve Garmin 74 Balık Bulucu Güneş Siperi. Cihazınızın modeli bu kalemlerle örtüşüyorsa hazır ürün doğru adrestir; ürün sayfasından malzeme ve renk seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Tekne donanımının genel yaklaşımı <a href="/olcuye-ozel-montaj-braketi/">ölçüye özel montaj braketi</a> sayfasında, su altı cihazları <a href="/tekne-balik-bulucu-ve-iskandil-braketi-ozel-uretim/">tekne balık bulucu ve iskandil braketi</a> sayfasında anlatılıyor.
+
+Tekne üzerindeki elektrik ve kumanda tarafı ayrı bir başlıktır: panolar ve salterler <a href="/tekne-elektrik-panosu-ve-salter-paneli-plastik-parcasi-ozel-uretim/">tekne elektrik panosu ve salter paneli</a> sayfasında, dümen tarafı <a href="/tekne-dumen-sistemi-parcasi-ozel-uretim/">tekne dümen sistemi parçası</a> sayfasında; cihazların tekne üzerindeki konumunu belirleyen direk ve kaideler ise <a href="/tekne-radar-direk-ve-anten-baglantisi-ozel-uretim/">tekne radar direk ve anten bağlantısı</a> sayfasında duruyor. Elektrikli trolling motor üzerindeki cihaz taşıma tarafı ise <a href="/trolling-motor-parcasi-ozel-uretim/">trolling motor parçası</a> sayfasında anlatılıyor.
+
+## Doğru malzeme: deniz suyu, güneş ve UV
+
+Tekne üzerindeki koruyucu parçalar üç yükü bir arada taşır: deniz suyu, güneş ve kum. Kum ve tuz, gövde yüzeyinde biriken katılar hâlinde çalışır ve vida yuvalarının çevresinde birikir; bu nedenle sık sık yıkanabilen, köşeleri yuvarlatılmış gövde tercih edilir. Güneş ise yüzeyi zamanla sertleştirir; PLA'nın bu ortamda uzun ömürlü olması beklenmez. Bu yüzden PETG ve ASA bu sayfanın taban malzemeleridir; ASA özellikle güneşe ve sıcağa, PETG ise tuzlu suyun ve çamurun yarattığı gerilmeye daha iyi dayanır. Karbon katkılı malzeme standart seçeneklerimizin dışındadır ve sitede satılmaz; bu sayfadaki kalemler ürün sayfasında seçilebilen malzemelerle hazırlanır. Deniz ortamına özel çözümler <a href="/deniz-suyuna-ve-tuza-dayanikli-plastik-parca-uretimi/">deniz suyuna ve tuza dayanıklı plastik parça</a> sayfasında anlatılıyor.
+
+## Dürüst sınır: cihazın kendisi ve su altı parçalar
+
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Bu sayfadaki kalemler cihazın çevresindeki kapak, kutu, kase ve braket parçalarıdır; cihazın kendisi, ekranı, devreleri ve kablolaması PRUVO ürünü değildir. Koruyucu kapağın işlevi suyu ve kumu dışarıda tutmaktır; cihazın su geçirmezliği kendi gövdesinin sorumluluğundadır.
+
+İkinci sınır ölçünün kritikliğidir. Gösterge muhafazası ya da kutu kapağı, cihaz ölçüsüne birebir uymadığında işlevini yerine getiremez; uygunluğu sipariş öncesinde teyit etmek gerekir. Üçüncü sınır su altı parçalarla ilgilidir: cihazın sudaki ağırlığını taşıyan ve doğrudan su altında kalan parçalar, basınç ve çamur yükü nedeniyle ayrı bir sınıftır. Teknenin gövdesindeki açıklığı su hattının altında kapatan tapa, vana ve gövde geçişi parçaları bu sayfanın konusu değildir; bu sayfadaki kalemler su hattının üstünde kalan kapak, kutu ve braketlerdir. Basınç gövdesi, yakıt hattı ve fren gibi ayrı sınırlar bu sayfanın konusu değildir; o kalemler bizim işimizin dışında kalır.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + """ Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Teknenizin cihaz markasını ve modelini yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _honda_civic_ic_trim_ve_kapak_parcasi():
+    return _seo_md_to_html(u"""# Honda Civic İç Trim ve Kapak Parçaları
+
+PRUVO, Honda Civic ile uyumlu iç trim ve kapak parçalarını PRUVO kataloğunda hazır kalemler olarak sunar: pencere menfezi, kolçak mandal plakası, torpido gözü kulp parçası, kalorifer klape kolu, hava filtresi kutusu burcu ve kül tablası yerine anahtar paneli. Ürün sayfasından kalem seçilir, malzeme ve renk belirlenir; sipariş sepete ekleme ve kartla online ödeme ile tamamlanır.
+
+Civic'te iç trim parçalarının çoğu zamanla parçalanan ya da kaybolan küçük parçalardır. Pencere menfezi, torpido gözünün kulp kapağı, kolçağın mandal plakası ve kül tablasının üzerini örten anahtar paneli; hepsi tek başına küçük, işlevi belli parçalardır. Civic'in üretim yılı boyunca farklı gövde tipleri kullanıldığı için (sedan, hatchback, fastback) bu kalemlerin bir kısmı birbirine uymaz; doğru eşleşme model yılı ve gövde tipine bağlıdır.
+
+## Civic iç triminde dört grup parça
+
+**Konsol ve gösterge tarafı.** Honda Civic (1998) Kül Tablası Yerine Anahtar Paneli, kül tablası boşluğuna oturan USB/gösterge delikli paneldir; mevcut boşluğa göre ölçülendirildiği için ek işlem gerektirmez.
+
+**Menfez ve kapak parçaları.** Honda Civic EK Pencere Menfezi, pencere kenarındaki küçük kapaklardandır. Bu tür parçalar en sık kaybolan kalemlerdendir; kaybolduğunda boşluğa yabancı bir parça yerleştirmek yerine doğru ölçülü bir kalem kullanmak gerekir.
+
+**Mandal ve tutma parçaları.** Honda Civic (1992-1995) Kolçak Mandal Plakası ile Honda Civic (1992-1996) Torpido Gözü Kulpu, iki parçalı sistemlerdir: gövde bir yere oturur, kapak ya da kulp ayrıca yukarı çıkarak açılır. Mandal plakasının kırılması, kolçak ya da torpido gözünün kapağının düşmesine yol açar.
+
+**Motor ve hava tarafı kapakları.** Honda Civic (5 Kapı) Kalorifer Klape Kolu, torpido altındaki dar alanda çalışan bir klape koludur; sökme sırasında bağlantı telinin konumu not edilmelidir. Honda Civic Si (9. Nesil) Hava Filtresi Kutusu Arka Burcu ile Honda Civic EG 92-95 Sinyalli Far İçi Soğuk Hava Kanalı ise motor bölmesinde ısı ve yağ buharına yakın konumlarda bulunduğu için malzeme seçimi farklılaşan parçalardır.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Katalogda Civic için hazır kalemler var: Honda Civic EK Pencere Menfezi, Honda Civic (1992-1995) Kolçak Mandal Plakası, Honda Civic (5 Kapı) Kalorifer Klape Kolu, Honda Civic Si (9. Nesil) Hava Filtresi Kutusu Arka Burcu, Honda Civic (1992-1996) Torpido Gözü Kulpu, Honda Civic (1998) Kül Tablası Yerine Anahtar Paneli ve Honda Civic EG 92-95 Sinyalli Far İçi Soğuk Hava Kanalı. Model yılınız ve ihtiyacınız bu kalemlerle örtüşüyorsa hazır ürün doğru adrestir; ürün sayfasından malzeme ve renk seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. İç trim tarafının genel yaklaşımı <a href="/oto-ic-trim-klips-parca-uretimi/">oto iç trim klips parça üretimi</a> sayfasında, kapı içindeki hoparlör yuvası adaptörleri <a href="/arac-kapi-hoparlor-adaptoru-ve-halkasi/">araç kapı hoparlör adaptörü ve halkası</a> sayfasında, kapı ve konsol tarafının büyük parçaları <a href="/oto-kapi-kolcagi-ve-dugme-paneli-yaptirma/">oto kapı kolcağı ve düğme paneli</a> sayfasında anlatılıyor.
+
+Civic'te sık görülen başka ihtiyaçlar da kendi başlıklarıyla ele alınıyor: konsolun içine oturan parçalar <a href="/oto-bardaklik-ve-konsol-kapagi-yaptirma/">oto bardaklık ve konsol kapağı</a> sayfasında, havalandırma ızgarasının tutunması <a href="/oto-havalandirma-izgara-klipsi-yaptirma/">oto havalandırma ızgarası klipsi</a> sayfasında, vites topuzu gibi hareketli parçalar <a href="/oto-vites-topuzu-ve-kol-kapagi-yaptirma/">oto vites topuzu ve kol kapağı</a> sayfasında bulunuyor. Uzun yıllar kullanılmış klasik araçlarda genel yaklaşım <a href="/klasik-arac-eski-model-oto-plastik-parca-uretimi/">klasik araç ve eski model oto plastik parça üretimi</a> sayfasında anlatılıyor.
+
+## Doğru malzeme: kabin ısısı ve güneş
+
+Civic iç mekânı yaz aylarında hızla ısınır ve kalabalık bir sınıf olduğu için kalabalık modellerde ısı daha da yüksektir. İç trim parçaları PLA için uygun değildir; PLA kabin ısısında sertleşir, çerçeve ve mandal gibi parçalarda çatlaklar oluşur. Bu yüzden PETG ve ASA önceliklidir: PETG darbeye ve kırılmaya, ASA güneş ve sıcağa daha iyi dayanır. Hava filtresi kutusu ve kalorifer klape gibi motor tarafındaki kalemlerde ısı daha yüksek olduğu için malzeme seçimi orada daha da önemlidir. Karbon katkılı malzeme standart seçeneklerimizin dışındadır ve sitede satılmaz; bu sayfadaki kalemler ürün sayfasında seçilebilen malzemelerle hazırlanır. Renk seçenekleri siyah, gri ve beyaz ile sınırlıdır; başka bir ton istiyorsanız ürün sayfasındaki Diğer seçeneğinden yazarsınız.
+
+## Dürüst sınır: montaj ve görünüm
+
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Bu sayfadaki kalemler kabın parçalarıdır: parça işlevini yerine getirir, ancak fabrika dokusunu birebir taşımaz; renk ve yüzey görünümü orijinalden yakın ama aynı değildir. Üstelik yıllar kullanılmış bir araçta, gövde üzerindeki orijinal parçanın aşınmış ve solmuş olması da ayrı bir gerçektir.
+
+İkinci sınır montaj sırasıdır. Klips geçmesi olan bir parça, çevresindeki kapaklar sökülmeden takılamaz; söküm sırasında kırılan klips, sonradan alınacak parçanın da işini zorlaştırır. Üçüncü sınır güvenlik tarafıdır: direksiyon simidine ve airbag kapağının çevresine takılan parçaları bu sayfada önermiyoruz; gösterge ile ilgili parçalar görüş alanını etkileyebildiği için montaj sırasında kadrajın korunması gerekir. Basınç gövdesi, yakıt hattı ve fren gibi ayrı sınırlar bu sayfanın konusu değildir; o kalemler bizim işimizin dışında kalır.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + """ Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Aracınızın yılını ve gövde tipini yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _arac_ceki_demiri_kapagi_ve_mandali():
+    return _seo_md_to_html(u"""# Römork Çeki Demiri Topuz ve Yuva Kapağı
+
+Römork çeki demirinin topuzunu ve yuvasını örten plastik parçaları PRUVO katalogunda hazır kalemler olarak sunar: çeki demiri ağzını kapatan kapağı, topuzu koruyan kapağı, kapağı açıp kapatan mandal ve onu yerinde tutan vida. Sipariş, ürün sayfasından malzeme ve renk seçimiyle başlar; kalem sepete eklenir ve ödeme kartla online yapılır.
+
+Tampondaki çekme kancası kapakları ayrı sayfada; bu sayfa römork çeki demirinin topuzunu ve yuvasını örten kapakları anlatır. Römork takıldığında ya da söküldüğünde demirin ağzı açık kalır; açık kalan ağıza toprak, çamur ve su girer, zamanla korozyona uğrar ve demir yeniden takıldığında ağıza tam oturmaz.
+
+Kapağın görevi basittir: kullanılmayan demir ağzını kapatmak ve ağzı tozdan korumaktır. Üstüne kapatılmadığında yol sesi ve titreşim artar. Kaybolan parça genellikle kırılmadan düşer; bu yüzden ilk iş, parçayı bulmak değil doğru parçayı tanımaktır. Kapak, mandal ve vida birlikte çalışan bir takım olduğu için eksik parça, kullanılabilir bir bütün anlamına gelmez.
+
+## Çeki demiri kapağında dört ayrı parça bir arada çalışır
+
+**Kapak.** Römork ağzının açık kalan kenarını kapatan gövdedir; aracın altında kalan ve sürekli çamur ve taş yüzeyine maruz kalan bir parçadır. Kapak, yuvanın kenarına oturur ve genellikle bir klips ya da geçme diliyle tutulur. Kapak kırıldığında ağzın içi korumasız kalır.
+
+**Mandal ve vida.** Kapağı yuvasında tutan küçük parçalardır. Land Rover Discovery 3 için mandal ve vida ayrı ayrı listelenmiştir; mandal kaybolduğunda kapak takılsa bile yol sarsıntısında düşer, vida kaybolduğunda kapak yuvadan tam oturmaz. Bu iki kalem Discovery 3 takımında birlikte alınır; başka modellerde tek başına kullanılır.
+
+**Topuz koruma kapağı.** Çeki demiri topuzunun üzerini örten parçadır; Toyota Avensis için üretilen bu kapak standart topuz çapına uyumludur ve topuzu darbe ile paslanmaya karşı korur. Demir takılı değilken takılır, kolayca çıkarılır.
+
+**Çengelli kapak.** Subaru Crosstrek Çeki Demiri Kapağı (Çengelli), kapak üzerine eklenen çengel noktasıyla bungee kordonun bağlanmasını sağlar; Subaru Crosstrek çeki demiriyle uyumludur. Çengel yalnız hafif bir kordonu tutmak içindir; yük sabitleme, römork, çekme ya da kurtarma için kullanılmaz.
+
+Parçanın oturduğu ağız modele göre değişir. Çeki Demiri Kapağı (Ford Puma Uyumlu) ile Subaru Crosstrek Çeki Demiri Kapağı (Çengelli) birer yuva kapağıdır ve kullanılmayan demir ağzını toz ile nemden korur. Land Rover Discovery 3 Çeki Demiri Kapağı Mandalı ve Vidası ise arka tampondaki kapağı açıp kapatan ve yerinde tutan iki küçük kalemdir.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Katalogda hazır kalemler var: Land Rover Discovery 3 Çeki Demiri Kapağı Mandalı, Land Rover Discovery 3 Çeki Demiri Kapağı Vidası, Çeki Demiri Kapağı (Ford Puma Uyumlu), Subaru Crosstrek Çeki Demiri Kapağı (Çengelli) ve Toyota Avensis Çeki Demiri Topuzu Koruma Kapağı. Aracınızın yılı ve römork tipi bu kalemlerle örtüşüyorsa hazır ürün doğru adrestir; ürün sayfasından malzeme ve renk seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Çeki demiri ile ilgili diğer parçalar <a href="/oto-cekme-kancasi-kapagi-ve-tampon-tapasi-yaptirma/">oto çekme kancası kapağı ve tampon tapası</a> sayfasında anlatılıyor; tampon üzerindeki klips ve bağlantı parçaları ise <a href="/oto-tampon-baglanti-klipsi-yaptirma/">oto tampon bağlantı klipsi</a> sayfasında duruyor.
+
+Benzer mantıkta çalışan ama farklı görevdeki parçalar ayrı başlıklarda durur. Yan ayna ve gövde kapakları <a href="/oto-yan-ayna-kapagi-govdesi-yaptirma/">oto yan ayna kapağı gövdesi</a> sayfasında, konsol ve kapı içindeki küçük koruyucu parçalar <a href="/arac-dugme-kor-ve-vida-kapaklari/">araç düğme kor ve vida kapakları</a> sayfasında, kapı kolu ve düğme paneli <a href="/oto-kapi-kolcagi-ve-dugme-paneli-yaptirma/">oto kapı kolcağı ve düğme paneli</a> sayfasında bulunuyor.
+
+## Doğru malzeme: çamur, taş ve sıcaklık
+
+Çeki demiri kapağı aracın en kötü koşullarına bakan yerlerinden biridir. Yol sarsıntısıyla çarpma, taş ve çamur sıçraması, kışın yol tuzu ve sürekli ıslaklık parçayı zorlar. PLA bu ortamda uzun ömürlü olmaz; çamur ve suyla şişip sertleşen bir gövde zamanla çatlar. Bu yüzden bu sayfanın taban malzemesi PETG'tir: darbeye, çamura ve suya iyi dayanır. Karbon katkılı malzeme standart seçeneklerimizin dışındadır ve sitede satılmaz; bu sayfadaki kalemler ürün sayfasında seçilebilen malzemelerle hazırlanır. Mandal ve vida gibi küçük kalemlerde de aynı mantık geçerlidir; küçük parçanın kırılması, büyük parçanın işini bitirir. Renk seçenekleri siyah, gri ve beyaz ile sınırlıdır; başka bir ton istiyorsanız ürün sayfasındaki Diğer seçeneğinden yazarsınız.
+
+## Dürüst sınır: kapak, çeki demiri değildir
+
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Bu sayfadaki kalemler yuvayı kapatmaya ve korumaya yarayan plastik parçalardır. Aracı çeken kanca, kancanın vidalandığı yuva, çeki demiri gövdesi ve tampon içindeki taşıyıcı demir bizim işimiz değildir; bu sayfadaki kalemler yalnız kapak, topuz koruyucu, mandal ve vidadır. Kapak, yalnızca doğru bir yuvaya ve doğru bir demirle uyumlu olduğunda işlevini yerine getirir.
+
+İkinci sınır yük sınırıdır. Çeki demiri kapağı, kapağın altındaki yuvanın çevresini korur; çeki kancalarının taşıdığı yükü karşılamaz. Bir aracın çeki kapasitesi, aracın kendi tasarımıyla ilgilidir. Üçüncü sınır montaj sınırıdır: mandal ve vida tipi kalemler, kapağın birebir aynı yöntemle takılmasını gerektirir; farklı bir mandal ya da vida ölçüsüyle birleştirilen parça düzgün oturmaz. Basınç gövdesi, yakıt hattı ve fren gibi ayrı sınırlar bu sayfanın konusu değildir; o kalemler bizim işimizin dışında kalır.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + """ Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Aracınızın markasını, modelini ve yılını yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _oto_far_yikama_kapagi_ve_sis_fari_cercevesi():
+    return _seo_md_to_html(u"""# Far Yıkama Kapağı ve Sis Farı Çerçevesi
+
+Araçların far yıkama kapağı ve sis farı çerçevesi parçalarını PRUVO katalogunda hazır kalemler olarak sunar: far yıkama kapağı, far yıkama kapağı braketi, sis farı çerçevesi, sis farı kör kapağı ve sis farı trim kapağı. Doğru kalem ürün sayfasından seçilir; malzeme ve renk seçimi, sepete ekleme ve kartla online ödeme aynı sayfada yapılır.
+
+Bu iki kalem birbirine benzer görünür ama farklı görevler üstlenir. Far yıkama kapağı, ön tampondaki yıkama fıskiyesinin açıklığını örter; sistem çalışırken fıskiye dışarı çıkar, sonra kapak geri kapanır. Kapak kaybolursa tampondaki açıklık açık kalır ve fıskiye yuvasına su ve toz girer. Sis farı çerçevesi ise farın yanındaki küçük lamba yuvasının çerçevesidir ve çoğu zaman dekoratif bir görünüm parçasıdır.
+
+## Far yıkama kapağı tarafında nelere dikkat edilmeli
+
+**Kapak ve braket ayrımı.** Audi A6 C7 Far Yıkama Kapağı, Far Yıkama Kapağı (Toyota Camry), Skoda Octavia II Far Yıkama Kapağı, Volkswagen Jetta Far Yıkama Kapağı (2010-2015, 5C6955109) ve Maserati 4200 Far Yıkama Kapağı gibi kalemler doğrudan kapağın kendisidir. Subaru Impreza Far Yıkama Kapağı Braketi (2010) ve Jaguar X-Type Far Yıkama Kapağı Haç Parçası ise kapağı tutan parçalardır. Kırılan parça hangi gruba girdiğini bilmek, doğru kalemi seçmek için belirleyicidir.
+
+**Sol ve sağ taraf.** Far yıkama kapakları tamponun sol ve sağ tarafı için ayrı olabilir; Far Yıkama Kapağı (Toyota Camry) ürün sayfasında sol ve sağ seçeneği bulunur, Volkswagen Jetta kalemi ise sol taraf içindir. Hangi taraf için olduğunu ürün açıklamasından kontrol edin.
+
+**Model yılı.** Far yıkama kapağı tamponla birlikte değişir; aynı modelin farklı yıl tamponunda fıskiye yuvasının şekli farklı olabilir. Araç yılı ya da OEM kodu belirtilmiş kalemlerde, örneğin Volkswagen Jetta Far Yıkama Kapağı (2010-2015, 5C6955109), bu eşleşmeyi sipariş öncesi kontrol edin.
+
+## Sis farı çerçevesinde üç farklı işlev
+
+**Gerçek çerçeve.** Jeep Wrangler JK Sis Farı Çerçeveleri ve Audi Allroad Sis Farı Çerçevesi, lamba yuvasının çevresini çerçeveler; lamba yoksa yuva kapatılır, lamba varsa çerçeve onun oturma yüzeyidir.
+
+**Kör kapak.** Jeep Cherokee XJ Sis Farı Kör Kapakları, kullanılmayan yuvanın kapatılması içindir. Dış görünümü düzeltir ve yuvaya toprak girmesini önler.
+
+**Trim kapağı.** Renault Twingo Sis Farı Trim Kapağı, kapak işlevini taşıyan ince bir kapak gövdesidir; kırıldığında yuvanın ağzı açık kalır ve kir birikir.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Katalogda hazır kalemler var: Audi A6 C7 Far Yıkama Kapağı, Maserati 4200 Far Yıkama Kapağı, BMW E39 Sahte Far Yıkama Kapağı, Far Yıkama Kapağı (Toyota Camry), Skoda Octavia II Far Yıkama Kapağı, Volkswagen Jetta Far Yıkama Kapağı (2010-2015, 5C6955109), Jaguar X-Type Far Yıkama Kapağı Haç Parçası, Subaru Impreza Far Yıkama Kapağı Braketi (2010), Jeep Wrangler JK Sis Farı Çerçeveleri, Jeep Cherokee XJ Sis Farı Kör Kapakları, Renault Twingo Sis Farı Trim Kapağı ve Audi Allroad Sis Farı Çerçevesi. Aracınızın modeli, yılı ve tampon tipi bu kalemlerle örtüşüyorsa hazır ürün doğru adrestir; ürün sayfasından malzeme ve renk seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Far tarafının genel yaklaşımı <a href="/oto-far-kulagi-tespit-tirnagi-yaptirma/">oto far kulağı ve tespit tirnağı</a> sayfasında, aydınlatma ve armatür tarafı <a href="/aydinlatma-armatur-plastik-parca-uretimi/">aydınlatma armatür plastik parça üretimi</a> sayfasında anlatılıyor.
+
+Benzer görevdeki ama farklı konumdaki parçalar ayrı başlıklarda durur. Stop lambası tarafı <a href="/oto-stop-lambasi-govdesi-ve-soket-yuvasi-yaptirma/">oto stop lambası gövdesi ve soket yuvası</a> sayfasında, havalandırma girişleri <a href="/oto-yuvarlak-doner-klima-menfezi-yaptirma/">oto yuvarlak döner klima menfezi</a> sayfasında; tampon ve kapı arasındaki su geçişleri ise <a href="/oto-kapi-su-kanali-fitil-tutucusu-ve-oluk-parcasi-yaptirma/">oto kapı su kanalı fitil tutucusu ve oluk parçası</a> sayfasında bulunuyor.
+
+## Doğru malzeme: çamur, taş ve yıkama suyu
+
+Far yıkama kapağı, aracın ön tamponundaki yıkama püskürtme deliğini örten bir parçadır; tampon yüzeyiyle aynı hizada oturur ve yıkama suyunun çarptığı yüzeyde kalır. Üstüne yol çamuru, taş sıçraması ve yıkama suyu bulaşır. PLA bu koşulda uygun değildir; yıkamadan ve güneşten sertleşen bir kapak birkaç mevsim sonra yeniden bakım gerektirir. Bu sayfanın taban malzemesi PETG'dir: yağ ve çamur buharına dayanır, darbede kırılmaz. Sürekli sıcak ve güneşli kullanımda ASA öne geçer. Karbon katkılı malzeme standart seçeneklerimizin dışındadır ve sitede satılmaz; bu sayfadaki kalemler ürün sayfasında seçilebilen malzemelerle hazırlanır. Sis farı çerçevesi gibi dış yüzey parçalarında renk görünümü önem taşıdığından, uygunluğu üretime geçmeden teyit ederiz. Renk seçenekleri siyah, gri ve beyaz ile sınırlıdır; başka bir ton istiyorsanız ürün sayfasındaki Diğer seçeneğinden yazarsınız.
+
+## Dürüst sınır: kapağın işlevi ve sınırları
+
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Far yıkama kapağı, su püskürtme sistemine ait kapağın kendisini üretir; püskürtme mekanizması, su pompası, hortum ve farın iç donanımı bu sayfanın konusu değildir. Yıkama sistemi, soğuk suyla çalışır; parça, kapağın görevini yapar, sistemin basıncını ya da kapsama alanını belirlemez.
+
+İkinci sınır renk ve görünüm sınırıdır. Far kapağı, aracın yüzey görünümüne doğrudan bakan bir parçadır; fabrika yüzeyiyle birebir aynı dokuyu taşımaz. Üçüncü sınır montaj sınırıdır: kapak, klipsli ya da vida bağlantılı olabilir; parçanın yapıştırılarak değil kendi bağlantısıyla tutulması gerekir, aksi halde yıkamada kopar. Farın camı, ampulü, elektrik bağlantısı, yıkama pompası ve hortumu ile fren sistemi bu sayfanın konusu değildir; bu sayfadaki kalemler kapak, braket ve çerçeve parçalarıdır.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + """ Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Aracınızın markasını, modelini ve yılını yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _land_rover_range_rover_ic_trim_ve_tamir_parcasi():
+    return _seo_md_to_html(u"""# Land Rover ve Range Rover İç Trim Parçaları
+
+Land Rover Discovery, Defender ve Range Rover serileriyle uyumlu iç trim ve tamir parçalarını PRUVO uyumlu kalemler olarak hazırlar: kolçak saklama tepsileri, iç mekan tapaları, kamp masası bağlantı klipsi, bagaj ipi kanca klipsi, ekran tutucu ve çamurluk gövdesi. Ürün sayfası üzerinden kalem seçilir, malzeme ve renk belirlenir, sepete eklenir ve kartla online ödeme yapılır.
+
+Land Rover ve Range Rover parçalarının piyasada en zor bulunan tarafı, markanın tek bir model ailesi olmamasıdır. Discovery, Defender ve Range Rover; farklı yıllarda üretilmiş, farklı gövde yapılarına sahip ve birbirinin parçası olmayan araçlar. Aynı isimle geçen bir kalem, iki farklı nesilde tamamen farklı bir ölçüde olabilir. Bu yüzden Land Rover yedek parça arayışında en sık karşılaşılan sonuç, "araca uymadı" şeklindedir; çözüm parçayı değiştirmek değil, yılı ve modeli doğru eşleştirmektir.
+
+## Land Rover parçalarında dört farklı görev
+
+**Tepsi ve saklama parçaları.** Land Rover Discovery 1 Kolçak Saklama Tepsileri ile Land Rover Discovery Bardaklık İç Yerleştirme Parçası, kolçak ve bardaklık arasına yerleşen küçük saklama yüzeyleridir. Discovery 1 takımında iki tepsi yan yana kullanıldığında kolçak içindeki saklama kutusunun açıklığını kaplar.
+
+**Tapa ve boşluk kapakları.** Land Rover Discovery 3 İç Mekan Tapası, sökülmüş ya da hiç montajlanmamış bir yuvanın ağzını kapatır. Bu tür parçaların en sık kullanılan özelliği dayanıklılıktır; kapak düşerse yuva kirlenir ve gövde içinde yankı yapar.
+
+**Klips ve bağlantı parçaları.** Land Rover Defender Kamp Masası Bağlantı Klipsi katlanır kamp masasını çerçeveye tutturur; Land Rover Bagaj İpi Kanca Klipsi (LR004797) bagaj örtüsünün ya da tutma ipinin takıldığı kancadır. İkisi de orijinali kırılan küçük bağlantı parçalarının yedeğidir; yük sabitleme emniyeti sağlamaz.
+
+**Ekipman ve gövde parçaları.** Land Rover Discovery 4 CarPlay Ekran Tutucu ve Land Rover Defender Arka Bullet Kamera Tutucu, araca eklenen ekipmanın taşıyıcı parçalarıdır. Land Rover Defender Sağ Çamurluk Snorkel (Hava Emiş) Gövdesi ise ekipman taşımaz; motor hava filtresine giden emiş noktasını yükselterek dere geçişinde su ve toz girişini azaltır. Range Rover Classic Panjur (Louver) Tamir Parçası ise gösterge paneli havalandırma panjurunun kırılan küçük menteşe/tutucu parçasının yerine geçer.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Katalogda Land Rover ve Range Rover için hazır kalemler var: Land Rover Discovery 1 Kolçak Saklama Tepsileri, Land Rover Defender Kamp Masası Bağlantı Klipsi, Land Rover Defender Arka Bullet Kamera Tutucu, Land Rover Discovery Bardaklık İç Yerleştirme Parçası, Land Rover Defender İkinci Sıra Kapı Su Savucusu (Sağ-Sol Takım), Land Rover Bagaj İpi Kanca Klipsi (LR004797), Land Rover Discovery 3 İç Mekan Tapası, Land Rover Discovery 4 CarPlay Ekran Tutucu, Range Rover Classic Panjur (Louver) Tamir Parçası ve Land Rover Defender Sağ Çamurluk Snorkel (Hava Emiş) Gövdesi. Araç yılınız ve modeliniz bu kalemlerle örtüşüyorsa hazır ürün doğru adrestir; ürün sayfasından malzeme ve renk seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. İç trim tarafının genel yaklaşımı <a href="/oto-ic-trim-klips-parca-uretimi/">oto iç trim klips parça üretimi</a> sayfasında, havalandırma ve ızgara tarafının parçaları <a href="/oto-havalandirma-izgara-klipsi-yaptirma/">oto havalandırma ızgarası klipsi</a> sayfasında anlatılıyor.
+
+Off-road kullanımda kapı ve gövde arasındaki su geçişleri sık arıza noktasıdır; bu tür parçalar <a href="/oto-kapi-su-kanali-fitil-tutucusu-ve-oluk-parcasi-yaptirma/">oto kapı su kanalı fitil tutucusu ve oluk parçası</a> sayfasında, konsol ve kapı içindeki koruyucu parçalar <a href="/arac-dugme-kor-ve-vida-kapaklari/">araç düğme kor ve vida kapakları</a> sayfasında bulunuyor. Uzun yıllar kullanılmış klasik araçlarda genel yaklaşım <a href="/klasik-arac-eski-model-oto-plastik-parca-uretimi/">klasik araç ve eski model oto plastik parça üretimi</a> sayfasında anlatılıyor.
+
+## Doğru malzeme: çamur, su ve off-road yükü
+
+Land Rover ve Range Rover tipi araçlar, iç trim parçaları açısından sıradan bir otomobilden çok daha ağır koşullarla çalışır. Çamur, yaprak, kum ve su gövdenin her açıklığına girer; takoz ve bagaj bölümü ise ıslak kalır. Off-road kullanımda üst gövde parçalarına çarpma ve sürtünme yükü biner. Bu nedenle PLA uygun değildir; sertleşen bir gövde, klips geçmesinde ve vida yuvasında kırılır. PETG bu sayfanın taban malzemesidir: ıslak ve çamurlu ortamda iyi dayanır. Uzun off-road yollarda ASA öne geçer. Karbon katkılı malzeme standart seçeneklerimizin dışındadır ve sitede satılmaz; bu sayfadaki kalemler ürün sayfasında seçilebilen malzemelerle hazırlanır. Ekipman taşıyıcılarında malzeme, taşınan yükle birlikte düşünülmelidir. Renk seçenekleri siyah, gri ve beyaz ile sınırlıdır; başka bir ton istiyorsanız ürün sayfasındaki Diğer seçeneğinden yazarsınız.
+
+## Dürüst sınır: uyumlu parça ve orijinal ekipman ayrımı
+
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Bu sayfadaki kalemler belirli model yılı ölçüsüne göre hazırlanmış uyumlu plastik parçalardır; orijinal Land Rover veya Range Rover ekipmanı değildir. Görünüm gerektiren parçalarda fabrika dokusu birebir taşınmaz; işlev aynıdır, yüzey yakındır.
+
+İkinci sınır montaj sınırıdır. Land Rover gövdelerinde montaj noktaları arasında mesafe farkı sık görülür; "aynı model" iki farklı yılın parçası olabilir. Bu yüzden uyumluluk kararı, parça koduna ve ölçüye göre verilir. Üçüncü sınır yük sınırıdır: bu sayfadaki kalemler kapak, klips, tutucu ve saklama parçalarıdır; taşınan yükün emniyetine dayanan bir görev üstlenmezler. Kamp masası, bagaj ipi ya da kamera taşıyıcı gibi parçalarda yük altında deneme yapılması doğru uygulama değildir. Fren, direksiyon ve yakıt hattı gibi ayrı sınırlar bu sayfanın konusu değildir; o kalemler bizim işimizin dışında kalır.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + """ Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Aracınızın modelini ve yılını yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
 CONTENT_PAGES = [
+# --- wave-65 (11 landing) ---
+    ("toyota-hilux-orta-konsol-telefon-tutucu", "Toyota Telefon Tutucusu: Hilux, Corolla, RAV4", "Toyota Hilux, Corolla ve RAV4 telefon tutucusu: orta konsol, havalandırma ve bardaklık seçenekleri PRUVO kataloğunda; malzeme ve renk ürün sayfasında seçilir.", _toyota_hilux_orta_konsol_telefon_tutucu),
+    ("mazda-mx5-telefon-tutucusu", "Mazda MX-5 Telefon Tutucusu: Orta Konsol Seçimi", "Mazda MX-5 ve Miata için telefon tutucusu: orta konsol, teyp gözü, bardaklık ve MagSafe seçenekleri PRUVO kataloğunda; uyumlu parçayı seçip kartla ödeyebilirsiniz.", _mazda_mx5_telefon_tutucusu),
+    ("motosiklet-gidon-telefon-tutucusu", "Motosiklet Telefon Tutucusu: Gidon Montajı", "Motosiklet gidon telefon tutucusu: Yamaha, Honda, Kawasaki ve BMW için hazır tutucular PRUVO kataloğunda; montaj noktasına göre seçim, malzeme ve renk seçimi.", _motosiklet_gidon_telefon_tutucusu),
+    ("honda-africa-twin-navigasyon-ve-aksesuar-tutucusu", "Honda Africa Twin Navigasyon Tutucusu", "Honda Africa Twin ve CRF1000 için navigasyon ve aksesuar tutucusu: kokpit yan kapağı, ekran braketi, zincir kapağı ve kelepçe çözümleri PRUVO kataloğunda.", _honda_africa_twin_navigasyon_ve_aksesuar_tutucusu),
+    ("harley-davidson-touring-plastik-parcasi", "Harley-Davidson Plastik Parça: Tur ve Sportster", "Harley-Davidson Touring ve Sportster ile uyumlu plastik parçalar: alet kutusu, depo kapağı, çamurluk ucu, bagaj bağlantısı ve gidon tutucu PRUVO kataloğunda.", _harley_davidson_touring_plastik_parcasi),
+    ("volvo-penta-tekne-motoru-plastik-parcasi", "Volvo Penta Uyumlu Tekne Motoru Plastik Parçaları", "Volvo Penta ile uyumlu plastik parçalar: Xact kumanda paneli tutucusu, gösterge çerçevesi ve halkaları, Power Trim paneli, kontrol kutusu gövdesi PRUVO kataloğunda.", _volvo_penta_tekne_motoru_plastik_parcasi),
+    ("raymarine-garmin-furuno-tekne-cihaz-koruma-parcasi", "Tekne Cihaz Koruma ve Montaj Parçaları", "Teknedeki Raymarine, Garmin, Furuno ve Lowrance cihazları için koruyucu kapak, tutucu ve montaj parçaları PRUVO kataloğunda; kalemi seçip kartla ödeyebilirsiniz.", _raymarine_garmin_furuno_tekne_cihaz_koruma_parcasi),
+    ("honda-civic-ic-trim-ve-kapak-parcasi", "Honda Civic İç Trim ve Kapak Parçaları", "Honda Civic ile uyumlu iç trim ve kapak parçaları: pencere menfezi, kolçak mandal plakası, torpido gözü kulp ve kül tablası yerine anahtar paneli PRUVO kataloğunda.", _honda_civic_ic_trim_ve_kapak_parcasi),
+    ("arac-ceki-demiri-kapagi-ve-mandali", "Römork Çeki Demiri Topuz ve Yuva Kapağı", "Römork çeki demiri topuz ve yuva kapağı: Toyota, Ford, Subaru ve Land Rover uyumlu kapak, mandal ve vida kalemleri PRUVO kataloğunda; kartla ödeme yapılır.", _arac_ceki_demiri_kapagi_ve_mandali),
+    ("oto-far-yikama-kapagi-ve-sis-fari-cercevesi", "Far Yıkama Kapağı ve Sis Farı Çerçevesi", "Araç far yıkama kapağı ve sis farı çerçevesi: Audi, BMW, Jeep, Renault ve VW uyumlu hazır kalemler PRUVO kataloğunda; malzeme ve renk seçimiyle sipariş verin.", _oto_far_yikama_kapagi_ve_sis_fari_cercevesi),
+    ("land-rover-range-rover-ic-trim-ve-tamir-parcasi", "Land Rover ve Range Rover İç Trim Parçaları", "Land Rover Discovery, Defender ve Range Rover ile uyumlu iç trim ve tamir parçaları: kolçak tepsisi, iç mekan tapası, klips ve bağlantı parçaları PRUVO kataloğunda.", _land_rover_range_rover_ic_trim_ve_tamir_parcasi),
 # --- wave-63 (11 landing) ---
     ("tekne-pervanesi-ozel-uretim", "Tekne Pervanesi: Çap, Kanat ve Mil Seçimi", "Tekne pervanesi kırıldı ya da kayboldu mu? PRUVO'da hazır pervaneler ve sitede ölçüsü seçilen pervane ailesi: çap, kanat sayısı, mil bağlantısı ve malzeme.", _tekne_pervanesi_ozel_uretim),
     ("trolling-motor-parcasi-ozel-uretim", "Trolling Motor Parçaları: Kumanda, Gaz ve Montaj", "Trolling motorun kumanda düğmesi, gaz kolu kutusu ya da akü şarj soketi montaj plakası arıza yaptı mı? PRUVO'da hazır trolling motor parçaları ve malzeme seçimi.", _trolling_motor_parcasi_ozel_uretim),

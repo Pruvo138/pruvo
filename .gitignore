@@ -67,6 +67,17 @@ gorseller/
 /varlik/
 
 # >>> uretilen-icerik-dizinleri (otomatik — elle duzenleme; tools/gitignore-kapisi.py dogrular)
+/toyota-hilux-orta-konsol-telefon-tutucu/
+/mazda-mx5-telefon-tutucusu/
+/motosiklet-gidon-telefon-tutucusu/
+/honda-africa-twin-navigasyon-ve-aksesuar-tutucusu/
+/harley-davidson-touring-plastik-parcasi/
+/volvo-penta-tekne-motoru-plastik-parcasi/
+/raymarine-garmin-furuno-tekne-cihaz-koruma-parcasi/
+/honda-civic-ic-trim-ve-kapak-parcasi/
+/arac-ceki-demiri-kapagi-ve-mandali/
+/oto-far-yikama-kapagi-ve-sis-fari-cercevesi/
+/land-rover-range-rover-ic-trim-ve-tamir-parcasi/
 /tekne-pervanesi-ozel-uretim/
 /trolling-motor-parcasi-ozel-uretim/
 /tekne-depo-kapagi-ve-yakit-sistemi-parcasi/
