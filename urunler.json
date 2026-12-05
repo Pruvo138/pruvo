@@ -737557,7 +737557,7 @@
       "Yaris"
     ],
     "baslik": "Toyota Yaris arka silecek kolu kapağı",
-    "aciklama": "Arka silecek kolu için özel tasarım üretilmiş koruyucu kapaktır. Araca uyumlu formu sayesinde silecek bağlantı noktasını daha düzenli ve tamamlanmış gösterir.\n- Arka silecek kolu ucuna geçerek kapatma görevi görür.\n- Mevcut parçanın yerine takılır; montajı pratiktir.\n- Aracın arka cam hattında temiz bir görünüm sağlar.\nYaklaşık dış ölçüler: 58 × 28 × 25 mm.",
+    "aciklama": "Arka silecek kolu için özel tasarım üretilmiş koruyucu kapaktır. Araca uyumlu formu sayesinde silecek bağlantı noktasını daha düzenli ve tamamlanmış gösterir.\n- Uyum: Toyota Yaris 2006–2009 (XP90, 2. nesil). 2011 sonrası Yaris (XP130) için uygun değildir.\n- Arka silecek kolu ucuna geçerek kapatma görevi görür.\n- Mevcut parçanın yerine takılır; montajı pratiktir.\n- Aracın arka cam hattında temiz bir görünüm sağlar.\nYaklaşık dış ölçüler: 58 × 28 × 25 mm.",
     "fiyat": "350 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th4949898-1.jpg",
@@ -737572,7 +737572,11 @@
     "uyum": [
       {
         "marka": "Toyota",
-        "model": "Yaris"
+        "model": "Yaris",
+        "yil": [
+          2006,
+          2009
+        ]
       }
     ]
   },
