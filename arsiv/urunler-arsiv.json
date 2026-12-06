@@ -5346,7 +5346,7 @@
   {
     "id": "land-rover-jant-gobek-kapagi-orta",
     "silinme_ts": "2026-12-06T11:02:27Z",
-    "silme_commit": null,
+    "silme_commit": "2bbc9ca9fed24234bcb08ef3ba5391fad4b2b02c",
     "govde_sha256": "3f76b93711ef4914b59a6f9df72304036568b3db282e91fbb0fab1f9a61f0d90",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5354,7 +5354,7 @@
   {
     "id": "land-rover-kasa-yuk-baglama-kancasi",
     "silinme_ts": "2026-12-06T11:02:33Z",
-    "silme_commit": null,
+    "silme_commit": "2bbc9ca9fed24234bcb08ef3ba5391fad4b2b02c",
     "govde_sha256": "fe85e5eaa5804df22b2742f9e38b63c97050e4f18b8c8ab68874dc1b0f3f66d8",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5362,7 +5362,7 @@
   {
     "id": "land-rover-seri-1-arka-sasi-capraz-baglantisi",
     "silinme_ts": "2026-12-06T11:02:36Z",
-    "silme_commit": null,
+    "silme_commit": "2bbc9ca9fed24234bcb08ef3ba5391fad4b2b02c",
     "govde_sha256": "45479f36dcb62e185b1f5c4fbffaf40401a342ca26635bfd457f3fe1f2e71ef4",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5370,7 +5370,7 @@
   {
     "id": "land-rover-seri-1-dis-dikiz-aynasi-klipsi",
     "silinme_ts": "2026-12-06T11:02:40Z",
-    "silme_commit": null,
+    "silme_commit": "2bbc9ca9fed24234bcb08ef3ba5391fad4b2b02c",
     "govde_sha256": "b2e845cc3675ab827d2fc97ab6f262e150d967a9c4c067b8518a86b5ec7ce2c8",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5378,8 +5378,16 @@
   {
     "id": "land-rover-seri-1-on-cam-kaput-dayamasi",
     "silinme_ts": "2026-12-06T11:02:43Z",
-    "silme_commit": null,
+    "silme_commit": "2bbc9ca9fed24234bcb08ef3ba5391fad4b2b02c",
     "govde_sha256": "9f915c0bc3bf398e60b00e04e28bd8b694db673d2bf4680ba410f620ec81ae8b",
+    "yazan": "duzelt.py",
+    "kuyruk_id": null
+  },
+  {
+    "id": "mercedes-mb-ng-tampon",
+    "silinme_ts": "2026-12-06T13:35:52Z",
+    "silme_commit": null,
+    "govde_sha256": "66d8bb2f8a0f1c490861c2d9c32d0541922d5e79338964f559ca91534e0dcd08",
     "yazan": "duzelt.py",
     "kuyruk_id": null
   }

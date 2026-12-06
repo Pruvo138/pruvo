@@ -881331,31 +881331,6 @@
     ]
   },
   {
-    "id": "mercedes-mb-ng-tampon",
-    "kategori": "Otomobil",
-    "marka": [
-      "Mercedes"
-    ],
-    "baslik": "Mercedes MB-NG Tampon",
-    "aciklama": "Mercedes MB-NG Tampon özel üretim yedeği. Mercedes için tampon bağlantı braketi/desteği yedeğidir. Kırılan/eskiyen orijinalin yerine geçer.\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n\nYaklaşık dış ölçüler: 178 × 35 × 25 mm.",
-    "fiyat": "450 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/mercedes-mb-ng-tampon-1.jpg",
-      "https://media.pruvo3d.com/urunler/mercedes-mb-ng-tampon-2.jpg",
-      "https://media.pruvo3d.com/urunler/mercedes-mb-ng-tampon-3.jpg"
-    ],
-    "lisans": {
-      "tasarimci": "Done7306",
-      "tur": "CC BY 4.0"
-    },
-    "altkategori": "Dış Aksam",
-    "uyum": [
-      {
-        "marka": "Mercedes"
-      }
-    ]
-  },
-  {
     "id": "mercedes-braket-tutucu",
     "kategori": "Otomobil",
     "marka": [
