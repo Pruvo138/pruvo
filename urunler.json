@@ -693485,10 +693485,17 @@
     "id": "mercedes-hvac-karisma-gunu-diisli",
     "kategori": "Otomobil",
     "marka": [
+      "Jeep",
+      "XJ",
+      "Liberty",
+      "Wrangler",
+      "Chevrolet",
+      "GMC",
+      "Cadillac",
       "Mercedes"
     ],
-    "baslik": "Blend Door Ana Dişli (Mercedes HVAC Yedek Parçası)",
-    "aciklama": "Eski HVAC karıştırıcı aktüatörlerinde sık çatlayan ana dişlinin yerine geçebilen yedek dişlidir.\nJeep ve birçok Mercedes modelinde uyumluluk örnekleri yer alır.\nSöküm yerine doğrudan dişli değişimi için kullanılır.\nSiparişe göre özel üretim ile hazırlanır.\nYaklaşık dış ölçüler: 36 × 36 × 9 mm.",
+    "baslik": "Blend Door Ana Dişli (Jeep XJ ve Diğer Markalar HVAC Yedek Parçası)",
+    "aciklama": "Eski HVAC karıştırıcı kapak (blend door) aktüatörlerinde yaşla birlikte çatlayıp kırılan ana dişlinin yerine geçebilen yedek dişlidir.\nKaynağa göre Jeep XJ başta olmak üzere Jeep Cherokee (1998-2001), Liberty (2002-2005) ve Wrangler (2000-2005); ayrıca Chevrolet, GMC, Cadillac, Buick, Oldsmobile ve Pontiac'ın bazı modellerindeki ve bazı Mercedes-Benz modellerindeki aktüatörlerle uyumlu olabilir. Emin değilseniz aktüatörü açıp dişliyi karşılaştırın.\nSöküm yerine doğrudan dişli değişimi için kullanılır.\nSiparişe göre özel üretim ile hazırlanır.\nYaklaşık dış ölçüler: 36 × 36 × 9 mm.",
     "fiyat": "300 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6002169-1.jpg",
@@ -693502,6 +693509,27 @@
     },
     "altkategori": "Klima ve Havalandırma",
     "uyum": [
+      {
+        "marka": "Jeep",
+        "model": "XJ"
+      },
+      {
+        "marka": "Jeep",
+        "model": "Liberty"
+      },
+      {
+        "marka": "Jeep",
+        "model": "Wrangler"
+      },
+      {
+        "marka": "Chevrolet"
+      },
+      {
+        "marka": "GMC"
+      },
+      {
+        "marka": "Cadillac"
+      },
       {
         "marka": "Mercedes"
       }
@@ -876019,10 +876047,11 @@
     "id": "mercedes-aku-h7-h6-montaj-braketi",
     "kategori": "Otomobil",
     "marka": [
-      "Mercedes"
+      "Mini",
+      "Cooper F56"
     ],
-    "baslik": "Mercedes Akü H7-H6 Montaj Braketi",
-    "aciklama": "Mercedes Akü H7-H6 Montaj Braketi özel üretim yedeği. Mercedes için akü kutup (terminal) kapağı/tutucusu yedeğidir. Kırılan/eskiyen orijinalin yerine geçer.\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n\nYaklaşık dış ölçüler: 120 × 42 × 15 mm.",
+    "baslik": "Mini Cooper F56 Akü H7-H6 Montaj Braketi",
+    "aciklama": "Mini Cooper F56 akü yuvasında H7 (Group 94R) akü yerine daha küçük H6 (Group 48) akü kullanabilmek için akünün arkasını aralayan montaj braketidir. Ön sabitleme çubuğunun düzgün oturmasını ve akünün sağlam tutulmasını sağlar. Kaynakta 2016 Mini Cooper F56 üzerinde kullanıldığı belirtilir; H7 veya Group 94R akü kullanan diğer araçlara da uyabileceği not edilmiştir.\n\nBMW ve Mini araçlarda akü değişiminden sonra aracın doğru akü amperajına kodlanması ve yeni akünün araca tanıtılması gerekir.\n\nSiparişe göre özel üretim ile hazırlanır; farklı renk seçenekleriyle üretilebilir.\n\nYaklaşık dış ölçüler: 120 × 42 × 15 mm.",
     "fiyat": "300 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/mercedes-aku-h7-h6-montaj-braketi-1.jpg"
@@ -876034,7 +876063,8 @@
     "altkategori": "Motor Bölümü",
     "uyum": [
       {
-        "marka": "Mercedes"
+        "marka": "Mini",
+        "model": "Cooper F56"
       }
     ],
     "tavsiyeFilament": [
