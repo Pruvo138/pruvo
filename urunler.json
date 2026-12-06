@@ -143324,31 +143324,6 @@
     }
   },
   {
-    "id": "land-rover-seri-1-dis-dikiz-aynasi-klipsi",
-    "kategori": "Otomobil",
-    "marka": [
-      "Land Rover",
-      "Series 1"
-    ],
-    "uyum": [
-      {
-        "marka": "Land Rover",
-        "model": "Series 1"
-      }
-    ],
-    "baslik": "Land Rover Series 1 Dış Dikiz Aynası Sabitleme Klipsi",
-    "aciklama": "Series 1'de dış dikiz aynası kolunu gövdeye sabitleyen küçük klips; orijinali kırılan veya kayıp araçlarda değiştirilir.\nYaklaşık dış ölçüler: 14 × 10 × 2 mm.",
-    "fiyat": "300 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/th7065498-1.jpg",
-      "https://media.pruvo3d.com/urunler/th7065498-2.jpg"
-    ],
-    "lisans": {
-      "tur": "CC BY-SA 4.0",
-      "tasarimci": "Kaditi-uk"
-    }
-  },
-  {
     "id": "land-rover-discovery-2-kapi-kilit-cubugu-disi",
     "kategori": "Otomobil",
     "marka": [
@@ -143630,55 +143605,6 @@
     }
   },
   {
-    "id": "land-rover-jant-gobek-kapagi-orta",
-    "kategori": "Otomobil",
-    "marka": [
-      "Land Rover"
-    ],
-    "uyum": [
-      {
-        "marka": "Land Rover"
-      }
-    ],
-    "baslik": "Land Rover Jant Göbek Orta Kapağı",
-    "aciklama": "Alaşım jantların merkez göbek deliğini kapatan küçük kapak; orijinali kırılan veya kayıp jantlarda değiştirilir.\nYaklaşık dış ölçüler: 12 × 12 × 9 mm.",
-    "fiyat": "300 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/th7047138-1.jpg",
-      "https://media.pruvo3d.com/urunler/th7047138-2.jpg"
-    ],
-    "lisans": {
-      "tur": "CC BY-SA 4.0",
-      "tasarimci": "Kaditi-uk"
-    }
-  },
-  {
-    "id": "land-rover-seri-1-on-cam-kaput-dayamasi",
-    "kategori": "Otomobil",
-    "marka": [
-      "Land Rover",
-      "Series 1"
-    ],
-    "uyum": [
-      {
-        "marka": "Land Rover",
-        "model": "Series 1"
-      }
-    ],
-    "baslik": "Land Rover Series 1 Ön Cam/Kaput Dayama Takozu",
-    "aciklama": "Series 1'de katlanır ön camın kapatıldığında kaput üzerine oturduğu küçük dayama takozu; orijinali aşınan araçlarda değiştirilir.\nYaklaşık dış ölçüler: 22 × 13 × 8 mm.",
-    "fiyat": "300 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/th7065496-1.jpg",
-      "https://media.pruvo3d.com/urunler/th7065496-2.jpg",
-      "https://media.pruvo3d.com/urunler/th7065496-3.jpg"
-    ],
-    "lisans": {
-      "tur": "CC BY-SA 4.0",
-      "tasarimci": "Kaditi-uk"
-    }
-  },
-  {
     "id": "land-rover-seri-2a-fren-hidrolik-deposu-kapagi",
     "kategori": "Otomobil",
     "marka": [
@@ -143755,30 +143681,6 @@
     "lisans": {
       "tur": "CC BY-SA 4.0",
       "tasarimci": "fugz"
-    }
-  },
-  {
-    "id": "land-rover-seri-1-arka-sasi-capraz-baglantisi",
-    "kategori": "Otomobil",
-    "marka": [
-      "Land Rover",
-      "Series 1"
-    ],
-    "uyum": [
-      {
-        "marka": "Land Rover",
-        "model": "Series 1"
-      }
-    ],
-    "baslik": "Land Rover Series 1 Arka Şasi Çapraz Bağlantı Parçası",
-    "aciklama": "Series 1'de arka şasi çapraz bağlantı (cross member) bölgesindeki küçük destek/klips parçası; orijinali kırılan araçlarda değiştirilir.\nYaklaşık dış ölçüler: 180 × 26 × 18 mm.",
-    "fiyat": "350 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/th7047134-1.jpg"
-    ],
-    "lisans": {
-      "tur": "CC BY-SA 4.0",
-      "tasarimci": "Kaditi-uk"
     }
   },
   {
@@ -923300,28 +923202,6 @@
     "lisans": {
       "tur": "CC BY-SA 4.0",
       "tasarimci": "t0mmm"
-    }
-  },
-  {
-    "id": "land-rover-kasa-yuk-baglama-kancasi",
-    "kategori": "Otomobil",
-    "marka": [
-      "Land Rover"
-    ],
-    "uyum": [
-      {
-        "marka": "Land Rover"
-      }
-    ],
-    "baslik": "Land Rover Kasa Yük Bağlama Kancası",
-    "aciklama": "Kamyonet/pikap kasasının kenarına takılan, yük bağlama ipini/kayışını tutan küçük kanca.\nYaklaşık dış ölçüler: 7 × 5 × 3 mm.",
-    "fiyat": "300 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/th7047131-1.jpg"
-    ],
-    "lisans": {
-      "tur": "CC BY-SA 4.0",
-      "tasarimci": "Kaditi-uk"
     }
   },
   {
