@@ -43,7 +43,10 @@ LITERAL = 'var BASLIK_KOLU_KAPALI = ["Mini", "Rover", "Alpine", "Sigma"];'
 #   gercek Mini uyesi: mini-cooper-r50-r53-telefon-topuz-tek-parca · mini-cooper-r55-r56-debriyaj-
 #   merkezleme-aleti · mini-f56-telefon-tutucu-kol-braketi · mini-r53-vites-korugu-tutucu-v7;
 #   CIKAN 0; Alpine/Rover/Sigma DEGISMEDI; baslik-yalniz 0). Pages 47210061434 serit-a2 adim 39.
-SAYILAR = {"Mini": 143, "Rover": 3, "Alpine": 8, "Sigma": 4}
+# 6 Ara 2026: Mini 143 -> 144 (mercedes-aku-h7-h6-montaj-braketi kaynagi Mini Cooper F56; marka/uyum
+#   Mercedes -> Mini duzeltildi; GIREN 1 gercek Mini uyesi, CIKAN 0; sayfa=uye=arama=144,
+#   baslik-yalniz 0; Alpine/Rover/Sigma DEGISMEDI). Pages 47656558879 serit-a2 adim 39.
+SAYILAR = {"Mini": 144, "Rover": 3, "Alpine": 8, "Sigma": 4}
 VERI = {"Alpine": ("renault-alpine-a310-koltuk-kolu-kilavuzu",
                    "renault-alpine-a310-on-far-contasi",
                    "renault-alpine-a310-kapi-kolu-kilavuz-burcu"),
