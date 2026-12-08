@@ -37371,15 +37371,21 @@
     "id": "isuzu-d-max-oryjinal-radyo-dugmesi",
     "kategori": "Otomobil",
     "marka": [
-      "Isuzu"
+      "Isuzu",
+      "D-Max"
     ],
     "uyum": [
       {
-        "marka": "Isuzu"
+        "marka": "Isuzu",
+        "model": "D-Max",
+        "yil": [
+          2012,
+          2019
+        ]
       }
     ],
     "baslik": "Isuzu D-Max Orijinal Radyo Düğmesi",
-    "aciklama": "Isuzu D-Max'in orijinal radyo başlığında kayıp veya kırılan düğmenin yerine geçen yenileme düğmesidir.\n- Model dosyası: 1 dosya, 1 parça (27 × 27 × 12 mm)\n- Uyum: Isuzu D-Max; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 27 × 27 × 12 mm.",
+    "aciklama": "Isuzu D-Max'in orijinal radyo başlığında kayıp veya kırılan düğmenin yerine geçen yenileme düğmesidir.\n- Model dosyası: 1 dosya, 1 parça (27 × 27 × 12 mm)\n- Uyum: Isuzu D-Max 2012–2019 (2. nesil) orijinal radyo; aynı düğme hem ses (VOL) hem ayar (TUNE) miline takılır\n- Mil deliği: D tipi, yaklaşık 7 mm çap, düz yüze 5 mm, derinlik 5,6 mm; siparişten önce milinizle karşılaştırın\nYaklaşık dış ölçüler: 27 × 27 × 12 mm.",
     "fiyat": "300 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th2662959-1.jpg",
