@@ -204,14 +204,15 @@ if (mutant) {
           mc[0] !== 'bannerRow' && mc.indexOf('bannerRow') > mc.indexOf('katPanels'), mc.slice(0, 3).join(' -> '));
 }
 
-console.log('\n[S] ESKI "?kategori=Skan Art" BAGLANTISI -> "Figur" (31 Eki tasima)');
-/* Bu kol DAVRANIS olcer: index.html'deki applyUrlParams GERCEKTEN calistirilir (node:vm
- * sahte alan: location/history/URLSearchParams) ve "?kategori=Skan%20Art" girdisinde
- * activeCat "Figur" oluyor mu BAKILIR. Salt metin grep'i TEK BASINA totoloji olurdu —
- * satiri silmek iddiayi kirar ama KODUN davranisini olcemez — bu yuzden MUTANT kolu var.
- * 🔴 KATEGORI_ALIAS'A "Skan Art" EKLENMEZ: o harita `seri=true` (SARI SERI) kurar; Figur
- * sari seri DEGIL — eski baglanti NORMAL Figur gorunumunu acmali. Kendi haritasina
- * eklenirse mutant kolu (MS2) bu iddiayi KIRMIZIya dusurur.
+console.log('\n[S] ESKI "?kategori=Figür" / "?kategori=Skan Art" -> Dekorasyon › Heykel ve Figür (9 Ara 2026)');
+/* 9 Ara 2026 (Okan): "Figür" ana kategorisi SILINDI, urunleri Dekorasyon › "Heykel ve Figür"de.
+ * "Skan Art" 31 Eki'den beri Figür'u aciyordu. Iki eski baglanti da KIRILMAMALI: ikisi de
+ * Dekorasyon kategorisini + "Heykel ve Figür" altkategorisini acmali (sari seri DEGIL).
+ * Bu kol DAVRANIS olcer: index.html'deki applyUrlParams GERCEKTEN calistirilir (node:vm
+ * sahte alan: location/history/URLSearchParams). Salt metin grep'i TEK BASINA totoloji olurdu —
+ * bu yuzden MUTANT kolu var.
+ * 🔴 KATEGORI_ALIAS'A "Figür"/"Skan Art" EKLENMEZ: o harita `seri=true` (SARI SERI) kurar ve
+ * altkategori tasimaz. Eklenirse mutant kolu (MS2) iddiayi KIRMIZIya dusurur.
  * Mutantlar YALNIZ bellekteki metin kopyasinda uygulanir — repo dosyasi ACILMAZ. */
 
 /* `function <ad>(...){...}` govdesini SUSLU PARANTEZ SAYARAK ayikla (regex degil). */
@@ -250,7 +251,8 @@ function sahaAlan(h) {
     activeModel: 'Tümü', query: '', searchEl: { value: '' }, clearEl: { className: '' },
     aktifSayfa: '', markaKatla: function (x) { return x; }
   };
-  ['CATEGORIES', 'GIZLI_KATEGORILER', 'KATEGORI_ALIAS', 'KATEGORI_GORUNUR', 'RESIMDEN_SAYFA']
+  ['CATEGORIES', 'GIZLI_KATEGORILER', 'KATEGORI_ALIAS', 'ESKI_KATEGORI_YONU', 'KATEGORI_GORUNUR',
+   'RESIMDEN_SAYFA']
     .forEach(function (ad) {
       const ham = htmlSabit(h, ad);
       if (ham === null) { throw new Error('sabit bulunamadi: ' + ad); }
@@ -270,20 +272,20 @@ function fonksiyonlariYukle(alan, h, adlar) {
   return alan;
 }
 
-/* Canli sayfa davranisi: verilen sorgu dizesiyle applyUrlParams calisir, activeCat/activeSeri
-   okunur. Hata olursa null doner (harness kirildi = iddia KIRMIZI, sessiz gecmez). */
+/* Canli sayfa davranisi: verilen sorgu dizesiyle applyUrlParams calisir, activeCat/activeAlt/
+   activeSeri okunur. Hata olursa null doner (harness kirildi = iddia KIRMIZI, sessiz gecmez). */
 function kategoriAktif(h, search) {
   try {
     const alan = fonksiyonlariYukle(sahaAlan(h), h, ['applyUrlParams']);
     alan.location.search = search;
     alan.applyUrlParams();
-    return { kat: alan.activeCat, seri: alan.activeSeri, hata: null };
+    return { kat: alan.activeCat, alt: alan.activeAlt, seri: alan.activeSeri, hata: null };
   } catch (e) {
-    return { kat: null, seri: null, hata: String((e && e.message) || e) };
+    return { kat: null, alt: null, seri: null, hata: String((e && e.message) || e) };
   }
 }
 
-/* syncUrl'in YAZDIGI adres (adres cubugu "Figur" demeli, eski seri adini geri yazmamali). */
+/* syncUrl'in YAZDIGI adres (adres cubugu yeni kategori+altkategori demeli, eski adi geri yazmamali). */
 function syncUrlYaz(h, search) {
   const alan = fonksiyonlariYukle(sahaAlan(h), h,
     ['applyUrlParams', 'aktifKategoriEtiketi', 'gorunurKategori', 'syncUrl']);
@@ -293,24 +295,35 @@ function syncUrlYaz(h, search) {
   return alan.history.url;
 }
 
+const HEDEF_KAT = 'Dekorasyon';
+const HEDEF_ALT = 'Heykel ve Figür';
+function hedefte(c) {
+  return c.hata === null && c.kat === HEDEF_KAT && c.alt === HEDEF_ALT && c.seri === false;
+}
+
 /* S kolunun iddialari — h metni UZERINDE yeniden calistirilabilir (mutant kollari icin). */
 function sIddialari(h) {
   const i = {};
-  const aliasIdx = h.indexOf('kat === "Skan Art"');
+  const yonKolIdx = h.indexOf('hasOwnProperty.call(ESKI_KATEGORI_YONU, kat)');
   const aliasKolIdx = h.indexOf('hasOwnProperty.call(KATEGORI_ALIAS, kat)');
-  i.S1_aliasSatiriTEK = (h.match(/kat === "Skan Art"/g) || []).length === 1;
-  i.S2_sira = aliasIdx !== -1 && aliasKolIdx !== -1 && aliasIdx < aliasKolIdx;
+  i.S1_yonKoluTEK = (h.match(/hasOwnProperty\.call\(ESKI_KATEGORI_YONU, kat\)/g) || []).length === 1;
+  i.S2_sira = yonKolIdx !== -1 && aliasKolIdx !== -1 && yonKolIdx < aliasKolIdx;
   const harita = JSON.parse(htmlSabit(h, 'KATEGORI_ALIAS'));
-  i.S3_haritadaYOK = !Object.prototype.hasOwnProperty.call(harita, 'Skan Art');
-  const canli = kategoriAktif(h, '?kategori=Skan%20Art');
-  i.S4_figurdur = canli.hata === null && canli.kat === 'Figür';
-  i.S4b_sariSeriYOK = canli.hata === null && canli.seri === false;
+  i.S3_haritadaYOK = !Object.prototype.hasOwnProperty.call(harita, 'Skan Art') &&
+    !Object.prototype.hasOwnProperty.call(harita, 'Figür');
+  const cat = JSON.parse(htmlSabit(h, 'CATEGORIES'));
+  i.S3b_figurAnaKategoriDEGIL = cat.indexOf('Figür') === -1 && cat.indexOf('Dekorasyon') !== -1;
+  i.S4_skanArtHedefte = hedefte(kategoriAktif(h, '?kategori=Skan%20Art'));
+  i.S4b_figurHedefte = hedefte(kategoriAktif(h, '?kategori=Fig%C3%BCr'));
+  const acik = kategoriAktif(h, '?kategori=Fig%C3%BCr&altkategori=Dekoratif%20Objeler');
+  i.S4c_acikAltKorunur = acik.hata === null && acik.kat === HEDEF_KAT && acik.alt === 'Dekoratif Objeler';
   const denetim = kategoriAktif(h, '?kategori=BoyleBirKategoriYok');
-  i.S5_kontrolTumü = denetim.hata === null && denetim.kat === 'Tümü';
+  i.S5_kontrolTumü = denetim.hata === null && denetim.kat === 'Tümü' && denetim.alt === 'Tümü';
   let url = null, hata = null;
-  try { url = syncUrlYaz(h, '?kategori=Skan%20Art'); } catch (e) { hata = String((e && e.message) || e); }
-  const yazilan = url ? new URLSearchParams(url.split('?')[1] || '').get('kategori') : null;
-  i.S6_syncUrlFigur = hata === null && yazilan === 'Figür';
+  try { url = syncUrlYaz(h, '?kategori=Fig%C3%BCr'); } catch (e) { hata = String((e && e.message) || e); }
+  const q = url ? new URLSearchParams(url.split('?')[1] || '') : null;
+  i.S6_syncUrlYeniAdres = hata === null && q !== null && q.get('kategori') === HEDEF_KAT &&
+    q.get('altkategori') === HEDEF_ALT;
   return i;
 }
 
@@ -318,26 +331,26 @@ const sTemel = sIddialari(html);
 Object.keys(sTemel).forEach(function (ad) {
   kontrol('S ' + ad + ' (canli index.html uzerinde dogrulanir)', sTemel[ad], sTemel[ad]);
 });
-const sCanli = kategoriAktif(html, '?kategori=Skan%20Art');
-bildir('S-r "?kategori=Skan%20Art" -> activeCat', sCanli.kat + ' | activeSeri=' + sCanli.seri
-       + (sCanli.hata ? ' | HATA: ' + sCanli.hata : ''));
-bildir('S-r "?kategori=Figür" -> activeCat (yeni adres de calisiyor)',
-       (function () { const c = kategoriAktif(html, '?kategori=Fig%C3%BCr');
-                     return c.kat + (c.hata ? ' | HATA: ' + c.hata : ''); })());
+['?kategori=Skan%20Art', '?kategori=Fig%C3%BCr'].forEach(function (q) {
+  const c = kategoriAktif(html, q);
+  bildir('S-r "' + q + '" -> activeCat/activeAlt', c.kat + ' › ' + c.alt + ' | activeSeri=' + c.seri
+         + (c.hata ? ' | HATA: ' + c.hata : ''));
+});
 
 console.log('\n[S-MUTANT] her yeni iddia icin bir mutant kirmizi yakar');
 /* Mutantlar YALNIZ bellekteki metin kopyasinda uygulanir — repo dosyasi ACILMAZ. */
-function aliasSatiriniSil(h) {
-  return h.split('\n').filter(function (s) {
-    return s.indexOf('kat === "Skan Art"') === -1;
-  }).join('\n');
-}
+const YON_BLOK = /    if\(kat && Object\.prototype\.hasOwnProperty\.call\(ESKI_KATEGORI_YONU, kat\)\)\{\n[^\n]*\n    \}\n/;
 const sMutantlar = [
-  ['MS1 alias satiri SILINDI (eski baglanti Figur\'u acmaz)', aliasSatiriniSil(html),
-   ['S1_aliasSatiriTEK', 'S4_figurdur', 'S6_syncUrlFigur']],
-  ['MS2 KATEGORI_ALIAS haritasina "Skan Art" eklendi (sari seri bayragi yanlis)',
-   html.replace(/var KATEGORI_ALIAS = \{/, 'var KATEGORI_ALIAS = {"Skan Art":"Figür",'),
+  ['MS1 yon kolu SILINDI (eski baglanti Dekorasyon › Heykel ve Figür\'u acmaz)', html.replace(YON_BLOK, ''),
+   ['S1_yonKoluTEK', 'S4_skanArtHedefte', 'S4b_figurHedefte', 'S6_syncUrlYeniAdres']],
+  ['MS2 KATEGORI_ALIAS haritasina "Figür" eklendi (sari seri bayragi yanlis)',
+   html.replace(/var KATEGORI_ALIAS = \{/, 'var KATEGORI_ALIAS = {"Figür":"Dekorasyon",'),
    ['S3_haritadaYOK']],
+  ['MS3 altkategori yedegi SILINDI (Dekorasyon acilir ama Heykel ve Figür secilmez)',
+   html.replace('    if(!alt && eskiYon){ alt = eskiYon[1]; }\n', ''),
+   ['S4_skanArtHedefte', 'S4b_figurHedefte', 'S6_syncUrlYeniAdres']],
+  ['MS4 CATEGORIES\'e "Figür" geri eklendi', html.replace('"Oyun/Hobi","Fidget"];', '"Oyun/Hobi","Figür","Fidget"];'),
+   ['S3b_figurAnaKategoriDEGIL']],
 ];
 sMutantlar.forEach(function (m) {
   const uygulandi = m[1] !== html;

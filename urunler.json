@@ -46965,7 +46965,7 @@
   },
   {
     "id": "geometrik-gergedan-heykeli-modern-hayvan-dekoru",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Geometrik Gergedan Heykeli — Modern Hayvan Dekoru (19,2 cm)",
     "aciklama": "Keskin yüzeyli, geometrik formlu modern bir gergedan heykeli. Öne eğik başı ve ileri duran boynuzuyla yere basan, güçlü bir duruş sergiler; açılı hatları ona galeri havasında bir sanat objesi görünümü verir.\n- Raf, çalışma masası ya da modern bir mekânda sergi parçası olarak; vahşi yaşam ve modern heykel sevenlere hediye olarak uygun.\n- Tek boyda üretilir: en büyük ölçüsü yaklaşık 19,2 cm; fiyat bu boya göre sabittir.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -47021,7 +47021,8 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "ay-yiyen-asimetrik-korku-maskesi",
@@ -49933,7 +49934,7 @@
   },
   {
     "id": "savas-yarali-kafatasi-karanlik-dekor-heykeli",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Savaş Yaralı Kafatası Heykeli — Gotik Karanlık Dekor Figürü (6-25 cm Boyut Seçenekli)",
     "aciklama": "Raf, masa ya da stüdyo köşesine daha karanlık bir hava katmak için tasarlanmış, büyük boy gotik bir kafatası heykeli. Derin savaş çizikleri, keskin kaş hatları ve cesur siluetiyle fazla karmaşıklığa kaçmadan sert bir duruş sergiliyor.\n- Raf ya da çalışma masası için iddialı bir dekor parçası; gotik, korku ve koleksiyon meraklılarına hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -49994,11 +49995,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "kizgin-yuzlu-buyucu-sapkasi-heykeli",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Kızgın Yüzlü Büyücü Şapkası Heykeli — Büyülü Deliliğin Şapkası Dekoru (6-25 cm Boyut Seçenekli)",
     "aciklama": "Öfkeli yüz ifadesine sahip, kıvrık uçlu büyülü bir büyücü şapkası. Büyük bir gösterişli parça olarak tasarlandı; boyutlandırmaya çok uygun, rafta ya da masada güçlü bir etki bırakıyor.\n- Fantastik ve oyun temalı odalar, vitrinler ve koleksiyonlar için karakterli bir dekor; fantastik hikâye ve rol yapma oyunu sevenlere hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -50058,11 +50060,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "kafatasli-bomba-karanlik-raf-heykeli",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Kafatası Başlıklı Bomba Heykeli — Soğuk Savaş Temalı Karanlık Raf Dekoru (6-25 cm Boyut Seçenekli)",
     "aciklama": "Soğuk savaş dönemi bomba formunu stilize bir kafatası ön kısmıyla birleştiren karanlık bir sergi heykeli. Sade ve net siluetiyle odanın karşı tarafından bile hemen okunuyor.\n- Raf, çalışma masası ya da sohbet açan bir dekor objesi olarak; gotik, retro ve koleksiyon temasını sevenlere hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -50124,11 +50127,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "ihtilaf-elmasi-kaideli-heykel",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "İhtilaf Elması Heykeli — Kaideli Efsanevi Elma Kalıntısı (6-25 cm Boyut Seçenekli)",
     "aciklama": "Truva Savaşı'nı başlatan efsanevi İhtilaf Elması'nı yorumlayan, alev gibi ve organik kıvrımlı yüzeyiyle öne çıkan stilize bir elma heykeli. Antik sütun biçimli bir kaide üzerinde sunulur.\n- Raf, çalışma masası ya da vitrin için mitoloji ve antik tema sevenlere hitap eden bir dekor; hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -50184,11 +50188,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "eriyen-lolipop-masa-heykeli",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Eriyen Lolipop Masa Heykeli — Birikintiye Dönüşen Şeker Dekor Figürü (6-25 cm Boyut Seçenekli)",
     "aciklama": "Sade bir fikirden doğan, eriyip yumuşak bir birikintiye dönüşmüş lolipop heykeli. Düzgün ve pürüzsüz hatları ile masada hem şık hem eğlenceli bir görünüm veriyor.\n- Raf, çalışma masası ya da hediyelik köşe için renkli bir dekor; tatlı ve şeker temasını sevenlere hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -50248,11 +50253,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "isirilmis-elma-heykeli",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Isırılmış Elma Heykeli — Abartılı İç Yapılı Dekor Figürü (6-25 cm Boyut Seçenekli)",
     "aciklama": "Dış kabuğu ile iç çekirdek bölümü arasında güçlü bir kontrast sunan, abartılı iç yapısıyla heykelsi bir görünüm taşıyan ısırılmış elma. Sağlam ve gösterişli bir masa objesi.\n- Raf, çalışma masası ya da mutfak köşesi için dikkat çekici bir dekor; sanat objesi ve hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -50311,11 +50317,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "kase-kafali-figur-saklama-kabi",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Kase Kafalı Figür — Şeker ve Küçük Eşya Saklama Kabı (6-25 cm Boyut Seçenekli)",
     "aciklama": "Kafası içi boş bir kase olarak tasarlanmış, tasarım oyuncağı siluetini işlevsel bir saklama kabıyla birleştiren sevimli bir figür. Geniş kase ağzı, şeker, masa üstü küçük eşyalar ya da anahtar gibi şeyleri elin altında tutmaya uygun.\n- Çalışma masası, giriş rafı ya da çocuk odası için hem dekor hem kap işlevli bir figür; hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -50375,11 +50382,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "etcil-bitki-fantastik-heykeli",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Etçil Bitki Heykeli — Keskin Dişli Karanlık Fantastik Saksı Figürü (6-25 cm Boyut Seçenekli)",
     "aciklama": "Yuvarlak saksısı, kıvrılan gövdesi, geniş yaprakları ve iri ağzıyla koleksiyonluk bir görünüm taşıyan, keskin dişleri ile canavar havasına giren stilize bir etçil bitki heykeli.\n- Çalışma masası, raf ya da korku temalı bir koleksiyon için karakterli bir dekor; bitki ve yaratık sevenlere hediye olarak uygun. Dişleri sivridir, dikkatli tutulmalıdır.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -50440,7 +50448,8 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "halka-frizbi-ucan-halka-disk",
@@ -50690,7 +50699,7 @@
   },
   {
     "id": "zombi-t-rex-heykeli",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Zombi T-Rex Heykeli — Açık Kaburgalı Ölümsüz Dinozor Figürü (6-25 cm Boyut Seçenekli)",
     "aciklama": "Açıkta kalan kaburgaları, yırtılmış yaraları, saldırgan duruşu ve dikenli siluetiyle ağır bir korku havası taşıyan tek parça ölümsüz T-rex heykeli. Her açıdan güçlü bir sergi etkisi veriyor.\n- Raf ya da çalışma masası için korku, yaratık ve dinozor sevenlere hitap eden karakterli bir dekor; koleksiyon ve hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -50750,11 +50759,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "kaktus-masa-figuru-saksili-karakter",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Saksılı Kaktüs Masa Figürü — Koleksiyonluk Oyuncak Tarzı Kaktüs Karakteri (6-25 cm Boyut Seçenekli)",
     "aciklama": "Koleksiyonluk oyuncak estetiğiyle tasarlanmış, saksısında duran sade ve ifadeli bir kaktüs karakteri. Dikenli kolları ve şaşkın yüz ifadesiyle masada hemen göze çarpıyor.\n- Çalışma masası, raf ya da oyun köşesi için eğlenceli bir dekor; bitki ve karakter figürü sevenlere hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -50815,11 +50825,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "beyinli-kafatasi-bust-heykeli",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Beyinli Kafatası Büstü — Baz Üzerinde İskelet Başı Heykeli (6-25 cm Boyut Seçenekli)",
     "aciklama": "Kafatası, beyin ve baz olarak ayrılmış çok parçalı tasarımıyla öne çıkan bir iskelet büstü. Beyin bölümündeki derin kıvrımlar ve kafatasındaki detaylı yüzey, ışığı güzel yakalıyor.\n- Raf, çalışma masası ya da kitaplık için gotik temalı bir dekor; anatomi, korku ve koleksiyon meraklılarına hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -50881,11 +50892,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "eriyen-buzlu-cubuk-dondurma-heykeli",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Eriyen Çubuklu Dondurma Heykeli — Kendi Birikintisine Akan Buzlu Dekor Figürü (6-25 cm Boyut Seçenekli)",
     "aciklama": "Erimenin ortasında yakalanmış, yumuşak bir birikinti tabana akan çubuklu dondurma heykeli. Sert dondurma formu ile akışkan taban arasındaki zıtlık, masada sade ve eğlenceli bir görünüm sağlıyor.\n- Raf, çalışma masası ya da mutfak köşesi için renkli bir dekor; yaz teması ve tatlı sevenlere hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -50945,11 +50957,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "yari-insan-yari-canavar-donusum-figuru",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Yarı İnsan Yarı Canavar Dönüşüm Figürü — Bölünmüş Gövdeli Heykel (6-25 cm Boyut Seçenekli)",
     "aciklama": "Bir yanı insan, diğer yanı gövdesini yırtıp çıkan iri bir canavar olarak tasarlanmış, ortadan bölünmüş bir dönüşüm figürü. Kaslı canavar yarısı ile sade insan yarısının ortadaki keskin ayrımı, figüre güçlü bir sergi etkisi veriyor.\n- Raf, çalışma masası ya da koleksiyon vitrini için karanlık fantastik temalı bir dekor; korku ve canavar figürü sevenlere hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -51010,11 +51023,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "seytani-cin-masa-figuru",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Şeytani Cin Masa Figürü — Boynuzlu Dil Çıkaran Küçük Şeytan Heykeli (6-25 cm Boyut Seçenekli)",
     "aciklama": "Sivri dişleri, kıvrık boynuzları, iri ayakları ve dilini çıkaran sırıtışıyla yaramaz bir masa şeytanı. Çömelmiş duruşu ve abartılı ifadesi, figüre bir bakışta dikkat çeken karakter katıyor.\n- Raf, masa ya da koleksiyon vitrini için eğlenceli bir dekor; mizahi korku temasını sevenlere hediye olarak uygun. Boynuz ve diş uçları sivridir, dikkatli tutulmalıdır.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -51076,11 +51090,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "aya-park-etmis-ufo-figuru",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Ay'a Park Etmiş UFO Figürü — Kraterli Ay Üzerinde Uçan Daire Heykeli (6-25 cm Boyut Seçenekli)",
     "aciklama": "Kraterli bir Ay'ın üzerine park etmiş küçük bir uçan daireyi gösteren, standlı sevimli bir uzay figürü. Ay yüzeyi ve minik UFO ayrıntılı işlenmiştir.\n- Çalışma masası, raf ya da çocuk odası için uzay temalı bir dekor; uzay ve bilim kurgu meraklılarına hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -51141,11 +51156,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "gozsuz-ogre-fantastik-canavar-figuru",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Gözsüz Ogre Fantastik Canavar Figürü — Sade Hatlı İri Yaratık Heykeli (6-25 cm Boyut Seçenekli)",
     "aciklama": "Dolgun, sadeleştirilmiş formlu, gözsüz ve iki boynuzlu bir ogre figürü. Yuvarlak hatları ve iri dişleriyle sevimli ama tekinsiz bir duruşu var.\n- Masa ya da raf için sağlam görünümlü bir fantastik dekor; canavar ve fantastik yaratık koleksiyonu yapanlara hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -51207,11 +51223,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "dikenli-kabuklu-kaplumbaga-figuru",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Dikenli Kabuklu Kaplumbağa Figürü — Fantastik Yaratık Heykeli (6-25 cm Boyut Seçenekli)",
     "aciklama": "Gövdesinin üzerine sıkıca oturan çıkarılabilir dikenli kabuğuyla zırhlı bir fantastik kaplumbağa figürü. Abartılı dikenleri ve iri hatlarıyla güçlü bir görünüme sahiptir.\n- Masa ve raf süsü, koleksiyon figürü ya da masa bekçisi olarak uygun; kaplumbağa ve fantastik yaratık sevenlere hediye olarak ideal. Kabuk dikenleri sivridir, dikkatli tutulmalıdır.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -51269,11 +51286,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "dikenli-kalp-gul-heykeli",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Dikenli Kalp Gül Heykeli — Sevgililer Günü Hediye Heykelciği (6-25 cm Boyut Seçenekli)",
     "aciklama": "Dikenli sarmaşıkların oluşturduğu kalp formunun tepesinde açmış bir gül taşıyan şık ve sert çizgili bir heykel. Katmanlı sarmaşık dokusu ışığı güzel yakalar.\n- Masa, raf ya da mevsimsel süsleme için dekoratif bir vurgu; Sevgililer Günü ve romantik hediyeler için uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -51330,11 +51348,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "kudurmus-kedi-modul-tasarim-figuru",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Kudurmuş Kedi Tasarım Figürü — Parçalı Koleksiyon Heykeli (6-25 cm Boyut Seçenekli)",
     "aciklama": "Sivri dişli kara kedi başı, tişört giymiş gövdesi, kolları, elleri, bacakları ve ayakkabılarıyla eğlenceli bir tasarım figürü karakteri. Parçalar yapıştırıcı gerekmeden sıkı geçmeyle birleşir.\n- Raf, masa ya da vitrin için karakterli bir koleksiyon figürü; tasarım oyuncağı ve kedi temalarını sevenlere hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -51390,11 +51409,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "magara-adami-krag-karakter-figuru",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Mağara Adamı Krag Karakter Figürü — Güçlü Duruşlu Koleksiyon Heykeli (6-25 cm Boyut Seçenekli)",
     "aciklama": "Ham güç etrafında kurgulanmış, geniş duruşu, iri kolları ve odaklı ifadesiyle öne çıkan stilize bir mağara adamı figürü. Pürüzsüz yüzeyleri ve tombul oranlarıyla vinil koleksiyon figürü estetiğinde tasarlanmıştır.\n- Tek başına bir vitrin parçası olarak ya da karakter dizisinin parçası olarak raf ve masa için uygun; koleksiyon figürü sevenlere hediye olarak ideal.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -51451,11 +51471,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "uc-bilge-yaratik-figur-seti",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Üç Bilge Yaratık Figür Seti — Görmez Duymaz Konuşmaz Heykelcikleri (6-25 cm Boyut Seçenekli)",
     "aciklama": "Görmeyen, duymayan ve konuşmayan klasik üçlüyü dokulu, sivri dişli ve abartılı ifadeli yaratıklarla yorumlayan figür seti. Üç figür de oturur pozdadır ve kendi dengesi sayesinde ayrı bir tabana ihtiyaç duymadan durur; birlikte ya da ayrı ayrı sergilenebilir.\n- Masa, raf ve vitrin için karakterli bir üçlü; mizahı ve koleksiyon figürlerini sevenlere hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -51512,11 +51533,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "retro-hayalet-figuru",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Retro Hayalet Figürü — Ayakkabılı Çizgi Film Tarzı Koleksiyon Heykeli (6-25 cm Boyut Seçenekli)",
     "aciklama": "Eski çizgi film hayaletlerini andıran, spor ayakkabılı, eldivenli kollu ve sevimli yüzlü bir hayalet figürü. Parçalar sıkı geçmeyle birleşir; gövde, gözler, kollar ve eller ayrı parçalar halindedir.\n- Masa, raf ya da vitrin için eğlenceli bir karakter; cadılar bayramı süsü ve koleksiyon figürü sevenlere hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -51573,11 +51595,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "uc-bilge-uzayli-figur-seti",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Üç Bilge Uzaylı Figür Seti — Görmez Duymaz Konuşmaz Heykelcikleri (6-25 cm Boyut Seçenekli)",
     "aciklama": "Görmeyen, duymayan ve konuşmayan klasik üçlünün gri uzaylılarla yorumlandığı eğlenceli bir figür seti. Üç figür de gözleri, kulakları ve ağzı kapatan simgesel pozlarda oturur; yumuşak organik hatlara ve abartılı uzaylı yüzlerine sahiptir.\n- Masa, raf ve vitrin için espirili bir üçlü; uzaylı ve mizah temalı koleksiyonlara hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -51633,11 +51656,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "tedirgin-kara-kedi-heykeli",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Tedirgin Kara Kedi Heykeli — Sırtı Kabarık Kedi Figürü (6-25 cm Boyut Seçenekli)",
     "aciklama": "Sırtını yay gibi kabartmış, kuyruğu kıvrık ve savunma duruşunda ürkek bir kara kedi heykeli. Oyuncu ama hafif ürkütücü silueti, rafta ya da masada dikkat çeken karakterli bir parça olmasını sağlar.\n- Tek parça gövde; cadılar bayramı süsü, gotik dekor ve kedi severlere hediye için uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -51694,11 +51718,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "sicrayan-buyuk-beyaz-kopekbaligi-heykeli",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Sıçrayan Büyük Beyaz Köpekbalığı Heykeli — Su Sıçramalı Figür (6-25 cm Boyut Seçenekli)",
     "aciklama": "Okyanustan fırlayan büyük beyaz köpekbalığının saldırı anını yakalayan hareketli bir heykel. Açık çeneler, kıvrık gövde ve su sıçrama tabanı tek akıcı bir form olarak tasarlanmıştır; her açıdan net okunur.\n- Masa, raf ya da deniz temalı koleksiyonlar için; köpekbalığı ve okyanus meraklılarına hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -51756,11 +51781,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "cthulhu-idolu-antik-kalinti-heykeli",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Cthulhu İdolü Heykeli — Antik Taş Kalıntı Görünümlü Figür (6-25 cm Boyut Seçenekli)",
     "aciklama": "Çömelmiş duruşu, katlanmış kanatları, kaynaşmış dokunaçları ve köşeli kas hatlarıyla, binlerce yıl toprak altında kalmış antik bir tapınak heykelini andıran Cthulhu idolü. Taş görünümlü tek renk baskılarla özellikle etkileyici durur.\n- Masa, raf ya da koleksiyon vitrini için; fantastik edebiyat ve gizem teması sevenlere hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -51817,11 +51843,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "grafiti-adam-sprey-kutusu-karakter-figuru",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Grafiti Adam Sprey Kutusu Karakter Figürü — Sokak Sanatı Koleksiyon Heykeli (6-25 cm Boyut Seçenekli)",
     "aciklama": "Sokak sanatından esinlenen, vinil oyuncak estetiğine sahip sprey kutusu karakter figürü. Çarpı gözler, kocaman gülümseme, başparmak havada duruşu ve sağlam, abartılı oranlarıyla masada ya da rafta öne çıkar; ince ya da kırılgan çıkıntısı yoktur.\n- Sokak sanatı ve koleksiyon figürü sevenlere, masa ve vitrin süsü olarak hediye için uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -51879,11 +51906,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "sinsi-siyam-kedisi-heykeli",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Sinsi Siyam Kedisi Heykeli — Sivri Kulaklı Sırıtan Kedi Figürü (6-25 cm Boyut Seçenekli)",
     "aciklama": "Uzun sivri kulakları, kısık gözleri, kıvrık kuyruğu ve geniş sırıtışıyla çizgi film kötücülü havası taşıyan, şık hatlı bir Siyam kedisi heykeli. Yüz hatları net işlenmiş, dişler ve gözler belirgin bir ifade veriyor.\n- Raf, çalışma masası, kitaplık ya da vitrin için karakterli bir dekor; kedi severlere ve koyu temalı koleksiyonlara hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -51941,11 +51969,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "iskelet-ejderha-masa-figuru",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "İskelet Ejderha Masa Figürü — Kemik Kanatlı Ejderha Heykeli (6-25 cm Boyut Seçenekli)",
     "aciklama": "Kuru kafa görünümlü sivri başı, açıkta kaburgaları, iskelet kanatları ve yere basan kuyruğuyla güçlü bir silüete sahip stilize iskelet ejderha figürü. Her açıdan dikkat çeken hatlara sahip.\n- Masa ve raf süsü, fantastik koleksiyon vitrini, ejderha ve iskelet figürü sevenler için hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -52003,11 +52032,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "iskelet-kedi-karikatur-figuru",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "İskelet Kedi Figürü — Karikatür Tarzı Koleksiyon Heykeli (6-25 cm Boyut Seçenekli)",
     "aciklama": "Kuru kafa, kaburga ve uzuvları sade çizgilerle belirtilmiş, abartılı oranlara sahip karikatür tarzı bir iskelet kedi figürü. Baş ve gövde ayrı parçalar halinde hazırlanır ve yapıştırıcı gerektirmeden sıkı geçmeyle birleşir.\n- Raf, masa ya da vitrin için eğlenceli bir koleksiyon figürü; kedi ve iskelet temalarını sevenlere hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -52065,11 +52095,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "kral-kobra-heykeli",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Kral Kobra Heykeli — Yükselen Kabarık Başlı Yılan Figürü (6-25 cm Boyut Seçenekli)",
     "aciklama": "Dikilmiş savunma duruşu, açılmış kabarık başı, açık ağzı ve belirgin sivri dişleriyle ayrıntılı bir kral kobra heykeli; kalın kıvrımlı tabanın üzerinde yükselir. Başta, boyunda ve gövdede katmanlı pul dokusu işlenmiştir.\n- Raf, masa ya da vitrin için etkileyici bir vahşi yaşam figürü; sürüngen ve yılan meraklılarına hediye olarak uygun.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -52126,7 +52157,8 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "eklemli-deniz-yildizi-stres-oyuncagi",
@@ -52438,7 +52470,7 @@
   },
   {
     "id": "uc-bilge-iskelet-figur-seti",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Üç Bilge İskelet Figür Seti — Görmez, Duymaz, Konuşmaz (6-25 cm Boyut Seçenekli)",
     "aciklama": "Klasik «görmez, duymaz, konuşmaz» öğüdünü ürkütücü ama sevimli bir iskelet üçlüsüyle anlatan dekoratif figür seti. Üç iskeletten biri ağzını, biri gözlerini, biri kulaklarını kapatır; ayrıntılı kemik yapıları ve eskitilmiş kafatası dokusuyla vitrinde dikkat çeker.\n- Cadılar Bayramı sofrası, raf, çalışma masası ve kitaplık için karakterli bir dekor parçası.\n- Üç figür bir arada sergilenebilir ya da evin farklı köşelerine ayrı ayrı yerleştirilebilir.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -52494,11 +52526,12 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "mr-bones-iskelet-kase-tutucu",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Mr. Bones İskelet Kase Tutucu — Şeker Kasesi ve Mum Standı (6-25 cm Boyut Seçenekli)",
     "aciklama": "Papyonlu bir iskeletin elinde çatlak seramik görünümlü bir kase tuttuğu eğlenceli bir dekor figürü. Küçük boyda alevsiz LED mum standı, büyük boyda ise cadılar bayramı şeker ve atıştırmalık kasesi olarak kullanılır.\n- Kafatası, kaburga ve papyon ayrıntılarıyla sofra ve vitrin için dikkat çekici bir orta parça.\n- Kase ölçüsü seçtiğiniz boyuta göre değişir; mum standı olarak kullanacaksanız yalnızca alevsiz LED mum tercih edin, gerçek mum kullanmayın.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Renk seçenekleri: Siyah, Beyaz ve Gri; görsel örnek amaçlıdır, ürün seçtiğiniz tek renkte üretilir.\n- Özel üretim, sipariş üzerine hazırlanır.",
@@ -52554,7 +52587,8 @@
         }
       ],
       "varsayilanMalzeme": "PLA"
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "eklemli-vatoz-stres-oyuncagi",
@@ -543256,7 +543290,7 @@
   },
   {
     "id": "capa-serit-dekoratif-figur",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Çapa Heykeli — Şerit Tasarım Dekoratif Figür (6-25 cm Boyut Seçenekli)",
     "aciklama": "Akışkan bir şerit hâlinde kıvrılan gövdesiyle tasarlanmış çapa heykeli. Üstteki halka ile aşağıda iki yana açılan çengel kollar tek bir bant gibi birbirine akar; şeridin arasında kalan boşluklar figüre hafiflik katar, ışık boşluklardan geçtikçe arkasında değişen gölge desenleri bırakır. Silindir kaide figürü zeminden yükselterek duruşunu dengeler.\n- Salon, kitaplık, çalışma masası ve vitrin için etkileyici bir dekor parçası.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Farklı renk seçenekleri: Siyah, Beyaz ve Gri.\n- Malzeme: PLA, mat yüzey; iç mekân dekorasyonu amaçlıdır.\n- Özgün tasarım — özel tasarım üretimle sipariş üzerine hazırlanır.\nYaklaşık dış ölçüler (15 cm boyda): 91 × 91 × 150 mm.",
@@ -543320,7 +543354,8 @@
       "varsayilanMalzeme": "PLA",
       "fiyatModu": "dogrusal",
       "gorselOrnek": true
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "lowrance-simrad-dummy-transducer",
@@ -562843,7 +562878,7 @@
   },
   {
     "id": "yarasa-serit-dekoratif-figur",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Yarasa Heykeli — Şerit Tasarım Dekoratif Figür (6-25 cm Boyut Seçenekli)",
     "aciklama": "Kanatlarını iki yana açmış, başı öne dönük duruşuyla tasarlanmış yarasa heykeli. Kanatların içini boşaltan geniş kavisli açıklıklar figüre hafiflik katar; ışık boşluklardan geçtikçe arkasında değişen gölge desenleri bırakır. Silindir kaide figürü zeminden yükselterek duruşunu dengeler.\n- Salon, kitaplık, çalışma masası ve vitrin için etkileyici bir dekor parçası.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Farklı renk seçenekleri: Siyah, Beyaz ve Gri.\n- Malzeme: PLA, mat yüzey; iç mekân dekorasyonu amaçlıdır.\n- Özgün tasarım — özel tasarım üretimle sipariş üzerine hazırlanır.\nYaklaşık dış ölçüler (15 cm boyda): 215 × 59 × 150 mm.",
@@ -562907,11 +562942,12 @@
       "varsayilanMalzeme": "PLA",
       "fiyatModu": "dogrusal",
       "gorselOrnek": true
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "anka-kusu-serit-dekoratif-figur",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Anka Kuşu Heykeli — Şerit Tasarım Dekoratif Figür (6-25 cm Boyut Seçenekli)",
     "aciklama": "Şerit formunun sadeleştirilmiş hâliyle tasarlanmış, silindir kaide üzerinde duran Anka Kuşu heykeli. Kanatlar tek bir yüzey yerine üst üste binen ince şeritlere ayrılır; yükselen katmanlar, küllerinden yeniden doğuşun simgesi Anka'nın kanat açışını anlatır. Şeritler arasındaki boşluklar figüre bakış açısına göre her seferinde farklı bir silüet kazandırır; yumuşak hatlı gövde şeritlerin hareketini dengeler.\n- Salon, kitaplık, çalışma masası ve vitrin için etkileyici bir dekor parçası.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Farklı renk seçenekleri: Siyah, Beyaz ve Gri.\n- Malzeme: PLA, mat yüzey; iç mekân dekorasyonu amaçlıdır.\n- Özgün tasarım — özel tasarım üretimle sipariş üzerine hazırlanır.\nYaklaşık dış ölçüler (15 cm boyda): 256 × 102 × 150 mm.",
@@ -562975,7 +563011,8 @@
       "varsayilanMalzeme": "PLA",
       "fiyatModu": "dogrusal",
       "gorselOrnek": true
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "toyota-hiace-arka-kapak-citasi-klipsi",
@@ -565310,7 +565347,7 @@
   },
   {
     "id": "yelkenli-serit-dekoratif-figur",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Yelkenli Heykeli — Şerit Tasarım Dekoratif Figür (6-25 cm Boyut Seçenekli)",
     "aciklama": "Akışkan şerit formuyla tasarlanmış, rüzgârla dolan yelkenini tek bir hatta taşıyan soyut yelkenli heykeli. Gövdeden yelkene uzanan kesintisiz şeritler aralarında boşluklar bırakır; figür bakış açısına göre her seferinde farklı bir siluete dönüşür. Silindir kaide üzerinde dengeli durur.\n- Salon, kitaplık, çalışma masası ve vitrin için etkileyici bir dekor parçası.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Farklı renk seçenekleri: Siyah, Beyaz ve Gri.\n- Malzeme: PLA, mat yüzey; iç mekân dekorasyonu amaçlıdır.\n- Özgün tasarım — özel tasarım üretimle sipariş üzerine hazırlanır.\nYaklaşık dış ölçüler (15 cm boyda): 103 × 75 × 150 mm.",
@@ -565374,7 +565411,8 @@
       "varsayilanMalzeme": "PLA",
       "fiyatModu": "dogrusal",
       "gorselOrnek": true
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "toyota-avensis-t25-konsol-bozuk-para-gozu",
@@ -569699,7 +569737,7 @@
   },
   {
     "id": "soyut-boga-serit-dekoratif-figur",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Soyut Boğa Heykeli — Şerit Tasarım Dekoratif Figür (6-25 cm Boyut Seçenekli)",
     "aciklama": "Şerit formunun sadeleştirilmiş hâliyle tasarlanmış, silindir kaide üzerinde duran soyut boğa heykeli. Geniş kavisli şeritler gövdeyi sarıp aralarında boşluklar bırakır; figür bakış açısına göre her seferinde farklı bir siluete dönüşür.\n- Salon, kitaplık, çalışma masası ve vitrin için etkileyici bir dekor parçası.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Farklı renk seçenekleri: Siyah, Beyaz ve Gri.\n- Malzeme: PLA, mat yüzey; iç mekân dekorasyonu amaçlıdır.\n- Özgün tasarım — özel tasarım üretimle sipariş üzerine hazırlanır.\nYaklaşık dış ölçüler (15 cm boyda): 59 × 189 × 150 mm.",
@@ -569763,11 +569801,12 @@
       "varsayilanMalzeme": "PLA",
       "fiyatModu": "dogrusal",
       "gorselOrnek": true
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "boga-serit-dekoratif-figur",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Boğa Heykeli — Şerit Tasarım Dekoratif Figür (6-25 cm Boyut Seçenekli)",
     "aciklama": "Akışkan şerit formuyla tasarlanmış, başı yukarı dönük gururlu duruşuyla boğa heykeli. Boynuzlardan gövdeye, gövdeden kuyruğa uzanan spiral şeritler figüre her açıdan farklı bir derinlik kazandırır; ışıkta zarif gölge oyunları oluşturur.\n- Salon, kitaplık, çalışma masası ve vitrin için etkileyici bir dekor parçası.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Farklı renk seçenekleri: Siyah, Beyaz ve Gri.\n- Malzeme: PLA, mat yüzey; iç mekân dekorasyonu amaçlıdır.\n- Özgün tasarım — özel tasarım üretimle sipariş üzerine hazırlanır.\nYaklaşık dış ölçüler (15 cm boyda): 56 × 168 × 150 mm.",
@@ -569831,7 +569870,8 @@
       "varsayilanMalzeme": "PLA",
       "fiyatModu": "dogrusal",
       "gorselOrnek": true
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "volvo-s60-vites-topuzu-2003",
@@ -618012,7 +618052,7 @@
   },
   {
     "id": "gozu-bagli-baykus-serit-dekoratif-figur",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Gözü Bağlı Baykuş Heykeli — Şerit Tasarım Dekoratif Figür (6-25 cm Boyut Seçenekli)",
     "aciklama": "Gözleri bir bantla bağlı, yine de başı dik ve sakin duran bir baykuş. Akışkan şerit formu gövdeyi negatif boşluklarla örer; ışıkta her açıdan değişen zarif gölge oyunları oluşturur.\n- Salon, kitaplık, çalışma masası ve vitrin için etkileyici bir dekor parçası.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Farklı renk seçenekleri: Siyah, Beyaz ve Gri.\n- Malzeme: PLA, mat yüzey; iç mekân dekorasyonu amaçlıdır.\n- Özgün tasarım — özel tasarım üretimle sipariş üzerine hazırlanır.\nYaklaşık dış ölçüler (15 cm boyda): 129 × 108 × 150 mm.",
@@ -618076,7 +618116,8 @@
       "varsayilanMalzeme": "PLA",
       "fiyatModu": "dogrusal",
       "gorselOrnek": true
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "ford-f-serisi-1973-1979-ses-ve-radyo-ayar-dugmesi",
@@ -650732,7 +650773,7 @@
   },
   {
     "id": "at-bustu-serit-dekoratif-figur",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "At Büstü Heykeli — Şerit Tasarım Dekoratif Figür (6-25 cm Boyut Seçenekli)",
     "aciklama": "Akışkan şerit formuyla tasarlanmış zarif bir at büstü. Yeleden boyna uzanan spiral şeritler figüre her açıdan farklı bir derinlik kazandırır; ışıkta zarif gölge oyunları oluşturur.\n- Salon, kitaplık, çalışma masası ve vitrin için etkileyici bir dekor parçası.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Farklı renk seçenekleri: Siyah, Beyaz ve Gri.\n- Malzeme: PLA, mat yüzey; iç mekân dekorasyonu amaçlıdır.\n- Özgün tasarım — özel tasarım üretimle sipariş üzerine hazırlanır.\nYaklaşık dış ölçüler (15 cm boyda): 113 × 117 × 150 mm.",
@@ -650796,11 +650837,12 @@
       "varsayilanMalzeme": "PLA",
       "fiyatModu": "dogrusal",
       "gorselOrnek": true
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "yeleli-at-bustu-serit-dekoratif-figur",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Yeleli At Büstü Heykeli — Şerit Tasarım Dekoratif Figür (6-25 cm Boyut Seçenekli)",
     "aciklama": "Rüzgârda savrulan gür yelesiyle dinamik bir at büstü. Kat kat akan şeritler başın gücünü ve hareketini vurgular; ışıkta canlı gölge oyunları oluşturur.\n- Salon, kitaplık, çalışma masası ve vitrin için etkileyici bir dekor parçası.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Farklı renk seçenekleri: Siyah, Beyaz ve Gri.\n- Malzeme: PLA, mat yüzey; iç mekân dekorasyonu amaçlıdır.\n- Özgün tasarım — özel tasarım üretimle sipariş üzerine hazırlanır.\nYaklaşık dış ölçüler (15 cm boyda): 71 × 115 × 150 mm.",
@@ -650864,11 +650906,12 @@
       "varsayilanMalzeme": "PLA",
       "fiyatModu": "dogrusal",
       "gorselOrnek": true
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "balina-serit-dekoratif-figur",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Balina Heykeli — Şerit Tasarım Dekoratif Figür (6-25 cm Boyut Seçenekli)",
     "aciklama": "Dalgaların arasından yükselen bir balinayı anlatan akışkan şerit heykel. Kuyruğundan gövdesine sarılan spiral şeritler suyun hareketini taşır; ışıkta zarif gölge oyunları oluşturur.\n- Salon, kitaplık, çalışma masası ve vitrin için etkileyici bir dekor parçası.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Farklı renk seçenekleri: Siyah, Beyaz ve Gri.\n- Malzeme: PLA, mat yüzey; iç mekân dekorasyonu amaçlıdır.\n- Özgün tasarım — özel tasarım üretimle sipariş üzerine hazırlanır.\nYaklaşık dış ölçüler (15 cm boyda): 99 × 150 × 150 mm.",
@@ -650932,11 +650975,12 @@
       "varsayilanMalzeme": "PLA",
       "fiyatModu": "dogrusal",
       "gorselOrnek": true
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "sonsuzluk-halkasi-serit-dekoratif-figur",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Sonsuzluk Halkası Heykeli — Şerit Tasarım Dekoratif Figür (6-25 cm Boyut Seçenekli)",
     "aciklama": "İç içe akan halkalardan oluşan soyut bir sonsuzluk figürü. Kesintisiz kıvrılan şeritler bakışı içine çeker; ışıkta her açıdan değişen zarif gölge oyunları oluşturur.\n- Salon, kitaplık, çalışma masası ve vitrin için etkileyici bir dekor parçası.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Farklı renk seçenekleri: Siyah, Beyaz ve Gri.\n- Malzeme: PLA, mat yüzey; iç mekân dekorasyonu amaçlıdır.\n- Özgün tasarım — özel tasarım üretimle sipariş üzerine hazırlanır.\nYaklaşık dış ölçüler (15 cm boyda): 132 × 86 × 150 mm.",
@@ -651000,11 +651044,12 @@
       "varsayilanMalzeme": "PLA",
       "fiyatModu": "dogrusal",
       "gorselOrnek": true
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "sonsuzluk-dugumu-serit-dekoratif-figur",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Sonsuzluk Düğümü Heykeli — Şerit Tasarım Dekoratif Figür (6-25 cm Boyut Seçenekli)",
     "aciklama": "Birbirine örülen şeritlerden yükselen bir sonsuzluk düğümü. Sarmal örgü her yönden farklı bir derinlik sunar; ışıkta zarif gölge oyunları oluşturur.\n- Salon, kitaplık, çalışma masası ve vitrin için etkileyici bir dekor parçası.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Farklı renk seçenekleri: Siyah, Beyaz ve Gri.\n- Malzeme: PLA, mat yüzey; iç mekân dekorasyonu amaçlıdır.\n- Özgün tasarım — özel tasarım üretimle sipariş üzerine hazırlanır.\nYaklaşık dış ölçüler (15 cm boyda): 73 × 73 × 150 mm.",
@@ -651068,11 +651113,12 @@
       "varsayilanMalzeme": "PLA",
       "fiyatModu": "dogrusal",
       "gorselOrnek": true
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "yaprak-serit-dekoratif-figur",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Yaprak Heykeli — Şerit Tasarım Dekoratif Figür (6-25 cm Boyut Seçenekli)",
     "aciklama": "Damarlarıyla birlikte açık hatlarla işlenmiş sade bir yaprak figürü. İnce şerit çerçeve ve yaprak damarları hafif bir denge kurar; ışıkta zarif gölge oyunları oluşturur.\n- Salon, kitaplık, çalışma masası ve vitrin için etkileyici bir dekor parçası.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Farklı renk seçenekleri: Siyah, Beyaz ve Gri.\n- Malzeme: PLA, mat yüzey; iç mekân dekorasyonu amaçlıdır.\n- Özgün tasarım — özel tasarım üretimle sipariş üzerine hazırlanır.\nYaklaşık dış ölçüler (15 cm boyda): 129 × 47 × 150 mm.",
@@ -651136,11 +651182,12 @@
       "varsayilanMalzeme": "PLA",
       "fiyatModu": "dogrusal",
       "gorselOrnek": true
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "geyik-serit-dekoratif-figur",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Geyik Heykeli — Şerit Tasarım Dekoratif Figür (6-25 cm Boyut Seçenekli)",
     "aciklama": "Görkemli boynuzlarıyla ayakta duran bir geyik heykeli. Gövdeyi saran kat kat şeritler figüre her açıdan derinlik kazandırır; ışıkta zarif gölge oyunları oluşturur.\n- Salon, kitaplık, çalışma masası ve vitrin için etkileyici bir dekor parçası.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Farklı renk seçenekleri: Siyah, Beyaz ve Gri.\n- Malzeme: PLA, mat yüzey; iç mekân dekorasyonu amaçlıdır.\n- Özgün tasarım — özel tasarım üretimle sipariş üzerine hazırlanır.\nYaklaşık dış ölçüler (15 cm boyda): 50 × 107 × 150 mm.",
@@ -651204,11 +651251,12 @@
       "varsayilanMalzeme": "PLA",
       "fiyatModu": "dogrusal",
       "gorselOrnek": true
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "at-figuru-serit-dekoratif-figur",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "At Figürü Heykeli — Şerit Tasarım Dekoratif Figür (6-25 cm Boyut Seçenekli)",
     "aciklama": "Yumuşak hatlarla yontulmuş dolgun bir at figürü. Sade, akışkan yüzeyler duruşundaki dinginliği öne çıkarır; ışıkta zarif gölge oyunları oluşturur.\n- Salon, kitaplık, çalışma masası ve vitrin için etkileyici bir dekor parçası.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Farklı renk seçenekleri: Siyah, Beyaz ve Gri.\n- Malzeme: PLA, mat yüzey; iç mekân dekorasyonu amaçlıdır.\n- Özgün tasarım — özel tasarım üretimle sipariş üzerine hazırlanır.\nYaklaşık dış ölçüler (15 cm boyda): 42 × 147 × 150 mm.",
@@ -651272,7 +651320,8 @@
       "varsayilanMalzeme": "PLA",
       "fiyatModu": "dogrusal",
       "gorselOrnek": true
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "ford-atesleme-bobini-stand-teshir-aparati",
@@ -688082,7 +688131,7 @@
   },
   {
     "id": "kurt-heykeli-serit-dekoratif-figur",
-    "kategori": "Figür",
+    "kategori": "Dekorasyon",
     "marka": [],
     "baslik": "Kurt Heykeli — Şerit Tasarım Dekoratif Figür (6-25 cm Boyut Seçenekli)",
     "aciklama": "Akışkan şerit formuyla tasarlanmış oturan kurt heykeli. Baştan yeleye, gövdeden kuyruğa uzanan spiral şeritler figüre her açıdan farklı bir derinlik kazandırır; ışıkta zarif gölge oyunları oluşturur.\n- Salon, kitaplık, çalışma masası ve vitrin için etkileyici bir dekor parçası.\n- Boyut seçenekli: 6 ile 25 cm arasında dilediğiniz yüksekliği kaydırıcıyla seçin; fiyat seçtiğiniz boyuta göre anında hesaplanır.\n- Farklı renk seçenekleri: Siyah, Beyaz ve Gri.\n- Malzeme: PLA, mat yüzey; iç mekân dekorasyonu amaçlıdır.\n- Özgün tasarım — özel tasarım üretimle sipariş üzerine hazırlanır.\nYaklaşık dış ölçüler (15 cm boyda): 81 × 100 × 150 mm.",
@@ -688146,7 +688195,8 @@
       "varsayilanMalzeme": "PLA",
       "fiyatModu": "dogrusal",
       "gorselOrnek": true
-    }
+    },
+    "altkategori": "Heykel ve Figür"
   },
   {
     "id": "3309016-nexus-5-tutucu",

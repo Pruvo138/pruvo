@@ -25,8 +25,9 @@ VE YALNIZ bunlar bloklayicidir:
       iki kaynakta da.
   B3. "Skan Art" FONKSIYONEL_KATEGORILER icinde — tools/build.py VE secenekler.js.
   B4. GOOGLE_PRODUCT_CATEGORY["Skan Art"] tanimli (merchant feed taksonomisi).
-  B5. kurt urununun kategorisi == "Figür" (31 Eki: seri Figür'e tasindi).
-  B6. id'si "-serit-dekoratif-figur" ile biten seri urunu >= 1, HEPSI "Figür"de, "Skan Art"
+  B5. kurt urununun kategorisi == "Dekorasyon" › "Heykel ve Figür" (31 Eki: seri Figür'e
+      tasindi; 9 Ara 2026: Figür ana kategorisi silindi, seri Dekorasyon › Heykel ve Figür'de).
+  B6. id'si "-serit-dekoratif-figur" ile biten seri urunu >= 1, HEPSI Dekorasyon › Heykel ve Figür'de, "Skan Art"
       kategorisinde urun 0.
   B7. seri (id soneki) HER urunu `konfigur` alani TASIR.  ⚠️ PARA EMNIYETI:
       shop odeme Worker'i secenekler.js'i BUNDLE'a gommuyor -> canli worker "Skan Art"i
@@ -137,8 +138,10 @@ build = _kaynaktan_yukle("build", os.path.join(TOOLS, "build.py"))
 
 KATEGORI = "Skan Art"
 # 31 Eki (Okan): seri urunleri "Figür" kategorisine tasindi; "Skan Art" artik urunsuz gizli
-# kategori adidir. Seri id sonekiyle tanınır (shop/src/konfigur-beklenen.js KONFIGUR_ID_SONEKI).
-SERI_KATEGORI = "Figür"
+# kategori adidir. 9 Ara 2026 (Okan): "Figür" ana kategorisi SILINDI, seri Dekorasyon ›
+# "Heykel ve Figür"e tasindi. Seri id sonekiyle tanınır (konfigur-beklenen.js KONFIGUR_ID_SONEKI).
+SERI_KATEGORI = "Dekorasyon"
+SERI_ALTKATEGORI = "Heykel ve Figür"
 SERI_ID_SONEKI = "-serit-dekoratif-figur"
 PID = "kurt-heykeli-serit-dekoratif-figur"
 SKAN_ART_TABAN = 1             # (B6) seri bosalirsa banner bos kategoriye link verir
@@ -1323,9 +1326,11 @@ print("(B5/B6/B7) urun verisi — kurt kategorisi, seri bos degil, konfigur emni
 kurtlar = [u for u in katalog if u.get("id") == PID]
 kontrol(len(kurtlar) == 1, "%s katalogda TEK kayit (bulunan: %d)" % (PID, len(kurtlar)))
 kurt = kurtlar[0] if kurtlar else None
-kontrol(kurt is not None and kurt.get("kategori") == SERI_KATEGORI,
-        'kurt urununun kategorisi == "%s" (bulunan: %r)'
-        % (SERI_KATEGORI, kurt.get("kategori") if kurt else None))
+kontrol(kurt is not None and kurt.get("kategori") == SERI_KATEGORI
+        and kurt.get("altkategori") == SERI_ALTKATEGORI,
+        'kurt urunu "%s" › "%s" (bulunan: %r › %r)'
+        % (SERI_KATEGORI, SERI_ALTKATEGORI, kurt.get("kategori") if kurt else None,
+           kurt.get("altkategori") if kurt else None))
 
 # Seri KATEGORIDEN degil id sonekinden tanınır (31 Eki: kategori Figür'e tasindi). Kategoriyle
 # sussaydik B7 PARA EMNIYETI bos kumede sessizce YESIL kalirdi.
@@ -1333,9 +1338,11 @@ skan_urunler = [u for u in katalog if str(u.get("id") or "").endswith(SERI_ID_SO
 n_skan = len(skan_urunler)
 kontrol(n_skan >= SKAN_ART_TABAN,
         "Skan Art serisi BOS DEGIL (>= %d; bulunan: %d)" % (SKAN_ART_TABAN, n_skan))
-kategori_disi = [u.get("id") for u in skan_urunler if u.get("kategori") != SERI_KATEGORI]
+kategori_disi = [u.get("id") for u in skan_urunler if u.get("kategori") != SERI_KATEGORI
+                 or u.get("altkategori") != SERI_ALTKATEGORI]
 kontrol(not kategori_disi,
-        'her seri urunu "%s" kategorisinde (disarida: %s)' % (SERI_KATEGORI, kategori_disi or "-"))
+        'her seri urunu "%s" › "%s" icinde (disarida: %s)'
+        % (SERI_KATEGORI, SERI_ALTKATEGORI, kategori_disi or "-"))
 eski_kategori = [u.get("id") for u in katalog if u.get("kategori") == KATEGORI]
 kontrol(not eski_kategori,
         '"%s" kategorisinde urun KALMADI (Okan 31 Eki; bulunan: %s)' % (KATEGORI, eski_kategori or "-"))

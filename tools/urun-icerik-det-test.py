@@ -48,7 +48,7 @@ FAILS = []
 MARKA_FIKSTUR = {"renault": "Renault", "clio": "Clio", "bosch": "Bosch"}
 KATEGORI_FIKSTUR = ["Marin", "Otomobil", "Motosiklet", "Bisiklet", "Tamirat", "Ev",
                     "Ofis", "Elektronik", "Kamera", "Bahçe", "Dekorasyon", "Oyun/Hobi",
-                    "Figür", "Fidget"]
+                    "Fidget"]
 
 
 def _load(yol, modad):

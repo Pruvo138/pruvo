@@ -451,12 +451,12 @@ def fiyat_kirmizi(u):
 
 
 # canli katalogdaki TUM kategoriler (olculdu 31 Tem: 15.930 urun, 14 kategori — nav'da gizli
-# 'Jeneratör' ve arsiv 'Skan Art' dahil). 18 Eki: Figür/Fidget eklendi (0 urunlu ust kategori
-# ama kural yine gecerli; Oyun/Hobi ile ayni muamele). Kural artik hepsinde gecerli
-# (Jeneratör HARIC).
+# 'Jeneratör' ve arsiv 'Skan Art' dahil). 18 Eki: Fidget eklendi (Oyun/Hobi ile ayni muamele);
+# "Figür" 9 Ara 2026'da ana kategori olarak SILINDI (urunleri Dekorasyon'da). Kural hepsinde
+# gecerli (Jeneratör HARIC).
 FIYAT_KATEGORILERI = ("Marin", "Otomobil", "Motosiklet", "Bisiklet", "Tamirat", "Ev", "Ofis",
                       "Elektronik", "Kamera", "Bahçe", "Dekorasyon", "Oyun/Hobi",
-                      "Figür", "Fidget", "Skan Art")
+                      "Fidget", "Skan Art")
 
 # --- (a) POZITIF: taban alti NORMAL urun -> HER kategoride KIRMIZI ---------------------
 # Canli dagilimda gercekten gecen taban-alti degerler (olculdu): 150(1109), 180(392),
@@ -669,9 +669,11 @@ check("MUT-ILGISIZ capasi tuttu (%d degisiklik)" % len(_ILGISIZ), not _ilgisiz_c
 check("MUT-ILGISIZ: fiyat kurali DISI degisiklik %d probun HICBIRINDE hukmu degistirmedi"
       % len(_PROBE_KUMESI), not _ilgisiz_bozdu)
 
-# --- TIER-A "figur" kolu: Oyun/Hobi/Figür oyuncak figur maket DEGIL (12 Eki + 18 Eki) ----
+# --- TIER-A "figur" kolu: Oyun/Hobi + Dekorasyon›Heykel ve Figür maket DEGIL (12 Eki · 9 Ara) --
 # Okan yasagi OLCEKLI MAKET/MODEL'dir; eklemli oyuncak figur yasak degil. Muafiyet YALNIZ
-# Oyun/Hobi + Figür + YALNIZ figur kolu: olcek/maket terimi bu kategorilerde de auto_sil uretir.
+# Oyun/Hobi + Dekorasyon›"Heykel ve Figür" (9 Ara: "Figür" ana kategorisi silindi, urunleri
+# oraya tasindi) + YALNIZ figur kolu: olcek/maket terimi bu kapsamda da auto_sil uretir.
+# Dekorasyon'un DIGER altkategorileri muaf DEGIL (FIG-6).
 _FIG_VAKA = [
     ("FIG-1 Oyun/Hobi eklemli dinozor figuru -> auto_sil YOK",
      urun("fig-dino", "Eklemli dinozor figürü", kategori="Oyun/Hobi", marka=[]), False),
@@ -679,10 +681,17 @@ _FIG_VAKA = [
      urun("fig-asker", "1:35 ölçekli asker figürü", kategori="Oyun/Hobi", marka=[]), True),
     ("FIG-3 Otomobil figur -> auto_sil VAR (eski davranis)",
      urun("fig-oto", "Torpido figür tutucu", kategori="Otomobil"), True),
-    ("FIG-4 Figür eklemli dinozor figuru -> auto_sil YOK (18 Eki)",
-     urun("fig-fig-dino", "Eklemli dinozor figürü", kategori="Figür", marka=[]), False),
-    ("FIG-5 Figür 1:35 olcekli asker figuru -> auto_sil VAR (18 Eki)",
-     urun("fig-fig-asker", "1:35 ölçekli asker figürü", kategori="Figür", marka=[]), True),
+    ("FIG-4 Dekorasyon›Heykel ve Figür eklemli dinozor figuru -> auto_sil YOK (9 Ara)",
+     urun("fig-fig-dino", "Eklemli dinozor figürü", kategori="Dekorasyon",
+          altkategori="Heykel ve Figür", marka=[]), False),
+    ("FIG-5 Dekorasyon›Heykel ve Figür 1:35 olcekli asker figuru -> auto_sil VAR (9 Ara)",
+     urun("fig-fig-asker", "1:35 ölçekli asker figürü", kategori="Dekorasyon",
+          altkategori="Heykel ve Figür", marka=[]), True),
+    ("FIG-6 Dekorasyon›Dekoratif Objeler figur -> auto_sil VAR (muafiyet altkategoriye dar)",
+     urun("fig-dek-diger", "Masa figür tutucu", kategori="Dekorasyon",
+          altkategori="Dekoratif Objeler", marka=[]), True),
+    ("FIG-7 eski 'Figür' kategorisi artik muaf DEGIL (kategori silindi)",
+     urun("fig-eski-kat", "Eklemli dinozor figürü", kategori="Figür", marka=[]), True),
 ]
 for _ad, _u, _bek in _FIG_VAKA:
     _h = dk.kapi_maket_auto(_u)
@@ -692,10 +701,28 @@ _FIG_MUT = [
     ("FIG-M1 kategori sarti kaldirildi (her kategoride figur muaf)", "if True:", "FIG-3"),
     ("FIG-M2 Oyun/Hobi figur muafiyeti kaldirildi", "if False:", "FIG-1"),
 ]
+# 9 Ara: altkategori cifti AYRI capa — silinirse FIG-4 (tasinan figur) auto_sil'e duser.
+_FIG_ALT_CAPA = ('    if (tr_lower(str(urun.get("kategori") or "")).strip(),\n'
+                 '            tr_lower(str(urun.get("altkategori") or "")).strip()) in MAKET_FIGUR_MUAF_ALT:\n'
+                 '        return None                                   # heykel/figur altkategorisi: maket DEGIL')
+_FIG_ALT_MUT = [
+    ("FIG-M3 Heykel ve Figür altkategori muafiyeti kaldirildi", "if False:", "FIG-4"),
+    ("FIG-M4 altkategori sarti Dekorasyon geneline genisletildi",
+     'if tr_lower(str(urun.get("kategori") or "")).strip() == "dekorasyon":', "FIG-6"),
+]
 _FIG_CAPA = ('    if tr_lower(str(urun.get("kategori") or "")).strip() in MAKET_FIGUR_MUAF_KATEGORI:\n'
              '        return None                                   # oyuncak figur: maket DEGIL')
 for _ad, _kosul, _hedef in _FIG_MUT:
     _mut = _mutant_yukle(_FIG_CAPA, "    %s\n        return None" % _kosul)
+    check(_ad + ": capa TEK kez tuttu (OLCULEMEDI yok)", _mut is not None)
+    if _mut is None:
+        continue
+    _kirmizi = [a for a, u, b in _FIG_VAKA if (_mut.kapi_maket_auto(u) is not None) is not b]
+    print("%s: KIRMIZI vakalar=%s" % (_ad, _kirmizi))
+    check(_ad + ": %s KIRMIZI (mutant yakalandi)" % _hedef,
+          any(a.startswith(_hedef + " ") for a in _kirmizi))
+for _ad, _kosul, _hedef in _FIG_ALT_MUT:
+    _mut = _mutant_yukle(_FIG_ALT_CAPA, "    %s\n        return None" % _kosul)
     check(_ad + ": capa TEK kez tuttu (OLCULEMEDI yok)", _mut is not None)
     if _mut is None:
         continue

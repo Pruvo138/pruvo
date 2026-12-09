@@ -95,10 +95,15 @@ FIX_POZITIF = [_gecerli("x-1"), _gecerli("x-2"), _gecerli("x-3")]
 
 # RENDER-SETSIZ SINIF (BaBa 18 Eki 16:4x; 19 Eki kategoriden bagimsiz): fiyatModu=dogrusal. Kapak
 # tasarimci gorseli (tek gorsel, tum renkler 0'a capali); eksen B yerine etiket olculur.
-def _rs(uid, kategori="Figür", mod="dogrusal", etiket=True,
-        renkler=("Siyah", "Beyaz", "Gri", "Diğer"), rgi=None):
+# 9 Ara 2026: "Figür" ana kategorisi silindi -> figur fiksturu Dekorasyon › "Heykel ve Figür".
+def _rs(uid, kategori="Dekorasyon", mod="dogrusal", etiket=True,
+        renkler=("Siyah", "Beyaz", "Gri", "Diğer"), rgi=None, altkategori=None):
     u = _urun(uid, renkler, rgi if rgi is not None else {r: 0 for r in renkler}, _g(1))
     u["kategori"] = kategori
+    if altkategori is None and kategori == "Dekorasyon":
+        altkategori = "Heykel ve Figür"
+    if altkategori is not None:
+        u["altkategori"] = altkategori
     if mod is not None:
         u["konfigur"]["fiyatModu"] = mod
     if etiket:
@@ -134,11 +139,13 @@ FIX_D_FIGUR_EKSIK = [_rs("x-d-figur-ok"), _rs("x-d-fidget-ok", kategori="Fidget"
 FIX_D_FIDGET_EKSIK = [_rs("x-d-fidget-eksik", kategori="Fidget", renkler=_UC_RENK)]
 # C15 — Figur/Fidget DISI kayitta "Diğer" yok -> YESIL (Oyun/Hobi dogrusal + Skan Art hacim).
 FIX_D_KATEGORI_DISI = [_rs("x-d-oyun", kategori="Oyun/Hobi", renkler=_UC_RENK),
-                       _rs("x-d-dekor", kategori="Dekorasyon", renkler=_UC_RENK),
+                       _rs("x-d-dekor", kategori="Dekorasyon", altkategori="Dekoratif Objeler",
+                           renkler=_UC_RENK),
                        _gecerli("x-d-skan")]
 # C16 — konfigursuz Figur kaydi kapsam DISI (sayilmaz, OLCULEMEDI de olmaz).
 FIX_D_KONFIGURSUZ = [_rs("x-d-figur-ok"),
-                     {"id": "x-d-figur-duz", "kategori": "Figür", "gorseller": _g(2)}]
+                     {"id": "x-d-figur-duz", "kategori": "Dekorasyon",
+                      "altkategori": "Heykel ve Figür", "gorseller": _g(2)}]
 # C17 — uretim fonksiyonu yoksa Figur kaydinda "gecti" DENMEZ -> OLCULEMEDI.
 FIX_D_FN_YOK = [_rs("x-d-fn-yok")]
 
@@ -343,7 +350,7 @@ MUTANTLAR = [
      True, "C8"),
     ("N-8 SINIF KATEGORI KISITI GERI GELDI (kategori-disi dogrusal urun eksen B'ye duser)",
      '    return k.get("fiyatModu") == RENDER_SETSIZ_FIYAT_MODU\n',
-     '    return (u.get("kategori") in ("Figür", "Fidget")\n'
+     '    return (u.get("kategori") in ("Dekorasyon", "Fidget")\n'
      '            and k.get("fiyatModu") == RENDER_SETSIZ_FIYAT_MODU)\n',
      True, "C10"),
     ("N-9 SINIF MOD KOSULU SOKULDU (modsuz Figur siyah kapaktan kacabilir)",
@@ -362,12 +369,16 @@ MUTANTLAR = [
      "        eksik_d = [c for c in DIGER_CAPALARI if c not in (html or \"\")]\n",
      "        eksik_d = []\n",
      True, "C13/C14"),
-    ("N-13 D KATEGORI KUMESI DARALDI (yalniz Figur; Fidget kacar)",
-     'DIGER_KATEGORILER = ("Figür", "Fidget")\n',
-     'DIGER_KATEGORILER = ("Figür",)\n',
+    ("N-13 D KATEGORI KUMESI DARALDI (Fidget kacar)",
+     'DIGER_KATEGORILER = ("Fidget",)\n',
+     'DIGER_KATEGORILER = ()\n',
      True, "C14"),
+    ("N-18 D ALTKATEGORI KUMESI SOKULDU (9 Ara: Dekorasyon›Heykel ve Figür'e tasinan figur kacar)",
+     'DIGER_ALTKATEGORILER = (("Dekorasyon", "Heykel ve Figür"),)\n',
+     'DIGER_ALTKATEGORILER = ()\n',
+     True, "C13"),
     ("N-14 D KATEGORI KISITI SOKULDU (her konfigur urunu Diğer ister)",
-     "    if u.get(\"kategori\") in DIGER_KATEGORILER:\n",
+     "    if diger_kapsaminda(u):\n",
      "    if True:\n",
      True, "C15"),
     ("N-15 KONFIGURSUZ KAYIT KAPSAMA ALINDI (konfigursuz Figur sayilir)",

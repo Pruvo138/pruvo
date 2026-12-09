@@ -601,7 +601,7 @@ KART_SECIM_CEKIRDEK = (['id="filCipler"', 'id="opsiyonlar"', 'id="cartBtn"'],
 # (Otomobil = test-oto-parca, Ev = test-boylu, Kamera = test-lisansli, Jeneratör =
 # test-panelsiz + olcuye-ozel-huni). Kalan her fonksiyonel kategori için sade fikstür:
 KATEGORI_FIKSTURLERI = ["Marin", "Motosiklet", "Bisiklet", "Tamirat", "Ofis", "Elektronik",
-                        "Bahçe", "Dekorasyon", "Oyun/Hobi", "Figür", "Fidget", "Skan Art"]
+                        "Bahçe", "Dekorasyon", "Oyun/Hobi", "Fidget", "Skan Art"]
 
 _SLUG_HARF = {"ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "â": "a"}
 
@@ -1324,7 +1324,7 @@ def test_dogrusal():
     beklenen_etiket = ("Görsel tasarımcı örneğidir — ürün seçtiğiniz tek renkte "
                        "(Siyah/Beyaz/Gri) üretilir.")
     pe = urun(dict(FIGUR_KONFIGUR_HACIMSIZ, gorselOrnek=True), id="test-figur-etiket",
-              kategori="Figür", fiyat="600 TL")
+              kategori="Dekorasyon", altkategori="Heykel ve Figür", fiyat="600 TL")
     kontrol(build.konfigur_dogrula(pe) == [],
             "konfigur_dogrula gorselOrnek=true şemasını kabul eder: %r" % build.konfigur_dogrula(pe))
     html_e = build.render_product(pe, [pe])
@@ -1400,7 +1400,7 @@ def test_dogrusal():
                 % tw[0])
         kontrol(tw[1].get("hata") == "konfigur-fiyat-yok",
                 "Worker tek boyda çelişkili çapayı REDDEDER (konfigur-fiyat-yok): %r" % tw[1])
-    pt = urun(TEK_KONFIGUR, id="test-tek-boy", kategori="Figür", fiyat="1200 TL")
+    pt = urun(TEK_KONFIGUR, id="test-tek-boy", kategori="Dekorasyon", altkategori="Heykel ve Figür", fiyat="1200 TL")
     kontrol(build.konfigur_dogrula(pt) == [],
             "konfigur_dogrula tek boy şemasını kabul eder: %r" % build.konfigur_dogrula(pt))
     hc = build.konfigur_dogrula(urun(TEK_KONFIGUR_CELISKI, fiyat="1200 TL"))
@@ -1454,7 +1454,7 @@ def test_dogrusal():
                 "Worker Diğer SUNMAYAN üründe Diğer'i REDDEDER (gecersiz-renk): %r" % dw[3])
         kontrol(dw[4].get("hata") == "konfigur-fiyat-yok",
                 "Worker yüzde okunamazsa Diğer'i fiyatlamaz (konfigur-fiyat-yok): %r" % dw[4])
-    pdg = urun(FIGUR_DIGER, id="test-figur-diger", kategori="Figür", fiyat="600 TL")
+    pdg = urun(FIGUR_DIGER, id="test-figur-diger", kategori="Dekorasyon", altkategori="Heykel ve Figür", fiyat="600 TL")
     kontrol(build.konfigur_dogrula(pdg) == [],
             "konfigur_dogrula Diğer'li doğrusal şemayı kabul eder: %r" % build.konfigur_dogrula(pdg))
     html_dg = build.render_product(pdg, [pdg])

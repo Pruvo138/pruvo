@@ -413,6 +413,85 @@ if (kp.fazla.length || kp.eksik.length || !ozKontrol) {
            " konfigur urunu bundle VEYA tahminle yakalaniyor, 0 yanlis-pozitif, oz-kontrol KIRMIZI yakti");
 }
 
+// 2b) FIGUR TASIMASI (9 Ara 2026, Okan): "Figür" ana kategorisi SILINDI, 50 dogrusal konfigurlu
+// urun Dekorasyon › "Heykel ve Figür"e tasindi -> kategori sinyali onlari artik YAKALAMAZ. Yerine
+// gelen sinyal (DOGRUSAL_KONFIGUR_IDLERI, id tasimada degismez) BAGIMSIZ olculur — §2 "bundle
+// VEYA tahmin" dedigi icin bundle bu urunleri tasidikca id sinyalinin silinmesini GORMEZ.
+// Iddia: (i) altkategorideki HER dogrusal konfigur urunu tahminle yakalanir, (ii) ayni
+// altkategorideki konfigursuz urunlerin HICBIRI yakalanmaz (yanlis-pozitif = siparis kaybi),
+// (iii) kumedeki her id katalogda VAR ve konfigurlu (bayat id = olu sinyal).
+// MUTANT: konfigur-beklenen.js'ten id terimi silinince (i) KIRMIZI yanmali; yanmazsa olu nobetci.
+baslik("== 2b) Figür tasimasi — Dekorasyon › Heykel ve Figür id sinyali (+ mutant) ==");
+function figurOlc(kb, urunler) {
+  const alt = urunler.filter((u) => u && u.kategori === "Dekorasyon" && u.altkategori === "Heykel ve Figür");
+  const dogrusal = alt.filter((u) => u.konfigur && u.konfigur.fiyatModu === "dogrusal");
+  const konfigursuz = alt.filter((u) => !u.konfigur);
+  const katalog = new Map(urunler.map((u) => [u.id, u]));
+  return {
+    alt, dogrusal, konfigursuz,
+    kacan: dogrusal.filter((u) => !kb.konfigurBeklenirMi(u)),
+    yp: konfigursuz.filter((u) => kb.konfigurBeklenirMi(u)),
+    bayat: kb.DOGRUSAL_KONFIGUR_IDLERI
+      ? [...kb.DOGRUSAL_KONFIGUR_IDLERI].filter((id) => !(katalog.get(id) || {}).konfigur) : [],
+  };
+}
+const f2 = figurOlc(KB, URUNLER);
+ham.push("    Heykel ve Figür=" + f2.alt.length + " (dogrusal konfigurlu=" + f2.dogrusal.length +
+         ", konfigursuz=" + f2.konfigursuz.length + "); kacan=" + f2.kacan.length +
+         "; yanlis-pozitif=" + f2.yp.length + "; bayat id=" + f2.bayat.length +
+         "; Figür kategorili urun=" + URUNLER.filter((u) => u && u.kategori === "Figür").length);
+const f2Hata = [];
+if (!f2.dogrusal.length) f2Hata.push("altkategoride dogrusal konfigur urunu YOK (olcu bos — tasima kayboldu mu?)");
+if (f2.kacan.length) f2Hata.push("tahminin KACIRDIGI: " + f2.kacan.map((u) => u.id).join(","));
+if (f2.yp.length) f2Hata.push("konfigursuz urune yanlis-pozitif: " + f2.yp.map((u) => u.id).join(","));
+if (f2.bayat.length) f2Hata.push("kumede katalogda olmayan/konfigursuz id: " + f2.bayat.join(","));
+// MUTANT: id terimini kaynaktan sil, modulu diske yazmadan (data: URL) yukle, ayni olcuyu kos.
+const KB_KAYNAK = fs.readFileSync(path.join(SHOP, "src", "konfigur-beklenen.js"), "utf8");
+const ID_DESEN = / \|\| DOGRUSAL_KONFIGUR_IDLERI\.has\(id\)/;
+if (!ID_DESEN.test(KB_KAYNAK)) {
+  f2Hata.push("MUTASYON UYGULANAMADI — id terimi konfigur-beklenen.js'te bulunamadi (desen guncellenmeli)");
+} else {
+  const kbMutant = await import("data:text/javascript;charset=utf-8," +
+                                encodeURIComponent(KB_KAYNAK.replace(ID_DESEN, "")));
+  const fm = figurOlc(kbMutant, URUNLER);
+  ham.push("    mutant (id terimi silindi): kacan=" + fm.kacan.length + " (>0 olmali), yanlis-pozitif=" +
+           fm.yp.length);
+  if (!fm.kacan.length) f2Hata.push("VAKUM: id sinyali silindi ama tasinan urunler HALA yakalaniyor (OLU NOBETCI)");
+}
+// MUTANT-2 (kume bosaltildi) + MUTANT-3 (TEK id silindi): id terimi yerinde dururken kumenin
+// ICERIGI eksilirse de KIRMIZI yanmali. Tek-id mutanti, baska sinyalin (id soneki) YEDEKLEMEDIGI
+// ilk id'yi siler — soneki yakalanan id'yi silmek vakum olurdu (olcu bir sey gostermezdi).
+const KUME_DESEN = /(DOGRUSAL_KONFIGUR_IDLERI = Object\.freeze\(new Set\(\[)([\s\S]*?)(\]\)\);)/;
+const kmEsle = KB_KAYNAK.match(KUME_DESEN);
+const yedeksiz = kmEsle ? [...KB.DOGRUSAL_KONFIGUR_IDLERI].sort().find((id) =>
+  !id.endsWith(KB.KONFIGUR_ID_SONEKI)) : undefined;
+const tekSatir = yedeksiz ? new RegExp("\\n\\s*\"" + yedeksiz.replace(/[-]/g, "\\-") + "\",?") : null;
+if (!kmEsle || !yedeksiz || !tekSatir.test(kmEsle[2])) {
+  f2Hata.push("MUTASYON UYGULANAMADI — kume govdesi / yedeksiz id bulunamadi (desen guncellenmeli)");
+} else {
+  for (const [ad, kaynak, beklenen] of [
+    ["kume bosaltildi", KB_KAYNAK.replace(KUME_DESEN, "$1$3"), null],
+    ["tek id silindi (" + yedeksiz + ")",
+     KB_KAYNAK.replace(KUME_DESEN, (_t, a, g, c) => a + g.replace(tekSatir, "") + c), yedeksiz],
+  ]) {
+    const kbM = await import("data:text/javascript;charset=utf-8," + encodeURIComponent(kaynak));
+    const m = figurOlc(kbM, URUNLER);
+    ham.push("    mutant (" + ad + "): kume=" + kbM.DOGRUSAL_KONFIGUR_IDLERI.size + " kacan=" +
+             m.kacan.length + " (>0 olmali)");
+    if (!m.kacan.length || (beklenen && !m.kacan.some((u) => u.id === beklenen))) {
+      f2Hata.push("VAKUM: mutant (" + ad + ") tasinan figurlerin kacisini GOSTERMEDI (OLU NOBETCI)");
+    }
+  }
+}
+if (f2Hata.length) {
+  kirmizi += 1;
+  f2Hata.forEach((h) => ham.push("    ❌ " + h));
+  ham.push("  ❌ KALDI — Figür tasimasi id sinyali");
+} else {
+  ham.push("  ✅ GECTI — " + f2.dogrusal.length + "/" + f2.dogrusal.length + " tasinan figur tahminle yakalaniyor, " +
+           f2.konfigursuz.length + " konfigursuz 0 yanlis-pozitif, mutant KIRMIZI yakti");
+}
+
 // 3) ESKI KOD (git HEAD) — kapatilan delik SAYIYLA belgelenir (bilgi amacli; (b) kirmizi OLMALI).
 baslik("== 3) ESKI kod (git HEAD:shop/src/index.js) — kapatilan delik ==");
 let eskiKaynak = null;

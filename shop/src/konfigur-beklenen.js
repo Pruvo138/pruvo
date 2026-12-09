@@ -16,7 +16,13 @@
  *      "Skan Art" = 13 urun = KONFIGURLAR'daki 13 urun, birebir).
  *   2) id soneki "-serit-dekoratif-figur" — serinin id kalibi (13/13). Kategori yanlis
  *      girilse bile (or. "Dekorasyon") kalem yine kapiya takilir; iki eksen birbirini yedekler.
- *   3) kategori "Figür" / "Fidget" — dogrusal fiyatli konfigur serisi (18 Eki).
+ *   3) kategori "Fidget" — dogrusal fiyatli konfigur serisi (18 Eki).
+ *   4) DONMUS id kumesi DOGRUSAL_KONFIGUR_IDLERI — 9 Ara 2026 (Okan): "Figür" ana kategorisi
+ *      SILINDI, 50 dogrusal konfigurlu urun Dekorasyon › "Heykel ve Figür"e tasindi. Tasima
+ *      sonrasi KATEGORI sinyali bu urunleri YAKALAMAZ; "Heykel ve Figür" altkategorisi de
+ *      sinyal OLAMAZ (orada 62 konfigursuz urun var -> yanlis-pozitif = siparis kaybi).
+ *      id tasimada DEGISMEDI ve D1 satirinda zaten var -> kategoriden BAGIMSIZ sinyal.
+ *      (Worker yeni kategoriyi gormeden once D1 eski "Figür"u tasisa bile id yine yakalar.)
  *
  * FAIL-CLOSED: sinyal dogru ama harita bos ise fiyat HESAPLANMAZ -> gorunur 400
  * ("konfigur-urun" + WhatsApp yonlendirmesi; index.js'te zaten var olan cevabin AYNISI).
@@ -36,11 +42,70 @@
 /** Konfigurator serisinin kendine ait (nav'da gizli) kategorisi. */
 export const KONFIGUR_KATEGORI = "Skan Art";
 
-/** Dogrusal fiyatli konfigur serisi (Okan 18 Eki: Figur + Fidget 6-25 cm, 100 TL/cm). Bu iki
- *  kategoride konfiguratorsuz urun YOKTUR (kategoriler seriyle dogdu; 18 Eki 7/7 konfigurlu).
- *  Eklenmeseydi D1 `konfigur` kolonu kacan bir Figur, 25 cm'lik 2.500 TL siparisi sabit
- *  "600 TL"den tahsil ederdi (sessiz eksik tahsilat). */
-export const DOGRUSAL_KONFIGUR_KATEGORILERI = Object.freeze(["Figür", "Fidget"]);
+/** Dogrusal fiyatli konfigur serisinin kategorisi (Okan 18 Eki: Fidget 6-25 cm, 100 TL/cm).
+ *  Bu kategoride konfiguratorsuz urun YOKTUR (kategori seriyle dogdu). "Figür" 9 Ara'da
+ *  ana kategori olarak SILINDI (urunleri Dekorasyon'a tasindi) -> artik id kumesiyle
+ *  yakalanir (DOGRUSAL_KONFIGUR_IDLERI). */
+export const DOGRUSAL_KONFIGUR_KATEGORILERI = Object.freeze(["Fidget"]);
+
+/** Eski "Figür" kategorisinin 50 dogrusal konfigurlu urunu (9 Ara 2026, Dekorasyon › Heykel ve
+ *  Figür'e tasindi). Eklenmeseydi D1 `konfigur` kolonu + bundle kacan bir figur, 25 cm'lik
+ *  2.500 TL siparisi sabit "600 TL"den tahsil ederdi (sessiz eksik tahsilat). Kume DONMUSTUR:
+ *  ayni altkategoriye YENI konfigurlu figur eklenirse buraya da eklenir —
+ *  shop/test/konfigur-fail-closed.mjs §2b "Heykel ve Figür'deki her dogrusal konfigur urunu
+ *  tahminle yakalanir" iddiasi eklenmeyeni KIRMIZI yakar. */
+export const DOGRUSAL_KONFIGUR_IDLERI = Object.freeze(new Set([
+  "anka-kusu-serit-dekoratif-figur",
+  "at-bustu-serit-dekoratif-figur",
+  "at-figuru-serit-dekoratif-figur",
+  "aya-park-etmis-ufo-figuru",
+  "balina-serit-dekoratif-figur",
+  "beyinli-kafatasi-bust-heykeli",
+  "boga-serit-dekoratif-figur",
+  "capa-serit-dekoratif-figur",
+  "cthulhu-idolu-antik-kalinti-heykeli",
+  "dikenli-kabuklu-kaplumbaga-figuru",
+  "dikenli-kalp-gul-heykeli",
+  "eriyen-buzlu-cubuk-dondurma-heykeli",
+  "eriyen-lolipop-masa-heykeli",
+  "etcil-bitki-fantastik-heykeli",
+  "geometrik-gergedan-heykeli-modern-hayvan-dekoru",
+  "geyik-serit-dekoratif-figur",
+  "gozsuz-ogre-fantastik-canavar-figuru",
+  "gozu-bagli-baykus-serit-dekoratif-figur",
+  "grafiti-adam-sprey-kutusu-karakter-figuru",
+  "ihtilaf-elmasi-kaideli-heykel",
+  "isirilmis-elma-heykeli",
+  "iskelet-ejderha-masa-figuru",
+  "iskelet-kedi-karikatur-figuru",
+  "kafatasli-bomba-karanlik-raf-heykeli",
+  "kaktus-masa-figuru-saksili-karakter",
+  "kase-kafali-figur-saklama-kabi",
+  "kizgin-yuzlu-buyucu-sapkasi-heykeli",
+  "kral-kobra-heykeli",
+  "kudurmus-kedi-modul-tasarim-figuru",
+  "kurt-heykeli-serit-dekoratif-figur",
+  "magara-adami-krag-karakter-figuru",
+  "mr-bones-iskelet-kase-tutucu",
+  "retro-hayalet-figuru",
+  "savas-yarali-kafatasi-karanlik-dekor-heykeli",
+  "seytani-cin-masa-figuru",
+  "sicrayan-buyuk-beyaz-kopekbaligi-heykeli",
+  "sinsi-siyam-kedisi-heykeli",
+  "sonsuzluk-dugumu-serit-dekoratif-figur",
+  "sonsuzluk-halkasi-serit-dekoratif-figur",
+  "soyut-boga-serit-dekoratif-figur",
+  "tedirgin-kara-kedi-heykeli",
+  "uc-bilge-iskelet-figur-seti",
+  "uc-bilge-uzayli-figur-seti",
+  "uc-bilge-yaratik-figur-seti",
+  "yaprak-serit-dekoratif-figur",
+  "yarasa-serit-dekoratif-figur",
+  "yari-insan-yari-canavar-donusum-figuru",
+  "yeleli-at-bustu-serit-dekoratif-figur",
+  "yelkenli-serit-dekoratif-figur",
+  "zombi-t-rex-heykeli",
+]));
 
 /** Konfigurator serisinin id kalibi (13/13 urun bu sonekle biter). */
 export const KONFIGUR_ID_SONEKI = "-serit-dekoratif-figur";
@@ -55,7 +120,7 @@ export function konfigurBeklenirMi(u) {
   const kategori = typeof u.kategori === "string" ? u.kategori.trim() : "";
   const id = typeof u.id === "string" ? u.id : "";
   return kategori === KONFIGUR_KATEGORI || id.endsWith(KONFIGUR_ID_SONEKI) ||
-    DOGRUSAL_KONFIGUR_KATEGORILERI.includes(kategori);
+    DOGRUSAL_KONFIGUR_KATEGORILERI.includes(kategori) || DOGRUSAL_KONFIGUR_IDLERI.has(id);
 }
 
 export default konfigurBeklenirMi;

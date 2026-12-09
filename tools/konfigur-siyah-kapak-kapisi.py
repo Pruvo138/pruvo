@@ -83,7 +83,18 @@ ETIKET_CAPALARI = ("tasarımcı örneğidir", "tek renkte")
 # Kapsam: kategori Figur/Fidget VE konfigur tasiyan kayit (konfigursuz kayit denetle()'de zaten
 # kapsam disi; diger kategorilerde Diğer ARANMAZ). Olcum URETIM fonksiyonu
 # (build._renk_butonlari_html, konfigur dali) cagrilarak yapilir; capalar onun ciktisinda aranir.
-DIGER_KATEGORILER = ("Figür", "Fidget")
+# 9 Ara 2026 (Okan): "Figür" ana kategorisi SILINDI, 50 dogrusal figur Dekorasyon › "Heykel ve
+# Figür"e tasindi -> kapsam (kategori, altkategori) CIFTIYLE korunur; aksi halde eksen D o 50
+# kaydi SESSIZCE kapsam disina atardi. Altkategorideki konfigursuz kayitlar denetle()'de zaten
+# kapsam DISI (yalniz konfigur tasiyan kayit olculur).
+DIGER_KATEGORILER = ("Fidget",)
+DIGER_ALTKATEGORILER = (("Dekorasyon", "Heykel ve Figür"),)
+
+
+def diger_kapsaminda(u):
+    """Eksen D ('Diğer' renk zorunlu) kapsami: kategori ya da (kategori, altkategori) cifti."""
+    return (u.get("kategori") in DIGER_KATEGORILER
+            or (u.get("kategori"), u.get("altkategori")) in DIGER_ALTKATEGORILER)
 DIGER_CAPALARI = ('data-renk="Diğer"', 'id="renkOzel"')
 
 # uretim_turetimi() build.py'yi yukleyince etiket ve renk dugmesi fonksiyonlarini da buraya koyar.
@@ -135,7 +146,7 @@ def urun_hukmu(u, turet):
         return "OLCULEMEDI", "gorseller yok / bos"
 
     # EKSEN D — Figur/Fidget'te sayfa "Diğer" dugmesini + serbest renk kutusunu basiyor mu.
-    if u.get("kategori") in DIGER_KATEGORILER:
+    if diger_kapsaminda(u):
         if _RENK_BUTON_FN is None:
             return "OLCULEMEDI", ("build.py'de _renk_butonlari_html YOK — Figur/Fidget "
                                   "kaydinin 'Diğer' rengi olculemiyor")
@@ -240,7 +251,8 @@ def main():
     print("  on-secim '%s'  : %d" % (BEKLENEN_RENK, tam))
     print("  'Diğer' kapsami  : %d (kategori %s + konfigur; eksen D)"
           % (sum(1 for u in urunler if isinstance(u, dict) and isinstance(u.get("konfigur"), dict)
-                 and u.get("kategori") in DIGER_KATEGORILER), "/".join(DIGER_KATEGORILER)))
+                 and diger_kapsaminda(u)),
+             "/".join(list(DIGER_KATEGORILER) + [" › ".join(c) for c in DIGER_ALTKATEGORILER])))
     print("  " + satir)
     for pid, s in olculemedi:
         print("    OLCULEMEDI %s :: %s" % (pid, s))

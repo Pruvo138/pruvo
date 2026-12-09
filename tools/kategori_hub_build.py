@@ -16,6 +16,7 @@ sayısı marka hub'ıyla AYNI (mm.MARKA_KART_N) — ikiz sabit YAZILMAZ.
 """
 import os
 import json
+from urllib.parse import quote
 
 import marka_model_build as mm
 
@@ -26,6 +27,34 @@ SITEMAP_SINIFLARI = {
     "kategori": ("0.7", "weekly"),
     "kategori_sayfa": ("0.6", "weekly"),
 }
+
+# KALDIRILAN KATEGORİ YÖNÜ (9 Ara 2026, Okan): "Figür" ana kategorisi SİLİNDİ, ürünleri
+# Dekorasyon › "Heykel ve Figür"e taşındı. Eski /kategori/<slug>/ hub'ı 404 OLMAZ: tools/
+# yonlendirmeler.py ile AYNI mekanizma (canonical + meta-refresh + görünür link; noindex YOK)
+# hedef görünüme taşır. Stub sitemap'e GİRMEZ; "kategori" dizini yayın manifestinde zaten var.
+# index.html ESKI_KATEGORI_YONU ile AYNI hedef (?kategori=Figür derin linki de oraya açılır).
+KALDIRILAN_KATEGORI_YONU = {"figur": ("Dekorasyon", "Heykel ve Figür")}
+
+_YON_STUB = u"""<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%(baslik)s | PRUVO</title>
+<link rel="canonical" href="%(hedef)s">
+<meta http-equiv="refresh" content="0; url=%(hedef)s">
+</head>
+<body>
+<p><a href="%(hedef)s">%(baslik)s</a></p>
+</body>
+</html>
+"""
+
+
+def kaldirilan_hedef_url(SITE, slug):
+    """Kaldırılmış kategori slug'ının yönlendiği vitrin görünümü (tek kaynak)."""
+    kat, alt = KALDIRILAN_KATEGORI_YONU[slug]
+    return SITE + "/?kategori=" + quote(kat) + "&altkategori=" + quote(alt)
 
 
 def _kategori_sayfa_adresi(SITE, slug, sayfa):
@@ -221,6 +250,17 @@ def uret(products, ctx):
         sayim[kategori] = {"kategori_sayfasi": 1, "kategori_sayfa_sayisi": toplam_sayfa,
                            "toplam_parca": len(kalemler)}
 
+    yonlendirmeler = []
+    for eski_slug in sorted(KALDIRILAN_KATEGORI_YONU):
+        if eski_slug in slug_gorulen:
+            raise SystemExit("HATA: kaldırılan kategori slug'ı %r CANLI hub'la çakışıyor (%r) — "
+                             "yönlendirme hub'ı ezer." % (eski_slug, slug_gorulen[eski_slug]))
+        kat, alt = KALDIRILAN_KATEGORI_YONU[eski_slug]
+        hedef = kaldirilan_hedef_url(SITE, eski_slug)
+        yaz(SITE + "/kategori/" + eski_slug + "/",
+            _YON_STUB % {"hedef": esc(hedef), "baslik": esc(alt + " — " + kat)})
+        yonlendirmeler.append(("/kategori/" + eski_slug + "/", hedef))
+
     sinif_sayilari = {sinif: sum(1 for s, _u in sitemap_sayfalari if s == sinif)
                       for sinif in SITEMAP_SINIFLARI}
     return {
@@ -228,6 +268,7 @@ def uret(products, ctx):
         "sitemap_sayfalari": sitemap_sayfalari,
         "dizinler": ["kategori"],
         "sayim": sayim,
+        "yonlendirmeler": yonlendirmeler,
         "kategori_sayfasi_sayisi": sinif_sayilari["kategori"],
         "kategori_sayfa_sayisi": sinif_sayilari["kategori_sayfa"],
     }

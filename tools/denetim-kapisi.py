@@ -168,14 +168,18 @@ _MAKET_RE = re.compile(
     r"|1\s*[/:]\s*\d+\s*(ölçek|olcek)", re.UNICODE)
 # "figür" ayri kol: Okan yasagi OLCEKLI MAKET/MODEL'dir, oyuncak figur (eklemli dinozor,
 #   ejder) YASAK DEGIL. 12 Eki: Oyun/Hobi'de "figür" sozcugu tek basina auto_sil uretiyordu
-#   (TREND×Oyuncak d1, 4 aday). Bu kol YALNIZ Oyun/Hobi + Figür kategorilerinde susar; diger
+#   (TREND×Oyuncak d1, 4 aday). Bu kol YALNIZ Oyun/Hobi + Dekorasyon›Heykel ve Figür'de susar; diger
 #   kategorilerde eski davranis. Oyun/Hobi/Figür'de de _MAKET_RE (maket/olcekli/diorama/1:N/
 #   model araç) AYNEN tetikler -> "1:24 ölçekli figür" hala yakalanir. 18 Eki: "Figür"
 #   ust kategorisi (3D baski figürler) eklendi; muafiyet oraya da genisletildi, aksi
 #   halde Figür kartina "eklemli dinozor figuru" urunu auto_sil'e dusuyordu. Kategori
 #   kapiya urun dict'iyle gelir (kapi_maket_auto(urun)), metinden tahmin EDILMEZ.
 _FIGUR_RE = re.compile(r"\bfigür\w*|\bfigur\w*", re.UNICODE)
-MAKET_FIGUR_MUAF_KATEGORI = {"oyun/hobi", "figür"}
+MAKET_FIGUR_MUAF_KATEGORI = {"oyun/hobi"}
+# 9 Ara 2026 (Okan): "Figür" ana kategorisi SILINDI, urunleri Dekorasyon › "Heykel ve Figür"e
+#   tasindi -> muafiyet (kategori, altkategori) CIFTINE tasindi. YALNIZ o altkategori; Dekorasyon
+#   geneli DEGIL (diger dekor altkategorilerinde figur kolu eski davranisla tetikler).
+MAKET_FIGUR_MUAF_ALT = {("dekorasyon", "heykel ve figür")}
 #
 # TIER-B eskalasyon = LOGO/amblem/plaket/rozet/koleksiyon. OLCUM: baslik+aciklamada
 #   102 urune degiyor ama 68'i SADECE aciklamada gecen ISLEVSEL parca ("Honda jant
@@ -1188,6 +1192,9 @@ def kapi_maket_auto(urun):
         return m.group(0)
     if tr_lower(str(urun.get("kategori") or "")).strip() in MAKET_FIGUR_MUAF_KATEGORI:
         return None                                   # oyuncak figur: maket DEGIL
+    if (tr_lower(str(urun.get("kategori") or "")).strip(),
+            tr_lower(str(urun.get("altkategori") or "")).strip()) in MAKET_FIGUR_MUAF_ALT:
+        return None                                   # heykel/figur altkategorisi: maket DEGIL
     m = _FIGUR_RE.search(metin)
     return m.group(0) if m else None
 
