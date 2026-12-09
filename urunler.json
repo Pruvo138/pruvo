@@ -1,5 +1,26 @@
 [
   {
+    "id": "kahve-picopresso-stand-398837",
+    "kategori": "Elektronik",
+    "marka": [
+      "Wacaco",
+      "Picopresso"
+    ],
+    "baslik": "Wacaco Picopresso Standı ve Damlama Tepsisi",
+    "aciklama": "Wacaco Picopresso el tipi espresso makinesi için stand, ızgara ve damlama tepsisinden oluşan 3 parçalı set. Makine üstteki halkaya yerleştirilir; altta fincan ve tartı için alan kalır.\n- Stand: 177 × 175 × 157 mm; üst halkanın iç çapı yaklaşık 70 mm.\n- Petek desenli ızgara: 127 × 112 × 3 mm.\n- Damlama tepsisi: 134 × 119 × 13 mm; ızgara tepsinin içine yerleşir.\n- Tabandaki yuvanın önü açıktır; iç genişliği 157 mm, derinliği 165 mm. Tartı bu yuvaya konup tepsi tartının üstüne yerleştirilebilir.\n- Taban ile halkanın alt yüzü arası 137 mm; tepsi tabana konduğunda ızgaranın üstünden halkaya 124 mm boşluk kalır.\n- Uzun fincan kullanmak için damlama tepsisi çıkarılabilir.\nYaklaşık dış ölçüler: 177 × 175 × 157 mm.",
+    "fiyat": "600 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr398837-1.jpg",
+      "https://media.pruvo3d.com/urunler/pr398837-2.jpg",
+      "https://media.pruvo3d.com/urunler/pr398837-3.jpg",
+      "https://media.pruvo3d.com/urunler/pr398837-4.jpg"
+    ],
+    "lisans": {
+      "tasarimci": "JustKeepPrinting",
+      "tur": "CC BY-SA 4.0"
+    }
+  },
+  {
     "id": "toyota-kap-paneli-klipsi",
     "kategori": "Otomobil",
     "marka": [
