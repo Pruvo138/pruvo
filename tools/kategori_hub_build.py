@@ -40,6 +40,7 @@ _YON_STUB = u"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{ga_head}
 <title>%(baslik)s | PRUVO</title>
 <link rel="canonical" href="%(hedef)s">
 <meta http-equiv="refresh" content="0; url=%(hedef)s">
@@ -258,7 +259,8 @@ def uret(products, ctx):
         kat, alt = KALDIRILAN_KATEGORI_YONU[eski_slug]
         hedef = kaldirilan_hedef_url(SITE, eski_slug)
         yaz(SITE + "/kategori/" + eski_slug + "/",
-            _YON_STUB % {"hedef": esc(hedef), "baslik": esc(alt + " — " + kat)})
+            (_YON_STUB % {"hedef": esc(hedef), "baslik": esc(alt + " — " + kat)})
+            .replace("{ga_head}", ctx["GA_HEAD_SNIPPET"], 1))
         yonlendirmeler.append(("/kategori/" + eski_slug + "/", hedef))
 
     sinif_sayilari = {sinif: sum(1 for s, _u in sitemap_sayfalari if s == sinif)

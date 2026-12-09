@@ -157,7 +157,8 @@ def kendini_test():
         kaynak_hatasi = str(e)
     iddia("KONTROL-A/kaynak-paritesi-index-build", (True, True, None),
           (i_nav == b_nav, i_gizli == b_gizli, kaynak_hatasi))
-    iddia("KONTROL-A/nav-14-gizli-2", (14, 2),
+    # 9 Ara 2026 (Okan): "Figür" ana kategorisi silindi -> nav 14 -> 13.
+    iddia("KONTROL-A/nav-13-gizli-2", (13, 2),
           (len(i_nav or []), len(i_gizli or [])))
 
     # --- KONTROL-B: rc civisi IKI YONLU ----------------------------------------
