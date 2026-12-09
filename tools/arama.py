@@ -923,7 +923,10 @@ UYUM_MARKA_IZINLI = frozenset({
     "Speeduino", "SsangYong", "Stihl", "Suzuki", "TMC", "Tesla", "Thermomix", "Tofaş",
     "Tohatsu", "Toyota", "Twin Disc", "Vespa", "Vetus", "Volkswagen", "Volvo",
     "Weinsberg", "Xbox", "Xiaomi", "Yamaha", "Yunteng", "Zelmer", "Zodiac", "Zontes",
-    # ── MIMAR ELIYLE EKLENEN (asagidaki UYUM_MARKA_MIMAR_EKI ile AYNI 66 jeton) ──
+    # ── MIMAR ELIYLE EKLENEN (asagidaki UYUM_MARKA_MIMAR_EKI ile AYNI 124 jeton) ──
+    # 26. tur (9 Ara 2026, TeKiN Wacaco): baslik BAYATTI (metin 66 diyordu; 20.-25. tur
+    # govdeye yazdi, bu basligi guncellemedi). `len(UYUM_MARKA_MIMAR_EKI)` ile OLCULEREK
+    # duzeltildi: once 123 -> sonra 124. `len(UYUM_MARKA_IZINLI)` 262 -> 263, FARK 139 SABIT.
     # 🔴 BU SAYIYI HICBIR KAPI OLCMUYOR (olculdu 31 Agu): Raymarine ONCESINDE burada
     # "34" yaziyordu ama kumenin GERCEK boyu 41'di — 3./4./5. tur eklerinde
     # guncellenmemis, uc tur boyunca kirmizi yakmadan yasamis BAYAT bir sayi.
@@ -1861,6 +1864,17 @@ UYUM_MARKA_IZINLI = frozenset({
     #   Veri (4 urun) AYNI dalda iner — ayri inerse A4 kirmizi. FARK 139 SABIT.
     #   Kabul: `tools/sozluk25-marka-kabul-kapisi.py`.
     "Great Wall", "Oral-B", "Kyocera", "Sterwins",
+    # 26. tur (9 Ara 2026) — TeKiN 20:20 talebi: tekil urun `kahve-picopresso-stand-398837`
+    #   (Okan emri) `uyum[]` BOS kaldi, cunku sozluk `Wacaco`yu kabul etmiyordu. SINIF:
+    #   `Wacaco` tasinabilir espresso CIHAZI ureticisi; urun Picopresso cihazini TUTAN
+    #   stand + damlama tepsisi = "bu urun Wacaco Picopresso'ya takilir" -> EV SAHIBI = UYUM
+    #   (urunun kendisi Wacaco mali DEGIL -> URETICI degil). Kumedeki Keurig/Moccamaster/
+    #   Saeco ile ayni sinif. OLCULDU (main 42.307): `marka[]`'da 1 (bu urun), `uyum[]`'da 0,
+    #   arama.py ve index.html'de 0. TEK KELIME -> index.html BILESIK_MARKA aynasi GEREKMEZ.
+    #   `uyum[]` verisi bu dalda YAZILMAZ: dal main'e inince `tools/duzelt.py` ile
+    #   (`[{"marka":"Wacaco","model":"Picopresso"}]`); main'deki duzelt.py uyum kapisi bu
+    #   jetonsuz yazimi REDDEDER (TeKiN 20:20 olcumu). FARK 139 SABIT. Kabul: `tools/sozluk26-marka-kabul-kapisi.py`.
+    "Wacaco",
 })
 
 # 🔴 ONERI DISINDAN, MIMAR ONAYIYLA eklenen jetonlar. AYRI tutulmalari SART: budama
@@ -1976,6 +1990,9 @@ UYUM_MARKA_MIMAR_EKI = frozenset({
     # 25. tur (7 Kas 2026) — MaCiT yta4ka marka kapisi. Gerekce UYUM_MARKA_IZINLI'nin
     # 25. tur basliginda yazili. TEKRAR EDILMEZ.
     "Great Wall", "Oral-B", "Kyocera", "Sterwins",
+    # 26. tur (9 Ara 2026) — TeKiN Wacaco talebi. Gerekce UYUM_MARKA_IZINLI'nin 26. tur
+    # basliginda yazili. TEKRAR EDILMEZ.
+    "Wacaco",
 })
 
 # 🔴 REDDEDILEN ADAYLAR (2 Agu, mimar karari) — kayda geciyor ki bir sonraki tur ayni
