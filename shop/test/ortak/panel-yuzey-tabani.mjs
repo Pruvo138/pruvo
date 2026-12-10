@@ -72,10 +72,15 @@
  *         D1/saglayici 0. Kurallar shop/test/foto-uretim.mjs SO (S1..S7) + SO-M1/SO-M2 mutantlarinda olculur.
  *         Okan e-postasindaki onizleme linki MEVCUT /foto-dosya (bicim=onizleme) ucudur -> yeni indirme akisi YOK,
  *         CD_TABANI DEGISMEDI.
+ *   36  — 11 Ara 2026 (Okan "panelde arama yok"; WQP siparisi son 50'nin disinda kaldi): +1 POST /ara —
+ *         SALT OKUMA siparis aramasi; /liste ile ayni secim + yer tutuculu OR kosulu, LIMIT 200. Yonetim
+ *         anahtarinin ARKASINDA (anahtarsiz 404), MAKINE_UCLARI DISI; GET /ara 404 (arama metni URL'ye
+ *         girmez). Kurallar shop/test/siparis-arama.mjs A1..A11 + S1..S4. Yazma/indirme YOK -> CD_TABANI
+ *         DEGISMEDI.
  */
 
 /** `altYol === "` yonlendirici kolu sayisi — yetki yuzeyi genisledi mi? */
-export const KOL_TABANI = 35;
+export const KOL_TABANI = 36;
 
 /** `Content-Disposition` gecisi — yeni indirme/proxy/zip akisi acildi mi? */
 export const CD_TABANI = 2;

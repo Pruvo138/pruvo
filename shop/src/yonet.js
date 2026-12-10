@@ -612,11 +612,97 @@ function yjson(veri, kod) {
 }
 function yon404() { return yjson({ hata: "bulunamadi" }, 404); }
 
+// ---- /ara (Okan 11 Ara 2026: "panelde arama yok") -------------------------------
+// Panel SIPARIS ARAMASI. Liste son 50 siparisle sinirli; 25 Kas'taki bir odemenin
+// siparisi o pencerenin disinda kaldigi icin panelde BULUNAMADI. Arama TUM tabloda kosar.
+// NEDEN POST: arama metni musteri adi/telefonu tasir; GET sorgu dizesi erisim loglarina
+// ve tarayici gecmisine yazilir (`?anahtar=` ayni sebeple kaldirildi). Govde {q, durum}.
+// Yanit /liste ile AYNI bicim — kart cizimi tek kaynak (liste()).
+// Eslesen alanlar (OR): siparis no (ya da son eki: "WQP"), musteri adi (TR buyuk/kucuk
+// harf), e-posta, kargo kodu, telefon (yalniz rakamlar, bicimden bagimsiz), tutar
+// ("2250" · "2.250" · "2.250,00" · "2250 TL" — urun tutari YA DA tahsilat = urun+kargo),
+// tarih ("25.11" · "25.11.2026" · "2026-11-25" · "25 Kas" — siparis no'daki Istanbul
+// saatli PR-yyMMdd onekinden; UTC `tarih` kolonu gece 00-03 arasini yanlis gune atardi).
+export const ARAMA_LIMIT = 200;
+export const ARAMA_UZUNLUK = { en_az: 2, en_cok: 60 };
+const ARAMA_AYLAR = { oca: 1, sub: 2, "şub": 2, mar: 3, nis: 4, may: 5, haz: 6, tem: 7,
+                      agu: 8, "ağu": 8, eyl: 9, eki: 10, kas: 11, ara: 12 };
+
+/** "2250" / "2.250" / "2.250,00" / "2250,5" / "22.50" / "2250 TL" -> kurus; degilse null. */
+export function aramaTutarKurus(q) {
+  const t = String(q).replace(/\s+/g, "").replace(/(tl|₺)$/i, "");
+  let tl = null;
+  if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(t)) { tl = t.replace(/\./g, "").replace(",", "."); }
+  else if (/^\d+(,\d{1,2})?$/.test(t)) { tl = t.replace(",", "."); }
+  else if (/^\d+\.\d{1,2}$/.test(t)) { tl = t; }
+  if (tl === null) { return null; }
+  const k = Math.round(parseFloat(tl) * 100);
+  return Number.isSafeInteger(k) ? k : null;
+}
+
+/** Tarih metni -> siparis no LIKE kalibi ("PR-261125-%"; yilsiz: "PR-__1125-%"); degilse null. */
+export function aramaTarihKalibi(q) {
+  const t = String(q).trim().toLocaleLowerCase("tr");
+  let g, a, y = null, m;
+  if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t))) { y = +m[1]; a = +m[2]; g = +m[3]; }
+  else if ((m = /^(\d{1,2})[./](\d{1,2})(?:[./](\d{4}|\d{2}))?$/.exec(t))) {
+    g = +m[1]; a = +m[2]; if (m[3]) { y = +m[3]; }
+  } else if ((m = /^(\d{1,2})\s*([a-zçğıöşü]{3,})\.?(?:\s+(\d{4}))?$/.exec(t))) {
+    g = +m[1]; a = ARAMA_AYLAR[m[2].slice(0, 3)]; if (m[3]) { y = +m[3]; }
+  } else { return null; }
+  if (!a || a > 12 || !g || g > 31) { return null; }
+  const iki = (n) => String(n).padStart(2, "0");
+  return "PR-" + (y === null ? "__" : iki(y % 100)) + iki(a) + iki(g) + "-%";
+}
+
+/** Arama metni -> {sql, args}: tek parantezli OR kosulu (yer tutuculu; metin SQL'e girmez). */
+export function aramaKosulu(q) {
+  const ham = String(q).trim();
+  const kac = (s) => "%" + s.replace(/[\\%_]/g, (c) => "\\" + c) + "%";
+  const parca = [], args = [];
+  const benzer = (kolon, deger) => { parca.push(kolon + " LIKE ? ESCAPE '\\'"); args.push(kac(deger)); };
+  benzer("siparis_no", ham);
+  benzer("musteri_eposta", ham);
+  benzer("kargo_kodu", ham);
+  // SQLite LIKE yalniz ASCII'de buyuk/kucuk harf duyarsiz: "şahin" "Şahin"i bulmaz -> TR varyantlar.
+  const kelimeBuyuk = ham.toLocaleLowerCase("tr").split(/(\s+)/)
+    .map((w) => w ? w.charAt(0).toLocaleUpperCase("tr") + w.slice(1) : w).join("");
+  for (const v of new Set([ham, ham.toLocaleLowerCase("tr"), ham.toLocaleUpperCase("tr"), kelimeBuyuk])) {
+    benzer("musteri_ad", v);
+  }
+  const rakam = ham.replace(/\D/g, "");
+  if (/^[\d\s+().\-]+$/.test(ham) && rakam.length >= 4) {
+    parca.push("REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(musteri_tel,' ',''),'-',''),'(','')," +
+               "')',''),'+',''),'.','') LIKE ?");
+    args.push("%" + (rakam.length > 10 ? rakam.slice(-10) : rakam) + "%");
+  }
+  const kurus = aramaTutarKurus(ham);
+  if (kurus !== null) {
+    parca.push("tutar_kurus = ?", "(tutar_kurus + kargo_kurus) = ?");
+    args.push(kurus, kurus);
+  }
+  const tarih = aramaTarihKalibi(ham);
+  if (tarih !== null) { parca.push("siparis_no LIKE ?"); args.push(tarih); }
+  return { sql: "(" + parca.join(" OR ") + ")", args };
+}
+
+async function ara(request, env, url) {
+  let govde;
+  try { govde = await request.json(); } catch (e) { return yjson({ hata: "gecersiz-json" }, 400); }
+  const q = String((govde && govde.q) || "").trim();
+  const durum = String((govde && govde.durum) || "");
+  if (q.length < ARAMA_UZUNLUK.en_az || q.length > ARAMA_UZUNLUK.en_cok) {
+    return yjson({ hata: "arama-gecersiz" }, 400);
+  }
+  return liste(env, url, { durum, kosul: aramaKosulu(q) });
+}
+
 // ---- /liste -------------------------------------------------------------------
 
-async function liste(env, url) {
-  const durum = url.searchParams.get("durum") || "";
-  const limit = Math.min(200, Math.max(1, parseInt(url.searchParams.get("limit") || "50", 10) || 50));
+async function liste(env, url, arama) {
+  const durum = arama ? arama.durum : (url.searchParams.get("durum") || "");
+  const limit = arama ? ARAMA_LIMIT
+    : Math.min(200, Math.max(1, parseInt(url.searchParams.get("limit") || "50", 10) || 50));
   // Ana siteye kalici urun sayfasi linki (yonetim ekraninda kalem basligi buraya tiklanir).
   const siteUrl = ((env && env.SITE_URL) || "https://pruvo3d.com").replace(/\/$/, "");
   const TABAN =
@@ -634,9 +720,11 @@ async function liste(env, url) {
   // ve asagida 'site'/'' varsayilanina duser (bugunku ekranin AYNISI).
   const kur = (alanlar) => {
     const secim = alanlar + " FROM siparisler";
-    return durum
-      ? env.KATALOG.prepare(secim + " WHERE durum = ? ORDER BY id DESC LIMIT ?").bind(durum, limit)
-      : env.KATALOG.prepare(secim + " ORDER BY id DESC LIMIT ?").bind(limit);
+    const kosul = [], arg = [];
+    if (durum) { kosul.push("durum = ?"); arg.push(durum); }
+    if (arama) { kosul.push(arama.kosul.sql); arg.push(...arama.kosul.args); }
+    return env.KATALOG.prepare(secim + (kosul.length ? " WHERE " + kosul.join(" AND ") : "") +
+      " ORDER BY id DESC LIMIT ?").bind(...arg, limit);
   };
   const sonuc = await kolonMerdiveni(
     () => kur(TABAN + ", kanal, dis_no").all(),
@@ -790,7 +878,7 @@ async function liste(env, url) {
       yazdir_komut: "python3 tools/yazdir.py " + s.siparis_no,
     };
   });
-  return yjson({ siparisler: cikti }, 200);
+  return yjson(arama ? { siparisler: cikti, arama_sinir: limit } : { siparisler: cikti }, 200);
 }
 
 // ---- durum gecmisi yardimci ---------------------------------------------------
@@ -2088,6 +2176,7 @@ export async function yonet(request, env, url, ctx, altYol, telegram) {
   }
   if (altYol === "/" && m === "GET") { return sayfa(); }
   if (altYol === "/liste" && m === "GET") { return liste(env, url); }
+  if (altYol === "/ara" && m === "POST") { return ara(request, env, url); }
   if (altYol === "/durum" && m === "POST") { return durumDegistir(request, env, ctx); }
   if (altYol === "/kargo" && m === "POST") { return kargo(request, env, ctx, telegram); }
   // K284 — havale onayi: /kargo ile AYNI SINIF ayri/dar uc (dekont referansi ZORUNLU).
@@ -2274,6 +2363,9 @@ a.indir{display:inline-block;padding:6px 10px;background:#374151;color:#fff;bord
    <option value="incele">İncele</option>
    <option value="iptal">İptal</option>
   </select>
+  <input id="siparisAra" type="search" maxlength="60" autocomplete="off"
+   placeholder="Ara: no, ad, telefon, tutar, tarih" style="min-width:230px">
+  <button id="siparisAraBtn">Ara</button>
   <button id="yenile">Yenile</button>
  </div>
 </header>
@@ -2631,14 +2723,23 @@ function kartAc(el){
 }
 async function yukle(){
  var d=document.getElementById("durumSuzgec").value;
+ // ARAMA (Okan 11 Ara): kutu doluysa POST /ara — metin (ad/telefon) URL'ye YAZILMAZ.
+ // Bos kutu = eski davranis (son 50, /liste). Durum suzgeci aramayla birlikte uygulanir.
+ var q=String(document.getElementById("siparisAra").value||"").trim();
  var m=document.getElementById("liste");
  m.innerHTML="<p>Yükleniyor…</p>";
- var r=await api("/liste"+(d?"?durum="+encodeURIComponent(d):""));
+ var r=q?await api("/ara",{method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({q:q,durum:d})})
+  :await api("/liste"+(d?"?durum="+encodeURIComponent(d):""));
+ if(q&&r.kod===400){m.innerHTML='<p class="hata">Arama 2–60 karakter olmalı.</p>';return;}
  if(r.kod!==200){m.innerHTML='<p class="hata">Liste alınamadı ('+r.kod+
   '). Oturum düşmüş olabilir — sayfayı yenileyin.</p>';return;}
  var s=r.govde.siparisler||[];
- if(!s.length){m.innerHTML="<p>Sipariş yok.</p>";return;}
- m.innerHTML=siparisGruplariHtml(s);
+ if(!s.length){m.innerHTML=q?'<p>“'+esc(q)+'” ile eşleşen sipariş yok.</p>':"<p>Sipariş yok.</p>";return;}
+ var sinir=r.govde.arama_sinir||0;
+ m.innerHTML=(q?'<p class="kucuk arama-sonuc">“'+esc(q)+'” — '+s.length+' sipariş'+
+  (sinir&&s.length>=sinir?' (en yeni '+sinir+'; aramayı daraltın)':'')+'</p>':"")+
+  siparisGruplariHtml(s);
  // open ile DOGAN kartlarda (odendi) tarayici 'toggle' olayini ATESLEMEZ —
  // lazy yukleme onlarda sessizce olmezdi. Render sonrasi elle tetiklenir.
  var acik=m.querySelectorAll("details.kart[open]");
@@ -3161,6 +3262,11 @@ async function kaynakCikarUI(id){
 }
 document.getElementById("yenile").onclick=yukle;
 document.getElementById("durumSuzgec").onchange=yukle;
+document.getElementById("siparisAraBtn").onclick=yukle;
+document.getElementById("siparisAra").onkeydown=function(e){if(e.key==="Enter"){yukle();}};
+// type=search'in temizle (x) dugmesi 'search' olayi atar -> bos kutu = son 50'ye don.
+// (Enter da 'search' atar; cift istek olmasin diye yalniz BOSALMA burada islenir.)
+document.getElementById("siparisAra").onsearch=function(){if(!this.value){yukle();}};
 document.getElementById("sekmeSiparis").onclick=function(){sekmeSec(false);};
 document.getElementById("sekmeUrun").onclick=function(){sekmeSec(true);};
 document.getElementById("sekmeFoto").onclick=fotoSekme;

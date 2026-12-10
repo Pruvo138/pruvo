@@ -295,7 +295,7 @@ ol("Bf  s.kaynak YOKKEN kaynakSatiriHtml bos doner (eski yanitla patlamaz)",
 
 // ---------------------------------------------------------------- C) /liste KABLOLAMASI
 console.log("C) Worker /liste kablolamasi — kaynak metninde capa");
-const listeTaban = dilimAl(KAYNAK, "async function liste(env, url) {", "const sonuc = await");
+const listeTaban = dilimAl(KAYNAK, "async function liste(env, url, arama) {", "const sonuc = await");
 if (!listeTaban) {
   console.error("KAYNAK CAPASI BULUNAMADI (liste TABAN) — OLCULEMEDI");
   process.exit(3);
