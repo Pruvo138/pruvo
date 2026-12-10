@@ -18,7 +18,13 @@
     "lisans": {
       "tasarimci": "JustKeepPrinting",
       "tur": "CC BY-SA 4.0"
-    }
+    },
+    "uyum": [
+      {
+        "marka": "Wacaco",
+        "model": "Picopresso"
+      }
+    ]
   },
   {
     "id": "toyota-kap-paneli-klipsi",
