@@ -1158,17 +1158,14 @@ jobs:
         run: python3 tools/kutu-oksuz-kapi-test.py
 
       # PANEL SIPARIS ARAMASI (Okan 11 Ara 2026: "panelde arama yok" — 25 Kas WQP siparisi
-      # /liste'nin son-50 penceresi disinda kaldi). POST /ara GERCEK SQLite (node:sqlite) uzerinde
-      # GERCEK yonet() router'iyla olculur: K0 KONTROL vakayi yeniden uretir (aramasiz 50, WQP
+      # /liste'nin son-50 penceresi disinda kaldi). POST /ara GERCEK SQLite uzerinde GERCEK
+      # yonet() router'iyla olculur: K0 KONTROL vakayi yeniden uretir (aramasiz 50, WQP
       # disarida), A1-A11 no/ad(TR harf)/e-posta/telefon/tutar(TR yazim)/tarih(Istanbul gunu) +
       # durum AND + LIKE joker kacisi + enjeksiyon + 400/404; S1-S4 servis edilen sayfada kutu ve
       # yukle(): dolu kutu POST /ara (metin URL'ye GIRMEZ), bos kutu eski GET /liste.
-      # NEDEN AYRI NODE 22 + ISIN SONUNDA: node:sqlite Node 22+; is Node 20 ile kuruludur ve
-      # setup-node sonraki adimlarin node'unu degistirir -> bu adim sona konur (sonrasi yalniz
-      # python serit-derinlik). Mutant: eski yonet.js ile 55/62 KIRMIZI (olculdu 11 Ara).
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
+      # SQLite: Node 22+'da node:sqlite; bu is Node 20 -> test kendiliginden
+      # shop/test/ortak/sqlite-kopru.py'ye (python3 stdlib sqlite3) duser. Mutant: eski
+      # yonet.js ile 55/62 KIRMIZI (iki yolda da olculdu 11 Ara).
       - name: "Panel siparis aramasi kabul kapisi (POST /ara, gercek SQLite)"
         run: node shop/test/siparis-arama.mjs
 

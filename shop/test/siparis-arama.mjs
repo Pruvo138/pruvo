@@ -34,10 +34,37 @@ const BURASI = path.dirname(url.fileURLToPath(import.meta.url));
 const req = createRequire(import.meta.url);
 req(path.join(BURASI, "..", "..", "secenekler.js"));
 
-let DatabaseSync;
-try { ({ DatabaseSync } = await import("node:sqlite")); } catch (e) {
-  console.error("OLCULEMEDI: node:sqlite yok (" + e.message + ")"); process.exit(3);
+// node:sqlite Node 22+'da var; CI Node 20 kosar. Yoksa (ya da PRUVO_SQLITE_KOPRU=py)
+// her ifade shop/test/ortak/sqlite-kopru.py'ye gider: Python stdlib sqlite3 = yine GERCEK
+// SQLite. Iki yol da ayni DatabaseSync yuzunu (exec / prepare().all|get|run) verir.
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+function pyDatabase() {
+  const dizin = fs.mkdtempSync(path.join(os.tmpdir(), "siparis-arama-"));
+  const dosya = path.join(dizin, "d1.sqlite");
+  process.on("exit", () => { fs.rmSync(dizin, { recursive: true, force: true }); });
+  const kopru = path.join(BURASI, "ortak", "sqlite-kopru.py");
+  const kos = (mod, sql, args) => JSON.parse(execFileSync("python3", [kopru],
+    { input: JSON.stringify({ db: dosya, mod, sql, args }), encoding: "utf8" }));
+  return class {
+    exec(sql) { kos("exec", sql, []); }
+    prepare(sql) {
+      return {
+        all: (...a) => kos("all", sql, a).satirlar,
+        get: (...a) => kos("get", sql, a).satir ?? undefined,
+        run: (...a) => kos("run", sql, a),
+      };
+    }
+  };
 }
+let DatabaseSync, SQLITE_YOLU;
+if (process.env.PRUVO_SQLITE_KOPRU === "py") { DatabaseSync = pyDatabase(); SQLITE_YOLU = "python3 sqlite3 (zorla)"; }
+else {
+  try { ({ DatabaseSync } = await import("node:sqlite")); SQLITE_YOLU = "node:sqlite"; }
+  catch (e) { DatabaseSync = pyDatabase(); SQLITE_YOLU = "python3 sqlite3 (node:sqlite yok)"; }
+}
+console.log("SQLite yolu: " + SQLITE_YOLU);
 const KAYNAK_YOL = process.env.PRUVO_YONET_KAYNAK || path.join(BURASI, "..", "src", "yonet.js");
 const { yonet } = await import(url.pathToFileURL(KAYNAK_YOL).href);
 
