@@ -31,9 +31,12 @@ Sema: tools/d1-sema.sql (tablo: siparisler). Para KURUS tamsayisinda tutulur
 (yuvarlama yok); genel toplam = tutar_kurus + kargo_kurus (KDV dahil fiyat,
 kdv_kurus sadece dokum icin — bkz sema yorumu).
 
-wrangler'i shop/ dizininden cagiriyoruz (wrangler.toml + D1 binding orada,
-KURULUM.md'deki gibi); yerelde wrangler'in kendi oturumu kullanilir, token
-gerekmez (bkz tools/d1-sync.py'deki ayni desen).
+wrangler'i REPO KOKUNDEN cagiriyoruz (tools/d1-sync.py ile ayni desen: D1 adi
+`--remote`ta hesap duzeyinde cozulur, wrangler.toml gerekmez). 11 Ara 2026: shop/
+dizininden kosunca birden cok Cloudflare hesabi olan oturumda wrangler "More than one
+account available" ile exit=1 veriyordu (hic siparis donmuyordu); kokteki git-disi
+`.wrangler/cache/wrangler-account.json` hesap secimini tasir. Yerelde wrangler'in kendi
+oturumu kullanilir, token gerekmez.
 """
 
 import argparse
@@ -134,7 +137,7 @@ def wrangler_sorgu(sql):
 
     komut = ["npx", "--yes", "wrangler@4", "d1", "execute", DB,
              "--remote", "--json", "--command", sql]
-    p = subprocess.run(komut, cwd=SHOP, capture_output=True, text=True)
+    p = subprocess.run(komut, cwd=KOK, capture_output=True, text=True)
     # `ham` YALNIZ kimlik-hatasi TESPITI icindir (iki kanalda da gorunebilir); DOKUM
     # icin KULLANILMAZ — dokum kanal kanal ayrilir, bkz _ham_dokum().
     ham = (p.stdout or "") + (p.stderr or "")
