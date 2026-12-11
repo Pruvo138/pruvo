@@ -24147,7 +24147,461 @@ PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar
 Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + """ Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Aracınızın modelini ve yılını yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
 
 
+# --- wave-66 (11 landing) ---
+def _hyundai_ioniq_ve_kompakt_serisi_telefon_tutucusu():
+    return _seo_md_to_html(r"""# Hyundai Telefon Tutucusu: Ioniq, i10, i20, i30
+
+PRUVO, Hyundai araçlarının telefon tutucusu ihtiyacını katalogdaki hazır kalemlerle karşılar: orta konsola gömülen yuvaya oturan, havalandırma önüne geçen, bardaklığa ve telefon gözüne takılan tutucular. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+Hyundai'da telefon tutucusu bulamamanın nedeni parçanın yokluğu değildir. Aynı araçta konsolun içine gömülen bir yuva, klima ızgarasının önüne geçen bir adaptör ve bardaklığa oturan bir tutucu birbirinin yerine geçmez; hangisinin doğru olduğu aracın modeline, yılına ve konsolun yapısına bağlıdır. Doğru yaklaşım ölçü uydurmak değil, modele uygun hazır kalemi seçmektir.
+
+## Hyundai'de dört ayrı telefon tutucusu yuvası var
+
+**Orta konsol yuvası.** Vites kolunun yanındaki gömme yuvaya oturan tutucular ekranı dikey tutar ve konsolun kenarına zarf vermez. Hyundai i10 (AC3) Orta Konsol Telefon Standı bu sınıfdadır; Hyundai i20 Telefon Tutucusu (USB-C Uzatmalı) ise şarj kablosunun geçeceği boşluğu bırakacak şekilde tasarlanmıştır. Arada bir fark vardır: yalnız yuva yetmez, konsolun kenarındaki çıkıntıyla tutucunun çarpışmaması gerekir.
+
+**Havalandırma önü tutucuları.** Klima ızgarasının üstüne geçen adaptörler ekranı göz hizasına yaklaştırır. Hyundai i30 (2010) Hava Kanalı Telefon Tutucusu ve Hyundai Ioniq Hava Kanalı Telefon Montaj Plakası bu gruptadır. Bu montaj noktası ızgaranın dışına taştığı için hava akışının önü tamamen kapatılmamalı, kablo geçişi açık bırakılmalıdır.
+
+**Bardaklık ve telefon gözü tutucuları.** Bardaklık yuvasına oturan modeller geniş bir tabana oturur; Hyundai Ioniq 5 Bardaklık Telefon Tutucusu ve Hyundai Ioniq 5 Pixel Telefon Tutucusu bu sınıftadır. Gözün içine yerleşen kalemler konsolun içinde kalır: Hyundai Kona EV Telefon Gözü Yükseltici gözün tabanını yükselterek telefonu USB girişine yakın tutar; Hyundai Santa Fe 2023 Telefon Gözü Eklentisi ise telefon gözüne oturup küçük eşyaların göz altına kaçmasını önleyen bir ek parçadır.
+
+**Radyo ön paneli tutucuları.** Hyundai i30 Radyo Telefon Tutucusu, radyo ünitesinin önüne yerleşen tipte bir tutucudur; ekranı radyonun üst hizasına getirir ve konsolun üst yüzünü boşaltmaz.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda Hyundai'ye özgü telefon tutucuları var: Hyundai Ioniq 5 Bardaklık Telefon Tutucusu, Hyundai Ioniq Konsol Tipi Telefon Tutucusu, Hyundai Ioniq Hava Kanalı Telefon Montaj Plakası, Hyundai Ioniq 6 (2023) Kablosuz Şarj Telefon Tutucusu, Hyundai Ioniq 5 Pixel Telefon Tutucusu, Hyundai i10 (AC3) Orta Konsol Telefon Standı, Hyundai i20 Telefon Tutucusu (USB-C Uzatmalı), Hyundai i20 Telefon Tutucusu Adaptörü, Hyundai i30 Radyo Telefon Tutucusu, Hyundai i30 (2010) Hava Kanalı Telefon Tutucusu, Hyundai Santa Fe 2010 Magsafe Telefon Tutucusu, Hyundai Santa Fe 2023 Telefon Gözü Eklentisi, Hyundai Tucson 2009 Telefon Tutucusu, Hyundai Kona EV Telefon Gözü Yükseltici, Hyundai Elantra Otopark Bileti Tutuculu Telefon Tutucusu ve Hyundai Getz Telefon Tutucusu gibi kalemler. Aracınızın modeli ve yılı katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Genel telefon tutucusu mantığını <a href="/telefon-tutucu-ve-tablet-standi-plastik-parcasi-yaptirma/">telefon tutucu ve tablet standı</a> sayfasında, aynı eksende başka marka çözümlerini <a href="/ford-focus-fiesta-orta-konsol-telefon-tutucu/">Ford Focus ve Fiesta orta konsol telefon tutucusu</a> ile <a href="/mazda-mx5-telefon-tutucusu/">Mazda MX-5 telefon tutucusu</a> sayfalarında bulabilirsiniz; aynı yaklaşımın farklı bir uygulaması <a href="/toyota-hilux-orta-konsol-telefon-tutucu/">Toyota Hilux orta konsol telefon tutucusu</a> sayfasında anlatılıyor.
+
+Bir tutucuyu seçerken üç şeyi birlikte düşünmek gerekir: ekranın araçta kalacağı açı, tutucunun gövdesinin montaj yüzeyine tam oturması ve kablo geçişi. Hyundai'nin konsol yapısı model ve yıla göre değiştiği için aynı modelin farklı yılı için tasarlanmış bir tutucu, vida aralığı tutmasa bile gözle uygun görünebilir. Konsolun kendisiyle ilgili tereddütünüz varsa konsol kapakları <a href="/oto-bardaklik-ve-konsol-kapagi-yaptirma/">oto bardaklık ve konsol kapağı</a> sayfasında, kapı içindeki bağlantı parçaları ise <a href="/oto-kapi-kolcagi-ve-dugme-paneli-yaptirma/">oto kapı kolcağı ve düğme paneli</a> sayfasında ele alınıyor. Ekranı daha büyük bir orta ekrana taşımak isteyenler için <a href="/vw-audi-skoda-orta-ekran-telefon-tutucu/">VW, Audi ve Škoda orta ekran telefon tutucusu</a> ile <a href="/mercedes-w205-s205-orta-ekran-telefon-tutucu/">Mercedes W205 ve S205 orta ekran telefon tutucusu</a> sayfaları aynı mantığı farklı gövde üzerinde anlatır.
+
+## Doğru malzeme: telefon tutucusu hangi koşulda çalışıyor
+
+Telefon tutucusu doğrudan güneş, sıcaklık ve titreşimle karşılaşan bir parçadır. Araç içi sıcaklık yaz aylarında PLA için fazladır; PLA sertleşip kırılganlaşır ve tutucu ekranı taşıyan kollarından çatlayabilir. Bu yüzden iç mekân tutucularında PETG ve ASA önceliklidir. ASA, güneş ve sıcaklıkta PLA'ya göre daha dayanıklıdır; PETG ise darbeye iyi karşılık verir ve günlük kullanımda güvenli bir seçimdir. ABS darbe ve kimyasal direnç bakımından, TPU ise esnek montaj gerektiren kapak ve bileziklerde kullanılır. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır. Renk tarafında siyah, gri ve beyaz seçenekleri bulunuyor.
+
+## Dürüst sınır: telefon tutucusu neyi çözer, neyi çözmez
+
+PRUVO parçayı, ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Telefon tutucusu bir taşıyıcıdır; ekranın titreşimle titremesini, kablonun sarkmasını ya da telefonun kaymasını önler. Cihazın kendisine ya da aracın elektrik sistemine dokunmaz; kablosuz şarj gücü sağlamaz, şarj kablosu ya da manyetik adaptör PRUVO ürünü değildir. Hyundai Ioniq 6 (2023) Kablosuz Şarj Telefon Tutucusu gibi kablosuz şarj adı geçen kalemlerde adaptörün araçta hazır olması gerekir.
+
+İkinci sınır montaj güvenliğiyle ilgili: tutucu, üzerine geldiği yüzeyin taşıma kapasitesiyle sınırlıdır. İç trim üzerine yapıştırılan ya da vida ile tutulan bir parça, sökülürken çevresindeki kapak veya döşemeye zarar verebilir. Direksiyon simidine ya da kolonuna takılan tutucu önermiyoruz; sürüş sırasında tutuşu rahatsız edebilir ve konsol tarafına yönelmek daha doğrudur. Fren, direksiyon, yakıt hattı ve basınç gövdesi gibi ayrı sınırlar bu sayfanın konusu değildir; o kalemler bizim işimizin dışında kalır. Ürünler uyumlu parçalardır, aracın orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan montaj soruları için WhatsApp hattımız +90 545 138 6526. Aracınızın markasını, modelini ve yılını yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _nissan_xtrail_rogue_ve_navara_telefon_tutucusu():
+    return _seo_md_to_html(r"""# Nissan Telefon Tutucusu: X-Trail, Rogue, Navara
+
+PRUVO, Nissan araçlarının telefon tutucusu ihtiyacını katalogdaki hazır kalemlerle karşılar: orta konsola gömülen yuva, havalandırma menfezine geçen adaptör, gösterge panosunun üstüne oturan stand ve gözlü yuva çözümleri. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+Nissan'da telefon tutucusu ihtiyacı genellikle modelin konsol yapısıyla ilgilidir. X-Trail'de konsolun ortasında geniş bir yuva vardır; Navara ise iş kamyonu sınıfında olduğu için tutucu, kabin içindeki titreşime ve dar alana göre seçilir. Aynı marka içinde bu yüzden tek bir tutucu çözümü yoktur; hangi yuvaya, hangi modele uyduğu belirleyici olur.
+
+## Nissan'ta dört farklı telefon tutucusu yuvası var
+
+**Konsol içi yuva.** Nissan X-Trail Konsol Telefon Tutucu ve Nissan orta konsol telefon standı bu sınıftadır; ekranı dikey tutarlar, konsolun kenarına zarf vermezler ve kabloyu gizlenebilir bir kanal içinde yürütebilirler.
+
+**Menfez ve havalandırma çözümleri.** Nissan Primera (P10) havalandırma telefon tutucusu, Nissan Almera (N15) havalandırma menfezi telefon tutucusu ve Nissan XTerra havalandırma ağzı telefon tutucu ızgaranın önüne geçen adaptörlerdir. Bu çözümlerde hava akışının önü tamamen kapatılmamalı, kablo geçişi açık bırakılmalıdır.
+
+**Gösterge panosu ve ön panel standı.** Nissan Tiida gösterge panosu telefon standı ekranı sürücünün göz hizasına yaklaştırır; Nissan orta konsol telefon standıyla aynı işi konsol üzerinden yapar. İkisi arasındaki seçim, ekranın araçta kalacağı açıya göre yapılır.
+
+**Göz ve bardaklık tutucuları.** Nissan Note telefon tutucu (kutu yuvası) konsolun içindeki kutuya, Nissan Murano Z52 bardaklık desteği (telefon tutucu tabanı) bardaklık yuvasına oturur. Nissan Patrol GU Y61 S4 telefon tutucusu gibi kalemler ise SUV gövdesinde daha geniş bir montaj alanına sahiptir.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda Nissan'a özgü telefon tutucuları var: Nissan X-Trail Konsol Telefon Tutucu, Nissan Rogue (2021-2024) Telefon Tutucu Montaj Aparatı, Nissan Rogue telefon şarj yuvası, Nissan Navara D22 telefon tutucu, Nissan Navara (D40) telefon tutucusu, Nissan Frontier Menfez Klipsli Telefon Tutucu, Nissan Tiida gösterge panosu telefon standı, Nissan Primera (P10) telefon tutucusu, Nissan Primera (P10) havalandırma telefon tutucusu, Nissan Almera (N15) havalandırma menfezi telefon tutucusu, Nissan Note telefon tutucu (kutu yuvası), Nissan XTerra havalandırma ağzı telefon tutucu, Nissan Patrol GU Y61 S4 telefon tutucusu, Nissan orta konsol telefon standı, Nissan Murano Z52 bardaklık desteği (telefon tutucu tabanı), Nissan Leaf (2011-2018) evrensel telefon tutucu adaptörü ve Nissan Titan telefon tutucu (büyük boy telefonlar için) gibi kalemler. Aracınızın modeli ve yılı katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Genel tutucu mantığını <a href="/telefon-tutucu-ve-tablet-standi-plastik-parcasi-yaptirma/">telefon tutucu ve tablet standı</a> sayfasında, dar gövdeli araçlardaki yerleşim farkını <a href="/mazda-mx5-telefon-tutucusu/">Mazda MX-5 telefon tutucusu</a> sayfasında bulabilirsiniz; aynı eksende başka markaların orta ekran çözümü <a href="/vw-audi-skoda-orta-ekran-telefon-tutucu/">VW, Audi ve Škoda orta ekran telefon tutucusu</a> sayfasındadır.
+
+Montaj noktası seçilirken ızgaranın önüne mi konsolun içine mi geçeceği belirleyicidir. Izgara önü çözümlerinde klima kanallarının ve havalandırma tırnaklarının ölçüsü araçtan araca değiştiği için montaj parçaları da araçtan araca değişir; bununla ilgili genel çerçeve <a href="/oto-havalandirma-izgara-klipsi-yaptirma/">oto havalandırma ızgarası klipsi</a> sayfasında anlatılıyor. Konsolun kendisiyle ilgili tereddütünüz varsa konsol kapakları <a href="/oto-bardaklik-ve-konsol-kapagi-yaptirma/">oto bardaklık ve konsol kapağı</a> sayfasında; benzer bir konsol mantığı Ford Focus ve Fiesta için <a href="/ford-focus-fiesta-orta-konsol-telefon-tutucu/">Ford Focus ve Fiesta orta konsol telefon tutucusu</a> sayfasında anlatılıyor.
+
+## Doğru malzeme: Nissan iç mekân tutucuları hangi koşulda çalışıyor
+
+Telefon tutucusu doğrudan güneş, sıcaklık ve titreşimle karşılaşan bir parçadır. Araç içi sıcaklık yaz aylarında PLA için fazladır; PLA sertleşip kırılganlaşır ve tutucu ekranı taşıyan kollarından çatlayabilir. Bu yüzden iç mekân tutucularında PETG ve ASA önceliklidir. ASA, güneş ve sıcaklıkta PLA'ya göre daha dayanıklıdır; PETG ise darbeye iyi karşılık verir ve günlük kullanımda güvenli bir seçimdir. ABS darbe ve kimyasal direnç bakımından, TPU ise esnek montaj gerektiren kapak ve bileziklerde kullanılır. Navara gibi iş araçlarında yük altında çalışan montaj parçaları için PETG ve ASA tercih edilir. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır. Renk tarafında siyah, gri ve beyaz seçenekleri bulunuyor.
+
+## Dürüst sınır: telefon tutucusu neyi çözer, neyi çözmez
+
+PRUVO parçayı, ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Telefon tutucusu bir taşıyıcıdır; ekranın titreşimle titremesini, kablonun sarkmasını ya da telefonun kaymasını önler. Cihazın kendisine ya da aracın elektrik sistemine dokunmaz; kablosuz şarj gücü sağlamaz, şarj kablosu ya da manyetik adaptör PRUVO ürünü değildir. Nissan Rogue telefon şarj yuvası gibi yuva adı geçen kalemlerde şarj devresi aracın kendi donanımıdır.
+
+İkinci sınır montaj güvenliğiyle ilgili: tutucu, üzerine geldiği yüzeyin taşıma kapasitesiyle sınırlıdır. İç trim üzerine yapıştırılan ya da vida ile tutulan bir parça, sökülürken çevresindeki kapak veya döşemeye zarar verebilir. Direksiyon simidine ya da kolonuna takılan tutucu önermiyoruz; sürüş sırasında tutuşu rahatsız edebilir ve konsol tarafına yönelmek daha doğrudur. Fren, direksiyon, yakıt hattı ve basınç gövdesi gibi ayrı sınırlar bu sayfanın konusu değildir; o kalemler bizim işimizin dışında kalır. Ürünler uyumlu parçalardır, aracın orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan montaj soruları için WhatsApp hattımız +90 545 138 6526. Aracınızın markasını, modelini ve yılını yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _renault_megane_clio_ve_kadjar_telefon_tutucusu():
+    return _seo_md_to_html(r"""# Renault Telefon Tutucusu: Megane, Clio, Kadjar
+
+PRUVO, Renault araçlarının telefon tutucusu ihtiyacını katalogdaki hazır kalemlerle karşılar: orta konsol yuvasına oturan, klima menfezine geçen, radyo çerçevesinin önüne takılan ve bardaklığa yerleşen tutucular. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+Renault'ta doğru kalemi seçen şey marka değil, konsolun hangi nesle ait olduğudur. Megane'in orta konsolu ile Clio'nun yuvarlak orta paneli birbirine benzemez; Renault Captur ve Clio için tasarlanmış radyo önü çerçevesi, Renault Laguna II'nin konsol yapısına oturmaz. Bu yüzden tutucu seçimi model yılı ve montaj yüzeyinin yapısı üzerinden yapılır, yalnız markaya bakarak yapılmaz.
+
+## Renault'ta dört ayrı telefon tutucusu yuvası var
+
+**Orta konsol yuvası.** Renault Megane 4 Telefon Tutucu Tabanı (17 mm Top Bağlantılı) ön konsol gözüne oturur ve kendi ağırlığıyla sabit durur.
+
+**Havalandırma menfezi çözümleri.** Renault Megane Telefon Tutucu Aparatı (2012-) da havalandırma kanadına takılır. Lada Largus, Dacia ve Renault havalandırma telefon tutucu ile Renault Fluence Megane Telefon Tutucu bu sınıftadır; klima ızgarasının önüne geçen adaptörler ekranı göz hizasına yaklaştırır. Bu noktada ızgaranın önü tamamen kapatılmamalı, kablo geçişi açık bırakılmalıdır.
+
+**Radyo önü çerçeve tutucuları.** Renault Captur / Clio R&Go Radyo Telefon Tutucu, radyo ünitesinin ön paneline oturan bir adaptördür. Renault ve Dacia Göğüs Telefon Tutucu da benzer bir konuma geçer; ekranı radyonun hemen üstünde tutar.
+
+**Bardaklık ve taban tutucuları.** Renault Twingo Bardaklık ve Telefon Tutucu ile Renault Clio 2 Telefon ve Tablet Tutucu, geniş yüzeyli montaj noktalarına geçer. Renault Clio 6 Kablosuz Şarj Telefon Tepsisi ve Renault Scenic E-Tech Kablolu Şarj Telefon Tutucu ise konsolun içine yerleşir.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda Renault'a özgü telefon tutucuları var: Renault Megane Telefon Tutucu Aparatı (2012-), Renault Megane 4 Telefon Tutucu Tabanı (17 mm Top Bağlantılı), Renault Megane 3 Telefon Tutucu, Renault Clio 6 Kablosuz Şarj Telefon Tepsisi, Renault Clio 2 Telefon ve Tablet Tutucu, Renault Kadjar Anahtar ve Telefon Tutucu, Renault Scenic E-Tech Kablolu Şarj Telefon Tutucu, Renault Laguna II için MagSafe telefon tutucu aparatı, Renault Laguna 3 Telefon Tutucu, Renault Zoe (2019) Telefon Tutucu, Renault Zoe Phase 2 telefon tutucu, Renault Trafic (2008) Telefon Tutucu, Renault Twingo Bardaklık ve Telefon Tutucu, Renault Captur / Clio R&Go Radyo Telefon Tutucu, Renault Fluence Megane Telefon Tutucu, Renault Kangoo (2016) Telefon Tutucu Yuvası, Lada Largus, Dacia ve Renault havalandırma telefon tutucu, Renault ve Dacia Göğüs Telefon Tutucu ve Renault Telefon Tutucu gibi kalemler. Aracınızın modeli ve yılı katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Genel tutucu mantığını <a href="/telefon-tutucu-ve-tablet-standi-plastik-parcasi-yaptirma/">telefon tutucu ve tablet standı</a> sayfasında, benzer bir konsol yaklaşımını <a href="/ford-focus-fiesta-orta-konsol-telefon-tutucu/">Ford Focus ve Fiesta orta konsol telefon tutucusu</a> sayfasında bulabilirsiniz. Aynı soruyu başka gövde tiplerinde <a href="/mercedes-w205-s205-orta-ekran-telefon-tutucu/">Mercedes W205 ve S205 orta ekran telefon tutucusu</a> ile <a href="/vw-audi-skoda-orta-ekran-telefon-tutucu/">VW, Audi ve Škoda orta ekran telefon tutucusu</a> sayfaları yanıtlıyor.
+
+Montaj noktası seçimi, tutucunun üzerinde durduğu yüzeyle ilgili bir karardır. Radyo önü çerçevelerinde telefon açısı sabit olduğu için görüş alanı kontrol edilmelidir; konsol içi yuvalarda ise kablo geçişi belirleyicidir. Kapı içindeki düğme ve kolçağı parçaları, tutucunun nereye sabitlendiğiyle ilgili sorular için <a href="/oto-kapi-kolcagi-ve-dugme-paneli-yaptirma/">oto kapı kolcağı ve düğme paneli</a> sayfasında; konsolun kendisiyle ilgili tereddütler <a href="/oto-bardaklik-ve-konsol-kapagi-yaptirma/">oto bardaklık ve konsol kapağı</a> sayfasında ele alınıyor.
+
+## Doğru malzeme: telefon tutucusu hangi koşulda çalışıyor
+
+Telefon tutucusu doğrudan güneş, sıcaklık ve titreşimle karşılaşan bir parçadır. Araç içi sıcaklık yaz aylarında PLA için fazladır; PLA sertleşip kırılganlaşır ve tutucu ekranı taşıyan kollarından çatlayabilir. Bu yüzden iç mekân tutucularında PETG ve ASA önceliklidir. ASA, güneş ve sıcaklıkta PLA'ya göre daha dayanıklıdır; PETG ise darbeye iyi karşılık verir ve günlük kullanımda güvenli bir seçimdir. ABS darbe ve kimyasal direnç bakımından, TPU ise esnek montaj gerektiren kapak ve bileziklerde kullanılır. Renault Zoe ve Scenic E-Tech gibi elektrikli modellerde yüksek gerilimli sistem vardır; bu sayfadaki tutucular yalnız kabin içi trim yüzeyine takılır, yüksek gerilim kablolarına ve turuncu kılıflı bileşenlere dokunulmaz. Montaj parçaları ısı ve güneş koşuluna göre seçilir. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır. Renk tarafında siyah, gri ve beyaz seçenekleri bulunuyor.
+
+## Dürüst sınır: telefon tutucusu neyi çözer, neyi çözmez
+
+PRUVO parçayı, ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Telefon tutucusu bir taşıyıcıdır; ekranın titreşimle titremesini, kablonun sarkmasını ya da telefonun kaymasını önler. Cihazın kendisine ya da aracın elektrik sistemine dokunmaz; kablosuz şarj gücü sağlamaz, şarj kablosu ya da manyetik adaptör PRUVO ürünü değildir. Renault Laguna II için MagSafe telefon tutucu aparatı gibi kalemlerde telefonun kendi manyetik halkası ve aracın adaptörü ayrıca gerekir.
+
+İkinci sınır montaj güvenliğiyle ilgili: tutucu, üzerine geldiği yüzeyin taşıma kapasitesiyle sınırlıdır. İç trim üzerine yapıştırılan ya da vida ile tutulan bir parça, sökülürken çevresindeki kapak veya döşemeye zarar verebilir. Direksiyon simidine ya da kolonuna takılan tutucu önermiyoruz; sürüş sırasında tutuşu rahatsız edebilir ve konsol tarafına yönelmek daha doğrudur. Fren, direksiyon, yakıt hattı ve basınç gövdesi gibi ayrı sınırlar bu sayfanın konusu değildir; o kalemler bizim işimizin dışında kalır. Ürünler uyumlu parçalardır, aracın orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan montaj soruları için WhatsApp hattımız +90 545 138 6526. Aracınızın markasını, modelini ve yılını yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _bmw_r1200gs_plastik_parca():
+    return _seo_md_to_html(r"""# BMW R1200GS Plastik Parça: Navigasyon ve Çanta
+
+PRUVO, BMW R1200GS ve R1200GS Adventure için plastik parçaları katalogdaki hazır kalemlerle hazırlar: navigasyon ve telefon tutucu braketleri, aksiyon kamera plakası, yan çanta kilit kapağı, çarpma bariyeri koruyucu seti ve bagaj rafı bağlantı parçaları. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+R1200GS'te çoğu zaman aranan şey gövde paneli değil, üzerine takılan aksesuarın taşıyıcısıdır. Navigasyon cihazının askı, telefonun yuvası, aksiyon kameranın plakası ve yan çantanın kilidi ayrı ayrı kalemlerdir ve birbirinin yerine geçmez. Doğru yaklaşım ölçü uydurmak değil, modele uygun hazır kalemi seçmektir.
+
+## R1200GS'te en çok sorulan beş parça
+
+**Navigasyon tutucuları.** BMW R1200GS Garmin Zumo XT Navigasyon Montaj Braketi, BMW R1200GS Navigator V Navigasyon Desteği ve BMW R1200GS TomTom Rider Navigasyon Desteği cihazın markasına göre ayrı kalemlerdir; ekran genişliği ve kablo çıkışı farklıdır. Navigasyon Yuvası RAM Top Montajı (BMW Motosiklet Uyumlu) ise BMW'nin navigasyon hazırlık yuvasına vidalanan bir RAM top adaptörüdür; cihaz, RAM standardında bir tutucu üzerinden bağlanır. BMW R1200GS Navigasyon Uzatma Braketi yuvayı yukarı kaldırır.
+
+**Telefon ve USB tutucuları.** BMW R1200GS USB Tutucu Braketi ile BMW R1200GS Samsung Galaxy S5 Neo Telefon Tutucu gidon üzerindeki farklı çözümlerdir. Gidon genişliği ve tutuş açısı, cihazın titreşimde ekranda kaymaması için belirleyicidir; bu konuda <a href="/motosiklet-gidon-telefon-tutucusu/">motosiklet gidon telefon tutucusu</a> sayfasındaki mantık aynıdır.
+
+**Aksiyon kamera ve ekran plakaları.** BMW R1200GS Aksiyon Kamera Montaj Plakası ve BMW R1200GS CarPlay Ekran Desteği (Uyarlanmış) gövde üzerindeki boş vidalı noktalara geçer. Bu plakaların görevi cihazı taşımaktır; kameranın ya da ekranın kendisi PRUVO ürünü değildir.
+
+**Yan çanta ve bagaj parçaları.** BMW R1200GS Yan Çanta Kilit Kapağı, BMW R1200GS LC Vario Yan Çanta Tutucu ve BMW R1200GS LC Vario Yan Çanta Tutucu farklı çanta sistemlerine aittir. Bagaj Rafı Vida Bağlantı Seti (BMW R1200GS K50 Uyumlu) ise rafın üst plakasını birleştiren bağlantı elemanıdır; çantanın kendisini taşımaz.
+
+**Gövde ve çamurluk kalemleri.** BMW R1200GS / R1200GS Adventure Yan Rüzgâr Savuran (46637727241 / 46637727242), Ön Çamurluk Yükseltme Adaptörü +40mm (BMW R1200 R Roadster K53 Uyumlu), Far Izgarası Montaj Parçası (BMW R1200GS Hepco&Becker Uyumlu), Yardımcı Far LED Ayırıcı Halka (BMW R1200GS Adventure Uyumlu), Yan Sehpa Taban Genişletici (BMW R1200GS Rally 2013 Uyumlu) ve Koltuk Tutucusu (BMW R1200GS 2010 Uyumlu) gövdeyle ilgili kalemlerdir. Ön Çamurluk Yükseltme Adaptörü +40mm (BMW R1200 R Roadster K53 Uyumlu) R1200GS'e değil, R1200 R (K53) Roadster'a takılır.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda BMW R1200GS'e özgü plastik parçalar var: BMW R1200GS USB Tutucu Braketi, BMW R1200GS Aksiyon Kamera Montaj Plakası, BMW R1200GS Garmin Zumo XT Navigasyon Montaj Braketi, BMW R1200GS Navigasyon Uzatma Braketi, BMW R1200GS Navigator V Navigasyon Desteği, BMW R1200GS TomTom Rider Navigasyon Desteği, Navigasyon Yuvası RAM Top Montajı (BMW Motosiklet Uyumlu), BMW R1200GS Yan Çanta Kilit Kapağı, BMW R1200GS LC Vario Yan Çanta Tutucu, BMW R1200GS LC Vario Yan Çanta Tutucu, BMW R1150GS/R1200GS Çarpma Bariyeri Koruyucu Seti, Bagaj Rafı Vida Bağlantı Seti (BMW R1200GS K50 Uyumlu), BMW R1200GS Samsung Galaxy S5 Neo Telefon Tutucu ve BMW R1200GS CarPlay Ekran Desteği (Uyarlanmış) gibi kalemler. Model yılı ve donanımınız katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Motosiklet parçalarının genel çerçevesi <a href="/motosiklet-plastik-parca-ozel-uretim/">motosiklet plastik parça üretimi</a> sayfasında; gidon ucu ve kumanda kutusu kapağı çözümleri <a href="/motosiklet-gidon-ucu-ve-kumanda-kutusu-kapagi-ozel-uretim/">motosiklet gidon ucu ve kumanda kutusu kapağı</a> sayfasında anlatılıyor.
+
+Yan çanta kilidi, arka çanta ve kutu kilidi çözümleriyle aynı ailedir; kilit parçalarının montaj mantığı <a href="/motosiklet-arka-canta-ve-kutu-kilit-parcasi-ozel-uretim/">motosiklet arka çanta ve kutu kilit parçası</a> sayfasında karşılaştırılabilir. Çamurluk uzatma ve çamurluk yükseltme çözümleri için <a href="/olcuye-ozel-motosiklet-camurluk-uretimi/">motosiklet çamurluk üretimi</a> sayfasına, plaka ve numaraplaka taşıma noktaları için <a href="/motosiklet-plaka-tutucu-ve-numaraplaka-parcasi/">motosiklet plaka tutucu ve numaraplaka parçası</a> sayfasına bakabilirsiniz.
+
+## Doğru malzeme: R1200GS parçaları hangi koşulda çalışıyor
+
+Motosiklet parçaları yol, yağmur, çamur ve yaz güneşiyle birlikte çalışır. Açık havada kalan bir parçada PLA, sıcak bir günde yumuşar ve zamanla sertleşip çatlar; bu yüzden R1200GS'in dış yüzeyinde kalan parçalarda PETG ve ASA önceliklidir. PETG darbeye iyi karşılık verir, ASA ise güneş ve sıcaklıkta daha dayanıklıdır. ABS darbe ve kimyasal direnç bakımından, TPU ise esnek montaj gerektiren kapak ve bileziklerde kullanılır. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır. Renk tarafında siyah, gri ve beyaz seçenekleri bulunuyor.
+
+## Dürüst sınır: R1200GS parçası neyi çözer, neyi çözmez
+
+PRUVO parçayı, ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Bu sayfadaki kalemler taşıyıcı, kapak ve koruyucu parçalardır; BMW R1150GS/R1200GS Çarpma Bariyeri Koruyucu Seti bir darbe önleyici değil, bariyerin üst yüzeyini koruyan kaplamadır ve yapısal dayanım sağlamaz. Yan çanta kilit kapağı çantanın kilit mekanizmasına aittir, çantanın kendisi ve kilit gövdesi PRUVO ürünü değildir. Navigasyon ve telefon tutucuları cihazı taşır, cihazın kendisi PRUVO ürünü değildir; tutucu ve cihaz, gidon tam sağa ve sola çevrildiğinde kumanda kollarına, kablolara ve depoya değmemelidir.
+
+İkinci sınır güvenlikle ilgilidir: fren, direksiyon, süspansiyon ve yakıt hattı gibi kalemler bizim işimizin dışında kalır. Yakıt hattı ve basınç gövdesi türü parçalar için özel bir sınır vardır; bu sayfa o alanı kapsamaz. Ürünler uyumlu parçalardır, BMW'nin orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan montaj soruları için WhatsApp hattımız +90 545 138 6526. Motosikletinizin modelini, model yılını ve aradığınız parçanın adını yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _ktm_duke_ve_adventure_plastik_parca():
+    return _seo_md_to_html(r"""# KTM Duke, Adventure ve EXC Plastik Parça Seçimi
+
+PRUVO, KTM Duke, Adventure ve EXC modelleri için uyumlu plastik parçaları katalogdaki hazır kalemlerle hazırlar: navigasyon ve GPS braketleri, telefon tutucu adaptörleri, arka toparlama ve numaralık parçaları, EXC akü kutusu ve çeşitli kapak kalemleri. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+KTM'de aynı parçanın farklı seri ve yıl için ayrı kalemleri vardır. Duke serisi ile Adventure serisi gövde yapısı bakımından ayrıdır; 790, 890, 1290 ve 390 Adventure modellerinin braket geçmeleri de birbirinden farklıdır. Bu yüzden parçayı model adıyla değil, üzerine monte edilecek cihazın ve parçanın takılacağı gövde noktasının adıyla aramak doğru sonucu verir.
+
+## KTM'de en çok sorulan beş parça grubu
+
+**Navigasyon ve GPS braketleri.** KTM 890 Adventure Tek Nokta 25mm Top Bağlantı Braketi, KTM 890 Adventure 2023+ GPS Montaj Braketi (Rade Ekranlı), KTM 390 Adventure Navigasyon/GPS Braketi ve KTM 1190R Adventure HEED GPS Destek Braketi farklı seri ve cihazlara aittir. KTM Duke 125 Garmin Tutucu Top Adaptörü V1.0 ise Duke tarafındaki çözümdür. Braketin görevi cihazı taşımaktır; cihazın kendisi PRUVO ürünü değildir.
+
+**Gidon üstü telefon tutucuları.** KTM Duke 390 Sol Ayna Vidası RAM Top Mount Adaptörü sol aynanın montaj vidasının yerine takılır; bu yüzden yalnız sol ayna sökülüp gidon ucu ayna kullanılan kurulumlara uygundur. Tutucu ve cihaz debriyaj kolunun ve sol kumanda düğmelerinin hareketine değmemeli, gidon tam sağa ve sola çevrilerek kontrol edilmelidir. Genel gidon çözümleri <a href="/motosiklet-gidon-telefon-tutucusu/">motosiklet gidon telefon tutucusu</a> sayfasında anlatılıyor.
+
+**Arka kapak ve numaraplık parçaları.** KTM Duke 790/890 Pist Günü Arka Kapak (Tail Cover), KTM Duke 790/890/890R Arka Toparlama (Tail Tidy) Kutusu ve KTM Duke 390 Komple Arka Toparlama (Tail Tidy) Seti, plaka ve arka gövde bölgesindeki kalemlerdir. KTM 1290 Super Duke 2016 Arka Numaralık Adaptörü numaraplık taşıma noktasına geçer; bu konu <a href="/motosiklet-plaka-tutucu-ve-numaraplaka-parcasi/">motosiklet plaka tutucu ve numaraplaka parçası</a> sayfasında işleniyor.
+
+**Yan çanta ve gövde koruma.** KTM 1290 Super Duke GT Yan Çanta Kilit Silindiri Adaptörü (Takviyeli), KTM 790/890R Adventure Steg Pegz Çerçeve Koruyucu Aralayıcı ve KTM 890 Adventure 2023+ Far Koruma Ara Parçası gövde koruma kalemleridir. Yan çanta kilidi çözümleri <a href="/motosiklet-arka-canta-ve-kutu-kilit-parcasi-ozel-uretim/">motosiklet arka çanta ve kutu kilit parçası</a> sayfasıyla aynı ailedir.
+
+**Kutu ve kapak kalemleri.** KTM EXC 300 Akü Kutusu 59011055100, KTM XC/XC-W Motor Emme Ağzı Koruma Kapağı, KTM EXC Sol Kumanda Konnektör Kapağı, KTM EXC Direksiyon Kilidi Kapağı ve KTM Çatal Kablo Kılavuzu Kapağı işlevi dar ama net kalemlerdir. Akü kutusu ve emme ağzı kapağı <a href="/motosiklet-hava-filtresi-ve-aku-kutusu-kapagi/">motosiklet hava filtresi ve akü kutusu kapağı</a> sayfasında, kumanda tarafı kalemleri ise <a href="/motosiklet-jikle-kolu-ve-karburator-kapagi/">motosiklet jikle kolu ve karburatör kapağı</a> sayfasında anlatılıyor.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda KTM'ye özgü plastik parçalar var: KTM 1290 Super Duke GT Yan Çanta Kilit Silindiri Adaptörü (Takviyeli), KTM 1290 Super Duke 2016 Arka Numaralık Adaptörü, KTM 1290 Ön Cam Bağlantı Kapağı, KTM 890 Adventure Tek Nokta 25mm Top Bağlantı Braketi, KTM 890 Adventure 2023+ GPS Montaj Braketi (Rade Ekranlı), KTM 790/890R Adventure Steg Pegz Çerçeve Koruyucu Aralayıcı, KTM 390 Adventure Navigasyon/GPS Braketi, KTM Duke 390 2017 Gösterge Panel Montaj Braketi, KTM Duke 390 Komple Arka Toparlama (Tail Tidy) Seti, KTM Duke 790/890/890R Arka Toparlama (Tail Tidy) Kutusu, KTM EXC 300 Akü Kutusu 59011055100, KTM XC/XC-W Motor Emme Ağzı Koruma Kapağı, KTM EXC Sol Kumanda Konnektör Kapağı ve KTM Çatal Kablo Kılavuzu Kapağı gibi kalemler. Model yılı ve donanımınız katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Motosiklet parçalarının genel çerçevesi <a href="/motosiklet-plastik-parca-ozel-uretim/">motosiklet plastik parça üretimi</a> sayfasında; seç kilidi ve klips çözümleri <a href="/motosiklet-grenaj-klipsi-ve-sele-kilidi-yaptirma/">motosiklet grenaj klipsi ve sele kilidi</a> sayfasında anlatılıyor. Ön cam ve çamurluk yükseltme işleri <a href="/olcuye-ozel-motosiklet-camurluk-uretimi/">motosiklet çamurluk üretimi</a> sayfasına, gidon ucu ve kumanda kutusu kapakları ise <a href="/motosiklet-gidon-ucu-ve-kumanda-kutusu-kapagi-ozel-uretim/">motosiklet gidon ucu ve kumanda kutusu kapağı</a> sayfasına bağlı.
+
+## Doğru malzeme: KTM parçaları hangi koşulda çalışıyor
+
+KTM serileri çamur, su, taş ve yaz güneşinde kullanılır; Adventure modellerinde yol ve off-road koşulları birlikte geçer. Açık havada kalan bir parçada PLA, sıcak bir günde yumuşar ve zamanla sertleşip çatlar; bu yüzden dış yüzey parçalarında PETG ve ASA önceliklidir. PETG darbeye iyi karşılık verir, ASA ise güneş ve sıcaklıkta daha dayanıklıdır. ABS darbe ve kimyasal direnç bakımından, TPU ise esnek montaj gerektiren kapak ve bileziklerde kullanılır. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır. Renk tarafında siyah, gri ve beyaz seçenekleri bulunuyor.
+
+## Dürüst sınır: KTM parçası neyi çözer, neyi çözmez
+
+PRUVO parçayı, ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Bu sayfadaki kalemler kapak, tutucu, braket ve ara parçadır; telefon, kamera, navigasyon cihazı ya da akünün kendisi PRUVO ürünü değildir. KTM EXC 300 Akü Kutusu 59011055100 aküyü şasi üzerinde tutan muhafaza kutusudur; akünün kendisi, kutup başları ve kablolar PRUVO ürünü değildir.
+
+İkinci sınır güvenlikle ilgilidir: fren, direksiyon, süspansiyon ve yakıt hattı gibi kalemler bizim işimizin dışında kalır. Yakıt hattı ve basınç gövdesi türü parçalar için özel bir sınır vardır; bu sayfa o alanı kapsamaz. Ürünler uyumlu parçalardır, KTM'nin orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan montaj soruları için WhatsApp hattımız +90 545 138 6526. Motosikletinizin seri, model ve yıl bilgisini yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _triumph_tiger_ve_street_triple_plastik_parca():
+    return _seo_md_to_html(r"""# Triumph Tiger ve Street Triple Plastik Parça
+
+PRUVO, Triumph modelleri için uyumlu plastik parçaları katalogdaki hazır kalemlerle hazırlar: GPS ve navigasyon tutucuları, telefon yuvaları, aksiyon kamera plaka ve braketleri, rüzgârlık ve ayna parçaları, sele ve far kapakları. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+Triumph'ta aynı işlevi gören kalemler modele göre ayrı ayrı üretilmiştir. Tiger serisi bir yol ve arazi arası platform, Street Triple şehir kullanımına yönelik dar gövdeli bir seri, Scrambler 1200 ise yüksek çamurluklu bir gövdedir. Bu yüzden bir parçanın Tiger'da geçiyorsa Street Triple'da geçtiği söylenemez; doğru kalemi seri ve model yılına göre seçmek gerekir.
+
+## Triumph'ta en çok sorulan beş parça grubu
+
+**GPS ve navigasyon tutucuları.** Triumph Tiger 1200 GPS Tutucu Tutamak, Triumph Thruxton R Navigasyon Tutucusu ve Triumph Thruxton 1200 R Tomtom Rider 550 GPS Tutucusu farklı gövde noktalarına geçer; Thruxton R tutucusu orta direksiyon sütunu somununa, Tomtom Rider 550 tutucusu ise direksiyon sapındaki boşluğa oturur. Tutamaklı çözümler cihazı yukarıda tutar. Tutucunun görevi cihazı taşımaktır; cihazın kendisi PRUVO ürünü değildir.
+
+**Telefon yuvaları.** Triumph Tiger 955i Akıllı Telefon Yuvası ve Triumph Tiger 800 Telefon Tutucu Parçası, gidon üzerine geçen çözümlerdir. Gidon çapı, tutuş açısı ve titreşim, doğru parçayı belirleyen üç etkendir; genel gidon mantığı <a href="/motosiklet-gidon-telefon-tutucusu/">motosiklet gidon telefon tutucusu</a> sayfasında anlatılıyor.
+
+**Kamera plaka ve braketleri.** Triumph Street Triple Aksiyon Kamera Montaj Plakası, Triumph Street Triple R Aksiyon Kamera Tutucusu, Triumph Street Triple Arka Kamera Montaj Braketi, Triumph Street Triple Arka Ayaklık Aksiyon Kamera Tutucusu ve Triumph Trident 660 Ön ve Arka Kamera Montaj Seti gövdenin farklı noktalarına geçer. Bu plakaların işlevi cihazı taşımaktır; kameranın kendisi PRUVO ürünü değildir.
+
+**Rüzgârlık, ayna ve far kalemleri.** Triumph Scrambler 1200 Rüzgârlık Montaj Takımı, Triumph Scrambler 1200 XE Ayna Ara Parçası, Triumph Tiger Explorer 1200 Far Kapağı, Triumph Street Triple 675 (2009) Far Kapağı ve Triumph Street Triple 675 vizor gövde kapaklarıdır. Çamurlukla ilişkili çözümler <a href="/olcuye-ozel-motosiklet-camurluk-uretimi/">motosiklet çamurluk üretimi</a> sayfasında ele alınıyor.
+
+**Sele, kilit ve montaj parçaları.** Triumph Speed Triple 1200 Sele Kapağı, Triumph Street Triple Sele Kilidi Anahtar Yönlendiricisi, Triumph Bonneville T100 Ön Çatal Koruyucu Kapak, Triumph Fork / Gidon Montaj Braketi ve Triumph Yan Sehpa Tabanı Genişletici işlevi dar kalemlerdir. Triumph Thruxton 1200 R Motogadget Gösterge ve Ayna Tutucusu ise gösterge ve ayna kablolarını sıkıştıran fabrika tutucusunun yerine geçer. Sele kilidi ve klips çözümleri <a href="/motosiklet-grenaj-klipsi-ve-sele-kilidi-yaptirma/">motosiklet grenaj klipsi ve sele kilidi</a> sayfasında anlatılıyor.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda Triumph'a özgü plastik parçalar var: Triumph Tiger 1200 GPS Tutucu Tutamak, Triumph Tiger 955i Akıllı Telefon Yuvası, Triumph Tiger 800 Telefon Tutucu Parçası, Triumph Thruxton R Navigasyon Tutucusu, Triumph Thruxton 1200 R Tomtom Rider 550 GPS Tutucusu, Triumph Street Triple Aksiyon Kamera Montaj Plakası, Triumph Street Triple Arka Kamera Montaj Braketi, Triumph Speed Triple 1200 Sele Kapağı, Triumph Scrambler 1200 Rüzgârlık Montaj Takımı, Triumph Bonneville T100 Ön Çatal Koruyucu Kapak, Triumph Trident 660 Ön ve Arka Kamera Montaj Seti, Triumph Fork / Gidon Montaj Braketi ve Triumph Yan Sehpa Tabanı Genişletici gibi kalemler. Model yılı ve donanımınız katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Motosiklet parçalarının genel çerçevesi <a href="/motosiklet-plastik-parca-ozel-uretim/">motosiklet plastik parça üretimi</a> sayfasında; kutu ve çanta kilidi çözümleri <a href="/motosiklet-arka-canta-ve-kutu-kilit-parcasi-ozel-uretim/">motosiklet arka çanta ve kutu kilit parçası</a> sayfasında, plaka taşıma noktaları <a href="/motosiklet-plaka-tutucu-ve-numaraplaka-parcasi/">motosiklet plaka tutucu ve numaraplaka parçası</a> sayfasında anlatılıyor.
+
+Bir parça seçerken montaj noktasının ve cihazın ölçüsünün birlikte düşünülmesi gerekir. Gösterge panosunun önüne geçen plakalar görüş alanını daraltır; ayna deliğine ya da gidon ucuna takılan çözümler aynanın yerini değiştirir ve kumanda kollarına yakındır, bu yüzden montajdan sonra aynanın görüşü ve kolların tam hareketi kontrol edilmelidir. Akü ve hava filtresi tarafındaki kutu kapakları <a href="/motosiklet-hava-filtresi-ve-aku-kutusu-kapagi/">motosiklet hava filtresi ve akü kutusu kapağı</a> sayfasındaki aynı mantıkla çalışır.
+
+## Doğru malzeme: Triumph parçaları hangi koşulda çalışıyor
+
+Triumph modelleri yağmur, yol kirliği ve yaz güneşinde kullanılır. Açık havada kalan bir parçada PLA, sıcak bir günde yumuşar ve zamanla sertleşip çatlar; bu yüzden dış yüzey parçalarında PETG ve ASA önceliklidir. PETG darbeye iyi karşılık verir, ASA ise güneş ve sıcaklıkta daha dayanıklıdır. ABS darbe ve kimyasal direnç bakımından, TPU ise esnek montaj gerektiren kapak ve bileziklerde kullanılır. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır. Renk tarafında siyah, gri ve beyaz seçenekleri bulunuyor.
+
+## Dürüst sınır: Triumph parçası neyi çözer, neyi çözmez
+
+PRUVO parçayı, ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Bu sayfadaki kalemler tutucu, kapak, plaka ve ara parçadır; telefon, kamera, GPS cihazı ve farın kendisi PRUVO ürünü değildir. Triumph Bonneville T100 Ön Çatal Koruyucu Kapak, 41 mm çatal borusuna geçirilip cıvatayla sıkılan bir koruyucudur ve yapısal dayanım sağlamaz; montajdan sonra çatal tam çöktüğünde kapağın keçeye, alt gövdeye ya da çamurluğa değmediği kontrol edilmelidir.
+
+İkinci sınır güvenlikle ilgilidir: fren, direksiyon, süspansiyon ve yakıt hattı gibi kalemler bizim işimizin dışında kalır. Yakıt hattı ve basınç gövdesi türü parçalar için özel bir sınır vardır; bu sayfa o alanı kapsamaz. Ürünler uyumlu parçalardır, Triumph'un orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan montaj soruları için WhatsApp hattımız +90 545 138 6526. Motosikletinizin seri, model ve yıl bilgisini yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _oto_konsol_alti_bozuk_para_tepsisi():
+    return _seo_md_to_html(r"""# Oto Konsol Altı Bozuk Para Tepsisi ve Gözü
+
+PRUVO, araç konsolunun altındaki bozuk para tepsisi, para gözü ve tutucu çözümlerini katalogdaki hazır kalemlerle hazırlar: derinlikli tepsi, sığ göz, kartlı bölme ve saklama kutuları. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+Konsol altındaki bu bölüm çoğu araçta en sık düşen iç parçalardan biridir. Tepsi kırıldığında ya da yuvası çatladığında yalnız kabuk değişmiyor, çevresindeki konsol kapağı da zorlanıyor; bu yüzden doğru kalemi seçmek, parçayı tek başına takmak kadar önemlidir. Doğru yaklaşım ölçü uydurmak değil, modele uygun hazır kalemi seçmektir.
+
+## Bozuk para bölümü dört farklı işlevi üstlenir
+
+**Tepsi tipi.** Derinliği olan, kenarı yüksek tutucular para ve anahtarı biriktirirken kaydırmaz. Jeep Wrangler JKU Bozuk Para Tepsisi, Chevrolet Equinox Bozuk Para Tepsisi (2018), Chevrolet Colorado Konsol Bozuk Para Tepsisi, Seat Leon Ön Bozuk Para Tepsisi ve Volkswagen Jetta Bozuk Para Tepsisi bu sınıftadır. Tepsiler genellikle konsolun içine veya ön konsolun arka tarafına geçer.
+
+**Göz tipi.** Yüzeyi daha düz, derinliği az gözler para bırakılır ama üstü açık kalır. Audi Q3 Bozuk Para Gözü ve Seat Leon 5F Kolçak İçi Bozuk Para Gözü bu tipteki kalemlerdir; Isuzu Trooper Bozuk Para Gözü Kapama Plakası ise iki bozuk para gözünün yerine geçen boş bir kapama plakasıdır, para tutmaz. Göz tipi, konsolun üst kapağıyla birlikte çalışan bir yuva olarak tasarlanır.
+
+**Bölme ve tutucu tipi.** Kart, bozuk para ve anahtarı ayrı ayrı bölen çözümler daha kalabalık konsollerde kullanılır. Audi A6 C7 Bozuk Para Tutucusu (Euro Versiyon), Audi A3 8P Bardaklık (Bozuk Para/Kart Gözlü), Volkswagen Tiguan Uzaktan Kumanda ve Bozuk Para Bölmesi, Land Rover Freelander 2 Bozuk Para Tutucu ve BYD Atto 3 Şarj Tablası Bozuk Para Tutucu bu gruptadır.
+
+**Saklama kutusu tipi.** Boş tuş yuvası ve konsol eklentisi olarak gelen kutular, konsolun üstünde kalan yeri değerlendirir. Toyota Uyumlu Boş Tuş Yuvası Bozuk Para Kutusu, Konsol Insert (Bozuk Para, Toyota Tacoma 2017), Audi A6 4F Bozuk Para Kutusu ve Citroen Berlingo AirTag ve Bozuk Para Kutusu Yuvası bu sınıftadır.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda konsol altı bozuk para çözümleri var: Jeep Wrangler JKU Bozuk Para Tepsisi, Jeep Liberty KJ Ayrılabilir Bozuk Para Tutucu, Chevrolet Equinox Bozuk Para Tepsisi (2018), Chevrolet Colorado Konsol Bozuk Para Tepsisi, Audi A6 C7 Bozuk Para Tutucusu (Euro Versiyon), Audi A3 8P Sakız ve Bozuk Para Tutucusu, Audi Q3 Bozuk Para Gözü, Audi A6 4F Bozuk Para Kutusu, Seat Leon Ön Bozuk Para Tepsisi, Seat Leon 5F Kolçak İçi Bozuk Para Gözü, Volkswagen Jetta Bozuk Para Tepsisi, Volkswagen Tiguan Uzaktan Kumanda ve Bozuk Para Bölmesi, Bozuk Para Tepsisi (BMW F30/F31 Uyumlu), Çakmaklık Bozuk Para Tepsisi (BMW E39 5 Serisi Uyumlu), Toyota Uyumlu Boş Tuş Yuvası Bozuk Para Kutusu, Konsol Insert (Bozuk Para, Toyota Tacoma 2017), Isuzu Trooper Bozuk Para Gözü Kapama Plakası, Land Rover Freelander 2 Bozuk Para Tutucu, Citroen Berlingo AirTag ve Bozuk Para Kutusu Yuvası ve BYD Atto 3 Şarj Tablası Bozuk Para Tutucu gibi kalemler. Aracınızın modeli ve yılı katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Konsolun kendisiyle ilgili çözümler <a href="/oto-bardaklik-ve-konsol-kapagi-yaptirma/">oto bardaklık ve konsol kapağı</a> sayfasında; konsolun içindeki bağlantı parçaları <a href="/oto-kapi-kolcagi-ve-dugme-paneli-yaptirma/">oto kapı kolcağı ve düğme paneli</a> sayfasında anlatılıyor.
+
+Bu tür tutucular küçük ama çok parçalı işlerdir; çevrelerindeki klips ve vida yuvaları da aynı anda yıpranır. Konsol iç trim klipslerinin genel mantığı <a href="/oto-ic-trim-klips-parca-uretimi/">oto iç trim klips parça üretimi</a> sayfasında; düğme ve vida kapaklarıyla birlikte çalışan kalemler <a href="/arac-dugme-kor-ve-vida-kapaklari/">araç düğme kor ve vida kapakları</a> sayfasında ele alınıyor.
+
+Benzer bölme mantığıyla çalışan kutular ve gözler <a href="/olcuye-ozel-kutu-bolmeli-organizer-uretimi/">kutu bölmeli organizer üretimi</a> sayfasında; konsol ortasındaki tutucular ise <a href="/oto-vites-topuzu-ve-kol-kapagi-yaptirma/">oto vites topuzu ve kol kapağı</a> sayfasıyla aynı bölgede durur.
+
+## Doğru malzeme: konsol altı tutucu hangi koşulda çalışıyor
+
+Konsol altı, araç içinin en sıcak ve en titreşimli bölgelerinden biridir; yazın öğle güneşi altında ölçülen yüzey sıcaklığı yüksektir. Açık havada kalan bir parçada PLA, sıcak bir günde yumuşar ve zamanla sertleşip çatlar. Bu yüzden iç mekân tutucularında PETG ve ASA önceliklidir. PETG darbeye iyi karşılık verir, ASA ise güneş ve sıcaklıkta daha dayanıklıdır. ABS darbe ve kimyasal direnç bakımından, TPU ise esnek montaj gerektiren kapak ve bileziklerde kullanılır. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır. Renk tarafında siyah, gri ve beyaz seçenekleri bulunuyor.
+
+## Dürüst sınır: bozuk para tepsisi neyi çözer, neyi çözmez
+
+PRUVO parçayı, ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Tepsi ve göz bir taşıyıcıdır; paraların ve anahtarların ileriye kaymasını önler, kabin içinde dağılmalarını engeller. Para sayma, bozuk para tanıma ya da otomatik ödeme gibi bir işlevi yoktur ve bu sayfadaki hiçbir kalemde böyle bir işlev yoktur. Jeep Liberty KJ ve Chevrolet Equinox kalemleri ABD, Seat Leon kolçak gözü ise avro para ölçüsüne göre hazırlanmıştır; para birimi farklı olabilir.
+
+İkinci sınır montaj güvenliğiyle ilgili: tutucu, üzerine geldiği yüzeyin taşıma kapasitesiyle sınırlıdır. Vida ile tutulan bir parça sökülürken çevresindeki kapak veya döşemeye zarar verebilir. Fren, direksiyon, yakıt hattı ve basınç gövdesi gibi ayrı sınırlar bu sayfanın konusu değildir; o kalemler bizim işimizin dışında kalır. Ürünler uyumlu parçalardır, aracın orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan montaj soruları için WhatsApp hattımız +90 545 138 6526. Aracınızın markasını, modelini ve yılını yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _oto_far_govde_arka_kapak_ve_toz_kapagi():
+    return _seo_md_to_html(r"""# Oto Far Arka Kapağı ve Far Toz Kapağı
+
+PRUVO, oto far gövdesinin arka kapağı, far toz kapağı ve bunlara ait uzatma parçalarını katalogdaki hazır kalemlerle hazırlar. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+Far kapağı denince birkaç farklı parça akla geliyor. Far arka kapağı ve far toz kapağı aynı yere, far gövdesinin arkasındaki ampul erişim ağzına takılır; araca ve kataloğa göre iki ad da kullanılır. Sis farı çerçevesi ise ayrı bir parçadır. Doğru yaklaşım ölçü uydurmak değil, modele uygun hazır kalemi seçmektir.
+
+## Far arka kapağı, toz kapağı ve uzatılmış kapak
+
+**Far arka kapağı.** Far gövdesinin arkasındaki ampul erişim ağzına çeyrek dönüşle ya da tırnakla oturan bu parça, takılıyken ampul yuvasını toz ve neme karşı kapatır. Audi A4 B6 Sol Ön Far Arka Kapağı, Hyundai Sonata 2014 Su Geçirmez Far Arka Kapağı, Hyundai i20 Far Arka Kapağı, Fiat Barchetta Far Arka Kapağı ve Kia Soul (2008-2009) Far Arka Kapağı (LED Ampul Uyumlu) bu sınıftadır.
+
+**Far toz kapağı.** Far gövdesinin arkasındaki ampul erişim ağzını kapatan kapaklardır; kırıldığında ya da kaybolduğunda farın içine toz ve nem girer. Volkswagen Polo 2006 Far Toz Kapağı, Hyundai i30 Far Toz Kapağı, Kia Niro Far Toz Kapağı (Geniş LED Boşluklu), Honda CR-V IV Far Toz Kapağı ve Subaru Legacy Far Toz Kapağı bu gruptadır. Model yılı ve far tipi bu parçada belirleyicidir.
+
+**Uzatma ve uyumluluk parçaları.** Chevrolet Colorado Far Toz Kapağı Uzatması ('15-'22) ve Subaru Crosstrek XV Projektör Far Toz Kapağı, farın dışına taşan ya da farklı bir gövdeye uyarlanan çözümlerdir. Alfa Romeo 159 / Brera / Spider Far Arka Kapağı, Kia Rio Uzatılmış Far Arka Kapağı ve Subaru Outback Uzatılmış Far Arka Kapağı (2005-2010) aynı mantıktadır.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda far kapağı çözümleri var: Audi A4 B6 Sol Ön Far Arka Kapağı, Alfa Romeo 159 / Brera / Spider Far Arka Kapağı, Fiat Barchetta Far Arka Kapağı, Fiat Grande Punto Far Arka Kapağı, Subaru Outback Uzatılmış Far Arka Kapağı (2005-2010), Kia Soul (2008-2009) Far Arka Kapağı (LED Ampul Uyumlu), Hyundai Sonata 2014 Su Geçirmez Far Arka Kapağı, Hyundai Sonata (4. Nesil) Far Arka Kapağı, Hyundai Elantra Far Arka Kapağı, Hyundai i20 Far Arka Kapağı, Kia Rio Uzatılmış Far Arka Kapağı, Kia Spectra Far Arka Kapağı, Kia Ceed Far Arka Kapağı, SsangYong Kyron Far Arka Kapağı, Volkswagen Polo 2006 Far Toz Kapağı, Chevrolet Colorado Far Toz Kapağı Uzatması ('15-'22), Subaru Crosstrek XV Projektör Far Toz Kapağı, Subaru Legacy Far Toz Kapağı, Kia Soul (2014-2018) Far Toz Kapağı, Hyundai i30 Far Toz Kapağı, Kia Ceed Kısa Far Toz Kapağı, Kia Niro Far Toz Kapağı (Geniş LED Boşluklu) ve Honda CR-V IV Far Toz Kapağı gibi kalemler. Aracınızın modeli ve yılı katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Farın gövdeye bağlandığı noktalar ve tespit tirnakları <a href="/oto-far-kulagi-tespit-tirnagi-yaptirma/">oto far kulağı tespit tırnağı</a> sayfasında; armatür ve aydınlatma gövdesi çözümleri <a href="/aydinlatma-armatur-plastik-parca-uretimi/">aydınlatma armatür plastik parça üretimi</a> sayfasında anlatılıyor.
+
+Farın yıkama bölümü ve sis farı çerçevesi ayrı görevlerdir ve o sayfa <a href="/oto-far-yikama-kapagi-ve-sis-fari-cercevesi/">oto far yıkama kapağı ve sis farı çerçevesi</a> başlığında ele alınıyor. Aynı gövde bölgesindeki diğer kapak çözümleri, arka lamba yuvası için <a href="/oto-stop-lambasi-govdesi-ve-soket-yuvasi-yaptirma/">oto stop lambası gövdesi ve soket yuvası</a> sayfasında, dairesel menfez kapakları için <a href="/oto-yuvarlak-doner-klima-menfezi-yaptirma/">oto yuvarlak döner klima menfezi</a> sayfasında bulunur.
+
+## Doğru malzeme: far kapağı hangi koşulda çalışıyor
+
+Far kapağı, aracın en çok güneş ve su gördüğü bölgelerinden birinde durur. Bu kapaklar ampulün hemen arkasında durur; asıl ısı güneşten değil ampulden gelir ve özellikle halojen ampulde kapak belirgin biçimde ısınır. Bu yüzden bu sayfadaki kalemlerde ASA ve ABS önceliklidir; PLA, PETG ve TPU ampul arkasındaki kapak için önerilmez. ASA sıcaklıkta, ABS darbe ve kimyasal direnç bakımından daha dayanıklıdır. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır. Renk tarafında siyah, gri ve beyaz seçenekleri bulunuyor.
+
+## Dürüst sınır: far kapağı neyi çözer, neyi çözmez
+
+PRUVO parçayı, ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Far arka kapağı ve toz kapağı gövde kapamalarıdır; farların aydınlatma gücünü, lamba ve reflektörün görevini ya da optik yayılımı değiştirmez. Su ve toz geçirmezliği konusunda iddia bir parça için sınırlıdır: kalıcı bir sızdırmazlık elemanı değildir, gövde açıklıklarının kapatılmasına yardımcı olur.
+
+İkinci sınır elektrik tarafıdır: lamba, reflektör, kablo ve far modülü bizim işimizin dışında kalır. Fren, direksiyon, yakıt hattı ve basınç gövdesi gibi ayrı sınırlar da bu sayfanın konusu değildir. Ürünler uyumlu parçalardır, aracın orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan montaj soruları için WhatsApp hattımız +90 545 138 6526. Aracınızın markasını, modelini ve yılını yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _oto_klima_kontrol_dugmesi_ve_kumanda_kapagi():
+    return _seo_md_to_html(r"""# Oto Klima Kontrol Düğmesi ve Kumanda Kapağı
+
+PRUVO, araç klima kumanda düğmelerini, düğme kapaklarını ve kumanda kolu parçalarını katalogdaki hazır kalemlerle hazırlar. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+Klima kumandası birden fazla işi tek panelde toplar: sıcaklık, fan hızı, hava yönü ve dağıtımı. Bu yüzden düğme, düğme grubu ya da kapak olabilir ve hepsi birbirinin yerine geçmez. Doğru yaklaşım ölçü uydurmak değil, modele uygun hazır kalemi seçmektir.
+
+## Klima kumanda düğmesi üç farklı görevi üstlenir
+
+**Teker düğmeler.** Bir mil üzerinde dönen tek parçalı düğmeler en sık görülen çözümdür. Jeep Wrangler Klima Kontrol Düğmesi, Range Rover Sport L320 Klima Düğmesi, Mercedes-Benz W124 Klima Kontrol Düğmesi ve Chevrolet Colorado Klima Düğmesi bu sınıftadır. Düğmenin gövdesi paneldeki dairesel ya da oval yuvaya oturur; mil boyu ve yuva çapı uyum sağlar.
+
+**Radyo ile ortak panel düğmeleri.** Eski araçlarda radyo ve klima kumandası aynı panelde durur; bu düğmeler hem ısıtma hem havalandırma için kullanılır. Audi A3/A4/A6 Klima Düğmesi, Radyo/Klima Düğmesi Kapağı (Ford Mondeo NX Uyumlu), Nissan klima kontrol düğmesi, Nissan X-Trail T30 klima düğmesi ve Toyota Highlander 2014-2019 Klima Kontrol Düğmesi bu gruptadır.
+
+**Düğme setleri.** Birden fazla düğmeyi tek panelde taşıyan setler ayrı ayrı üretilmiştir. Klima Düğmeleri (Toyota Tundra 2004), Subaru L-Series DL/GL Loyale Klima Düğmeleri, Seat Alhambra Arka Klima Düğme / Kapak Seti ve Honda Civic (1996-2000) Kalorifer ve Klima Düğmesi bu sınıftadır. Panelde birden fazla düğme yan yana duruyorsa set hâlinde satılan kalemi seçmek, tek tek eşleştirmekten daha pratiktir.
+
+**Kolu kapağı ve modül parçaları.** Alfa Romeo Spider S3 Klima Kontrol Kolu Kapağı kumanda kolunun kapağıdır; Subaru BRZ Klima Düğmeleri Altı Depolama Kutusu düğmelerin altındaki boşluğa oturan saklama kutusudur. Citroën C4 Picasso Klima Kontrol Modülü Parçası ise modülün içinde motor hareketini kanallara aktaran hareket parçasıdır ve modül sökülerek takılır. Ford Ranger Fan Kontrol Düğmesi ise benzer bir komşu çözüm olarak katalogda yer alır.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO katalogunda klima kumanda düğmeleri var: Jeep Wrangler Klima Kontrol Düğmesi, Range Rover Sport L320 Klima Düğmesi, Mercedes-Benz W124 Klima Kontrol Düğmesi, Chevrolet Colorado Klima Düğmesi, Audi A3/A4/A6 Klima Düğmesi, Toyota Highlander 2014-2019 Klima Kontrol Düğmesi, Klima Düğmeleri (Toyota Tundra 2004), Nissan klima kontrol düğmesi, Nissan X-Trail T30 klima düğmesi, Nissan Patrol (Y60) klima kontrol düğmesi, Subaru L-Series DL/GL Loyale Klima Düğmeleri, Radyo/Klima Düğmesi Kapağı (Ford Mondeo NX Uyumlu), Alfa Romeo Spider S3 Klima Kontrol Kolu Kapağı, Citroën C4 Picasso Klima Kontrol Modülü Parçası ve Honda Civic (1996-2000) Kalorifer ve Klima Düğmesi gibi kalemler. Aracınızın modeli ve yılı katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Aynı paneldeki havalandırma tırnakları <a href="/oto-havalandirma-izgara-klipsi-yaptirma/">oto havalandırma ızgarası klipsi</a> sayfasında; düğme ve vida kapaklarının genel mantığı <a href="/arac-dugme-kor-ve-vida-kapaklari/">araç düğme kor ve vida kapakları</a> sayfasında anlatılıyor.
+
+Kumanda düğmesinin oturduğu panel, kapı içi bağlantı parçalarıyla aynı işi görür; bu bağlantılar <a href="/oto-kapi-kolcagi-ve-dugme-paneli-yaptirma/">oto kapı kolcağı ve düğme paneli</a> sayfasında anlatılıyor. Radyo ile ortak panel kullanan araçlarda orta multimedya paneli çözümü <a href="/oto-multimedya-ve-radyo-panel-plastik-parcasi-yaptirma/">oto multimedya ve radyo paneli</a> sayfasındadır; komşu tavan ve aydınlatma kapakları ise <a href="/oto-tavan-lambasi-ve-plafonyer-kapagi-yaptirma/">oto tavan lambası ve plafonyer kapağı</a> ile <a href="/aydinlatma-armatur-plastik-parca-uretimi/">aydınlatma armatür plastik parça üretimi</a> sayfalarında anlatılıyor.
+
+## Doğru malzeme: kumanda düğmesi hangi koşulda çalışıyor
+
+Kumanda düğmesi, kullanıcının elinin sürekli dokunduğu bir parçadır; bu yüzden yüzey pürüzsüzlüğü ve kenar dayanıklılığı belirleyicidir. İç mekân sıcaklığında PLA kullanılabilir, ancak yazın güneş altında biriken araçta yumuşama riski vardır. Bu sayfadaki kalemlerde PETG ve ASA önceliklidir. PETG darbeye iyi karşılık verir, ASA ise sıcaklıkta daha dayanıklıdır. ABS darbe ve kimyasal direnç bakımından, TPU ise esnek montaj gerektiren kapak ve bileziklerde kullanılır. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır. Renk tarafında siyah, gri ve beyaz seçenekleri bulunuyor.
+
+## Dürüst sınır: klima düğmesi neyi çözer, neyi çözmez
+
+PRUVO parçayı, ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Düğme ve kapak bir tutuş ve kaplama parçasıdır; klima devresini, kompresörü, havalandırma motorunu ya da soğutma performansını etkilemez. Düğmenin iletken parçaları, kablo demeti, motor ve modülün elektronik kartı PRUVO ürünü değildir; C4 Picasso kalemi dışındaki parçalar dış yüzey ve tutuş parçalarıdır.
+
+İkinci sınır güvenlikle ilgilidir: fren, direksiyon, yakıt hattı ve basınç gövdesi gibi ayrı sınırlar bu sayfanın konusu değildir; o kalemler bizim işimizin dışında kalır. Ürünler uyumlu parçalardır, aracın orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan montaj soruları için WhatsApp hattımız +90 545 138 6526. Aracınızın markasını, modelini ve yılını yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _oto_debriyaj_hizalama_ve_merkezleme_aleti():
+    return _seo_md_to_html(r"""# Oto Debriyaj Hizalama ve Merkezleme Aleti
+
+PRUVO, debriyaj hizalama ve merkezleme aparatlarını katalogdaki hazır kalemlerle hazırlar; MINI, BMW, Audi, VW, Fiat, Toyota, Mazda ve Land Rover için ayrı kalemler katalogda hazır. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+Debriyaj değişimi sonrası en sık yapılan iş, yeni debriyajın mil ekseninde ve gövdeye dik oturmasını sağlamaktır. Debriyaj hizalama aleti ile debriyaj merkezleme aleti aynı aletin iki adıdır: debriyaj basınç plakası volana cıvatalanırken balata diskini volan yatağının ekseninde tutar, böylece şanzıman mili disk göbeğine zorlanmadan girer. Alet cıvatalar sıkıldıktan sonra çıkarılır.
+
+## Hizalama ve merkezleme aleti: aynı iş, modele göre ayrı ölçü
+
+**Merkezleme aletleri.** Katalogda 'merkezleme' adıyla geçen bu kalemler balata diskini volan yatağının ekseninde tutar. MINI Cooper R55/R56 Debriyaj Merkezleme Aleti, BMW Debriyaj Merkezleme Aleti — N20, Debriyaj Merkezleme Aleti (BMW E90 M47 Uyumlu), Audi/VW Debriyaj Merkezleme Mili (1.9 TDI), Audi 80 2.3E Debriyaj Merkezleme Özel Takımı ve VW 02A/02J Debriyaj Merkezleme Aleti (28 Diş) bu sınıftadır. Aletin görevi, basınç plakasının cıvataları sıkılırken diskin kaymasını önlemektir.
+
+**Hizalama aletleri.** Katalogda 'hizalama' adıyla geçen bu kalemler de aynı işi görür: diski merkezler. Audi B5/C5/B6/B7 Debriyaj Hizalama Aparatı, Debriyaj Hizalama Aleti (Toyota Hilux), Debriyaj Hizalama Aleti (Ford Transit Uyumlu), Mazda Debriyaj Hizalama Aparatı ve Moto Guzzi Debriyaj Hizalama Aleti bu gruptadır. Bu aletler balata diskinin göbek dişine ve volan yatağına aynı anda oturur; şanzımanı taşımaz ya da tutmaz, şanzıman takılmadan önce çıkarılır.
+
+**Modele özel takımlar.** Fiat 500 Abarth 1.4 Multiair Debriyaj Merkezleme Aleti, Fiat Scudo Debriyaj Merkezleme Aparatı, Fiat Grande Punto Debriyaj Merkezleme Aparatı, Alfa Romeo 115 Debriyaj Merkezleme Aparatı ve Land Rover Td5 Debriyaj Merkezleme Aparatı, belirli motor ve şanzıman kombinasyonlarına göre ayrılmış kalemlerdir. Aynı marka içinde bile motor kodu farkı ölçüyü değiştirir.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda debriyaj hizalama ve merkezleme aparatları var: MINI Cooper R55/R56 Debriyaj Merkezleme Aleti, BMW Debriyaj Merkezleme Aleti — N20, Debriyaj Merkezleme Aleti (BMW E90 M47 Uyumlu), Audi B5/C5/B6/B7 Debriyaj Hizalama Aparatı, Audi/VW Debriyaj Merkezleme Mili (1.9 TDI), Audi 80 2.3E Debriyaj Merkezleme Özel Takımı, VW 02A/02J Debriyaj Merkezleme Aleti (28 Diş), Debriyaj Hizalama Aleti (Toyota Hilux), Debriyaj Hizalama Aleti (Ford Transit Uyumlu), Land Rover Td5 Debriyaj Merkezleme Aparatı, Fiat 500 Abarth 1.4 Multiair Debriyaj Merkezleme Aleti, Fiat Scudo Debriyaj Merkezleme Aparatı, Fiat Grande Punto Debriyaj Merkezleme Aparatı, Mazda Debriyaj Hizalama Aparatı, Alfa Romeo 115 Debriyaj Merkezleme Aparatı ve Moto Guzzi Debriyaj Hizalama Aleti gibi kalemler. Aracınızın modeli, motoru ve yılı katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Atölye ve el aleti çözümlerinin genel çerçevesi <a href="/el-aleti-matkap-taslama-plastik-parca-uretimi/">el aleti, matkap ve taşlama plastik parça üretimi</a> sayfasında; makine parçalarına yaklaşım <a href="/makine-parcasi-olcuye-ozel-uretim/">makine parçası ölçüye özel üretim</a> sayfasında anlatılıyor.
+
+Debriyaj işi motor ve şanzıman tarafını da ilgilendirir; motor kapağı ve hava filtresi kutusunun çözümleri <a href="/oto-motor-kapagi-ve-hava-filtresi-kutusu-parcasi-yaptirma/">oto motor kapağı ve hava filtresi kutusu</a> sayfasında. Arka tampon bağlantı klipsleri <a href="/oto-tampon-baglanti-klipsi-yaptirma/">oto tampon bağlantı klipsi</a> sayfasında, eski model araçların ek parça mantığı <a href="/klasik-arac-eski-model-oto-plastik-parca-uretimi/">klasik araç ve eski model oto plastik parça üretimi</a> sayfasında anlatılıyor. Vites kolu tarafındaki çalışma sırası ise <a href="/oto-vites-topuzu-ve-kol-kapagi-yaptirma/">oto vites topuzu ve kol kapağı</a> sayfasıyla ilişkilidir.
+
+## Doğru malzeme: alet hangi koşulda çalışıyor
+
+Atölye ortamında yağ, talaş ve nem vardır; alet kısa süreli ama sert kullanımlarla karşılaşır. Bu yüzden bu sayfadaki aletlerde PETG ve ASA önceliklidir. PETG darbeye iyi karşılık verir ve yağa dayanıklı bir yüzey verir; ASA ise sıcaklıkta daha dayanıklıdır. ABS darbe ve kimyasal direnç bakımından, TPU ise esnek montaj gerektiren kapak ve bileziklerde kullanılır. PLA, sürekli kullanılan atölye aletlerinde kırılgan kalır; kısa süreli ve düşük yüklemeli uygulamalarda kullanılabilir. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır. Renk tarafında siyah, gri ve beyaz seçenekleri bulunuyor.
+
+## Dürüst sınır: debriyaj aleti neyi çözer, neyi çözmez
+
+PRUVO parçayı, ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Merkezleme ve hizalama aparatları montaj sırasında konum tutan yardımcı parçalardır; debriyaj, mil, şanzıman ve motor tarafındaki her türlü işlem bu sayfanın kapsamı dışındadır. Alet, şanzımanın taşıma kapasitesini artırmaz ve bir üretim hatasını gidermez.
+
+İkinci sınır güvenlikle ilgilidir: fren, direksiyon, süspansiyon ve yakıt hattı gibi kalemler bizim işimizin dışında kalır. Yakıt hattı ve basınç gövdesi türü parçalar için özel bir sınır vardır; bu sayfa o alanı kapsamaz. Ürünler uyumlu parçalardır, aracın orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan montaj soruları için WhatsApp hattımız +90 545 138 6526. Aracınızın markasını, modelini, motor bilgisini ve şanzıman tipini yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _makine_kumanda_ve_potansiyometre_dugmesi():
+    return _seo_md_to_html(r"""# Makine Kumanda ve Potansiyometre Düğmesi
+
+PRUVO, makine ve tezgah kumanda panellerinde kullanılan düğme ailesini katalogdaki hazır kalemlerle hazırlar: yuvarlak, yivli ve D adları mil deliğinin kesitini anlatan düğmeler, farklı çap ve mil seçenekleriyle katalogda listelenir. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+Kumanda düğmesi, bir makinede ayar yapılırken tutulan parçadır: operatör eli düğmeyi kavrar, mil üzerinden döndürür ve panel üzerindeki işareti okur. Bu yüzden tutuş yüzeyi, kenar dayanıklılığı ve milin kesiti ile çapıyla uyum önemlidir. Doğru yaklaşım ölçü uydurmak değil, katalogdaki hazır kalemi seçmektir.
+
+## Düğme ailesi üç mil kesitine ayrılır
+
+**Yuvarlak mil kesitli düğmeler.** Yuvarlak adı dış gövdeyi değil mil deliğinin kesitini anlatır; yuvarlak milli düğme düz silindirik mile geçer, adında 'Set Vidalı' yazan kalemler ayrıca yandan set vidasıyla sabitlenir. Katalogdaki yuvarlak milli düğmeler 25 mm'den 70 mm'ye kadar çap ve 3 mm'den 10 mm'ye kadar mil deliğiyle listelenir; Yuvarlak Milli Kontrol Düğmesi (35 mm Çap, 20 mm Yükseklik, 6 mm Mil, İşaret Çizgili) ile Yuvarlak Milli Kontrol Düğmesi (55 mm Çap, 16 mm Yükseklik, 6 mm Mil, İşaret Çizgili) bu sınıfın örnekleridir.
+
+**Yivli mil kesitli düğmeler.** Yivli adı da gövdeyi değil mil deliğinin kesitini anlatır; yivli milli düğme dişli mile geçer. Yivli Milli Kontrol Düğmesi (45 mm Çap, 18 mm Yükseklik, 5 mm Mil) ve Yivli Milli Kontrol Düğmesi (55 mm Çap, 20 mm Yükseklik, 8 mm Mil, Set Vidalı) bu gruptadır.
+
+**D mil kesitli düğmeler.** D adı da gövdeyi değil mil deliğinin kesitini anlatır; D milli düğme bir yüzü düz kesilmiş D mile oturur. D Milli Kontrol Düğmesi (42 mm Çap, 22 mm Yükseklik, 5 mm Mil, Set Vidalı) ve D Milli Kontrol Düğmesi (50 mm Çap, 22 mm Yükseklik, 8 mm Mil, Set Vidalı) bu sınıfı temsil eder. Mil kesiti ve çapı panelinizdeki milin kesitiyle aynı olmalıdır; kenarı tırtıllı kalemler katalogda ayrıca 'Tırtıllı' adıyla listelenir.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda makine kumanda düğmeleri var: Yuvarlak Milli Kontrol Düğmesi (35 mm Çap, 20 mm Yükseklik, 6 mm Mil, İşaret Çizgili), Yuvarlak Milli Kontrol Düğmesi (40 mm Çap, 22 mm Yükseklik, 6 mm Mil, Set Vidalı), Yuvarlak Milli Kontrol Düğmesi (32 mm Çap, 22 mm Yükseklik, 6 mm Mil, Set Vidalı), Yuvarlak Milli Kontrol Düğmesi (28 mm Çap, 15 mm Yükseklik, 5 mm Mil, Set Vidalı), Yivli Milli Kontrol Düğmesi (45 mm Çap, 18 mm Yükseklik, 5 mm Mil), Yivli Milli Kontrol Düğmesi (38 mm Çap, 14 mm Yükseklik, 5 mm Mil, Set Vidalı), D Milli Kontrol Düğmesi (42 mm Çap, 22 mm Yükseklik, 5 mm Mil, Set Vidalı), D Milli Kontrol Düğmesi (38 mm Çap, 20 mm Yükseklik, 5 mm Mil, Set Vidalı) ve D Milli Kontrol Düğmesi (28 mm Çap, 12 mm Yükseklik, 5 mm Mil, Set Vidalı) gibi kalemler. Panelinizin mil ölçüsü ve montaj yuvası katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Aynı panel mantığının komşu parçası olan ayar topuzu çözümü <a href="/olcuye-ozel-dugme-ayar-topuzu-uretimi/">ölçüye özel düğme ayar topuzu üretimi</a> sayfasında; makine parçalarının genel çerçevesi <a href="/makine-parcasi-olcuye-ozel-uretim/">makine parçası ölçüye özel üretim</a> sayfasında anlatılıyor.
+
+Tarım makinelerindeki benzer kumanda çözümleri <a href="/tarim-makinesi-plastik-parca-uretimi/">tarım makinesi plastik parça üretimi</a> sayfasında; panelde tutulan diğer parçalar için <a href="/olcuye-ozel-kulp-tutamak-uretimi/">ölçüye özel kulp ve tutamak üretimi</a> sayfasına bakılabilir. Atölye ve el aleti tarafındaki genel yaklaşım <a href="/el-aleti-matkap-taslama-plastik-parca-uretimi/">el aleti, matkap ve taşlama plastik parça üretimi</a> sayfasında; motor kapağı gibi komşu gövde kapakları ise <a href="/oto-motor-kapagi-ve-hava-filtresi-kutusu-parcasi-yaptirma/">oto motor kapağı ve hava filtresi kutusu</a> sayfasında anlatılıyor.
+
+## Doğru malzeme: kumanda düğmesi hangi koşulda çalışıyor
+
+Atölye ve üretim ortamında düğme; yağ, talaş, nem ve sık ısınma ile karşılaşır. Sürekli tutulan bir parça olduğu için kenar dayanıklılığı ve yüzey tutuşu belirleyicidir. Bu sayfadaki kalemlerde PETG ve ASA önceliklidir. PETG darbeye iyi karşılık verir ve yağa dayanıklı bir yüzey verir; ASA ise sıcaklıkta daha dayanıklıdır. ABS darbe ve kimyasal direnç bakımından, TPU ise esnek montaj gerektiren kapak ve bileziklerde kullanılır. PLA, sürekli kullanılan kumanda parçalarında kırılgan kalır; kısa süreli uygulamalarda kullanılabilir. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır. Renk tarafında siyah, gri ve beyaz seçenekleri bulunuyor.
+
+## Dürüst sınır: kumanda düğmesi neyi çözer, neyi çözmez
+
+PRUVO parçayı, ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Düğme, bir düğmenin üzerine geçen tutuç ve kapak gövdesidir; potansiyometre gövdesi, mil, direnç elemanı ve elektrik devresi PRUVO ürünü değildir. Düğme bir yalıtım elemanı değildir ve bir gerilim sınıfı taşımaz; gerilim altındaki bir potansiyometre ya da anahtar milinde düğme değiştirmeden önce cihazın enerjisi kesilir, milin yalıtımı cihaz üreticisinin belgesinden doğrulanır.
+
+İkinci sınır güvenlikle ilgilidir: fren, direksiyon, yakıt hattı ve basınç gövdesi gibi kalemler bizim işimizin dışında kalır. Yakıt hattı ve basınç gövdesi türü parçalar için özel bir sınır vardır; bu sayfa o alanı kapsamaz.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan montaj soruları için WhatsApp hattımız +90 545 138 6526. Panelinizin mil ölçüsünü ve kullandığınız gövde tipini yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+
 CONTENT_PAGES = [
+# --- wave-66 (11 landing) ---
+    ("hyundai-ioniq-ve-kompakt-serisi-telefon-tutucusu", "Hyundai Telefon Tutucusu: Ioniq, i10, i20, i30", "Hyundai Ioniq, i10, i20, i30 ve Tucson için telefon tutucusu: konsol, havalandırma, bardaklık ve göz seçenekleri PRUVO kataloğunda; malzeme ve renk ürün sayfasında.", _hyundai_ioniq_ve_kompakt_serisi_telefon_tutucusu),
+    ("nissan-xtrail-rogue-ve-navara-telefon-tutucusu", "Nissan Telefon Tutucusu: X-Trail, Rogue, Navara", "Nissan X-Trail, Rogue, Navara ve Patrol için telefon tutucusu: konsol, menfez, havalandırma ve gösterge panosu çözümleri PRUVO kataloğunda; malzeme ürün sayfasında.", _nissan_xtrail_rogue_ve_navara_telefon_tutucusu),
+    ("renault-megane-clio-ve-kadjar-telefon-tutucusu", "Renault Telefon Tutucusu: Megane, Clio, Kadjar", "Renault Megane, Clio, Kadjar, Scenic ve Twingo için telefon tutucusu: konsol, havalandırma ve R&Go radyo çerçevesi çözümleri PRUVO kataloğunda; malzeme seçilir.", _renault_megane_clio_ve_kadjar_telefon_tutucusu),
+    ("bmw-r1200gs-plastik-parca", "BMW R1200GS Plastik Parça: Navigasyon ve Çanta", "BMW R1200GS ve R1200GS Adventure için plastik parçalar: navigasyon braketi, telefon tutucu, yan çanta kapağı ve kamera plakası PRUVO kataloğunda; malzeme seçilir.", _bmw_r1200gs_plastik_parca),
+    ("ktm-duke-ve-adventure-plastik-parca", "KTM Duke, Adventure ve EXC Plastik Parça Seçimi", "KTM Duke, Adventure ve EXC uyumlu plastik parçalar: navigasyon braketi, telefon tutucu adaptörü, arka toparlama ve akü kutusu PRUVO kataloğunda; malzeme seçilir.", _ktm_duke_ve_adventure_plastik_parca),
+    ("triumph-tiger-ve-street-triple-plastik-parca", "Triumph Tiger ve Street Triple Plastik Parça", "Triumph Tiger, Street Triple ve Scrambler için uyumlu plastik parçalar: GPS tutucu, telefon yuvası, kamera plakası ve sele kapağı PRUVO kataloğunda; malzeme seçilir.", _triumph_tiger_ve_street_triple_plastik_parca),
+    ("oto-konsol-alti-bozuk-para-tepsisi", "Oto Konsol Altı Bozuk Para Tepsisi ve Gözü", "Oto konsol altı bozuk para tepsisi, para gözü ve tutucu çözümleri PRUVO kataloğunda; Jeep, Audi, Seat ve Chevrolet kalemleri hazır, malzeme ürün sayfasında.", _oto_konsol_alti_bozuk_para_tepsisi),
+    ("oto-far-govde-arka-kapak-ve-toz-kapagi", "Oto Far Arka Kapağı ve Far Toz Kapağı", "Oto far gövdesi arka kapağı, far toz kapağı ve sis farı kapağı çözümleri PRUVO kataloğunda; Hyundai, Kia, Fiat, Subaru ve Honda kalemleri hazır, malzeme seçilir.", _oto_far_govde_arka_kapak_ve_toz_kapagi),
+    ("oto-klima-kontrol-dugmesi-ve-kumanda-kapagi", "Oto Klima Kontrol Düğmesi ve Kumanda Kapağı", "Oto klima kontrol düğmesi, klima kumanda kapağı ve radyo düğmesi çözümleri PRUVO kataloğunda; Jeep, Audi, Toyota ve Mercedes kalemleri hazır, malzeme seçilir.", _oto_klima_kontrol_dugmesi_ve_kumanda_kapagi),
+    ("oto-debriyaj-hizalama-ve-merkezleme-aleti", "Oto Debriyaj Hizalama ve Merkezleme Aleti", "Oto debriyaj hizalama ve merkezleme aparatı çözümleri PRUVO kataloğunda; MINI, BMW, Audi, VW, Fiat, Mazda ve Land Rover kalemleri hazır, malzeme seçilir.", _oto_debriyaj_hizalama_ve_merkezleme_aleti),
+    ("makine-kumanda-ve-potansiyometre-dugmesi", "Makine Kumanda ve Potansiyometre Düğmesi", "Makine kumanda düğmesi ailesi: yuvarlak, yivli ve D mil kesitleri, farklı çap ve mil seçenekleri PRUVO kataloğunda; malzeme ve renk ürün sayfasından seçilir.", _makine_kumanda_ve_potansiyometre_dugmesi),
 # --- wave-65 (11 landing) ---
     ("toyota-hilux-orta-konsol-telefon-tutucu", "Toyota Telefon Tutucusu: Hilux, Corolla, RAV4", "Toyota Hilux, Corolla ve RAV4 telefon tutucusu: orta konsol, havalandırma ve bardaklık seçenekleri PRUVO kataloğunda; malzeme ve renk ürün sayfasında seçilir.", _toyota_hilux_orta_konsol_telefon_tutucu),
     ("mazda-mx5-telefon-tutucusu", "Mazda MX-5 Telefon Tutucusu: Orta Konsol Seçimi", "Mazda MX-5 ve Miata için telefon tutucusu: orta konsol, teyp gözü, bardaklık ve MagSafe seçenekleri PRUVO kataloğunda; uyumlu parçayı seçip kartla ödeyebilirsiniz.", _mazda_mx5_telefon_tutucusu),
