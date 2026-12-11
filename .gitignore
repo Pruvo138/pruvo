@@ -67,6 +67,17 @@ gorseller/
 /varlik/
 
 # >>> uretilen-icerik-dizinleri (otomatik — elle duzenleme; tools/gitignore-kapisi.py dogrular)
+/hyundai-ioniq-ve-kompakt-serisi-telefon-tutucusu/
+/nissan-xtrail-rogue-ve-navara-telefon-tutucusu/
+/renault-megane-clio-ve-kadjar-telefon-tutucusu/
+/bmw-r1200gs-plastik-parca/
+/ktm-duke-ve-adventure-plastik-parca/
+/triumph-tiger-ve-street-triple-plastik-parca/
+/oto-konsol-alti-bozuk-para-tepsisi/
+/oto-far-govde-arka-kapak-ve-toz-kapagi/
+/oto-klima-kontrol-dugmesi-ve-kumanda-kapagi/
+/oto-debriyaj-hizalama-ve-merkezleme-aleti/
+/makine-kumanda-ve-potansiyometre-dugmesi/
 /toyota-hilux-orta-konsol-telefon-tutucu/
 /mazda-mx5-telefon-tutucusu/
 /motosiklet-gidon-telefon-tutucusu/
