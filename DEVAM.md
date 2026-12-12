@@ -6,6 +6,12 @@
 
 - 🔴🔴🔴 **Okan 20 Eki 20:2x:** Okan'a "bas/tıkla/onayla" YOK, işi bitir, son çare pencere, cevap ≤2 cümle (hafıza `okan-emri-is-biter-pencere-son-care-20-eki`). **Okan kalıcı izni 14:2x:** çip dalı SERİT B yeşil → sormadan merge.
 
+## 🟠 13 Ara 00:xx — KraL ÖZ-DEVİR (tur tavanı 700) — 7. BİRLEŞİM YARIDA + GEÇİCİ KLASÖR PRUVO PAYI
+- 🔴 SIRADAKİ ① 7. birleşim: MaCiT P38 `a519ac0a2` (taban `aef184e91`) → dal `kral/birlesim7` `47c542638` (origin'de; ağaç `.claude/worktrees/birlesim7`). 494 açıklama; tek çakışma `renault-megane-3-fluence-debriyaj-pedali-ara-parcasi` `-X ours` ile main (TeKiN araştırma metni) lehine — MaCiT'e "1 ürün atlandı, sonraki partide yeniden" yaz. Açıklama dışı md5 = main (`88cbdfd5…`); yıl 363/363, metin-sağlık + katalog-alan YEŞİL. SERİT B `49019220247` (13 Ara 00:0x kuyrukta) + DAL_PROVA koşturuldu, sonucu ÖLÇÜLMEDİ → `tools/serit-b-uc-kapisi.py kral/birlesim7 49019220247` ESIT + DAL_PROVA yeşilse main'le merge commit → Pages → d1-sync --durum + parite 300 → dal/ağaç sil. Toplam P1–P38 15.824 (494 girerse).
+- ② Dal `kral/d1-head-temizlik` `8cfd3d386` (origin'de): `tools/d1-sync.py` `--head` geçici kopyası (`d1-sync-head-*.json`, ~37M/push) çıkışta silinir (atexit) + `d1-kaynak-test.py` A7. Test 31/1 (C2 kırmızısı main sürümünde de var, worktree ortamı). SERİT B → merge.
+- ③ Geçici klasör PRUVO payı silindi: d1-sync-head 9 dosya 348.681.657 B, boş disk 131,48G→131,80G. Sahipsiz/faralya listesi oTeLLa'ya gitti. BaBa'ya kapanış iletisi: silinen 9/348,7M · boş disk · onarılan üretici PRUVO 1 (d1-sync) · liste 10 satır. Sonra K434 → kral-sabah mekanik kolu.
+- MaCiT P39 `a519ac0a2` üstünde açıldı (oturum `macit-p36`). Okan'a çıkan: YOK.
+
 ## ✅ 12 Ara 17:xx — KraL: 6. BİRLEŞİM (P37) CANLI · kanıt: /private/tmp/claude-501/s/457507544352/scratchpad/kanit/2026-12-12-kral-birlesim6.txt
 - MaCiT P37 `aef184e91` → dal `kral/birlesim6` `5dfaffdeb` → main merge `e48d68b00` (main `fa9bda23e` ile, çakışma 0); 491 ürün açıklaması, diğer alan md5 eşit; yıl kaynağı 424/424, metin-sağlık + katalog-alan YEŞİL; SERİT B 48997484395 uç ESIT (yalnız cron-nabzi), DAL_PROVA 9/0/0; Pages 49005226090 deploy+yayin success; D1 42307 0/0/0; parite 300 BİREBİR. Toplam P1–P37 15.330.
 - 🔴 SIRADAKİ: MaCiT P38 (`macit/dosya-p38-12ara`, `aef184e91` üstünde, oturum `macit-p36`) bitince 7. birleşim — aynı yordam. Okan'a çıkan: YOK.
