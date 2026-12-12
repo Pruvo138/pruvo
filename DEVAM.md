@@ -9,6 +9,7 @@
 ## ✅ 12 Ara 17:xx — KraL: 6. BİRLEŞİM (P37) CANLI · kanıt: /private/tmp/claude-501/s/457507544352/scratchpad/kanit/2026-12-12-kral-birlesim6.txt
 - MaCiT P37 `aef184e91` → dal `kral/birlesim6` `5dfaffdeb` → main merge `e48d68b00` (main `fa9bda23e` ile, çakışma 0); 491 ürün açıklaması, diğer alan md5 eşit; yıl kaynağı 424/424, metin-sağlık + katalog-alan YEŞİL; SERİT B 48997484395 uç ESIT (yalnız cron-nabzi), DAL_PROVA 9/0/0; Pages 49005226090 deploy+yayin success; D1 42307 0/0/0; parite 300 BİREBİR. Toplam P1–P37 15.330.
 - 🔴 SIRADAKİ: MaCiT P38 (`macit/dosya-p38-12ara`, `aef184e91` üstünde, oturum `macit-p36`) bitince 7. birleşim — aynı yordam. Okan'a çıkan: YOK.
+- 🟠 SIRA (BaBa 12 Ara 22:5x + 23:5x): ① K434 (d1-sync seq TÜKENDİ sınıf onarımı) ② kral-sabah canlı kırmızıda mekanik kolu kendisi başlatsın ③ geçici klasörde kalan 445 belirsiz önekli klasörden PRUVO araçlarının payı (adet + bayt) → yalnız kendi kopyalarını bayt kanıtıyla sil + üreten testi çıkışta temizleyecek şekilde onar; başka eve ait/belirsiz klasöre DOKUNMA, liste kutuya.
 
 ## ✅ 11 Ara 03:xx — KraL: PANEL SİPARİŞ ARAMASI + 5. BİRLEŞİM (P36) CANLI · kanıt: /private/tmp/claude-501/s/457507544352/scratchpad/kanit/2026-12-11-kral-siparis-arama-birlesim5.txt
 - Okan emri (TeKiN aracılığıyla): panelde sipariş araması — `POST /yonet/ara` (no/son ek, ad, telefon, e-posta, tutar, tarih, kargo kodu); main `76c49d7fb`, pruvo-shop 27d4bf89; test 62/62 (CI Node 20 → `shop/test/ortak/sqlite-kopru.py`). `tools/siparisler.py` repo kökünden (`4d08d7f98`).
