@@ -6,7 +6,11 @@
 
 - 🔴🔴🔴 **Okan 20 Eki 20:2x:** Okan'a "bas/tıkla/onayla" YOK, işi bitir, son çare pencere, cevap ≤2 cümle (hafıza `okan-emri-is-biter-pencere-son-care-20-eki`). **Okan kalıcı izni 14:2x:** çip dalı SERİT B yeşil → sormadan merge.
 
-## ✅ 11 Ara 03:xx — KraL: PANEL SİPARİŞ ARAMASI + 5. BİRLEŞİM (P36) CANLI · kanıt: /private/tmp/claude-501/s/457507544352/scratchpad/kanit/2026-12-11-kral-panel-arama-birlesim5.txt
+## ✅ 12 Ara 17:xx — KraL: 6. BİRLEŞİM (P37) CANLI · kanıt: /private/tmp/claude-501/s/457507544352/scratchpad/kanit/2026-12-12-kral-birlesim6.txt
+- MaCiT P37 `aef184e91` → dal `kral/birlesim6` `5dfaffdeb` → main merge `e48d68b00` (main `fa9bda23e` ile, çakışma 0); 491 ürün açıklaması, diğer alan md5 eşit; yıl kaynağı 424/424, metin-sağlık + katalog-alan YEŞİL; SERİT B 48997484395 uç ESIT (yalnız cron-nabzi), DAL_PROVA 9/0/0; Pages 49005226090 deploy+yayin success; D1 42307 0/0/0; parite 300 BİREBİR. Toplam P1–P37 15.330.
+- 🔴 SIRADAKİ: MaCiT P38 (`macit/dosya-p38-12ara`, `aef184e91` üstünde, oturum `macit-p36`) bitince 7. birleşim — aynı yordam. Okan'a çıkan: YOK.
+
+## ✅ 11 Ara 03:xx — KraL: PANEL SİPARİŞ ARAMASI + 5. BİRLEŞİM (P36) CANLI · kanıt: /private/tmp/claude-501/s/457507544352/scratchpad/kanit/2026-12-11-kral-siparis-arama-birlesim5.txt
 - Okan emri (TeKiN aracılığıyla): panelde sipariş araması — `POST /yonet/ara` (no/son ek, ad, telefon, e-posta, tutar, tarih, kargo kodu); main `76c49d7fb`, pruvo-shop 27d4bf89; test 62/62 (CI Node 20 → `shop/test/ortak/sqlite-kopru.py`). `tools/siparisler.py` repo kökünden (`4d08d7f98`).
 - 5. birleşim: MaCiT P36 `8cc46edcc` → merge `2c94f9b12`; 495 ürün açıklaması (mesajdaki 501 hatalı ölçüm); SERİT B uç ESIT, DAL_PROVA YEŞİL, Pages 48768440115 yayın success, D1 42307 0/0/0, parite 300 BİREBİR.
 - 🔴 SIRADAKİ: MaCiT P37 (`macit/dosya-p37-*`, `8cc46edcc` üstünde, oturum `macit-p36`) bitince 6. birleşim — aynı yordam (main'le merge commit). Kalan havuz ~19 bin. Okan'a çıkan: YOK.
