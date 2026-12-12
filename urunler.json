@@ -434199,13 +434199,27 @@
       "Hyundai"
     ],
     "baslik": "Hyundai Ioniq 5 Bagaj Kapağı Titreşim Şimi (2'li Set)",
-    "aciklama": "Bagaj kapağının sağında ve solundaki sabit kılavuz parçaları ile gövde arasına giren, boşluk alan ince şim plakasıdır.\n- Kapağın yolda sağa sola oynamasından kaynaklanan tıkırtıyı keser\n- 2'li set olarak gönderilir: kapağın sağ ve sol kılavuzu için birer adet\n- İki farklı kalınlıkta gelir, boşluğa göre biri seçilir\n- Isıya ve dış hava koşullarına dayanıklı malzeme tercih edilmesi uygun olur\n- Model dosyası: 2 alternatif kalınlık (1,5 mm ve 2 mm, 64 × 30 mm); set seçilen kalınlıkta 2 adet basılır, siparişte kalınlığı belirtin\n- Uyum: Hyundai Ioniq 5 (kaynakta 2024 model yılı belirtilir)\nYaklaşık dış ölçüler: 64 × 30 × 2 mm.",
+    "aciklama": "Bagaj kapağının sağında ve solundaki sabit kılavuz parçaları ile gövde arasına giren, boşluk alan ince şim plakasıdır.\n- Kapağın yolda sağa sola oynamasından kaynaklanan tıkırtıyı keser\n- 2'li set olarak gönderilir: kapağın sağ ve sol kılavuzu için birer adet\n- İki farklı kalınlıkta gelir, boşluğa göre biri seçilir\n- Isıya ve dış hava koşullarına dayanıklı malzeme tercih edilmesi uygun olur\n- Kalınlık seçenekleri: 1 mm, 1,5 mm ve 2 mm (64 × 30 mm); set seçilen kalınlıkta 2 adet basılır\n- Uyum: Hyundai Ioniq 5 (kaynakta 2024 model yılı belirtilir)\nYaklaşık dış ölçüler: 64 × 30 × 2 mm.",
     "fiyat": "250 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr1581403-1.jpg",
       "https://media.pruvo3d.com/urunler/pr1581403-2.jpg",
       "https://media.pruvo3d.com/urunler/pr1581403-3.jpg",
       "https://media.pruvo3d.com/urunler/pr1581403-4.jpg"
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "1mm",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "1,5mm",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "2mm",
+        "fark_tl": 0
+      }
     ]
   },
   {
