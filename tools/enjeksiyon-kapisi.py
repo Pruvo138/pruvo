@@ -62,10 +62,13 @@ def govdeyi_cikar(html):
 
 def node_check(js_metni):
     """node --check ile sözdizimi denetimi (gerçek parser; regex tahmini değil)."""
-    yol = os.path.join(tempfile.mkdtemp(), "parca.js")
-    with open(yol, "w", encoding="utf-8") as f:
-        f.write(js_metni)
-    p = subprocess.run(["node", "--check", yol], capture_output=True, text=True)
+    # Gecici klasor cikista SILINIR (12 Ara 2026: mkdtemp() her kosumda tmp* birakiyordu,
+    # 2 gunde 16 klasor; Okan emri "gereksiz dosyalarla pc yi sisirmeyin").
+    with tempfile.TemporaryDirectory(prefix="pruvo-enjeksiyon-") as dizin:
+        yol = os.path.join(dizin, "parca.js")
+        with open(yol, "w", encoding="utf-8") as f:
+            f.write(js_metni)
+        p = subprocess.run(["node", "--check", yol], capture_output=True, text=True)
     return p.returncode == 0, (p.stderr or "").strip().split("\n")[0]
 
 
@@ -98,14 +101,14 @@ console.log("TANIMLI");
 
 def runtime_tanimli(js_metni):
     """Script'i gerçekten koşturup window.pruvoRef / pruvoRefRiza tanımlı mı ölçer."""
-    dizin = tempfile.mkdtemp()
-    js_yol = os.path.join(dizin, "modul.js")
-    h_yol = os.path.join(dizin, "harness.js")
-    with open(js_yol, "w", encoding="utf-8") as f:
-        f.write(js_metni)
-    with open(h_yol, "w", encoding="utf-8") as f:
-        f.write(HARNESS)
-    p = subprocess.run(["node", h_yol, js_yol], capture_output=True, text=True)
+    with tempfile.TemporaryDirectory(prefix="pruvo-enjeksiyon-") as dizin:  # cikista silinir
+        js_yol = os.path.join(dizin, "modul.js")
+        h_yol = os.path.join(dizin, "harness.js")
+        with open(js_yol, "w", encoding="utf-8") as f:
+            f.write(js_metni)
+        with open(h_yol, "w", encoding="utf-8") as f:
+            f.write(HARNESS)
+        p = subprocess.run(["node", h_yol, js_yol], capture_output=True, text=True)
     return p.returncode == 0, ((p.stdout or "") + (p.stderr or "")).strip().split("\n")[0]
 
 
