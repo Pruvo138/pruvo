@@ -45,6 +45,7 @@ tukenirse kesir uretmek yerine fail-loud durur ve `--seq-normalize` ister.
 """
 
 import argparse
+import atexit
 from datetime import datetime, timedelta, timezone
 import fcntl
 import importlib.util
@@ -1178,9 +1179,28 @@ def head_katalogu():
         sys.exit("!! --head COZULEMEDI: `git show HEAD:urunler.json` rc=%d\n   %s"
                  % (p.returncode, (p.stderr or "").strip()[:300]))
     fd, yol = tempfile.mkstemp(prefix="d1-sync-head-", suffix=".json")
+    # 🔴 DISK ("ureten temizler", 12 Ara 2026): bu kopya ~37 MB; eskiden HIC silinmiyordu
+    # (sistem gecici klasorunde 2 gunde 8 dosya / ~296 MB olculdu). Surec cikisinda silinir.
+    GECICI_KAYNAKLAR.append(yol)
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         f.write(p.stdout)
     return yol, sha
+
+
+GECICI_KAYNAKLAR = []
+
+
+def gecici_kaynaklari_sil():
+    """`--head` kopyalarini siler (atexit; sys.exit yolunda da kosar). Yoksa sessiz gecer."""
+    while GECICI_KAYNAKLAR:
+        yol = GECICI_KAYNAKLAR.pop()
+        try:
+            os.unlink(yol)
+        except FileNotFoundError:
+            pass
+
+
+atexit.register(gecici_kaynaklari_sil)
 
 
 def kaynak_coz(kaynak=None, head=False):
