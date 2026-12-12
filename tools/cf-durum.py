@@ -175,6 +175,156 @@ def d1_durum():
         raise AgHatasi("d1-sync.py --durum rc=%s (ustteki ciktiya bakin)" % p.returncode)
 
 
+# ---------------------------------------------------------------- WORKER (salt-okur analitik)
+def turnstile_durum(token, acc, gun):
+    """Turnstile gunluk olay kirilimi (challenge verildi/cozuldu/...): odeme formundaki bot
+    kapisinin gercek musteriyi durdurup durdurmadigi buradan okunur."""
+    since = (datetime.now(timezone.utc) - timedelta(days=gun)).strftime("%Y-%m-%d")
+    sorgu = {"query": (
+        "query { viewer { accounts(filter: {accountTag: \"%s\"}) { "
+        "turnstileAdaptiveGroups(limit: 2000, filter: {date_geq: \"%s\"}, "
+        "orderBy: [date_ASC]) { count dimensions { date eventType } } } } }"
+        % (acc, since))}
+    g = _cf_istek("/graphql", token, "Account → Account Analytics → Read",
+                  method="POST", data=sorgu)
+    if g.get("errors"):
+        raise AgHatasi("GraphQL analitik hatasi: " +
+                       re.sub(r"[0-9a-f]{32}", "…",
+                              json.dumps(g["errors"], ensure_ascii=False))[:400])
+    gruplar = (((g.get("data") or {}).get("viewer") or {}).get("accounts") or [{}])[0]
+    tablo, turler = {}, set()
+    for s in gruplar.get("turnstileAdaptiveGroups") or []:
+        d = s["dimensions"]
+        tablo.setdefault(d["date"], {})[d["eventType"]] = s["count"]
+        turler.add(d["eventType"])
+    sira = sorted(turler)
+    print("Turnstile — gunluk olaylar (UTC gun, son %d gun):" % gun)
+    print("  %-10s  %s" % ("gun", "  ".join(sira)))
+    for gun_ad in sorted(tablo):
+        print("  %-10s  %s" % (gun_ad, "  ".join("%*d" % (len(t), tablo[gun_ad].get(t, 0))
+                                                for t in sira)))
+    if not tablo:
+        print("  (satir yok)")
+
+
+def worker_hata_saatleri(token, acc, ad, gun):
+    """Worker'in >=400 HTTP yanitlarinin SAATLIK dagilimi (UTC) — gunluk sicramayi
+    musteri trafigi / gelistirme koşumu ayrimi icin saate indirir."""
+    since = (datetime.now(timezone.utc) - timedelta(days=gun)).strftime("%Y-%m-%d")
+    sorgu = {"query": (
+        "query { viewer { accounts(filter: {accountTag: \"%s\"}) { "
+        "workersInvocationsAdaptive(limit: 5000, filter: {scriptName: \"%s\", "
+        "date_geq: \"%s\", httpResponseStatus_geq: 400}, orderBy: [datetimeHour_ASC]) "
+        "{ dimensions { datetimeHour httpResponseStatus } sum { requests } } } } }"
+        % (acc, ad, since))}
+    g = _cf_istek("/graphql", token, "Account → Account Analytics → Read",
+                  method="POST", data=sorgu)
+    if g.get("errors"):
+        raise AgHatasi("GraphQL analitik hatasi: " +
+                       re.sub(r"[0-9a-f]{32}", "…",
+                              json.dumps(g["errors"], ensure_ascii=False))[:300])
+    gruplar = (((g.get("data") or {}).get("viewer") or {}).get("accounts") or [{}])[0]
+    satirlar = gruplar.get("workersInvocationsAdaptive") or []
+    print("Worker %s — >=400 yanitlarin saatleri (UTC):" % ad)
+    for s in satirlar:
+        d = s["dimensions"]
+        print("  %s  %d  x%d" % (d["datetimeHour"], d["httpResponseStatus"],
+                                 s["sum"]["requests"]))
+    if not satirlar:
+        print("  (>=400 yanit yok)")
+
+
+def worker_durum(token, acc, ad, gun):
+    """Worker'in gunluk cagri sayisi status kirilimiyla (success/clientError/
+    scriptThrewException/...). Odeme yolu olcumu (49, 12 Ara 2026): Worker hata ekseni
+    panel yerine buradan okunur. Gun sinirlari UTC'dir."""
+    since = (datetime.now(timezone.utc) - timedelta(days=gun)).strftime("%Y-%m-%d")
+    sorgu = {"query": (
+        "query { viewer { accounts(filter: {accountTag: \"%s\"}) { "
+        "workersInvocationsAdaptive(limit: 2000, filter: {scriptName: \"%s\", "
+        "date_geq: \"%s\"}, orderBy: [date_ASC]) { dimensions { date status "
+        "httpResponseStatus } "
+        "sum { requests errors subrequests } } } } }" % (acc, ad, since))}
+    g = _cf_istek("/graphql", token, "Account → Account Analytics → Read",
+                  method="POST", data=sorgu)
+    if g.get("errors"):
+        raise AgHatasi("GraphQL analitik hatasi: " +
+                       json.dumps(g["errors"], ensure_ascii=False)[:300])
+    gruplar = (((g.get("data") or {}).get("viewer") or {}).get("accounts") or [{}])[0]
+    tablo = {}
+    durumlar = set()
+    for satir in gruplar.get("workersInvocationsAdaptive") or []:
+        d = satir["dimensions"]
+        gun_satir = tablo.setdefault(d["date"], {})
+        # status=success olsa da Worker'in KENDI dondurdugu 4xx/5xx ayri sayilir
+        # (handled 500 "sunucu-hatasi" istisna degildir, status'te gorunmez).
+        hs = d.get("httpResponseStatus") or 0
+        kova = d["status"] if d["status"] != "success" else (
+            "http%dxx" % (hs // 100) if hs else "success")
+        gun_satir[kova] = gun_satir.get(kova, 0) + satir["sum"]["requests"]
+        durumlar.add(kova)
+    sira = sorted(durumlar, key=lambda x: (not x.startswith("http"), x))
+    print("Worker %s — gunluk cagri (UTC gun, son %d gun):" % (ad, gun))
+    print("  %-10s %7s  %s" % ("gun", "toplam", "  ".join(sira)))
+    for gun_ad in sorted(tablo):
+        satir = tablo[gun_ad]
+        print("  %-10s %7d  %s" % (gun_ad, sum(satir.values()),
+                                   "  ".join("%*d" % (len(s), satir.get(s, 0)) for s in sira)))
+    if not tablo:
+        print("  (satir yok — script adi yanlis ya da donemde cagri yok)")
+
+
+def yol_durum(token, onek, gun):
+    """pruvo3d.com bolge analitiginden `onek` ile baslayan yollarin 4xx/5xx kirilimi
+    (gun x yol x kod). Ucretsiz planda bu veri kumesinin saklama suresi kisadir; geri
+    donen en eski gun ciktida yazilir — olculemeyen gun SESSIZ YESIL sayilmaz."""
+    if not onek.startswith("/"):
+        onek = "/" + onek  # `--yol api/shop/` bicimi de kabul (bas slash'siz yazilabilir)
+    zres = _cf_istek("/zones?name=pruvo3d.com", token, "Zone → Zone → Read")
+    zonlar = zres.get("result") or []
+    if not zonlar:
+        raise AgHatasi("pruvo3d.com zone'u bu hesapta gorunmuyor.")
+    zid = zonlar[0]["id"]
+    simdi = datetime.now(timezone.utc)
+    sonuc = {}
+    eski = None
+    for i in range(gun, -1, -1):
+        bas = (simdi - timedelta(days=i)).replace(hour=0, minute=0, second=0, microsecond=0)
+        bit = min(bas + timedelta(days=1), simdi)
+        if bit <= bas:
+            continue
+        sorgu = {"query": (
+            "query { viewer { zones(filter: {zoneTag: \"%s\"}) { "
+            "httpRequestsAdaptiveGroups(limit: 500, filter: {datetime_geq: \"%s\", "
+            "datetime_lt: \"%s\", clientRequestPath_like: \"%s%%\", "
+            "edgeResponseStatus_geq: 400}) { count dimensions { clientRequestPath "
+            "clientRequestHTTPMethodName edgeResponseStatus } } } } }"
+            % (zid, bas.strftime("%Y-%m-%dT%H:%M:%SZ"), bit.strftime("%Y-%m-%dT%H:%M:%SZ"),
+               onek))}
+        g = _cf_istek("/graphql", token, "Zone → Analytics → Read", method="POST", data=sorgu)
+        if g.get("errors"):
+            ham = json.dumps(g["errors"], ensure_ascii=False)
+            ham = re.sub(r"[0-9a-f]{32}", "…", ham)  # token/zone id'leri yazilmaz
+            print("  %s OLCULEMEDI: %s" % (bas.strftime("%Y-%m-%d"), ham[:160]))
+            continue
+        eski = eski or bas.strftime("%Y-%m-%d")
+        zon = (((g.get("data") or {}).get("viewer") or {}).get("zones") or [{}])[0]
+        for s in zon.get("httpRequestsAdaptiveGroups") or []:
+            d = s["dimensions"]
+            k = (bas.strftime("%Y-%m-%d"), d["clientRequestHTTPMethodName"],
+                 d["clientRequestPath"], d["edgeResponseStatus"])
+            sonuc[k] = sonuc.get(k, 0) + s["count"]
+    if eski is None:
+        # Hicbir gun olculemediyse "yanit yok" YAZILMAZ (sessiz yesil yasak).
+        raise YetkiEksik("bolge analitigi hicbir gunde okunamadi — token'da "
+                         "'Zone → Analytics → Read' kapsami gerekir (OKAN KAPISI).")
+    print("%s* yollarinda >=400 yanit (UTC gun; olculen en eski gun: %s):" % (onek, eski))
+    for k in sorted(sonuc):
+        print("  %s %-6s %-40s %d  x%d" % (k[0], k[1], k[2][:40], k[3], sonuc[k]))
+    if not sonuc:
+        print("  (>=400 yanit yok)")
+
+
 # ---------------------------------------------------------------- R2
 def r2_durum(token, acc):
     res = _cf_istek("/accounts/%s/r2/buckets?per_page=50" % acc, token,
@@ -476,13 +626,22 @@ def main():
     ap.add_argument("--pages", action="store_true", help="GitHub Pages son dagitimlar")
     ap.add_argument("--dns", action="store_true", help="pruvo3d.com DNS kayitlari (maskeli)")
     ap.add_argument("--hepsi", action="store_true", help="hepsini sirayla")
+    ap.add_argument("--worker", metavar="AD",
+                    help="Worker gunluk cagri/durum kirilimi (or. pruvo-shop)")
+    ap.add_argument("--gun", type=int, default=14,
+                    help="--worker/--yol icin gun sayisi (vars. 14)")
+    ap.add_argument("--yol", metavar="ONEK",
+                    help="bolge analitigi: ONEK ile baslayan yollarda >=400 yanitlar "
+                         "(or. /api/shop/)")
+    ap.add_argument("--turnstile", action="store_true",
+                    help="Turnstile gunluk olay kirilimi (bot kapisi musteriyi durduruyor mu)")
     ap.add_argument("-n", type=int, default=5, help="--pages icin dagitim sayisi (vars. 5)")
     ap.add_argument("--kendini-test", action="store_true",
                     help="dosya kimlik kolunun fail-closed davranisini OLCER (ag YOK)")
     a = ap.parse_args()
     if a.kendini_test:
         return _kendini_test()
-    if not (a.d1 or a.r2 or a.pages or a.dns or a.hepsi):
+    if not (a.d1 or a.r2 or a.pages or a.dns or a.hepsi or a.worker or a.yol or a.turnstile):
         ap.print_help()
         return RC_OK
 
@@ -491,7 +650,7 @@ def main():
         rcler.append(_kosu("D1", d1_durum))
 
     token = acc = None
-    cf_gerek = a.r2 or a.dns or a.hepsi
+    cf_gerek = a.r2 or a.dns or a.hepsi or a.worker or a.yol or a.turnstile
     if cf_gerek:
         try:
             token, acc, kaynak = kimlik_bul()
@@ -511,6 +670,24 @@ def main():
             rcler.append(_kosu("R2", lambda: (_ for _ in ()).throw(e)))
         else:
             rcler.append(_kosu("R2", lambda: r2_durum(token, acc)))
+    if a.worker:
+        try:
+            acc = hesap_id_bul(token, acc)
+        except (YetkiEksik, AgHatasi) as e:
+            print("!! hesap id cozulemedi — WORKER bolumu: %s\n" % e)
+            return RC_YETKI if isinstance(e, YetkiEksik) else RC_AG
+        rcler.append(_kosu("WORKER", lambda: worker_durum(token, acc, a.worker, a.gun)))
+        rcler.append(_kosu("WORKER-SAAT",
+                           lambda: worker_hata_saatleri(token, acc, a.worker, a.gun)))
+    if a.yol:
+        rcler.append(_kosu("YOL", lambda: yol_durum(token, a.yol, a.gun)))
+    if a.turnstile:
+        try:
+            acc = hesap_id_bul(token, acc)
+        except (YetkiEksik, AgHatasi) as e:
+            print("!! hesap id cozulemedi — TURNSTILE bolumu: %s\n" % e)
+            return RC_YETKI if isinstance(e, YetkiEksik) else RC_AG
+        rcler.append(_kosu("TURNSTILE", lambda: turnstile_durum(token, acc, a.gun)))
     if a.pages or a.hepsi:
         rcler.append(_kosu("PAGES", lambda: pages_durum(a.n)))
     if a.dns or a.hepsi:
