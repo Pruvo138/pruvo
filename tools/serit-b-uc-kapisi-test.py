@@ -25,7 +25,8 @@ M9 jeton satira sabitli degil -> V15.
 A4 "elle" ALT HALI (3 Ara 2026, BaBa 11:3x ⓐ′): E1 A4 elle taze (yas 2.0 + gecen 1 sa)
 + A0/A3/A5 -> ESIT + `sebep=teslim+elle-olcum` · E2 A4 bayat -> RED · E3 A4 yok -> RED ·
 E4 elle ama yas 8.5 + gecen 1 sa (>tavan) -> RED · E5 A4 + A1 -> RED · E6 exit code 2 -> RED ·
-E7 A4'suz eski alarm -> eski NABIZ satiri birebir · E8 completedAt yok -> RED.
+E7 A4'suz eski alarm -> eski NABIZ satiri birebir · E8 completedAt yok -> RED ·
+E9 elle + ✔ KIRMIZI TEYITLI eki (13 Ara, 49019220247) -> ESIT · E10 elle + yabanci ek -> RED.
 SAHTE IKILI (3 Ara 2026): S1 `PRUVO_SERIT_GH` set -> her hukum satiri `TEST ` ile baslar,
 gercek `^SERIT_UC=` satiri 0 · S2 hicbir `PRUVO_SERIT_*` yok -> cikti BUGUNKU gibi (oneksiz).
 Mutantlar: EM1 ⓑ2 yas kontrolu kaldirildi (E4) · EM2 ⓑ1 sablon eslesmesi True (E2/E3) ·
@@ -128,15 +129,21 @@ LOG_NABIZ_YANKI = ("2026-12-01T23:34:22Z   [PASS] K999 yanki -> SONUC: 🔴 ALAR
 # ── A4 "elle" FIKSTURLERI (3 Ara 2026, BaBa 11:3x ⓐ′) ─────────────────────────
 # A4 satırının METNİ ŞABLONDAN alınır (tools/cron-nabiz-kapisi.py — tek kaynak):
 # test de metni kopyalamaz, kapı da eşleşme regex'ini şablondan türetir.
-def _a4_sablonlari():
+def _cron_nabiz_mod():
     import importlib.util
     spec = importlib.util.spec_from_file_location("cron_nabiz_kapisi", CRON_NABIZ)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    return mod.A4_SABLON
+    return mod
 
 
-A4_SABLON = _a4_sablonlari()
+_CN_MOD = _cron_nabiz_mod()
+A4_SABLON = _CN_MOD.A4_SABLON
+# ✔ KIRMIZI TEYITLI eki (13 Ara 2026): GERCEK uretici `_duzeltme_notu`'ndan — kopya YOK.
+# OLCULDU: 49019220247 (12 Ara) A4 elle satiri bu eki tasiyordu, E1 tasimiyordu.
+TEYIT_EKI = _CN_MOD._duzeltme_notu({"teyit": {"sinif": "dogrulandi", "beyan": 3,
+                                               "en_yeni_metin": "11.3 sa once",
+                                               "deneme": 1}}, None)
 DUSEN_A4 = "A0 · A3(d1-uzlastirici.yml) · A5 · A4(paket-tazelik-alarmi.yml)"
 DUSEN_A4_A1 = DUSEN_A4 + " · A1"
 
@@ -147,11 +154,11 @@ def _tamam_iso(saat_geri):
         "%Y-%m-%dT%H:%M:%SZ")
 
 
-def _a4_log(hal="elle", yas=2.0, kosum="47007133181", n=9, dusen=DUSEN_A4, rc="1"):
+def _a4_log(hal="elle", yas=2.0, kosum="47007133181", n=9, dusen=DUSEN_A4, rc="1", ek=""):
     """cron-nabzi logu: A4 satırı + SONUC (DUSEN KOL) + exit code satırı."""
     sablon = A4_SABLON[hal]
     if hal == "elle":
-        metin = sablon % (yas, kosum, n)
+        metin = sablon % (yas, kosum, n) + ek
     elif hal == "bayat":
         metin = sablon % (yas, n, yas, kosum, "abcdef123456")
     else:
@@ -170,6 +177,8 @@ LOG_A4_YOK = _a4_log(hal="yok")
 LOG_A4_A1 = _a4_log(dusen=DUSEN_A4_A1)
 LOG_A4_RC2 = _a4_log(rc="2")
 LOG_A4_YASLI = _a4_log(yas=8.5)
+LOG_A4_TEYITLI = _a4_log(ek=TEYIT_EKI)
+LOG_A4_YABANCI_EK = _a4_log(ek=" · ⚠ yabanci ek")
 JOB_TAMAM_1SA = json.dumps({"completed_at": _tamam_iso(1)})
 JOB_TAMAM_YOK = "{}"
 
@@ -243,6 +252,7 @@ STDERR_BEK = {
     "E5": "sart-b:dusen-kol:A1",
     "E6": "sart-b:exit-kod:2",
     "E8": "sart-b:a4-completed-at-yok",
+    "E10": "sart-b:a4-elle-degil",
     "S1": "SAHTE_IKILI=",
 }
 
@@ -379,6 +389,12 @@ def vakalar(ad):
         ("E7", nabiz_env(ad), 0, f"SERIT_UC=ESIT run={RUN} sha={UC[:12]}",
          "SERIT_NABIZ=KIRMIZI sebep=teslim kapanis=main-nobeti", "SERIT_PARITE=GECTI"),
         ("E8", nabiz_env(ad, log78=LOG_A4_ELLE, job_meta=JOB_TAMAM_YOK), 1,
+         "SERIT_UC=RED sebep=basarisiz"),
+        # 13 Ara 2026: E9 elle + ✔ TEYITLI eki (49019220247 bicimi) -> ESIT · E10 elle +
+        # YABANCI ek -> RED (ek kabulu genel kuyruk DEGIL, yalniz teyit eki).
+        ("E9", nabiz_env(ad, log78=LOG_A4_TEYITLI, job_meta=JOB_TAMAM_1SA), 0,
+         f"SERIT_UC=ESIT run={RUN} sha={UC[:12]}", NABIZ_A4, "SERIT_PARITE=GECTI"),
+        ("E10", nabiz_env(ad, log78=LOG_A4_YABANCI_EK, job_meta=JOB_TAMAM_1SA), 1,
          "SERIT_UC=RED sebep=basarisiz"),
         # S1: YALNIZ PRUVO_SERIT_GH set (CASE_MOD "yol_ile_gh") -> `TEST ` oneki.
         ("S1", nabiz_env(ad, log78=LOG_A4_ELLE, job_meta=JOB_TAMAM_1SA), 0,
