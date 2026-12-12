@@ -877183,7 +877183,7 @@
       "Mercedes"
     ],
     "baslik": "Mercedes C63 Yağ Doldurma Hunisi",
-    "aciklama": "Mercedes C63 Yağ Doldurma Hunisi özel üretim yedeği. Mercedes için motor yağ dolum kapağını kolayca açmak için kapağa oturan anahtardır. Kırılan/eskiyen orijinalin yerine geçer.\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n- Model dosyası: 1 dosya, 1 parça (90 × 90 × 45 mm)\n- Uyum: Mercedes-AMG C 63; üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 90 × 90 × 45 mm.",
+    "aciklama": "Mercedes-AMG C 63 motorunun yağ dolum ağzına oturan yağ doldurma hunisidir; yağ eklerken dökülmeyi önler.\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n- Model dosyası: 1 dosya, 1 parça (90 × 90 × 45 mm)\n- Uyum: Mercedes-AMG C 63; üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 90 × 90 × 45 mm.",
     "fiyat": "500 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/mercedes-c63-yag-doldurma-hunisi-1.jpg"
@@ -888766,7 +888766,7 @@
       "E46"
     ],
     "baslik": "BMW E46 Yağ Kapağı Soketi (36mm)",
-    "aciklama": "BMW E46 Yağ Kapağı Soketi (36mm) özel üretim yedeği. BMW E46 için motor yağ dolum kapağını kolayca açmak için kapağa oturan anahtardır. Kırılan/eskiyen orijinalin yerine geçer.\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n- Model dosyası: 1 dosya, 1 parça (52 × 52 × 30 mm)\n- Uyum: BMW E46 (model üretim yılları 1997-2006)\n\nYaklaşık dış ölçüler: 52 × 52 × 30 mm.",
+    "aciklama": "BMW yağ dolum kapağını çevirmek için 36 mm lokmadır (kaynakta E36, E39 ve E46 belirtilir).\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n- Model dosyası: 1 dosya, 1 parça (52 × 52 × 30 mm)\n- Uyum: BMW E46 (model üretim yılları 1997-2006)\n\nYaklaşık dış ölçüler: 52 × 52 × 30 mm.",
     "fiyat": "500 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/bmw-e46-yag-kapagi-soketi-36mm-1.jpg",
@@ -891447,10 +891447,11 @@
     "id": "bmw-r1200-yag-kapagi-anahtari",
     "kategori": "Motosiklet",
     "marka": [
-      "BMW"
+      "BMW",
+      "R1200"
     ],
     "baslik": "BMW R1200 Yağ Kapağı Anahtarı",
-    "aciklama": "BMW R1200 Yağ Kapağı Anahtarı özel üretim yedeği. BMW için motor yağ dolum kapağını kolayca açmak için kapağa oturan anahtardır. Kırılan/eskiyen orijinalin yerine geçer.\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n\nYaklaşık dış ölçüler: 26 × 24 × 24 mm.",
+    "aciklama": "BMW R1200 (2005–2009) motosikletin yağ dolum kapağını çevirmek için alettir; sonraki yıllarda kapak farklıdır.\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n\nYaklaşık dış ölçüler: 26 × 24 × 24 mm.",
     "fiyat": "500 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/bmw-r1200-yag-kapagi-anahtari-1.jpg",
@@ -891464,7 +891465,8 @@
     "altkategori": "Motor Bölümü",
     "uyum": [
       {
-        "marka": "BMW"
+        "marka": "BMW",
+        "model": "R1200"
       }
     ]
   },
@@ -892658,7 +892660,7 @@
       "BMW"
     ],
     "baslik": "BMW Yağ Kapağı Anahtarı — G650GS Uyumlu",
-    "aciklama": "BMW Yağ Kapağı Anahtarı özel üretim yedeği. BMW için motor yağ dolum kapağını kolayca açmak için kapağa oturan anahtardır. Kırılan/eskiyen orijinalin yerine geçer.\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n- Model dosyası: 1 dosya, 1 parça (43 × 32 × 32 mm)\n- Uyum: BMW G650GS; üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 43 × 32 × 32 mm.",
+    "aciklama": "BMW motosiklet yağ dolum kapağını çevirmek için anahtardır (kaynakta G650GS'e uyduğu belirtilir); 1/2 inç cırcıra takılır ya da elle kullanılır.\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n- Model dosyası: 1 dosya, 1 parça (43 × 32 × 32 mm)\n- Uyum: BMW G650GS; üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 43 × 32 × 32 mm.",
     "fiyat": "500 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/bmw-yag-kapagi-anahtari-3-1.jpg",
@@ -895082,10 +895084,14 @@
     "id": "bmw-yag-kapagi-anahtari",
     "kategori": "Otomobil",
     "marka": [
-      "BMW"
+      "Volkswagen",
+      "Golf",
+      "Passat",
+      "BMW",
+      "X1"
     ],
-    "baslik": "BMW Yağ Kapağı Anahtarı — 74 mm Soket",
-    "aciklama": "BMW Yağ Kapağı Anahtarı özel üretim yedeği. BMW için motor yağ dolum kapağını kolayca açmak için kapağa oturan anahtardır. Kırılan/eskiyen orijinalin yerine geçer.\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n- Model dosyası: 1 dosya, 1 parça (88 × 88 × 53 mm)\n- Uyum: BMW; üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 88 × 88 × 53 mm.",
+    "baslik": "VW / BMW Yağ Filtresi Kapağı Lokması — 74 mm",
+    "aciklama": "74 mm yağ filtresi muhafaza kapağını sökmek için lokmadır; 1/2 inç cırcırla kullanılır.\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n- Model dosyası: 1 dosya, 1 parça (88 × 88 × 53 mm)\n- Uyum: VW Golf 4, VW Passat B5/B5.5 (3B/3BG), BMW X1 (E84); üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 88 × 88 × 53 mm.",
     "fiyat": "500 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/bmw-yag-kapagi-anahtari-1.jpg",
@@ -895098,7 +895104,16 @@
     "altkategori": "Motor Bölümü",
     "uyum": [
       {
-        "marka": "BMW"
+        "marka": "Volkswagen",
+        "model": "Golf"
+      },
+      {
+        "marka": "Volkswagen",
+        "model": "Passat"
+      },
+      {
+        "marka": "BMW",
+        "model": "X1"
       }
     ],
     "tavsiyeFilament": [
@@ -895542,7 +895557,7 @@
       "BMW"
     ],
     "baslik": "BMW Yağ Kapağı Anahtarı — Kompakt (59 mm)",
-    "aciklama": "BMW Yağ Kapağı Anahtarı özel üretim yedeği. BMW için motor yağ dolum kapağını kolayca açmak için kapağa oturan anahtardır. Kırılan/eskiyen orijinalin yerine geçer.\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n- Model dosyası: 1 dosya, 1 parça (59 × 27,9 × 13,4 mm)\n- Uyum: BMW; üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 59 × 28 × 13 mm.",
+    "aciklama": "BMW yağ dolum kapağını sökmek için alettir.\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n- Model dosyası: 1 dosya, 1 parça (59 × 27,9 × 13,4 mm)\n- Uyum: BMW; üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 59 × 28 × 13 mm.",
     "fiyat": "500 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/bmw-yag-kapagi-anahtari-2-1.jpg",
