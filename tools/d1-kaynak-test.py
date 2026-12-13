@@ -142,8 +142,14 @@ try:
     # 🔴 YALNIZ GECICI dosya silinir: bir mutant yol_h'yi AGAC dosyasina cevirebilir ve
     # kosulsuz unlink fiksturu yok ederdi -> sonraki iddialar cokerdi. Cokme kirmiziyla
     # karisir, mutant "oldurulmus" sayilirdi ([[mutasyon-kaniti-yeniden-uretilebilir]]).
+    # 🔴 A7 DISK (12 Ara 2026): --head kopyasi cikista silinmek uzere KAYITLI ve silici
+    # onu gercekten siler. Kayit yoksa (eski davranis) dosya sistem gecici klasorunde kalirdi.
+    kayitli = yol_h in d1.GECICI_KAYNAKLAR
     if gecici_h and yol_h != yol_f:
-        os.unlink(yol_h)
+        d1.gecici_kaynaklari_sil()
+    dogrula("A7 🔴 --head gecici kopyasi cikista silinir (kayitli=%s, kaldi=%s)"
+            % (kayitli, os.path.exists(yol_h)),
+            kayitli and not os.path.exists(yol_h) and os.path.exists(yol_f))
 
     # ══ B) FAIL-CLOSED — sessizce CALISMA AGACINA DUSMEK YOK ════════════════════
     print("\n[B] FAIL-CLOSED — secilen kaynak okunamazsa arac DURUR")
@@ -194,7 +200,7 @@ try:
     dogrula("W2 beyan worktree HEAD sha'sini tasir: %s" % beyan_w,
             wt_sha[:12] in beyan_w, beyan_w)
     if gecici_w:
-        os.unlink(yol_w)
+        d1.gecici_kaynaklari_sil()
     _onceki = os.environ.get("PRUVO_D1_PUSH_SHA")
     os.environ["PRUVO_D1_PUSH_SHA"] = "0" * 40
     try:

@@ -233,6 +233,31 @@ def _sablon_regexi(sablon):
     return re.compile("".join(parcalar))
 
 
+# ── A4 "elle" + ✔ TEYIT EKİ (13 Ara 2026, KraL — ÖLÇÜLEN HOL) ───────────────────
+# ÖLÇÜLDÜ: 7. birleşim SERIT B 49019220247 (12 Ara 22:12Z) cron-nabzi A4 satırı
+# A4_SABLON["elle"] halinin AYNISI + sonuna `_duzeltme_notu` ✔ KIRMIZI TEYITLI eki
+# (K430, 3 Eki). fullmatch eki tanımadığı için kapı `sart-b:a4-elle-degil` dedi; test
+# fikstürü eki taşımadığı için (E1) bu hol 3 Ara'dan beri GÖRÜNMEZDİ. Ek, kırmızının iki
+# bağımsız gözlemle TEYİT edildiğini söyler (hal değişmez: hâlâ elle). YALNIZ ✔ TEYITLI
+# eki kabul edilir; metni KOPYALANMAZ — cron-nabiz-kapisi.py `_duzeltme_notu`'ndan
+# nöbetçi değerlerle TÜRETİLİR. Türetilemezse ek kabul EDİLMEZ (eski davranış, fail-closed).
+TEYIT_NOBETCI = ("\x00A\x00", "\x00B\x00", "\x00C\x00")
+
+
+def _teyit_eki_deseni(mod):
+    """`_duzeltme_notu`'nun ✔ TEYITLI eki → regex deseni ('' = türetilemedi, ek YOK)."""
+    try:
+        a, b, c = TEYIT_NOBETCI
+        ek = mod._duzeltme_notu({"teyit": {"sinif": "dogrulandi", "beyan": a,
+                                            "en_yeni_metin": b, "deneme": c}}, None)
+    except Exception:
+        return ""
+    if not isinstance(ek, str) or not all(n in ek for n in TEYIT_NOBETCI):
+        return ""
+    parcalar = re.split("|".join(re.escape(n) for n in TEYIT_NOBETCI), ek)
+    return "(?:.+?)".join(re.escape(p) for p in parcalar)
+
+
 def _cron_nabiz_modulu():
     """tools/cron-nabiz-kapisi.py'yi importlib ile yükler (TEK KAYNAK: A4_SABLON +
     PAKET_BAYATLIK_TAVAN_SAAT)."""
@@ -306,7 +331,11 @@ def _a4_kosullari(log, job_id):
         tavan = _a4_tavan(mod)
     except Exception:
         return False, "a4-sablon-okunamadi", "", 0.0
-    ok, yas, kosum, sebep = _a4_elle_satiri(log, _sablon_regexi(sablon))
+    sablon_re = _sablon_regexi(sablon)
+    ek = _teyit_eki_deseni(mod)
+    if ek:
+        sablon_re = re.compile(sablon_re.pattern + "(?:" + ek + ")?")
+    ok, yas, kosum, sebep = _a4_elle_satiri(log, sablon_re)
     if not ok:
         return False, sebep, "", 0.0
     tamam, sebep = _a4_job_completed_at(job_id)
