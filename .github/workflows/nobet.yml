@@ -884,6 +884,15 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 tools/sabah-teslim/sabah-kabul.py --vaka A11 --arac tools/sabah-teslim/kral-sabah.py
 
+      # 🔴 13 Ara 2026 (BaBa 06:4x hukmu, KraL) — MEKANIK KOL KENDI BASLAR: spec
+      # yazildigi an BILINEN (yalniz cron-nabzi / kutuda damgali) disinda CANLI
+      # kirmizi varsa `isci.sh minimax-m3 <ev> <spec> tamir` ayrik oturumda baslar.
+      # Hermetik: sahte isci.sh + gecici dizin; KAPALI anahtari ve batarya kumu
+      # (`_KRAL_SABAH_ROTASYON_KUTU`) gercek tamir turunu engeller. 15 vaka (M0-M14).
+      - name: K-SabahMekanik sabah mekanik kol kabul (15 vaka)
+        if: ${{ !cancelled() }}
+        run: python3 tools/sabah-teslim/kral-sabah-mekanik-test.py
+
       # 🔴 16 Eki 2026 (`KraL-BekciDamga`, BaBa 15 Eki 23:1x (2)) — cip-dogum
       # bekcisi spec BASLIGINDAKI `KAPANDI: CANLI=0 HH:MM (BaBa hükmü HH:MM)`
       # damgasini kapanis sayar; 22 Eki eklenen `KANIT_VAR_TAMIRCI_ISCI_KOSTU` kolu

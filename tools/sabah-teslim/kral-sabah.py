@@ -1614,6 +1614,152 @@ def drive_tahliye(kuru=False, argv=None, zaman_asimi=DRIVE_TAHLIYE_ZAMAN_ASIMI):
         return h, h
 
 
+# ============================================================================
+# 🔧 MEKANİK KOL KENDİ BAŞLAR (13 Ara 2026, BaBa 06:4x hükmü · KraL)
+# ----------------------------------------------------------------------------
+# ÖLÇÜLEN BOŞLUK: spec 06:20'de doğuyor, mekanik kol (`isci.sh minimax-m3 <ev>
+# <spec> tamir`) ise BaBa'nın 09:00 teslim bloğu KraL'a ulaşıp bir oturum onu
+# okuyunca koşuyordu — canlı kırmızı en az ~3 saat (makine kapalıysa günlerce)
+# tamirsiz bekliyordu. Artık spec yazıldığı AN, BİLİNEN süzgecinden sonra CANLI
+# kırmızı kalmışsa kol buradan, AYRIK oturumda (setsid) başlar. Yargı kolu
+# (kutuya "TAMİRCİ <gün> <Ay> YARGI") DEĞİŞMEDİ: o KraL ana oturumunda kalır.
+# Aday  = spec'in kırmızı bloğunda `→ CANLI` satırı; `ARDIL SÜRÜYOR` olan DEĞİL
+#         (spec'in kendisi "hükmü bekle, ŞİMDİ TAMİR ETME" der).
+# BİLİNEN (tetik DEĞİL; BaBa teslim kolu ile AYNI anlam):
+#   ⓐ koşumun failure job kümesi TAM {"cron-nabzi"} (NABIZ sınıfı — uç kapısı
+#      tools/serit-b-uc-kapisi.py ⓐ ile aynı küme; her gün CANLI görünen kronik);
+#   ⓑ kutuda run no'su İŞARETLİ/BİLİNEN damgalı bir satırda geçiyor.
+# Job kümesi ÖLÇÜLEMEZSE aday CANLI sayılır (tamire doğru fail-closed: gerçek
+# kırmızıyı "bilinen" sanıp susturmak, boş bir tamir turundan pahalıdır).
+# Aynı gün İKİNCİ kez başlamaz (işaret dosyası `<spec>.mekanik`).
+# Satır: MEKANIK_KOL=BASLADI|ATLANDI|ENGEL … — ENGEL rc'yi 1'e yükseltir.
+# ============================================================================
+MEKANIK_MOTOR = "minimax-m3"
+MEKANIK_ETIKET = "tamir"
+ISCI_SH = Path(os.environ.get("_KRAL_SABAH_ISCI_SH")
+               or (Path.home() / ".claude/cron/isci.sh"))
+MEKANIK_LOG = Path.home() / ".claude/cron/kral-sabah-mekanik.log"
+NABIZ_JOB_KUMESI = frozenset({"cron-nabzi"})
+_KIRMIZI_SATIR_RE = re.compile(
+    r"^- \[[^\]]+\] (?P<ad>.+?) · dal=(?P<dal>\S+) · sha=`[^`]*` · run (?P<run>\d+) → "
+    r"(?P<seviye>.*)$")
+_BILINEN_DAMGA_RE = re.compile(r"B[İI]L[İI]NEN|[İI][ŞS]ARETL[İI]")
+
+
+def mekanik_adaylari(kirmizi_blok: str) -> list[tuple[str, str]]:
+    """Spec kırmızı bloğundan (run_no, iş_akışı) — CANLI ve ardılı KOŞMAYAN (saf)."""
+    adaylar = []
+    for satir in (kirmizi_blok or "").splitlines():
+        m = _KIRMIZI_SATIR_RE.match(satir.strip())
+        if not m:
+            continue
+        seviye = m.group("seviye")
+        if seviye.startswith("CANLI") and "ARDIL SÜRÜYOR" not in seviye:
+            adaylar.append((m.group("run"), m.group("ad")))
+    return adaylar
+
+
+def _gh_job_kirmizilari(run_no: str):
+    """run'ın failure job adları (frozenset) ya da None (ÖLÇÜLEMEDİ)."""
+    yol, _ = gh_yolu()
+    if yol is None:
+        return None
+    argv = [yol, "run", "view", str(run_no), "--json", "jobs"]
+    slug = _repo_slug()
+    if slug:
+        argv += ["-R", slug]
+    try:
+        r = subprocess.run(argv, capture_output=True, text=True, timeout=20, cwd=str(REPO))
+        if r.returncode != 0:
+            return None
+        import json
+        joblar = json.loads(r.stdout or "{}").get("jobs") or []
+        return frozenset(j.get("name") for j in joblar
+                         if (j.get("conclusion") or "").lower() == "failure")
+    except Exception:
+        return None
+
+
+def _kutuda_bilinen(run_no: str, kutu_txt) -> bool:
+    if not kutu_txt:
+        return False
+    desen = re.compile(r"(?<!\d)%s(?!\d)" % re.escape(str(run_no)))
+    return any(desen.search(s) and _BILINEN_DAMGA_RE.search(s)
+               for s in kutu_txt.splitlines())
+
+
+def _isci_baslat(spec_yolu: str):
+    """isci.sh'i AYRIK oturumda başlatır; (pid, hata)."""
+    if not ISCI_SH.is_file():
+        return None, "ISCI_SH_YOK:%s" % ISCI_SH
+    try:
+        MEKANIK_LOG.parent.mkdir(parents=True, exist_ok=True)
+        with open(MEKANIK_LOG, "a", encoding="utf-8") as log:
+            log.write("=== %s MEKANIK_KOL spec=%s\n" % (
+                dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), spec_yolu))
+            log.flush()
+            p = subprocess.Popen(
+                [str(ISCI_SH), MEKANIK_MOTOR, str(REPO), str(spec_yolu), MEKANIK_ETIKET],
+                stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
+                start_new_session=True, cwd=str(REPO))
+        return p.pid, None
+    except Exception as e:
+        return None, "POPEN:%s:%s" % (type(e).__name__, str(e)[:80])
+
+
+def mekanik_kol(spec_yolu, kirmizi_blok: str, *, ci_hukum: str, kuru: bool,
+                fikstur: bool, spec_var: bool, kutu_txt=None,
+                job_okuyucu=None, baslatici=None) -> tuple[str, bool]:
+    """(satır, engel_mi). `job_okuyucu`/`baslatici` yalnız test enjeksiyonudur.
+
+    Kapalı kipler (gerçek isci.sh BAŞLATILMAZ):
+      `_KRAL_SABAH_MEKANIK_KAPALI` dolu → sebep=KAPALI (elle kapatma anahtarı);
+      `_KRAL_SABAH_ROTASYON_KUTU` tanımlı → sebep=FIKSTUR (sabah-kabul bataryası
+      aracı BAYRAKSIZ koşar — A2/A5; kum kutusu olmadan gerçek tamir turu doğardı.
+      A12 drive-tahliye korumasıyla AYNI işaret, yeni bayrak değil).
+    """
+    if os.environ.get("_KRAL_SABAH_MEKANIK_KAPALI"):
+        return "MEKANIK_KOL=ATLANDI sebep=KAPALI", False
+    if kuru:
+        return "MEKANIK_KOL=ATLANDI sebep=KURU", False
+    if fikstur or os.environ.get("_KRAL_SABAH_ROTASYON_KUTU") is not None:
+        return "MEKANIK_KOL=ATLANDI sebep=FIKSTUR", False
+    if not spec_var or not spec_yolu or not Path(str(spec_yolu)).is_file():
+        return "MEKANIK_KOL=ENGEL sebep=SPEC_YOK yol=%s" % spec_yolu, True
+    if ci_hukum != "OK":
+        return "MEKANIK_KOL=ENGEL sebep=CI_OLCULEMEDI (canli kirmizi bilinemedi)", True
+    isaret = Path(str(spec_yolu) + ".mekanik")
+    job_okuyucu = job_okuyucu or _gh_job_kirmizilari
+    canli, bilinen, olculemedi = [], [], 0
+    for run_no, ad in mekanik_adaylari(kirmizi_blok):
+        if _kutuda_bilinen(run_no, kutu_txt):
+            bilinen.append(run_no)
+            continue
+        kume = job_okuyucu(run_no)
+        if kume is None:
+            olculemedi += 1
+            canli.append(run_no)
+        elif kume == NABIZ_JOB_KUMESI:
+            bilinen.append(run_no)
+        else:
+            canli.append(run_no)
+    sayilar = "canli=%d bilinen=%d job_olculemedi=%d" % (len(canli), len(bilinen), olculemedi)
+    if not canli:
+        return "MEKANIK_KOL=ATLANDI sebep=CANLI_YOK %s" % sayilar, False
+    if isaret.exists():
+        return "MEKANIK_KOL=ATLANDI sebep=ZATEN_BASLADI isaret=%s %s" % (isaret, sayilar), False
+    pid, hata = (baslatici or _isci_baslat)(str(spec_yolu))
+    if pid is None:
+        return "MEKANIK_KOL=ENGEL sebep=%s %s" % (hata, sayilar), True
+    try:
+        isaret.write_text("pid=%s runlar=%s\n" % (pid, ",".join(canli)), encoding="utf-8")
+    except OSError as e:
+        return ("MEKANIK_KOL=BASLADI pid=%s %s motor=%s runlar=%s (ISARET YAZILAMADI: %s)"
+                % (pid, sayilar, MEKANIK_MOTOR, ",".join(canli), e)), True
+    return ("MEKANIK_KOL=BASLADI pid=%s %s motor=%s runlar=%s"
+            % (pid, sayilar, MEKANIK_MOTOR, ",".join(canli))), False
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="KraL sabah spec'i")
     ap.add_argument("--kuru", action="store_true", help="dosya yazma, yalnız özet bas")
@@ -1811,6 +1957,15 @@ def main() -> int:
     sonuc_satiri, sonuc_kirmizi = sonuc_kolu(hedef, kuru, yazim_hatasi)
     print(sonuc_satiri)
     if sonuc_kirmizi:
+        rc = max(rc, 1)
+
+    # --- 🔧 MEKANİK KOL: spec diskteyse ve BİLİNEN dışı CANLI kırmızı varsa başlar ---
+    mekanik_satiri, mekanik_engel = mekanik_kol(
+        hedef, kirmizi_blok, ci_hukum=ci_hukum, kuru=kuru,
+        fikstur=args.spec_dizin is not None, spec_var=not sonuc_kirmizi,
+        kutu_txt=kutu_txt)
+    print(mekanik_satiri)
+    if mekanik_engel:
         rc = max(rc, 1)
 
     # --- ② kendini-test: ÇAPRAZ ORTAM ÖLÇÜMÜ + iç sağlık ---
