@@ -1722,7 +1722,9 @@ def mekanik_kol(spec_yolu, kirmizi_blok: str, *, ci_hukum: str, kuru: bool,
         return "MEKANIK_KOL=ATLANDI sebep=KAPALI", False
     if kuru:
         return "MEKANIK_KOL=ATLANDI sebep=KURU", False
-    if fikstur or os.environ.get("_KRAL_SABAH_ROTASYON_KUTU") is not None:
+    # Not: `os.environ.get(...)` BİÇİMİ BURADA YAZILMAZ — sabah-kabul A12 o dizgeyi
+    # drive-tahliye kum koşulunun TEKİL çapası olarak sayar (adet 2 → A12 OLCULEMEDI).
+    if fikstur or "_KRAL_SABAH_ROTASYON_KUTU" in os.environ:
         return "MEKANIK_KOL=ATLANDI sebep=FIKSTUR", False
     if not spec_var or not spec_yolu or not Path(str(spec_yolu)).is_file():
         return "MEKANIK_KOL=ENGEL sebep=SPEC_YOK yol=%s" % spec_yolu, True
