@@ -6,7 +6,8 @@
  *   python3 tools/abs-mutasyon.py                 # ONCE-KIRMIZI kaniti (o da CI'da BLOKLAYICI)
  *
  * ISLETME KARARI (Okan, 14 Agu): ABS satisa GERI ACILDI ve fiyati ASA ile BIREBIR AYNI;
- * Ev · Ofis · Dekorasyon · Skan Art · Oyun/Hobi · Fidget kategorilerinde ABS SECILEMEZ. Karbon
+ * Ev · Ofis · Dekorasyon · Skan Art · Oyun/Hobi kategorilerinde ABS SECILEMEZ (Fidget 13 Ara 2026'da
+ * silindi, urunleri Oyun/Hobi'de). Karbon
  * Katkili KAPALI KALIR.
  *
  * OLCULEN IKI SESSIZ-HATA SINIFI:
@@ -85,7 +86,7 @@ function olcumsuz(mesaj) {
 
 // ---------------------------------------------------------------- kategori kumeleri
 const DAHIL = ["Otomobil", "Marin", "Jeneratör"];
-const HARIC = ["Ev", "Ofis", "Dekorasyon", "Skan Art", "Oyun/Hobi", "Fidget"];
+const HARIC = ["Ev", "Ofis", "Dekorasyon", "Skan Art", "Oyun/Hobi"];
 const COZULEMEZ = ["", "Bilinmeyen Kategori"];
 
 // ---------------------------------------------------------------- secenekler.js (kanonik)

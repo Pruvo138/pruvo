@@ -30,7 +30,7 @@ modul sozlugunde kosar. Her mutant icin capanin TAM 1 kez gectigi, eski metnin g
 ve yeni metnin geldigi UCU DE olculur; kosum sonunda canli dosyanin sha256'si bas=son
 karsilastirilir.
 
-EKSEN D (Okan 19-20 Eki, "Diğer" renk): Figur/Fidget + konfigur kaydinda sayfa "Diğer"
+EKSEN D (Okan 19-20 Eki, "Diğer" renk): eski Figur/Fidget + konfigur kaydinda sayfa "Diğer"
 dugmesini + serbest renk kutusunu basmiyorsa IHLAL. Bu yuzden Figur/Fidget fiksturleri
 (_rs) VARSAYILAN olarak "Diğer" tasir — tasimasalardi eksen D onlari once yakalar ve
 eksen B/C mutantlari (N-7, N-9, N-11) o ortak IHLAL'in arkasina saklanirdi
@@ -111,7 +111,14 @@ def _rs(uid, kategori="Dekorasyon", mod="dogrusal", etiket=True,
     return u
 
 
-FIX_RS_GECERLI = [_rs("x-rs-figur"), _rs("x-rs-fidget", kategori="Fidget")]
+# 13 Ara 2026: "Fidget" ana kategorisi silindi, 41 urun ALTKATEGORISIZ Oyun/Hobi'ye tasindi; eksen D
+# kapsami artik id kumesiyle (kapinin DIGER_IDLERI = shop/src/konfigur-beklenen.js
+# ESKI_FIDGET_KONFIGUR_IDLERI). Fidget fiksturleri bu yuzden kumedeki GERCEK id'leri tasir —
+# sentetik id kapsama GIRMEZ (C18 iki id'nin kumede oldugunu ayrica olcer).
+_FIDGET_ID_A = "eklemli-alman-coban-kopegi"
+_FIDGET_ID_B = "eklemli-balina-kopekbaligi"
+_FIDGET_KUME_N = 41
+FIX_RS_GECERLI = [_rs("x-rs-figur"), _rs(_FIDGET_ID_A, kategori="Oyun/Hobi")]
 # C8 — etiketsiz render-setsiz urun (gorselOrnek yazilmamis).
 FIX_RS_ETIKETSIZ = [_rs("x-rs-etiketsiz", etiket=False)]
 # C9 — sinifta da on-secim Siyah aranir: renk sirasi Gri'yi one aldi.
@@ -133,11 +140,12 @@ FIX_RS_KATEGORI_DISI_ETIKETSIZ = [_rs("x-rs-ev-etiketsiz", kategori="Ev", etiket
 # dogrusal + etiketli -> yalniz eksen D ayirt eder.
 _UC_RENK = ("Siyah", "Beyaz", "Gri")
 # C13 — tek kayittan "Diğer" silindi (Figur), komsular saglam -> YALNIZ o kayit IHLAL.
-FIX_D_FIGUR_EKSIK = [_rs("x-d-figur-ok"), _rs("x-d-fidget-ok", kategori="Fidget"),
+FIX_D_FIGUR_EKSIK = [_rs("x-d-figur-ok"), _rs(_FIDGET_ID_A, kategori="Oyun/Hobi"),
                      _rs("x-d-figur-eksik", renkler=_UC_RENK)]
-# C14 — Fidget'te "Diğer" silindi -> IHLAL (kategori kumesi Figur'e daralirsa KACAR).
-FIX_D_FIDGET_EKSIK = [_rs("x-d-fidget-eksik", kategori="Fidget", renkler=_UC_RENK)]
+# C14 — eski Fidget urununde (simdi Oyun/Hobi) "Diğer" silindi -> IHLAL (id kumesi bosalirsa KACAR).
+FIX_D_FIDGET_EKSIK = [_rs(_FIDGET_ID_B, kategori="Oyun/Hobi", renkler=_UC_RENK)]
 # C15 — Figur/Fidget DISI kayitta "Diğer" yok -> YESIL (Oyun/Hobi dogrusal + Skan Art hacim).
+# 13 Ara: x-d-oyun eski Fidget kumesinde DEGIL -> Oyun/Hobi kategorisi tek basina kapsam DEGILDIR.
 FIX_D_KATEGORI_DISI = [_rs("x-d-oyun", kategori="Oyun/Hobi", renkler=_UC_RENK),
                        _rs("x-d-dekor", kategori="Dekorasyon", altkategori="Dekoratif Objeler",
                            renkler=_UC_RENK),
@@ -246,9 +254,17 @@ def c13_d_figur_eksik(mod):
 
 
 def c14_d_fidget_eksik(mod):
-    """Fidget kaydinda 'Diğer' yok -> IHLAL."""
+    """Eski Fidget (Oyun/Hobi'ye tasinan) kaydinda 'Diğer' yok -> IHLAL."""
     satir, ihlal, olc, _ = mod.denetle(FIX_D_FIDGET_EKSIK, _turet(mod))
     return (len(ihlal) == 1 and olc == [] and mod.JETON_IHLAL in satir), satir
+
+
+def c18_d_id_kumesi(mod):
+    """Eksen D id kumesi tek kaynaktan (shop/src/konfigur-beklenen.js) 41 id ile okunur."""
+    k = getattr(mod, "DIGER_IDLERI", frozenset())
+    return (len(k) == _FIDGET_KUME_N and _FIDGET_ID_A in k and _FIDGET_ID_B in k,
+            "DIGER_IDLERI=%d id (beklenen %d; A=%s B=%s)"
+            % (len(k), _FIDGET_KUME_N, _FIDGET_ID_A in k, _FIDGET_ID_B in k))
 
 
 def c15_d_kategori_disi(mod):
@@ -286,10 +302,11 @@ IDDIALAR = [
     ("C11 RS KACIS-M   (Figur modsuz+etiketle kapak capasindan kacamaz)", c11_rs_kacis_mod),
     ("C12 RS ETIKETSIZ-K (Ev dogrusal etiketsiz, renkler 0'a capali -> IHLAL)", c12_rs_kategori_disi_etiketsiz),
     ("C13 D FIGUR      (tek Figur kaydindan Diğer silindi -> yalniz o IHLAL)", c13_d_figur_eksik),
-    ("C14 D FIDGET     (Fidget kaydinda Diğer yok -> IHLAL)", c14_d_fidget_eksik),
+    ("C14 D FIDGET     (eski Fidget/Oyun-Hobi kaydinda Diğer yok -> IHLAL)", c14_d_fidget_eksik),
     ("C15 D KATEGORI   (Figur/Fidget disi Diğer'siz kayit -> TAM)", c15_d_kategori_disi),
     ("C16 D KONFIGURSUZ (konfigursuz Figur kapsam disi)", c16_d_konfigursuz),
     ("C17 D OLCULEMEDI (renk dugmesi fonksiyonu yok -> OLCULEMEDI)", c17_d_fn_yok),
+    ("C18 D ID KUMESI  (eski Fidget 41 id tek kaynaktan okunur)", c18_d_id_kumesi),
 ]
 
 # ------------------------------------------------------------------------ mutantlar
@@ -350,7 +367,7 @@ MUTANTLAR = [
      True, "C8"),
     ("N-8 SINIF KATEGORI KISITI GERI GELDI (kategori-disi dogrusal urun eksen B'ye duser)",
      '    return k.get("fiyatModu") == RENDER_SETSIZ_FIYAT_MODU\n',
-     '    return (u.get("kategori") in ("Dekorasyon", "Fidget")\n'
+     '    return (u.get("kategori") in ("Dekorasyon",)\n'
      '            and k.get("fiyatModu") == RENDER_SETSIZ_FIYAT_MODU)\n',
      True, "C10"),
     ("N-9 SINIF MOD KOSULU SOKULDU (modsuz Figur siyah kapaktan kacabilir)",
@@ -369,10 +386,14 @@ MUTANTLAR = [
      "        eksik_d = [c for c in DIGER_CAPALARI if c not in (html or \"\")]\n",
      "        eksik_d = []\n",
      True, "C13/C14"),
-    ("N-13 D KATEGORI KUMESI DARALDI (Fidget kacar)",
-     'DIGER_KATEGORILER = ("Fidget",)\n',
-     'DIGER_KATEGORILER = ()\n',
+    ("N-13 D FIDGET ID KUMESI BOSALDI (13 Ara: Oyun/Hobi'ye tasinan fidget kacar)",
+     'DIGER_IDLERI = _eski_fidget_idleri()\n',
+     'DIGER_IDLERI = frozenset()\n',
      True, "C14"),
+    ("N-19 D ID KUMESI OKUYUCUSU KIRILDI (bayat ad -> kume bos, kapsam sessizce kayar)",
+     '_FIDGET_KUME_RE = re.compile(r"ESKI_FIDGET_KONFIGUR_IDLERI = ',
+     '_FIDGET_KUME_RE = re.compile(r"DOGRUSAL_FIDGET_YOK = ',
+     True, "C18"),
     ("N-18 D ALTKATEGORI KUMESI SOKULDU (9 Ara: Dekorasyon›Heykel ve Figür'e tasinan figur kacar)",
      'DIGER_ALTKATEGORILER = (("Dekorasyon", "Heykel ve Figür"),)\n',
      'DIGER_ALTKATEGORILER = ()\n',

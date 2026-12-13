@@ -229,53 +229,58 @@ def main():
         kaydet("T9", (not m_tam) and len(m_gorulen) < N_BOYUT,
                "mutant kapsamayı düşürmedi (tam=%s tekilsayı=%d)" % (m_tam, len(m_gorulen)))
 
-        # ---- T10 PARİTE+SIRA: build.py CATEGORIES == index.html CATEGORIES,
-        #      Fidget Oyun/Hobi'den SONRA; "Figür" ana kategori (9 Ara 2026, Okan) YOK -------
+        # ---- T10 PARİTE+SIRA: build.py CATEGORIES == index.html CATEGORIES, Oyun/Hobi SONDA;
+        #      "Figür" (9 Ara 2026) ve "Fidget" (13 Ara 2026, Okan) ana kategori olarak YOK -----
         with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as _f:
             _index_html = _f.read()
         import json as _json
         _m = re.search(r"var\s+CATEGORIES\s*=\s*\[(.*?)\];", _index_html, re.S)
         _i_cat = _json.loads("[" + _m.group(1) + "]") if _m else []
         t10_drift_yok = (build.CATEGORIES == _i_cat)
-        t10_figur_yok = ("Figür" not in build.CATEGORIES and "Figür" not in _i_cat
-                         and "Figür" not in build.FONKSIYONEL_KATEGORILER)
-        t10_sira_dogru = (
-            "Fidget" in build.CATEGORIES
-            and build.CATEGORIES.index("Fidget") > build.CATEGORIES.index("Oyun/Hobi"))
+        t10_figur_yok = all(k not in build.CATEGORIES and k not in _i_cat
+                            and k not in build.FONKSIYONEL_KATEGORILER
+                            and k not in build.GOOGLE_PRODUCT_CATEGORY
+                            for k in ("Figür", "Fidget"))
+        t10_sira_dogru = bool(build.CATEGORIES) and build.CATEGORIES[-1] == "Oyun/Hobi"
         kaydet("T10", t10_drift_yok and t10_figur_yok and t10_sira_dogru,
-               "drift_yok=%s figur_yok=%s sira=%s"
+               "drift_yok=%s figur_fidget_yok=%s sira=%s"
                % (t10_drift_yok, t10_figur_yok, t10_sira_dogru))
 
-        # ---- T11 BOS KATEGORI (K2): 0 urunlu Fidget -> hub/sitemap URETILMEZ; /kategori/figur/
-        #      artik HUB DEGIL, yonlendirme stub'idir (T15) ve sitemap'e GIRMEZ ------------------
-        t11_urunler = katalog(5)  # 5 Otomobil urunu, Fidget YOK
+        # ---- T11 BOS KATEGORI (K2): 0 urunlu Kamera -> hub/sitemap URETILMEZ; /kategori/figur/
+        #      ve /kategori/fidget/ artik HUB DEGIL, yonlendirme stub'idir (T15/T16) ve sitemap'e
+        #      GIRMEZ (13 Ara 2026: Fidget de silindi; bos-kategori ornegi Kamera'ya gecti) ------
+        t11_urunler = katalog(5)  # 5 Otomobil urunu, Kamera YOK
         t11_tmp, t11_sonuc = kos(kb, t11_urunler,
                                  build.CATEGORIES + build.NAV_GIZLI)
         tmp_listesi.append(t11_tmp)
         t11_figur_hub_yok = "Figür" not in t11_sonuc["sayim"] and not os.path.exists(
             sayfa_yolu(t11_tmp, "figur", 2))
-        t11_fidget_hub_yok = not os.path.exists(sayfa_yolu(t11_tmp, "fidget", 1))
-        t11_sitemap_bos = all("figur" not in u and "fidget" not in u
+        t11_fidget_hub_yok = ("Fidget" not in t11_sonuc["sayim"]
+                              and not os.path.exists(sayfa_yolu(t11_tmp, "kamera", 1))
+                              and not os.path.exists(sayfa_yolu(t11_tmp, "fidget", 2)))
+        t11_sitemap_bos = all("figur" not in u and "fidget" not in u and "kamera" not in u
                                for u, *_ in t11_sonuc["sitemap"])
         t11_oto_hub_var = os.path.exists(sayfa_yolu(t11_tmp, SLUG, 1))
         kaydet("T11", (t11_figur_hub_yok and t11_fidget_hub_yok
                        and t11_sitemap_bos and t11_oto_hub_var),
-               "figur_hub_yok=%s fidget_hub_yok=%s sitemap_bos=%s oto_var=%s"
+               "figur_hub_yok=%s fidget+kamera_hub_yok=%s sitemap_bos=%s oto_var=%s"
                % (t11_figur_hub_yok, t11_fidget_hub_yok, t11_sitemap_bos, t11_oto_hub_var))
 
-        # ---- T12 TEK URUNLU FIDGET: 1 Fidget urun -> hub FIGOTTER (slug) URETILIR -------
+        # ---- T12 TEK URUNLU KATEGORI: 1 Kamera urun -> hub (slug) URETILIR (13 Ara: Fidget
+        #      silindigi icin ornek Kamera); eski figur/fidget hub'i sitemap'e GIRMEZ ----------
         t12_urunler = katalog(3)  # 3 Otomobil
-        t12_urunler.append({"id": "kat-test-fidget-1", "kategori": "Fidget",
-                            "marka": [], "baslik": "Fidget spinner test",
+        t12_urunler.append({"id": "kat-test-kamera-1", "kategori": "Kamera",
+                            "marka": [], "baslik": "Kamera tutucu test",
                             "fiyat": "10 TL", "gorseller": []})
         t12_tmp, t12_sonuc = kos(kb, t12_urunler,
                                  build.CATEGORIES + build.NAV_GIZLI)
         tmp_listesi.append(t12_tmp)
-        t12_fidget_hub_var = os.path.exists(sayfa_yolu(t12_tmp, "fidget", 1))
-        t12_figur_hub_yok = not any("/kategori/figur/" in u for u, *_ in t12_sonuc["sitemap"])
-        t12_sitemap_var = any("fidget" in u for u, *_ in t12_sonuc["sitemap"])
+        t12_fidget_hub_var = os.path.exists(sayfa_yolu(t12_tmp, "kamera", 1))
+        t12_figur_hub_yok = not any("/kategori/figur/" in u or "/kategori/fidget/" in u
+                                    for u, *_ in t12_sonuc["sitemap"])
+        t12_sitemap_var = any("/kategori/kamera/" in u for u, *_ in t12_sonuc["sitemap"])
         kaydet("T12", (t12_fidget_hub_var and t12_figur_hub_yok and t12_sitemap_var),
-               "fidget_var=%s figur_yok=%s sitemap=%s"
+               "kamera_var=%s figur+fidget_yok=%s sitemap=%s"
                % (t12_fidget_hub_var, t12_figur_hub_yok, t12_sitemap_var))
 
         # ---- T13 MUTANT (T11): `if not kalemler: continue` kaldirilirsa T11 DUSMELI -----
@@ -309,13 +314,13 @@ def main():
             t13_tmp, t13_sonuc = kos(t13_mutant, t11_urunler,
                                      build.CATEGORIES + build.NAV_GIZLI)
             tmp_listesi.append(t13_tmp)
-            # Mutant: `if not kalemler: continue` kalkarsa sayim bos Fidget'i (ve bos
+            # Mutant: `if not kalemler: continue` kalkarsa sayim bos Kamera'yi (ve bos
             # Bahçe/Kamera...) ICERIR (govde korunur, sadece continue yok). Bu, T11
             # invariantinin pratik yuzeyi: K2 "0 urunlu kategori sayim disinda kalir".
-            t13_sayim_fidget = "Fidget" in t13_sonuc["sayim"]
+            t13_sayim_fidget = "Kamera" in t13_sonuc["sayim"]
             t13_sayim_dekor = "Dekorasyon" in t13_sonuc["sayim"]
             kaydet("T13", t13_sayim_fidget and t13_sayim_dekor,
-                   "mutant sayima boslari katti (fidget=%s dekorasyon=%s) — T11 invariant yikildi"
+                   "mutant sayima boslari katti (kamera=%s dekorasyon=%s) — T11 invariant yikildi"
                    % (t13_sayim_fidget, t13_sayim_dekor))
 
         # ---- T15 KALDIRILAN KATEGORI (9 Ara 2026, Okan): "Figür" silindi -> eski /kategori/figur/
@@ -341,6 +346,43 @@ def main():
         kaydet("T15", t15_ok and t15_mutant_kirmizi,
                "stub_dogru=%s mutant_kirmizi=%s" % (t15_ok, t15_mutant_kirmizi))
 
+        # ---- T16 KALDIRILAN KATEGORI (13 Ara 2026, Okan): "Fidget" silindi -> eski /kategori/fidget/
+        #      404 OLMAZ: stub ALTKATEGORISIZ Oyun/Hobi'ye (adreste `altkategori` YOK); sitemap DISI.
+        #      MUTANT-1: yon tablosu bosaltilirsa stub URETILMEZ. MUTANT-2: hedef url alt None'da
+        #      `&altkategori=` eklerse (bos alt filtresi = 0 urun) iddia KIRMIZI olmali. ------------
+        _hedef16 = SITE + "/?kategori=Oyun/Hobi"
+        def _t16_olc(tmp, sonuc):
+            yol = sayfa_yolu(tmp, "fidget", 1)
+            html = open(yol, encoding="utf-8").read() if os.path.exists(yol) else ""
+            return (('<link rel="canonical" href="%s">' % _hedef16) in html
+                    and ('content="0; url=%s"' % _hedef16) in html
+                    and "altkategori" not in html
+                    and "<title>Oyun/Hobi | PRUVO</title>" in html
+                    and not any("/kategori/fidget/" in u for u, *_ in sonuc["sitemap"])
+                    and ("/kategori/fidget/", _hedef16) in sonuc.get("yonlendirmeler", []))
+        t16_ok = _t16_olc(t11_tmp, t11_sonuc)
+        _yedek16 = dict(kb.KALDIRILAN_KATEGORI_YONU)
+        kb.KALDIRILAN_KATEGORI_YONU.clear()
+        try:
+            t16m_tmp, t16m_sonuc = kos(kb, t11_urunler, build.CATEGORIES + build.NAV_GIZLI)
+            tmp_listesi.append(t16m_tmp)
+            t16_mutant1 = not _t16_olc(t16m_tmp, t16m_sonuc)
+        finally:
+            kb.KALDIRILAN_KATEGORI_YONU.update(_yedek16)
+        _asil_url = kb.kaldirilan_hedef_url
+        kb.kaldirilan_hedef_url = (lambda S, slug: S + "/?kategori=" + kb.quote(
+            kb.KALDIRILAN_KATEGORI_YONU[slug][0]) + "&altkategori=" + kb.quote(
+            kb.KALDIRILAN_KATEGORI_YONU[slug][1] or ""))
+        try:
+            t16m2_tmp, t16m2_sonuc = kos(kb, t11_urunler, build.CATEGORIES + build.NAV_GIZLI)
+            tmp_listesi.append(t16m2_tmp)
+            t16_mutant2 = not _t16_olc(t16m2_tmp, t16m2_sonuc)
+        finally:
+            kb.kaldirilan_hedef_url = _asil_url
+        kaydet("T16", t16_ok and t16_mutant1 and t16_mutant2,
+               "stub_dogru=%s mutant_tablo_kirmizi=%s mutant_bos_alt_kirmizi=%s"
+               % (t16_ok, t16_mutant1, t16_mutant2))
+
         # ---- T14 MUTANT (T12): 0 urun Fidget ile mutant uretildiginde hub olmamali -------
         # (Bu T13'ün OLIMETI karsit olcusu: mutant 0-urunludan hub URETIRSE T12 invariant
         #  yikilir; mutant KENDISI 1-urunluda hub uretir. Burada asil iddia: T13 mutantinin
@@ -350,7 +392,7 @@ def main():
         for t in tmp_listesi:
             shutil.rmtree(t, ignore_errors=True)
 
-    print("VAKA=15 DUSEN=%d" % len(dusen))
+    print("VAKA=16 DUSEN=%d" % len(dusen))
     return 1 if dusen else 0
 
 

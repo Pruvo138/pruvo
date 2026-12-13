@@ -451,12 +451,12 @@ def fiyat_kirmizi(u):
 
 
 # canli katalogdaki TUM kategoriler (olculdu 31 Tem: 15.930 urun, 14 kategori — nav'da gizli
-# 'Jeneratör' ve arsiv 'Skan Art' dahil). 18 Eki: Fidget eklendi (Oyun/Hobi ile ayni muamele);
-# "Figür" 9 Ara 2026'da ana kategori olarak SILINDI (urunleri Dekorasyon'da). Kural hepsinde
+# 'Jeneratör' ve arsiv 'Skan Art' dahil). "Figür" 9 Ara 2026'da (urunleri Dekorasyon'da) ve
+# "Fidget" 13 Ara 2026'da (urunleri Oyun/Hobi'de) ana kategori olarak SILINDI. Kural hepsinde
 # gecerli (Jeneratör HARIC).
 FIYAT_KATEGORILERI = ("Marin", "Otomobil", "Motosiklet", "Bisiklet", "Tamirat", "Ev", "Ofis",
                       "Elektronik", "Kamera", "Bahçe", "Dekorasyon", "Oyun/Hobi",
-                      "Fidget", "Skan Art")
+                      "Skan Art")
 
 # --- (a) POZITIF: taban alti NORMAL urun -> HER kategoride KIRMIZI ---------------------
 # Canli dagilimda gercekten gecen taban-alti degerler (olculdu): 150(1109), 180(392),

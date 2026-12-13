@@ -313,6 +313,14 @@ function sIddialari(h) {
     !Object.prototype.hasOwnProperty.call(harita, 'Figür');
   const cat = JSON.parse(htmlSabit(h, 'CATEGORIES'));
   i.S3b_figurAnaKategoriDEGIL = cat.indexOf('Figür') === -1 && cat.indexOf('Dekorasyon') !== -1;
+  // 13 Ara 2026 (Okan): "Fidget" ana kategorisi SILINDI, urunleri ALTKATEGORISIZ Oyun/Hobi'de.
+  i.S3c_fidgetAnaKategoriDEGIL = cat.indexOf('Fidget') === -1 && cat.indexOf('Oyun/Hobi') !== -1;
+  const fid = kategoriAktif(h, '?kategori=Fidget');
+  i.S4d_fidgetOyunHobiAltsiz = fid.hata === null && fid.kat === 'Oyun/Hobi' && fid.alt === 'Tümü' &&
+    fid.seri === false;
+  const fidAcik = kategoriAktif(h, '?kategori=Fidget&altkategori=Kutu%20Oyunu');
+  i.S4e_fidgetAcikAltKorunur = fidAcik.hata === null && fidAcik.kat === 'Oyun/Hobi' &&
+    fidAcik.alt === 'Kutu Oyunu';
   i.S4_skanArtHedefte = hedefte(kategoriAktif(h, '?kategori=Skan%20Art'));
   i.S4b_figurHedefte = hedefte(kategoriAktif(h, '?kategori=Fig%C3%BCr'));
   const acik = kategoriAktif(h, '?kategori=Fig%C3%BCr&altkategori=Dekoratif%20Objeler');
@@ -324,6 +332,11 @@ function sIddialari(h) {
   const q = url ? new URLSearchParams(url.split('?')[1] || '') : null;
   i.S6_syncUrlYeniAdres = hata === null && q !== null && q.get('kategori') === HEDEF_KAT &&
     q.get('altkategori') === HEDEF_ALT;
+  let urlF = null, hataF = null;
+  try { urlF = syncUrlYaz(h, '?kategori=Fidget'); } catch (e) { hataF = String((e && e.message) || e); }
+  const qF = urlF ? new URLSearchParams(urlF.split('?')[1] || '') : null;
+  i.S6b_syncUrlFidgetOyunHobi = hataF === null && qF !== null && qF.get('kategori') === 'Oyun/Hobi' &&
+    !qF.has('altkategori');
   return i;
 }
 
@@ -331,7 +344,7 @@ const sTemel = sIddialari(html);
 Object.keys(sTemel).forEach(function (ad) {
   kontrol('S ' + ad + ' (canli index.html uzerinde dogrulanir)', sTemel[ad], sTemel[ad]);
 });
-['?kategori=Skan%20Art', '?kategori=Fig%C3%BCr'].forEach(function (q) {
+['?kategori=Skan%20Art', '?kategori=Fig%C3%BCr', '?kategori=Fidget'].forEach(function (q) {
   const c = kategoriAktif(html, q);
   bildir('S-r "' + q + '" -> activeCat/activeAlt', c.kat + ' › ' + c.alt + ' | activeSeri=' + c.seri
          + (c.hata ? ' | HATA: ' + c.hata : ''));
@@ -342,15 +355,24 @@ console.log('\n[S-MUTANT] her yeni iddia icin bir mutant kirmizi yakar');
 const YON_BLOK = /    if\(kat && Object\.prototype\.hasOwnProperty\.call\(ESKI_KATEGORI_YONU, kat\)\)\{\n[^\n]*\n    \}\n/;
 const sMutantlar = [
   ['MS1 yon kolu SILINDI (eski baglanti Dekorasyon › Heykel ve Figür\'u acmaz)', html.replace(YON_BLOK, ''),
-   ['S1_yonKoluTEK', 'S4_skanArtHedefte', 'S4b_figurHedefte', 'S6_syncUrlYeniAdres']],
+   ['S1_yonKoluTEK', 'S4_skanArtHedefte', 'S4b_figurHedefte', 'S6_syncUrlYeniAdres',
+    'S4d_fidgetOyunHobiAltsiz', 'S6b_syncUrlFidgetOyunHobi']],
   ['MS2 KATEGORI_ALIAS haritasina "Figür" eklendi (sari seri bayragi yanlis)',
    html.replace(/var KATEGORI_ALIAS = \{/, 'var KATEGORI_ALIAS = {"Figür":"Dekorasyon",'),
    ['S3_haritadaYOK']],
   ['MS3 altkategori yedegi SILINDI (Dekorasyon acilir ama Heykel ve Figür secilmez)',
    html.replace('    if(!alt && eskiYon){ alt = eskiYon[1]; }\n', ''),
    ['S4_skanArtHedefte', 'S4b_figurHedefte', 'S6_syncUrlYeniAdres']],
-  ['MS4 CATEGORIES\'e "Figür" geri eklendi', html.replace('"Oyun/Hobi","Fidget"];', '"Oyun/Hobi","Figür","Fidget"];'),
+  ['MS4 CATEGORIES\'e "Figür" geri eklendi', html.replace('"Dekorasyon","Oyun/Hobi"];', '"Dekorasyon","Oyun/Hobi","Figür"];'),
    ['S3b_figurAnaKategoriDEGIL']],
+  ['MS5 CATEGORIES\'e "Fidget" geri eklendi', html.replace('"Dekorasyon","Oyun/Hobi"];', '"Dekorasyon","Oyun/Hobi","Fidget"];'),
+   ['S3c_fidgetAnaKategoriDEGIL']],
+  ['MS6 ESKI_KATEGORI_YONU\'ndan "Fidget" silindi (eski baglanti Oyun/Hobi\'yi acmaz)',
+   html.replace(',"Fidget":["Oyun/Hobi",null]}', '}'),
+   ['S4d_fidgetOyunHobiAltsiz', 'S6b_syncUrlFidgetOyunHobi']],
+  ['MS7 "Fidget" altkategori olarak yasatildi (hedef alt null yerine "Fidget")',
+   html.replace('"Fidget":["Oyun/Hobi",null]', '"Fidget":["Oyun/Hobi","Fidget"]'),
+   ['S4d_fidgetOyunHobiAltsiz', 'S6b_syncUrlFidgetOyunHobi']],
 ];
 sMutantlar.forEach(function (m) {
   const uygulandi = m[1] !== html;

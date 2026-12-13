@@ -503,6 +503,9 @@ async function test2Nav() {
   // yuzunden KIRMIZI yandi; artik uc kol AYRI olculur.
   // 9 Ara 2026 (Okan): "Figür" ana kategorisi SILINDI (urunleri Dekorasyon › Heykel ve Figür).
   // Indeks "Figür" sayisi tasisa bile (bayat indeks) nav'da Figür cipi CIKMAZ — kol (d).
+  // 13 Ara 2026 (Okan): "Fidget" ana kategorisi de SILINDI (urunleri altkategorisiz Oyun/Hobi).
+  // Bayat indeks "Fidget" tasisa bile cip CIKMAZ — kol (c). Bos-kategori (K2) olcusu artik
+  // gercek bir CATEGORIES ogesiyle (Kamera katSayisi 0) yapilir — kol (b).
   const ONIKI = ["Marin", "Otomobil", "Motosiklet", "Bisiklet", "Tamirat", "Ev", "Ofis",
     "Elektronik", "Kamera", "Bahçe", "Dekorasyon", "Oyun/Hobi"];
   const katSayisi = {};
@@ -519,6 +522,7 @@ async function test2Nav() {
   const kol = (ad, etiketler, beklenen) => {
     if (etiketler.indexOf("Jeneratör") !== -1) { hatalar.push(ad + ": nav'da 'Jeneratör' GORUNUYOR"); }
     if (etiketler.indexOf("Figür") !== -1) { hatalar.push(ad + ": nav'da silinmis 'Figür' GORUNUYOR"); }
+    if (etiketler.indexOf("Fidget") !== -1) { hatalar.push(ad + ": nav'da silinmis 'Fidget' GORUNUYOR"); }
     for (const k of beklenen) {
       if (etiketler.indexOf(k) === -1) { hatalar.push(ad + ": nav'da '" + k + "' eksik"); }
     }
@@ -527,20 +531,20 @@ async function test2Nav() {
         etiketler.join(","));
     }
   };
-  // (a) indeks YOK -> 12 + Fidget + Tümü = 14 (fail-open, sayfa kaybolmaz)
+  // (a) indeks YOK -> 12 + Tümü = 13 (fail-open, sayfa kaybolmaz)
   const a = await navOku({});
-  kol("(a) indeks yok", a, ["Tüm ürünler"].concat(ONIKI, ["Fidget"]));
-  // (b) indeks VAR, Fidget katSayisi'nda yok -> 13 (bos kategori GORUNMEZ)
-  const b = await navOku({ cipIndeks: indeks({}) });
-  kol("(b) indeks var, Fidget 0", b, ["Tüm ürünler"].concat(ONIKI));
-  // (c) Fidget'e ilk urun gelir (katSayisi 3) -> Fidget KENDILIGINDEN gorunur
-  const c = await navOku({ cipIndeks: indeks({ "Fidget": 3 }) });
-  kol("(c) Fidget 3 urun", c, ["Tüm ürünler"].concat(ONIKI, ["Fidget"]));
+  kol("(a) indeks yok", a, ["Tüm ürünler"].concat(ONIKI));
+  // (b) indeks VAR, Kamera katSayisi 0 -> 12 (bos kategori GORUNMEZ, K2)
+  const b = await navOku({ cipIndeks: indeks({ "Kamera": 0 }) });
+  kol("(b) indeks var, Kamera 0", b, ["Tüm ürünler"].concat(ONIKI.filter((k) => k !== "Kamera")));
+  // (c) bayat indeks "Fidget": 41 tasisa bile Fidget cipi YOK (kategori silindi, 13 Ara)
+  const c = await navOku({ cipIndeks: indeks({ "Fidget": 41 }) });
+  kol("(c) bayat indeks Fidget 41", c, ["Tüm ürünler"].concat(ONIKI));
   // (d) bayat indeks "Figür": 50 tasisa bile Figür cipi YOK (kategori silindi)
   const d = await navOku({ cipIndeks: indeks({ "Figür": 50 }) });
   kol("(d) bayat indeks Figür 50", d, ["Tüm ürünler"].concat(ONIKI));
-  rapor("2 nav: Jeneratör gizli · indeks yok 14 · bos Fidget gizli 13 · ilk urunle Fidget gorunur 14 · Figür YOK",
-    hatalar, a.length + "/" + b.length + "/" + c.length + "/" + d.length + " nav ogesi, Jeneratör+Figür yok");
+  rapor("2 nav: Jeneratör gizli · indeks yok 13 · bos Kamera gizli 12 · Fidget/Figür YOK (bayat indekste de)",
+    hatalar, a.length + "/" + b.length + "/" + c.length + "/" + d.length + " nav ogesi, Jeneratör+Figür+Fidget yok");
 }
 
 /** 3 — LINK: ?kategori=Jeneratör gorunumu calisir; banner bu gorunumde YOK */

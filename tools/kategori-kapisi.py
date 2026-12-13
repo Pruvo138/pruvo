@@ -158,7 +158,8 @@ def kendini_test():
     iddia("KONTROL-A/kaynak-paritesi-index-build", (True, True, None),
           (i_nav == b_nav, i_gizli == b_gizli, kaynak_hatasi))
     # 9 Ara 2026 (Okan): "Figür" ana kategorisi silindi -> nav 14 -> 13.
-    iddia("KONTROL-A/nav-13-gizli-2", (13, 2),
+    # 13 Ara 2026 (Okan): "Fidget" ana kategorisi silindi (urunleri Oyun/Hobi) -> nav 13 -> 12.
+    iddia("KONTROL-A/nav-12-gizli-2", (12, 2),
           (len(i_nav or []), len(i_gizli or [])))
 
     # --- KONTROL-B: rc civisi IKI YONLU ----------------------------------------

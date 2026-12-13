@@ -16,13 +16,18 @@
  *      "Skan Art" = 13 urun = KONFIGURLAR'daki 13 urun, birebir).
  *   2) id soneki "-serit-dekoratif-figur" — serinin id kalibi (13/13). Kategori yanlis
  *      girilse bile (or. "Dekorasyon") kalem yine kapiya takilir; iki eksen birbirini yedekler.
- *   3) kategori "Fidget" — dogrusal fiyatli konfigur serisi (18 Eki).
+ *   3) kategori sinyali (DOGRUSAL_KONFIGUR_KATEGORILERI) — 18 Eki'de "Figür"/"Fidget" idi; ikisi de
+ *      ana kategori olarak SILINDI (9 Ara / 13 Ara 2026) -> liste BOS, sinyal 4) ve 5)'e gecti.
  *   4) DONMUS id kumesi DOGRUSAL_KONFIGUR_IDLERI — 9 Ara 2026 (Okan): "Figür" ana kategorisi
  *      SILINDI, 50 dogrusal konfigurlu urun Dekorasyon › "Heykel ve Figür"e tasindi. Tasima
  *      sonrasi KATEGORI sinyali bu urunleri YAKALAMAZ; "Heykel ve Figür" altkategorisi de
  *      sinyal OLAMAZ (orada 62 konfigursuz urun var -> yanlis-pozitif = siparis kaybi).
  *      id tasimada DEGISMEDI ve D1 satirinda zaten var -> kategoriden BAGIMSIZ sinyal.
  *      (Worker yeni kategoriyi gormeden once D1 eski "Figür"u tasisa bile id yine yakalar.)
+ *   5) DONMUS id kumesi ESKI_FIDGET_KONFIGUR_IDLERI — 13 Ara 2026 (Okan): "Fidget" ana kategorisi
+ *      SILINDI, 41 dogrusal konfigurlu urun ALTKATEGORISIZ "Oyun/Hobi"ye tasindi. "Oyun/Hobi"
+ *      kategorisi sinyal OLAMAZ (orada ~325 konfigursuz urun var -> yanlis-pozitif = siparis
+ *      kaybi); id tasimada DEGISMEDI -> kategoriden BAGIMSIZ sinyal (4) ile ayni kalip).
  *
  * FAIL-CLOSED: sinyal dogru ama harita bos ise fiyat HESAPLANMAZ -> gorunur 400
  * ("konfigur-urun" + WhatsApp yonlendirmesi; index.js'te zaten var olan cevabin AYNISI).
@@ -42,11 +47,12 @@
 /** Konfigurator serisinin kendine ait (nav'da gizli) kategorisi. */
 export const KONFIGUR_KATEGORI = "Skan Art";
 
-/** Dogrusal fiyatli konfigur serisinin kategorisi (Okan 18 Eki: Fidget 6-25 cm, 100 TL/cm).
- *  Bu kategoride konfiguratorsuz urun YOKTUR (kategori seriyle dogdu). "Figür" 9 Ara'da
- *  ana kategori olarak SILINDI (urunleri Dekorasyon'a tasindi) -> artik id kumesiyle
- *  yakalanir (DOGRUSAL_KONFIGUR_IDLERI). */
-export const DOGRUSAL_KONFIGUR_KATEGORILERI = Object.freeze(["Fidget"]);
+/** Dogrusal fiyatli konfigur serisinin kategorileri (Okan 18 Eki: Figür + Fidget 6-25 cm,
+ *  100 TL/cm). Ikisi de ana kategori olarak SILINDI: "Figür" 9 Ara 2026 (urunleri Dekorasyon ›
+ *  Heykel ve Figür -> DOGRUSAL_KONFIGUR_IDLERI), "Fidget" 13 Ara 2026 (urunleri altkategorisiz
+ *  Oyun/Hobi -> ESKI_FIDGET_KONFIGUR_IDLERI). Liste BOS; yalniz konfiguratorsuz urunu OLMAYAN
+ *  yeni bir seri kategorisi dogarsa buraya eklenir. */
+export const DOGRUSAL_KONFIGUR_KATEGORILERI = Object.freeze([]);
 
 /** Eski "Figür" kategorisinin 50 dogrusal konfigurlu urunu (9 Ara 2026, Dekorasyon › Heykel ve
  *  Figür'e tasindi). Eklenmeseydi D1 `konfigur` kolonu + bundle kacan bir figur, 25 cm'lik
@@ -107,6 +113,55 @@ export const DOGRUSAL_KONFIGUR_IDLERI = Object.freeze(new Set([
   "zombi-t-rex-heykeli",
 ]));
 
+/** Eski "Fidget" kategorisinin 41 dogrusal konfigurlu urunu (13 Ara 2026, Okan: altkategorisiz
+ *  "Oyun/Hobi"ye tasindi). Eklenmeseydi D1 `konfigur` kolonu + bundle kacan bir fidget urunu,
+ *  25 cm'lik 2.500 TL siparisi sabit katalog fiyatindan tahsil ederdi (sessiz eksik tahsilat).
+ *  Kume DONMUSTUR: shop/test/konfigur-fail-closed.mjs §2c "kumedeki her id katalogda
+ *  Oyun/Hobi + dogrusal konfigurlu VE tahminle yakalanir" iddiasini + tek-id mutantini olcer. */
+export const ESKI_FIDGET_KONFIGUR_IDLERI = Object.freeze(new Set([
+  "eklemli-alman-coban-kopegi",
+  "eklemli-balina-kopekbaligi",
+  "eklemli-balkabagi-kedisi",
+  "eklemli-capa-baslikli-su-ejderhasi",
+  "eklemli-cekic-kopekbaligi-klasik",
+  "eklemli-cekic-kopekbaligi-yeni-tip",
+  "eklemli-deniz-yildizi-stres-oyuncagi",
+  "eklemli-gecko-kertenkele-stres-oyuncagi",
+  "eklemli-japon-ejderhasi",
+  "eklemli-kadim-ejderha-yumurtasi",
+  "eklemli-kambur-balina",
+  "eklemli-kaplan-kopekbaligi-seti",
+  "eklemli-kucak-kedisi",
+  "eklemli-kucak-kedisi-seti",
+  "eklemli-leopar-gekosu",
+  "eklemli-liopleurodon",
+  "eklemli-liopleurodon-seti",
+  "eklemli-mavi-cin-ejderhasi",
+  "eklemli-mosasaurus",
+  "eklemli-mosasaurus-kombo-seti",
+  "eklemli-palyaco-baligi-stres-oyuncagi",
+  "eklemli-plesiosaurus-nessie",
+  "eklemli-shiba-inu-kopegi",
+  "eklemli-tanuki-rakun-kopegi",
+  "eklemli-tekir-kedi",
+  "eklemli-tilki-masa-oyuncagi",
+  "eklemli-timsah-stres-oyuncagi",
+  "eklemli-tombul-kedi",
+  "eklemli-uc-renkli-kedi",
+  "eklemli-uzun-govdeli-kadim-kedi",
+  "eklemli-uzun-tuylu-kedi",
+  "eklemli-vatoz-stres-oyuncagi",
+  "eklemli-yaprak-ejderhasi-seti",
+  "mini-eklemli-balina-kopekbaligi",
+  "mini-eklemli-japon-ejderhasi",
+  "mini-eklemli-kaplan-kopekbaligi",
+  "mini-eklemli-yaprak-ejderhasi",
+  "orta-boy-eklemli-cin-ejderhasi",
+  "orta-boy-eklemli-japon-ejderhasi",
+  "orta-boy-eklemli-yaprak-ejderhasi",
+  "uykulu-eklemli-ahtapot-stres-oyuncagi",
+]));
+
 /** Konfigurator serisinin id kalibi (13/13 urun bu sonekle biter). */
 export const KONFIGUR_ID_SONEKI = "-serit-dekoratif-figur";
 
@@ -120,7 +175,8 @@ export function konfigurBeklenirMi(u) {
   const kategori = typeof u.kategori === "string" ? u.kategori.trim() : "";
   const id = typeof u.id === "string" ? u.id : "";
   return kategori === KONFIGUR_KATEGORI || id.endsWith(KONFIGUR_ID_SONEKI) ||
-    DOGRUSAL_KONFIGUR_KATEGORILERI.includes(kategori) || DOGRUSAL_KONFIGUR_IDLERI.has(id);
+    DOGRUSAL_KONFIGUR_KATEGORILERI.includes(kategori) || DOGRUSAL_KONFIGUR_IDLERI.has(id) ||
+    ESKI_FIDGET_KONFIGUR_IDLERI.has(id);
 }
 
 export default konfigurBeklenirMi;

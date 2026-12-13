@@ -492,6 +492,83 @@ if (f2Hata.length) {
            f2.konfigursuz.length + " konfigursuz 0 yanlis-pozitif, mutant KIRMIZI yakti");
 }
 
+// 2c) FIDGET TASIMASI (13 Ara 2026, Okan): "Fidget" ana kategorisi SILINDI, 41 dogrusal konfigurlu
+// urun ALTKATEGORISIZ "Oyun/Hobi"ye tasindi -> kategori sinyali onlari artik YAKALAMAZ ve
+// "Oyun/Hobi" sinyal OLAMAZ (orada konfigursuz yuzlerce urun var). Yerine gelen sinyal
+// (ESKI_FIDGET_KONFIGUR_IDLERI, id tasimada degismez) BAGIMSIZ olculur — §2 "bundle VEYA tahmin"
+// dedigi icin bundle bu urunleri tasidikca id sinyalinin silinmesini GORMEZ.
+// Iddia: (i) kumedeki HER id katalogda kategori=Oyun/Hobi + dogrusal konfigurlu (bayat/yanlis yer
+// = olu sinyal), (ii) HER biri tahminle yakalanir, (iii) Oyun/Hobi'deki konfigursuz urunlerin
+// HICBIRI yakalanmaz (yanlis-pozitif = siparis kaybi), (iv) katalogda "Fidget" kategorili urun 0,
+// (v) kume tam 41 id.
+// MUTANT: id terimi silinince / kume bosaltilinca / TEK id silinince (i-ii) KIRMIZI yanmali.
+baslik("== 2c) Fidget tasimasi — Oyun/Hobi id sinyali (+ mutant) ==");
+const FIDGET_TASINAN_N = 41;
+function fidgetOlc(kb, urunler) {
+  const katalog = new Map(urunler.map((u) => [u && u.id, u]));
+  const kume = kb.ESKI_FIDGET_KONFIGUR_IDLERI ? [...kb.ESKI_FIDGET_KONFIGUR_IDLERI] : [];
+  const kayitlar = kume.map((id) => katalog.get(id)).filter(Boolean);
+  const oyun = urunler.filter((u) => u && u.kategori === "Oyun/Hobi");
+  return {
+    kume, kayitlar,
+    yanlisYer: kume.filter((id) => {
+      const u = katalog.get(id);
+      return !u || u.kategori !== "Oyun/Hobi" || !u.konfigur || u.konfigur.fiyatModu !== "dogrusal";
+    }),
+    kacan: kayitlar.filter((u) => !kb.konfigurBeklenirMi(u)),
+    yp: oyun.filter((u) => !u.konfigur && kb.konfigurBeklenirMi(u)),
+    konfigursuzN: oyun.filter((u) => !u.konfigur).length,
+    fidgetKalan: urunler.filter((u) => u && u.kategori === "Fidget").length,
+  };
+}
+const f3 = fidgetOlc(KB, URUNLER);
+ham.push("    kume=" + f3.kume.length + " (beklenen " + FIDGET_TASINAN_N + "); katalogda Oyun/Hobi+dogrusal=" +
+         (f3.kume.length - f3.yanlisYer.length) + "; kacan=" + f3.kacan.length + "; Oyun/Hobi konfigursuz=" +
+         f3.konfigursuzN + " yanlis-pozitif=" + f3.yp.length + "; Fidget kategorili urun=" + f3.fidgetKalan);
+const f3Hata = [];
+if (f3.kume.length !== FIDGET_TASINAN_N) f3Hata.push("kume boyu " + f3.kume.length + " != " + FIDGET_TASINAN_N);
+if (f3.yanlisYer.length) f3Hata.push("kumede katalogda Oyun/Hobi+dogrusal OLMAYAN id: " + f3.yanlisYer.join(","));
+if (f3.kacan.length) f3Hata.push("tahminin KACIRDIGI: " + f3.kacan.map((u) => u.id).join(","));
+if (f3.yp.length) f3Hata.push("Oyun/Hobi konfigursuz urune yanlis-pozitif: " + f3.yp.map((u) => u.id).join(","));
+if (!f3.konfigursuzN) f3Hata.push("Oyun/Hobi konfigursuz urun YOK (yanlis-pozitif olcusu bos)");
+if (f3.fidgetKalan) f3Hata.push("katalogda hala 'Fidget' kategorili " + f3.fidgetKalan + " urun var");
+const FID_ID_DESEN = / \|\|\n\s*ESKI_FIDGET_KONFIGUR_IDLERI\.has\(id\)/;
+const FID_KUME_DESEN = /(ESKI_FIDGET_KONFIGUR_IDLERI = Object\.freeze\(new Set\(\[)([\s\S]*?)(\]\)\);)/;
+const fkEsle = KB_KAYNAK.match(FID_KUME_DESEN);
+const fidYedeksiz = (fkEsle && KB.ESKI_FIDGET_KONFIGUR_IDLERI)
+  ? [...KB.ESKI_FIDGET_KONFIGUR_IDLERI].sort().find((id) => {
+      const u = URUNLER.find((x) => x && x.id === id);
+      return u && !id.endsWith(KB.KONFIGUR_ID_SONEKI) && !KB.DOGRUSAL_KONFIGUR_IDLERI.has(id) &&
+        !KB.DOGRUSAL_KONFIGUR_KATEGORILERI.includes(u.kategori) && u.kategori !== KB.KONFIGUR_KATEGORI;
+    }) : undefined;
+const fidTek = fidYedeksiz ? new RegExp("\\n\\s*\"" + fidYedeksiz.replace(/[-]/g, "\\-") + "\",?") : null;
+if (!FID_ID_DESEN.test(KB_KAYNAK) || !fkEsle || !fidYedeksiz || !fidTek.test(fkEsle[2])) {
+  f3Hata.push("MUTASYON UYGULANAMADI — id terimi / kume govdesi / yedeksiz id bulunamadi (desen guncellenmeli)");
+} else {
+  for (const [ad, kaynak, beklenen] of [
+    ["id terimi silindi", KB_KAYNAK.replace(FID_ID_DESEN, ""), null],
+    ["kume bosaltildi", KB_KAYNAK.replace(FID_KUME_DESEN, "$1$3"), null],
+    ["tek id silindi (" + fidYedeksiz + ")",
+     KB_KAYNAK.replace(FID_KUME_DESEN, (_t, a, g, c) => a + g.replace(fidTek, "") + c), fidYedeksiz],
+  ]) {
+    const kbM = await import("data:text/javascript;charset=utf-8," + encodeURIComponent(kaynak));
+    // Mutantta kume kuculdugu icin olcu ASIL kumenin kayitlari uzerinde kosar (kacis gorunsun).
+    const kacan = f3.kayitlar.filter((u) => !kbM.konfigurBeklenirMi(u));
+    ham.push("    mutant (" + ad + "): kacan=" + kacan.length + " (>0 olmali)");
+    if (!kacan.length || (beklenen && !kacan.some((u) => u.id === beklenen))) {
+      f3Hata.push("VAKUM: mutant (" + ad + ") tasinan fidget urunlerinin kacisini GOSTERMEDI (OLU NOBETCI)");
+    }
+  }
+}
+if (f3Hata.length) {
+  kirmizi += 1;
+  f3Hata.forEach((h) => ham.push("    ❌ " + h));
+  ham.push("  ❌ KALDI — Fidget tasimasi id sinyali");
+} else {
+  ham.push("  ✅ GECTI — " + f3.kayitlar.length + "/" + FIDGET_TASINAN_N + " tasinan fidget urunu tahminle yakalaniyor, " +
+           f3.konfigursuzN + " Oyun/Hobi konfigursuz 0 yanlis-pozitif, 3 mutant KIRMIZI yakti");
+}
+
 // 3) ESKI KOD (git HEAD) — kapatilan delik SAYIYLA belgelenir (bilgi amacli; (b) kirmizi OLMALI).
 baslik("== 3) ESKI kod (git HEAD:shop/src/index.js) — kapatilan delik ==");
 let eskiKaynak = null;

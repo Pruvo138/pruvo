@@ -33,7 +33,10 @@ SITEMAP_SINIFLARI = {
 # yonlendirmeler.py ile AYNI mekanizma (canonical + meta-refresh + görünür link; noindex YOK)
 # hedef görünüme taşır. Stub sitemap'e GİRMEZ; "kategori" dizini yayın manifestinde zaten var.
 # index.html ESKI_KATEGORI_YONU ile AYNI hedef (?kategori=Figür derin linki de oraya açılır).
-KALDIRILAN_KATEGORI_YONU = {"figur": ("Dekorasyon", "Heykel ve Figür")}
+# 13 Ara 2026 (Okan): "Fidget" ana kategorisi SİLİNDİ, 41 ürünü ALTKATEGORİSİZ "Oyun/Hobi"ye
+# taşındı -> hedef alt None: adrese `&altkategori=` EKLENMEZ, başlık yalnız kategori adıdır.
+KALDIRILAN_KATEGORI_YONU = {"figur": ("Dekorasyon", "Heykel ve Figür"),
+                            "fidget": ("Oyun/Hobi", None)}
 
 _YON_STUB = u"""<!DOCTYPE html>
 <html lang="tr">
@@ -55,7 +58,8 @@ _YON_STUB = u"""<!DOCTYPE html>
 def kaldirilan_hedef_url(SITE, slug):
     """Kaldırılmış kategori slug'ının yönlendiği vitrin görünümü (tek kaynak)."""
     kat, alt = KALDIRILAN_KATEGORI_YONU[slug]
-    return SITE + "/?kategori=" + quote(kat) + "&altkategori=" + quote(alt)
+    url = SITE + "/?kategori=" + quote(kat)
+    return url + "&altkategori=" + quote(alt) if alt else url
 
 
 def _kategori_sayfa_adresi(SITE, slug, sayfa):
@@ -259,7 +263,7 @@ def uret(products, ctx):
         kat, alt = KALDIRILAN_KATEGORI_YONU[eski_slug]
         hedef = kaldirilan_hedef_url(SITE, eski_slug)
         yaz(SITE + "/kategori/" + eski_slug + "/",
-            (_YON_STUB % {"hedef": esc(hedef), "baslik": esc(alt + " — " + kat)})
+            (_YON_STUB % {"hedef": esc(hedef), "baslik": esc(alt + " — " + kat if alt else kat)})
             .replace("{ga_head}", ctx["GA_HEAD_SNIPPET"], 1))
         yonlendirmeler.append(("/kategori/" + eski_slug + "/", hedef))
 

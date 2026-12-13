@@ -20,8 +20,9 @@ basar ve KIRMIZI biter.
 
 RENDER-SETSIZ SINIF (BaBa 18 Eki 16:4x; 19 Eki 01:1x kategoriden bagimsiz): fiyatModu=dogrusal
 urunde eksen B yerine EKSEN C (gorsel ornek etiketi) olculur; ayrinti RENDER_SETSIZ_* ustunde.
-EKSEN D (Okan 19-20 Eki): kategori Figur/Fidget olan konfigur kaydinda sayfa "Diğer" renk
-dugmesini ve serbest renk kutusunu basiyor mu; ayrinti DIGER_* ustunde.
+EKSEN D (Okan 19-20 Eki): eski Figur/Fidget serisinin konfigur kaydinda sayfa "Diğer" renk
+dugmesini ve serbest renk kutusunu basiyor mu; ayrinti DIGER_* ustunde (9 Ara + 13 Ara 2026:
+iki kategori de silindi, kapsam altkategori cifti + id kumesiyle korunur).
 IKI EKSEN (biri digerini KARSILAMAZ)
 ------------------------------------
   (A) TURETIM SONUCU : uretim fonksiyonunun dondurdugu renk "Siyah" mi.
@@ -44,6 +45,7 @@ Calistir:  python3 tools/konfigur-siyah-kapak-kapisi.py   (0 = gecti, 1 = kaldi)
 import importlib.util
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -87,13 +89,32 @@ ETIKET_CAPALARI = ("tasarımcı örneğidir", "tek renkte")
 # Figür"e tasindi -> kapsam (kategori, altkategori) CIFTIYLE korunur; aksi halde eksen D o 50
 # kaydi SESSIZCE kapsam disina atardi. Altkategorideki konfigursuz kayitlar denetle()'de zaten
 # kapsam DISI (yalniz konfigur tasiyan kayit olculur).
-DIGER_KATEGORILER = ("Fidget",)
 DIGER_ALTKATEGORILER = (("Dekorasyon", "Heykel ve Figür"),)
+# 13 Ara 2026 (Okan): "Fidget" ana kategorisi SILINDI, 41 dogrusal fidget ALTKATEGORISIZ "Oyun/Hobi"ye
+# tasindi. Oyun/Hobi'de "Diğer" SUNMAYAN baska dogrusal konfigur urunleri (maske/prop) var ->
+# kategori kapsam OLAMAZ (onlari sahte-IHLAL'e dusururdu). Kapsam id ile korunur; kume TEK KAYNAK
+# shop/src/konfigur-beklenen.js ESKI_FIDGET_KONFIGUR_IDLERI (odeme kapisinin donmus kumesi —
+# ikinci kopya YAZILMAZ). Okunamaz/bos ise main() KIRMIZI (sessiz kapsam kaybi YOK).
+KONFIGUR_BEKLENEN_JS = os.path.join(ROOT, "shop", "src", "konfigur-beklenen.js")
+_FIDGET_KUME_RE = re.compile(r"ESKI_FIDGET_KONFIGUR_IDLERI = Object\.freeze\(new Set\(\[([\s\S]*?)\]\)\);")
+
+
+def _eski_fidget_idleri():
+    """shop/src/konfigur-beklenen.js'teki donmus kumeyi okur; bulunamazsa BOS kume (main KIRMIZI)."""
+    try:
+        with open(KONFIGUR_BEKLENEN_JS, encoding="utf-8") as f:
+            m = _FIDGET_KUME_RE.search(f.read())
+    except OSError:
+        return frozenset()
+    return frozenset(re.findall(r'"([^"]+)"', m.group(1))) if m else frozenset()
+
+
+DIGER_IDLERI = _eski_fidget_idleri()
 
 
 def diger_kapsaminda(u):
-    """Eksen D ('Diğer' renk zorunlu) kapsami: kategori ya da (kategori, altkategori) cifti."""
-    return (u.get("kategori") in DIGER_KATEGORILER
+    """Eksen D ('Diğer' renk zorunlu) kapsami: (kategori, altkategori) cifti ya da eski Fidget id'si."""
+    return (u.get("id") in DIGER_IDLERI
             or (u.get("kategori"), u.get("altkategori")) in DIGER_ALTKATEGORILER)
 DIGER_CAPALARI = ('data-renk="Diğer"', 'id="renkOzel"')
 
@@ -243,16 +264,22 @@ def main():
         print("SONUC: KIRMIZI ❌ (hukum VERILMEDI)")
         return 1
 
+    if not DIGER_IDLERI:
+        print("KONFIGUR SIYAH KAPAK KAPISI")
+        print("  %s: eski Fidget id kumesi okunamadi (%s :: ESKI_FIDGET_KONFIGUR_IDLERI) — "
+              "eksen D kapsami kurulamadi" % (JETON_OLCULEMEDI, KONFIGUR_BEKLENEN_JS))
+        print("SONUC: KIRMIZI ❌ (hukum VERILMEDI)")
+        return 1
     satir, ihlal, olculemedi, tam = denetle(urunler, turet)
     print("KONFIGUR SIYAH KAPAK KAPISI")
     print("  katalog          : %s (%d kayit)" % (URUNLER, len(urunler)))
     print("  turetim kaynagi  : tools/build.py::_konfigur_varsayilan_renk (URETIM KODU)")
     print("  kapsamdaki urun  : %d (konfigur alani tasiyan)" % (tam + len(ihlal) + len(olculemedi)))
     print("  on-secim '%s'  : %d" % (BEKLENEN_RENK, tam))
-    print("  'Diğer' kapsami  : %d (kategori %s + konfigur; eksen D)"
+    print("  'Diğer' kapsami  : %d (%s + eski Fidget %d id + konfigur; eksen D)"
           % (sum(1 for u in urunler if isinstance(u, dict) and isinstance(u.get("konfigur"), dict)
                  and diger_kapsaminda(u)),
-             "/".join(list(DIGER_KATEGORILER) + [" › ".join(c) for c in DIGER_ALTKATEGORILER])))
+             "/".join(" › ".join(c) for c in DIGER_ALTKATEGORILER), len(DIGER_IDLERI)))
     print("  " + satir)
     for pid, s in olculemedi:
         print("    OLCULEMEDI %s :: %s" % (pid, s))
@@ -263,7 +290,7 @@ def main():
         print("SONUC: KIRMIZI ❌  (ihlal %d · olculemedi %d)" % (len(ihlal), len(olculemedi)))
         return 1
     print("SONUC: YESIL ✅ — konfigur urunlerinin TAMAMINDA onden secili renk '%s' ve "
-          "turetim kapak gorseline capali; Figur/Fidget'te 'Diğer' basiliyor." % BEKLENEN_RENK)
+          "turetim kapak gorseline capali; eski Figur/Fidget serisinde 'Diğer' basiliyor." % BEKLENEN_RENK)
     return 0
 
 
