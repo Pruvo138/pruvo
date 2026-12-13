@@ -595381,7 +595381,7 @@
       "508"
     ],
     "baslik": "Peugeot 508 SW Bagaj Perde Rayı Bağlantısı",
-    "aciklama": "Peugeot 508 SW bagaj rolo perdesini araca bağlayan ray parçası. Kırılan orijinal bağlantının yerine geçerek perdenin yeniden sağlam şekilde takılmasını sağlar.\nYerine geçmeli olarak monte edilir.\n- Model dosyası: 2 dosya, 2 parça (2 adet farklı biçimli 78 × 28,5 × 12 mm)\n- Uyum: Peugeot 508 SW; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 78 × 28 × 12 mm.",
+    "aciklama": "Peugeot 508 SW bagaj rolo perdesini araca bağlayan ray parçası. Kırılan orijinal bağlantının yerine geçerek perdenin yeniden sağlam şekilde takılmasını sağlar.\nYerine geçmeli olarak monte edilir.\n- Sol ve sağ olarak 2 ayrı parça (her biri 78 × 28,5 × 12 mm); taraf seçimden yapılır\n- Uyum: Peugeot 508 SW; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 78 × 28 × 12 mm.",
     "fiyat": "300 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th2207886-1.jpg",
@@ -595398,6 +595398,16 @@
       {
         "marka": "Peugeot",
         "model": "508"
+      }
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
       }
     ]
   },
