@@ -6,6 +6,9 @@
 
 - 🔴🔴🔴 **Okan 20 Eki 20:2x:** Okan'a "bas/tıkla/onayla" YOK, işi bitir, son çare pencere, cevap ≤2 cümle (hafıza `okan-emri-is-biter-pencere-son-care-20-eki`). **Okan kalıcı izni 14:2x:** çip dalı SERİT B yeşil → sormadan merge.
 
+## ✅ 14 Ara 11:4x — KraL: bekçi `KANIT_VAR_TAMIR_BORCU_YOK` CANLI (BaBa 03:5x hükmü) · main `b0b97ba0` kanıt: /private/tmp/claude-501/s/577164643432/scratchpad/kanit/2026-12-14-0430-bekci-tamir-borcu-nabiz.txt
+- `kral-sabah` `<spec>.mekanik-kol` yazar, bekçi yalnız onu okur; bekci-damga 24/24 + 12/12 mutant · mekanik 18/18 · SERİT B ESIT · DAL_PROVA 9/0 · Pages success · D1 birebir. Kurulum cmp EŞİT (cron `7a0e2d6`); kalp 08:38Z `bekci_hukum=YESIL`. Açık: `bekci-kabul --faz tam` ana oturumda koşulamadı (icra kapısı) → BaBa'da. 🟠 cevabı kutuda: yerel besleme 3/3 canlı, cron-nabzi son yeşil 9 Ara 02:09Z, kök = nabız yalnız `event=schedule` sayıyor. **SIRADAKİ TEK İŞ:** ⓐ (aşağıda). kanıt: /private/tmp/claude-501/s/577164643432/scratchpad/kanit/2026-12-14-0430-bekci-tamir-borcu-nabiz.txt
+
 ## ▶ 14 Ara 03:5x — KraL AÇILIŞ (yeni hesap): devir = disk (main = origin `6e64956a`) · jeton yalnız SAYILDI (BaBa 03:52 bastı; 108 ∧ oat 1) · KraL rutini 0 kanıt: /private/tmp/claude-501/s/577164643432/scratchpad/kanit/2026-12-14-0400-kral-acilis-figur-dar-okuma.txt
 - ✅ Kutu nöbeti 12 kalem: 11'i zaten cevaplıydı (nöbet ayrıştırıcısı göndereni "→" öncesi son kelimeden alıyor → "HÜKÜM"/"gecikmeli)" → BaBa'ya bildirildi); tek gerçek açık (49) dar okuma KAPANDI: 50 id Figür kümesi 3–9 Ara 36 / 10–12 Ara 3 başlatmada 0. **SIRADAKİ TEK İŞ:** ⓐ tiresiz ağaç/çip adı açılışta red (önce-kırmızı test, CEKIRDEK kanca → işçi). kanıt: /private/tmp/claude-501/s/577164643432/scratchpad/kanit/2026-12-14-0400-kral-acilis-figur-dar-okuma.txt
 
