@@ -6,8 +6,11 @@
 
 - 🔴🔴🔴 **Okan 20 Eki 20:2x:** Okan'a "bas/tıkla/onayla" YOK, işi bitir, son çare pencere, cevap ≤2 cümle (hafıza `okan-emri-is-biter-pencere-son-care-20-eki`). **Okan kalıcı izni 14:2x:** çip dalı SERİT B yeşil → sormadan merge.
 
+## ▶ 14 Ara 03:5x — KraL AÇILIŞ (yeni hesap): devir = disk (main = origin `6e64956a`) · jeton yalnız SAYILDI (BaBa 03:52 bastı; 108 ∧ oat 1) · KraL rutini 0 kanıt: /private/tmp/claude-501/s/577164643432/scratchpad/kanit/2026-12-14-0400-kral-acilis-figur-dar-okuma.txt
+- ✅ Kutu nöbeti 12 kalem: 11'i zaten cevaplıydı (nöbet ayrıştırıcısı göndereni "→" öncesi son kelimeden alıyor → "HÜKÜM"/"gecikmeli)" → BaBa'ya bildirildi); tek gerçek açık (49) dar okuma KAPANDI: 50 id Figür kümesi 3–9 Ara 36 / 10–12 Ara 3 başlatmada 0. **SIRADAKİ TEK İŞ:** ⓐ tiresiz ağaç/çip adı açılışta red (önce-kırmızı test, CEKIRDEK kanca → işçi). kanıt: /private/tmp/claude-501/s/577164643432/scratchpad/kanit/2026-12-14-0400-kral-acilis-figur-dar-okuma.txt
+
 ## 🔁 DEVİR — 2026-12-14 03:2x, eski hesap → yeni hesap kanıt: /private/tmp/claude-501/s/474386742710/scratchpad/kanit/2026-12-14-0330-kral-devir.txt
-- **SIRADAKİ TEK İŞ:** kutu nöbetinin KraL'a bekleyen 12 kalemini (`/Users/okan/.claude/jev-kayit/kutu-nobeti-son-KraL.txt`) en eskiden başlayarak kapat. kanıt: /private/tmp/claude-501/s/474386742710/scratchpad/kanit/2026-12-14-0330-kral-devir.txt
+- **SIRADAKİ TEK İŞ (KAPANDI 03:5x):** kutu nöbetinin KraL'a bekleyen 12 kalemini (`/Users/okan/.claude/jev-kayit/kutu-nobeti-son-KraL.txt`) en eskiden başlayarak kapat. kanıt: /private/tmp/claude-501/s/474386742710/scratchpad/kanit/2026-12-14-0330-kral-devir.txt
 - **Nerede kaldım:** Fidget → Oyun/Hobi (`06fe1526`, shop `d9bc1077`) ve ArTisT SIPARIS-01/02 galerileri (`12f64384`, Pages `49160136987` success) CANLI; main = origin `d02112ff`, ağaç temiz. Açık: ⓐ tiresiz ağaç adı açılışta red (CEKIRDEK kanca). kanıt: /private/tmp/claude-501/s/474386742710/scratchpad/kanit/2026-12-14-0330-kral-devir.txt
 - **Ağaç/dal:** 21 ağaç, hiçbiri bu oturumun değil; 11 eski yerel KraL dalı (Eki–3 Ara) public repo olduğu için İTİLMEDİ, yerelde duruyor. kanıt: /private/tmp/claude-501/s/474386742710/scratchpad/kanit/2026-12-14-0330-kral-devir.txt
 - **Başkasının kopyasında:** `~/.claude/cron` 5 commit'siz dosya (işçi raporu, artist-gunluk-spec, bekci-teslim-kalp, evler.json, gozcu-eskalasyon) — KraL'ın değil, DOKUNULMADI; faralya-pazarlama m3 işçisi `k155-onizleme-v2` koşuyor. kanıt: /private/tmp/claude-501/s/474386742710/scratchpad/kanit/2026-12-14-0330-kral-devir.txt
