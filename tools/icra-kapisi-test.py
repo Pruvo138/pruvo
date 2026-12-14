@@ -29,6 +29,9 @@ import tempfile
 BU = os.path.dirname(os.path.abspath(__file__))
 KAPI = os.path.join(BU, "icra-kapisi.py")
 KIMLIK = os.path.join(BU, "mimar_kimlik.py")
+# ⓐ AGAC ADI KOLU (14 Ara 2026): kapi ad suzgecini KAPANISIN kendi suzgecinden
+# (`kutu-arsivle.py::_ad_gecerli`) okur — fikstur o dosyayi da tasimali.
+SUZGEC = os.path.join(BU, "kutu-arsivle.py")
 
 # === 🔴 11 EYL 2026 — KIMLIK EKSENI CIVISI (bu batarya da CAPALIYDI) =========
 # OLCULDU (birebir uretildi): temiz ortamda `IDDIA=43 GECTI=43 KIRMIZI=0`,
@@ -105,6 +108,7 @@ def ev_fiksturu_kur(taban, kapi_kaynagi):
     for kok in (ana, wt):
         shutil.copy2(kapi_kaynagi, os.path.join(kok, "tools", "icra-kapisi.py"))
         shutil.copy2(KIMLIK, os.path.join(kok, "tools", "mimar_kimlik.py"))
+        shutil.copy2(SUZGEC, os.path.join(kok, "tools", "kutu-arsivle.py"))
     return ana, wt, os.path.join(wt, "tools", "icra-kapisi.py")
 
 
@@ -299,6 +303,72 @@ def vakalar(kapi_kaynagi):
              "GECER_HATA" in p.stderr, p.stderr.strip()[:60])
         gorulen_haller.add("GECER_HATA")
 
+        # === ⓐ AGAC ADI KOLU (14 Ara 2026, BaBa hukmu 13 Ara 06:3x) ==========
+        # Olculen vaka: `birlesim8` (tiresiz) agaci acildi, kapanis kimligi
+        # suzgecten (`_ad_gecerli`: >=5 karakter + '-') GECMEDI, kapanis SESSIZCE
+        # eslesmedi. Hukum: suzgec GEVSETILMEZ; tiresiz ad DOGUMDA reddedilir.
+        def ew(ad_, tp=ana_tp, cwd=ana, **ek):
+            return _yuk("EnterWorktree", tp, cwd, tool_input={"name": ad_}, **ek)
+
+        def bash(komut, tp=ana_tp, cwd=ana):
+            return _yuk("Bash", tp, cwd, tool_input={"command": komut})
+
+        hal, metin = karar(mod, ew("birlesim8"))
+        ekle("V12a EnterWorktree `birlesim8` (tiresiz) -> RED_TIRESIZ_AGAC",
+             hal == "RED_TIRESIZ_AGAC", hal)
+        ekle("V12b RED metni adi + suzgec kaynagini + tireli ornegi tasir",
+             metin is not None and "`birlesim8`" in metin
+             and "_ad_gecerli" in metin and "birlesim-9" in metin)
+        hal, _ = karar(mod, ew("birlesim-9"))
+        ekle("V12c EnterWorktree `birlesim-9` (tireli) -> GECER_AGAC_ADI",
+             hal == "GECER_AGAC_ADI", hal)
+        hal, _ = karar(mod, ew("ab-c"))
+        ekle("V12d EnterWorktree `ab-c` (<5 karakter) -> RED (suzgec TEK kaynak)",
+             hal == "RED_TIRESIZ_AGAC", hal)
+        hal, _ = karar(mod, bash(
+            "git -C %s worktree add .claude/worktrees/birlesim8 -b kral/birlesim8" % ana))
+        ekle("V12e Bash `worktree add .claude/worktrees/birlesim8` -> RED",
+             hal == "RED_TIRESIZ_AGAC", hal)
+        hal, _ = karar(mod, bash(
+            "git worktree add -b kral/x-14ara .claude/worktrees/kral-x-14ara origin/main"))
+        ekle("V12f Bash tireli agac (-b degeri ATLANIR) -> GECER_AGAC_ADI",
+             hal == "GECER_AGAC_ADI", hal)
+        hal, _ = karar(mod, bash("git worktree add -b prova8 .claude/worktrees/kral-prova-8"))
+        ekle("V12g Bash `-b` DEGERI tiresiz ama YOL tireli -> GECER_AGAC_ADI",
+             hal == "GECER_AGAC_ADI", hal)
+        hal, _ = karar(mod, bash("cd %s && git worktree add --detach "
+                                 ".claude/worktrees/olcum8 HEAD && ls" % ana))
+        ekle("V12h Bash bilesik komut + --detach + tiresiz -> RED",
+             hal == "RED_TIRESIZ_AGAC", hal)
+        hal, _ = karar(mod, bash("git worktree add /private/tmp/prova8 HEAD"))
+        ekle("V12i MENZIL: .claude/worktrees DISI gecici agac YARGILANMAZ",
+             hal == "GECER_ARAC_DISI", hal)
+        hal, _ = karar(mod, bash("git worktree list && git worktree remove x"))
+        ekle("V12j Bash `worktree list/remove` YARGILANMAZ", hal == "GECER_ARAC_DISI", hal)
+        hal, _ = karar(mod, _yuk("EnterWorktree", ana_tp, ana,
+                                 tool_input={"path": os.path.join(wt)}))
+        ekle("V12k EnterWorktree `path` (mevcut agac) YARGILANMAZ",
+             hal == "GECER_ARAC_DISI", hal)
+        hal, _ = karar(mod, _yuk("EnterWorktree", ana_tp, ana, tool_input={}))
+        ekle("V12l EnterWorktree adsiz (harness adi uretir) YARGILANMAZ",
+             hal == "GECER_ARAC_DISI", hal)
+        hal, _ = karar(mod, ew("birlesim8", tp=cip_tp, cwd=wt))
+        ekle("V12m CIP oturumu da tiresiz agac ACAMAZ (rolden bagimsiz)",
+             hal == "RED_TIRESIZ_AGAC", hal)
+        hal, _ = karar(mod, ew("birlesim8"), kok=agacsiz)
+        ekle("V12n suzgec dosyasi YOK -> GECER_OLCULEMEDI_AD (fail-open, AYRI ad)",
+             hal == "GECER_OLCULEMEDI_AD", hal)
+        p = subprocess.run([sys.executable, ana_kapi], input=json.dumps(ew("birlesim8")),
+                           capture_output=True, text=True, timeout=60,
+                           env=kapi_cevresi("MIMAR"))
+        try:
+            h = (json.loads(p.stdout) or {}).get("hookSpecificOutput") or {}
+        except Exception:
+            h = {}
+        ekle("V12o UCTAN UCA: tiresiz EnterWorktree -> rc=0 + deny",
+             p.returncode == 0 and h.get("permissionDecision") == "deny",
+             "rc=%d karar=%s" % (p.returncode, h.get("permissionDecision")))
+
         # === FAIL-CLOSED 2: HALLER kumesinin HER uyesi FIILEN uretildi mi? ===
         eksik = sorted(set(mod.HALLER) - gorulen_haller)
         ekle("V_HAL_KAPSAMI: HALLER kumesinin her uyesi uretildi",
@@ -361,6 +431,43 @@ MUTANTLAR = [
                  '            return "GECER_CIP", None'),
         "yeni": '        if False:\n            return "GECER_CIP", None',
         "hedef": "V3a CIP oturumu + Agent GECER",
+    },
+    # --- ⓐ AGAC ADI KOLU (14 Ara 2026) ---------------------------------------
+    {
+        "ad": "MA ⓐ Bash kolu kapanir (`git worktree add` yargilanmaz)",
+        "eski": '    elif arac == "Bash":',
+        "yeni": '    elif False:',
+        "hedef": "V12e Bash `worktree add .claude/worktrees/birlesim8` -> RED",
+    },
+    {
+        "ad": "MB ⓐ suzgec GEVSER (her ad gecer)",
+        "eski": ('        if not suzgec(ad):\n'
+                 '            return "RED_TIRESIZ_AGAC"'),
+        "yeni": ('        if False:\n'
+                 '            return "RED_TIRESIZ_AGAC"'),
+        "hedef": "V12a EnterWorktree `birlesim8` (tiresiz) -> RED_TIRESIZ_AGAC",
+    },
+    {
+        "ad": "MC ⓐ OLCULEMEDI yutulur (suzgec yoksa GECER_AGAC_ADI)",
+        "eski": ('    if suzgec is None:\n'
+                 '        return "GECER_OLCULEMEDI_AD", None'),
+        "yeni": ('    if suzgec is None:\n'
+                 '        return "GECER_AGAC_ADI", None'),
+        "hedef": "V12n suzgec dosyasi YOK -> GECER_OLCULEMEDI_AD (fail-open, AYRI ad)",
+    },
+    {
+        "ad": "MD ⓐ MENZIL genisler (.claude/worktrees disi da yargilanir)",
+        "eski": ('            return bilesen[i + 2]\n'
+                 '    return None'),
+        "yeni": ('            return bilesen[i + 2]\n'
+                 '    return bilesen[-1] if bilesen else None'),
+        "hedef": "V12i MENZIL: .claude/worktrees DISI gecici agac YARGILANMAZ",
+    },
+    {
+        "ad": "ME ⓐ `-b` DEGERI yol sanilir",
+        "eski": '_DEGERLI_SECENEK = frozenset({"-b", "-B", "--reason"})',
+        "yeni": '_DEGERLI_SECENEK = frozenset({"--reason"})',
+        "hedef": "V12g Bash `-b` DEGERI tiresiz ama YOL tireli -> GECER_AGAC_ADI",
     },
     {
         "ad": "KONTROL stderr iz metni degisir (DAVRANIS DISI)",

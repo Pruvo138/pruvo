@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""tools/icra-kapisi.py — PreToolUse kancasi: ANA OTURUMDA `Agent` alt-ajani REDDEDILIR.
+"""tools/icra-kapisi.py — PreToolUse kancasi: ANA OTURUMDA `Agent` alt-ajani + TIRESIZ agac adi (ⓐ) REDDEDILIR.
 
 ═══════════════════════════════════════════════════════════════════════════════
 NEDEN VAR (Okan penceresi, 4 Eyl 2026)
@@ -149,7 +149,7 @@ DOGRU_ARAC = "mcp__ccd_session__spawn_task"
 GEREKCE_HAFIZASI = "chip-penceresini-okana-actirma"
 
 # --- HALLER: batarya bu kumeye karsi dogrular; kumede olmayan ad KIRMIZI ------
-# Tek RED hali `RED_ANA_OTURUM`dur; geri kalan her sey GECER. `GECER_OLCULEMEDI_*`
+# RED halleri `RED_ANA_OTURUM` + `RED_TIRESIZ_AGAC` (ⓐ); geri kalan her sey GECER. `GECER_OLCULEMEDI_*`
 # kollari BILEREK gecirir (emniyet 1); bataryada bunlar AYRI vakalardir ve
 # "olculemedi"nin sessizce `GECER_CIP`e karismadigi ORADA civilenir.
 HALLER = frozenset({
@@ -160,9 +160,149 @@ HALLER = frozenset({
     "GECER_OLCULEMEDI_ROL",     # transcript damgasi yok -> fail-open
     "GECER_OLCULEMEDI_KAYIT",   # .git/worktrees okunamadi/bos -> fail-open
     "GECER_HATA",               # kancanin kendi istisnasi -> fail-open
-    "RED_ANA_OTURUM",           # TEK RED
+    "RED_ANA_OTURUM",           # Agent/Task ana oturumda
+    "GECER_AGAC_ADI",           # ⓐ yeni agac adi kapanis suzgecinden GECER
+    "GECER_OLCULEMEDI_AD",      # ⓐ suzgec yuklenemedi / komut cozulemedi -> fail-open
+    "RED_TIRESIZ_AGAC",         # ⓐ yeni agac adi kapanis kimligi OLAMAZ
 })
-RED_HALLERI = frozenset({"RED_ANA_OTURUM"})
+RED_HALLERI = frozenset({"RED_ANA_OTURUM", "RED_TIRESIZ_AGAC"})
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# ⓐ AGAC ADI KOLU (14 Ara 2026 — BaBa hukmu 13 Ara 06:3x, onceden-kirmizi testle)
+# ═══════════════════════════════════════════════════════════════════════════
+# OLCULEN VAKA: `birlesim8` (tiresiz) agaci acildi; kapanisin kimlik suzgeci
+# `tools/kutu-arsivle.py::_ad_gecerli` (>=5 karakter + '-' + yasak karakter yok +
+# arac ifadesi degil) bu adi kimlik SAYMADI ve kapanis SESSIZCE eslesmedi. Hukum:
+# suzgec GEVSETILMEZ (yanlis eslesmeye karsi kasitli); kusur adin DOGUMUNDADIR,
+# tiresiz ad DOGUMDA kirmizi alir.
+# 🔴 TEK KAYNAK: ad olcutu burada IKINCI KEZ YAZILMAZ — kapanisin kendi
+#    `_ad_gecerli`i `<ev>/tools/kutu-arsivle.py`den yuklenir
+#    ([[ikiz-tanim-sessiz-ayrisma]]). Yuklenemezse `GECER_OLCULEMEDI_AD` (emniyet 1).
+# 🔴 MENZIL: yalniz `<...>/.claude/worktrees/<ad>` altinda DOGAN agac (cip agaci).
+#    `/private/tmp/...` gecici prova agaclari kimlik tasimaz, YARGILANMAZ.
+#    `EnterWorktree` `path` (mevcut agac) ve adsiz cagri (harness adi uretir) da
+#    YARGILANMAZ. Kol ROLDEN BAGIMSIZDIR: cip/isci de tiresiz agac acamaz.
+AGAC_ARACI = "EnterWorktree"
+AGAC_YOLU = (".claude", "worktrees")
+SUZGEC_DOSYASI = "kutu-arsivle.py"
+SUZGEC_ADI = "_ad_gecerli"
+# `git worktree add` secenekleri arasinda DEGER alanlar (deger YOL SANILMAZ).
+_DEGERLI_SECENEK = frozenset({"-b", "-B", "--reason"})
+_KABUK_AYIRAC = set("();<>|&")
+
+
+def _suzgec_yukle(ev_koku):
+    """Kapanisin kimlik suzgeci; yuklenemezse None (olculemedi)."""
+    yol = os.path.join(ev_koku, "tools", SUZGEC_DOSYASI)
+    if not os.path.isfile(yol):
+        return None
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("icra_kapisi_ad_suzgeci", yol)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        suzgec = getattr(mod, SUZGEC_ADI)
+    except Exception:
+        return None
+    return suzgec if callable(suzgec) else None
+
+
+def _worktree_add_yollari(komut):
+    """Bash komutundaki her `git ... worktree add` cagrisinin YOL argumani.
+
+    Doner: yol listesi; komut cozulemezse None (olculemedi)."""
+    import shlex
+    try:
+        lex = shlex.shlex(komut, posix=True, punctuation_chars=True)
+        lex.whitespace_split = True
+        jetonlar = list(lex)
+    except ValueError:
+        return None
+    yollar, parca = [], []
+    for j in jetonlar + [";"]:
+        if j and set(j) <= _KABUK_AYIRAC:
+            yollar.extend(_parcadan_yol(parca))
+            parca = []
+        else:
+            parca.append(j)
+    return yollar
+
+
+def _parcadan_yol(parca):
+    if not any(os.path.basename(j) == "git" for j in parca):
+        return []
+    for i in range(len(parca) - 1):
+        if parca[i] == "worktree" and parca[i + 1] == "add":
+            kalan = parca[i + 2:]
+            k = 0
+            while k < len(kalan):
+                j = kalan[k]
+                if j == "--":
+                    return kalan[k + 1:k + 2]
+                if j in _DEGERLI_SECENEK:
+                    k += 2
+                    continue
+                if j.startswith("-"):
+                    k += 1
+                    continue
+                return [j]
+            return []
+    return []
+
+
+def _agac_adi(yol):
+    """`.../.claude/worktrees/<ad>[/...]` yolundan <ad>; menzil disiysa None."""
+    bilesen = [b for b in os.path.normpath(yol).split(os.sep) if b]
+    for i in range(len(bilesen) - 2):
+        if tuple(bilesen[i:i + 2]) == AGAC_YOLU:
+            return bilesen[i + 2]
+    return None
+
+
+def agac_adi_karari(girdi, ev_koku):
+    """Yeni agac DOGURAN cagri ise (HAL, metin); degilse None."""
+    arac = girdi.get("tool_name")
+    giris = girdi.get("tool_input") or {}
+    if not isinstance(giris, dict):
+        return None
+    if arac == AGAC_ARACI:
+        ad = giris.get("name")
+        if not isinstance(ad, str) or not ad.strip() or giris.get("path"):
+            return None
+        adlar = [ad.strip()]
+    elif arac == "Bash":
+        komut = giris.get("command")
+        if not isinstance(komut, str) or "worktree" not in komut:
+            return None
+        yollar = _worktree_add_yollari(komut)
+        if yollar is None:
+            return "GECER_OLCULEMEDI_AD", None
+        adlar = [a for a in (_agac_adi(y) for y in yollar) if a is not None]
+        if not adlar:
+            return None
+    else:
+        return None
+    suzgec = _suzgec_yukle(ev_koku)
+    if suzgec is None:
+        return "GECER_OLCULEMEDI_AD", None
+    for ad in adlar:
+        if not suzgec(ad):
+            return "RED_TIRESIZ_AGAC", tiresiz_red_metni(ad)
+    return "GECER_AGAC_ADI", None
+
+
+def tiresiz_red_metni(ad):
+    return (
+        "ICRA KAPISI — RED (tiresiz agac adi): `" + ad + "` agac/cip adi olarak "
+        "DOGAMAZ.\n"
+        "SEBEP: kapanis kimlik suzgeci `tools/" + SUZGEC_DOSYASI + "::" + SUZGEC_ADI +
+        "` (en az 5 karakter, en az bir '-', bosluk / '/' / '.' / '`' yok, arac "
+        "ifadesi degil) bu adi kimlik SAYMAZ; kapanis bloku acilisla SESSIZCE "
+        "eslesmez (olculen vaka: `birlesim8`).\n"
+        "COZUM: tireli ad ver — or. `birlesim-9`, `kral-<konu>-<gun><ay>`. Suzgec "
+        "GEVSETILMEZ (BaBa hukmu 13 Ara)."
+    )
 
 
 def kayitli_worktree_kokleri(ev_koku):
@@ -226,6 +366,10 @@ def karar(girdi, ev_koku=EV_KOKU, ortam=None, rol_coz=None, kimlik_coz=None):
     birakilir ve `mimar_kimlik`ten cozulur. Enjeksiyon noktasi olmasaydi mutantlar
     hedefe ULASAMAZDI ([[mutantli-kosum-tabanla-ayniysa-mutant-ulasmadi]]).
     """
+    agac = agac_adi_karari(girdi, ev_koku)     # ⓐ — rolden BAGIMSIZ, once sorulur
+    if agac is not None:
+        return agac
+
     ad = girdi.get("tool_name")
     if ad not in ALT_AJAN_ARACLARI:            # TAM ESITLIK — mutant M4 olcer
         return "GECER_ARAC_DISI", None

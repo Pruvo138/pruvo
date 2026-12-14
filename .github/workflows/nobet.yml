@@ -2214,13 +2214,13 @@ jobs:
       # birlikte bloklanirdi; eslesme TAM ESITLIKTIR ve M1 mutanti bunu olcer.
       # Kanca CANLIDA fail-open (her hata yolu gecirir), BATARYADA fail-closed
       # (bilinmeyen hal KIRMIZI). NEDEN SERIT B: offline, sentetik git fiksturu.
-      - name: "Icra kapisi kabul bataryasi (43 iddia, SERIT B)"
+      - name: "Icra kapisi kabul bataryasi (58 iddia, SERIT B)"
         if: ${{ !cancelled() }}
         run: python3 tools/icra-kapisi-test.py --taban
 
-      # 7 mutant + 1 kontrol; her mutant OLDURDUGU KOLU ADIYLA basar ve taban ile
+      # 12 mutant (5i ⓐ tiresiz agac kolu, 14 Ara) + 1 kontrol; her mutant OLDURDUGU KOLU ADIYLA basar ve taban ile
       # ayni sonuc "ULASMADI" diye KIRMIZI yanar.
-      - name: "Icra kapisi mutasyon turu (7 mutant + kontrol, SERIT B)"
+      - name: "Icra kapisi mutasyon turu (12 mutant + kontrol, SERIT B)"
         if: ${{ !cancelled() }}
         run: python3 tools/icra-kapisi-test.py
 
