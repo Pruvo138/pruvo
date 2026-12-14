@@ -468,6 +468,43 @@ _TAMIRCI_YARGI_DESENI = re.compile(
     r"TAM[İI]RC[İI]\s+(\d{1,2})\s+(\S+)\s+YARGI")
 
 
+# ============================================================================
+# 🔧 DORDUNCU YESIL KOL `KANIT_VAR_TAMIR_BORCU_YOK` (BaBa hukmu 14 Ara 03:5x).
+# Kronik kirmizi: kral-sabah mekanik kolu BILINEN suzgecinden sonra CANLI
+# kalmayinca isciyi BASLATMAZ (dogru) → isci.log'da `etiket=tamir` hic dogmaz →
+# 3. kol (isci ∧ YARGI) her tum-BILINEN gunde KIRMIZI yakiyordu.
+# KAYNAK TEK: kral-sabah'in o gunun spec'i yanina biraktigi `<spec>.mekanik-kol`
+#   `TARIH=YYYY-MM-DD MEKANIK_KOL=ATLANDI sebep=CANLI_YOK canli=0 bilinen=N job_olculemedi=0`
+# BILINEN tanimi burada IKINCI KEZ YAZILMAZ — yalniz kaydin satiri okunur.
+# YESIL = TARIH bugun ∧ ATLANDI ∧ sebep=CANLI_YOK ∧ canli=0 ∧ job_olculemedi=0.
+# Gerisi (BASLADI · ENGEL · job_olculemedi>0 · KAPALI/KURU/FIKSTUR · baska gun ·
+# kayit yok/okunamadi) → eski KIRMIZI AYNEN (BASLADI gunu 3. kol kapatir).
+# ============================================================================
+MEKANIK_KAYIT_EKI = ".mekanik-kol"
+_TAMIR_BORCU_YOK_DESENI = re.compile(
+    r"^TARIH=(?P<tarih>\d{4}-\d{2}-\d{2}) MEKANIK_KOL=ATLANDI sebep=CANLI_YOK "
+    r"canli=0 bilinen=\d+ job_olculemedi=0\s*$")
+
+
+def tamir_borcu_yok_olc(tarih, spec_yolu):
+    """`<spec>.mekanik-kol` O GUN icin CANLI_YOK diyor mu?
+
+    Doner: True (yesil kayit) · False (kayit var, yesil degil / yok) · None (okunamadi).
+    """
+    yol = str(spec_yolu) + MEKANIK_KAYIT_EKI
+    if not os.path.exists(yol):
+        return False
+    try:
+        with open(yol, encoding="utf-8") as dosya:
+            satirlar = [s for s in dosya.read().splitlines() if s.strip()]
+    except (OSError, UnicodeDecodeError):
+        return None
+    if len(satirlar) != 1:
+        return False
+    esles = _TAMIR_BORCU_YOK_DESENI.match(satirlar[0])
+    return bool(esles) and esles.group("tarih") == tarih.isoformat()
+
+
 def _yerel_tarih(utc_metin, cozucu):
     """'YYYY-MM-DDThh:mm:ssZ' UTC damgasini YEREL tarihe cevirir.
 
@@ -642,6 +679,10 @@ def karar(simdi=None, dizin=None, esik_saat=None, yerel_cozucu=None,
                                          yerel_cozucu)
         if tamirci["isci"] is True and tamirci["yargi"] is True:
             return _don("YESIL", "KANIT_VAR_TAMIRCI_ISCI_KOSTU", teslim, dogum)
+        # TAMIR BORCU YOK (14 Ara kolu): mekanik kol o gun CANLI kirmizi
+        # bulmadi. `None` (okunamadi) YESIL'e DUSMEZ.
+        if tamir_borcu_yok_olc(tarih, yol) is True:
+            return _don("YESIL", "KANIT_VAR_TAMIR_BORCU_YOK", teslim, dogum)
         # Spec URETILDI ama cip KOSULMADI — K331'in gorunmez kildigi TAM HAL.
         return _don("KIRMIZI", "KANIT_VAR_CIP_DOGMADI", teslim, dogum)
 

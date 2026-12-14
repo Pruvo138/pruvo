@@ -1762,6 +1762,30 @@ def mekanik_kol(spec_yolu, kirmizi_blok: str, *, ci_hukum: str, kuru: bool,
             % (pid, sayilar, MEKANIK_MOTOR, ",".join(canli))), False
 
 
+# ============================================================================
+# 🔧 MEKANİK KOL KAYDI (BaBa hükmü 14 Ara 03:5x — bekçinin `KANIT_VAR_TAMIR_BORCU_YOK`
+# kolunun TEK kaynağı). O günün spec'inin yanına `<spec>.mekanik-kol` dosyası:
+#   TARIH=YYYY-MM-DD MEKANIK_KOL=… (mekanik_kol satırı birebir)
+# BİLİNEN tanımı bekçide İKİNCİ KEZ yazılmaz: bekçi yalnız bu satırı okur.
+# KAPALI / KURU / FIKSTUR koşumları KAYIT YAZMAZ (ölçüm yapmadılar; günün gerçek
+# kaydını ezmesinler) — kayıt yoksa bekçi KIRMIZI kalır (fail-closed).
+# ============================================================================
+MEKANIK_KAYIT_EKI = ".mekanik-kol"
+_KAYITSIZ_SEBEP_RE = re.compile(r"^MEKANIK_KOL=ATLANDI sebep=(KAPALI|KURU|FIKSTUR)\b")
+
+
+def mekanik_kaydi_yaz(spec_yolu, tarih, satir: str) -> str | None:
+    """Kayıt satırını yazar; döner: hata dizgesi ya da None (yazıldı/atlandı)."""
+    if not spec_yolu or _KAYITSIZ_SEBEP_RE.match(satir or ""):
+        return None
+    yol = Path(str(spec_yolu) + MEKANIK_KAYIT_EKI)
+    try:
+        yol.write_text("TARIH=%s %s\n" % (tarih.isoformat(), satir), encoding="utf-8")
+    except OSError as e:
+        return "%s: %s" % (type(e).__name__, str(e)[:120])
+    return None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="KraL sabah spec'i")
     ap.add_argument("--kuru", action="store_true", help="dosya yazma, yalnız özet bas")
@@ -1968,6 +1992,10 @@ def main() -> int:
         kutu_txt=kutu_txt)
     print(mekanik_satiri)
     if mekanik_engel:
+        rc = max(rc, 1)
+    kayit_hatasi = mekanik_kaydi_yaz(hedef, bugun, mekanik_satiri)
+    if kayit_hatasi:
+        print("MEKANIK_KAYIT=YAZILAMADI %s" % kayit_hatasi)
         rc = max(rc, 1)
 
     # --- ② kendini-test: ÇAPRAZ ORTAM ÖLÇÜMÜ + iç sağlık ---

@@ -209,6 +209,35 @@ def main():
                              baslatici=baslat)
         dogrula("M14 KONTROL anahtarsiz ayni girdi -> BASLADI",
                 s.startswith("MEKANIK_KOL=BASLADI") and len(cagrilar) == n_once + 1, s)
+
+        # M15-M17 MEKANIK KOL KAYDI (BaBa 14 Ara 03:5x): bekcinin
+        # KANIT_VAR_TAMIR_BORCU_YOK kolu bu kaydi OKUR — yazici/okuyucu bicimi
+        # BEKCININ KENDI fonksiyonuyla capraz olculur (ikinci desen yazilmaz).
+        bekci_yol = KAYNAK.parent.parent / "nobet-onarim" / "cron" / "cip_dogum_bekcisi.py"
+        bspec = importlib.util.spec_from_file_location("cdb_mekanik_kayit", bekci_yol)
+        bekci = importlib.util.module_from_spec(bspec)
+        bspec.loader.exec_module(bekci)
+        yerel_bugun = dt.date.today()
+        spec2 = td / "KraL-Tamirci-kayit.md"
+        spec2.write_text("# spec\n")
+        s, e = m.mekanik_kol(spec2, blok, ci_hukum="OK", kuru=False, fikstur=False,
+                             spec_var=True, kutu_txt="",
+                             job_okuyucu=lambda r: frozenset({"cron-nabzi"}),
+                             baslatici=baslat)
+        hata = m.mekanik_kaydi_yaz(spec2, yerel_bugun, s)
+        kayit = Path(str(spec2) + m.MEKANIK_KAYIT_EKI)
+        dogrula("M15 CANLI_YOK kaydi yazilir ve bekci okuyucusu YESIL der",
+                hata is None and kayit.is_file()
+                and bekci.tamir_borcu_yok_olc(yerel_bugun, spec2) is True
+                and m.MEKANIK_KAYIT_EKI == bekci.MEKANIK_KAYIT_EKI,
+                "%s | %s | %s" % (s, hata, kayit.read_text() if kayit.is_file() else "YOK"))
+        once = kayit.read_text()
+        yazilan = [m.mekanik_kaydi_yaz(spec2, yerel_bugun, "MEKANIK_KOL=ATLANDI sebep=%s" % x)
+                   for x in ("KAPALI", "KURU", "FIKSTUR")]
+        dogrula("M16 KAPALI/KURU/FIKSTUR kayit YAZMAZ (gunun kaydini ezmez)",
+                yazilan == [None, None, None] and kayit.read_text() == once, kayit.read_text())
+        hata = m.mekanik_kaydi_yaz(td / "yok-dizin" / "spec.md", yerel_bugun, s)
+        dogrula("M17 yazilamayan kayit hata DONER (sessiz gecmez)", bool(hata), str(hata))
     finally:
         for p in sorted(td.rglob("*"), reverse=True):
             p.unlink() if p.is_file() else p.rmdir()

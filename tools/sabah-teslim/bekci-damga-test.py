@@ -26,6 +26,14 @@ VAKALAR (hepsi `karar()` uzerinden, uctan uca):
   T4  DUNKU isci satiri + bugunku YARGI    -> KIRMIZI (UTC->yerel gun kurali)
   T5  `etiket=tamir-x` + kutu YARGI        -> KIRMIZI (tam token kurali)
   T6  isci.log OKUNAMAZ + kutu YARGI       -> KIRMIZI (fail-closed)
+  B1  `.mekanik-kol` CANLI_YOK canli=0 olc=0 -> YESIL KANIT_VAR_TAMIR_BORCU_YOK (BaBa 14 Ara)
+  B2  kayit YOK                            -> KIRMIZI
+  B3  job_olculemedi=1                     -> KIRMIZI
+  B4  canli=1                              -> KIRMIZI
+  B5  sebep=KAPALI                         -> KIRMIZI
+  B6  DUNKU TARIH                          -> KIRMIZI
+  B7  MEKANIK_KOL=BASLADI                  -> KIRMIZI (3. kol kapatir)
+  B8  kayit OKUNAMAZ                       -> KIRMIZI (fail-closed)
 MUTANTLAR (izole kopyada; canli kaynak sha'si once/sonra ESIT olmali):
   M1  damga kolu silinir                   -> D1 KIRMIZI (yakalanmali)
   M2  baslik siniri (5 satir) kaldirilir   -> D3a YESIL (yakalanmali)
@@ -33,6 +41,12 @@ MUTANTLAR (izole kopyada; canli kaynak sha'si once/sonra ESIT olmali):
   M4  `x` kabulu kapatilir (`\d{2}`)       -> D6 KIRMIZI (ev bicimi kolu)
   M5  tamirci kolunun (b) sartı silinir    -> T2 YESIL (yakalanmali)
   M6  tamirci kolunun (a) sartı silinir    -> T3 YESIL (yakalanmali)
+  M7  tamir-borcu-yok kolu silinir         -> B1 KIRMIZI
+  M8  job_olculemedi sarti gevser          -> B3 YESIL
+  M9  canli=0 sarti gevser                 -> B4 YESIL
+  M10 sebep=CANLI_YOK sarti gevser         -> B5 YESIL
+  M11 TARIH sarti silinir                  -> B6 YESIL
+  M12 `is True` -> `is not False`          -> B8 YESIL (fail-closed kolu)
 
 TAMAMI FIKSTURDEDIR: canli `tamirci-spec/`, bekci logu, damga dizini,
 `isci.log` ve posta kutusu HIC okunmaz/yazilmaz; tum yollar `karar()`
@@ -73,6 +87,18 @@ DAMGA_EV = "KAPANDI: CANLI=0 09:4x (BaBa hükmü 09:4x)"
 M5_CAPA = '        if tamirci["isci"] is True and tamirci["yargi"] is True:\n'
 M5_YAMA = '        if tamirci["isci"] is True:  # MUTANT M5: (b) sartı SILINDI\n'
 M6_YAMA = '        if tamirci["yargi"] is True:  # MUTANT M6: (a) sartı SILINDI\n'
+M7_CAPA = "        if tamir_borcu_yok_olc(tarih, yol) is True:\n"
+M7_YAMA = "        if False:  # MUTANT M7: tamir-borcu-yok kolu SILINDI\n"
+M12_YAMA = "        if tamir_borcu_yok_olc(tarih, yol) is not False:  # MUTANT M12\n"
+M8_CAPA = r'    r"canli=0 bilinen=\d+ job_olculemedi=0\s*$")'
+M8_YAMA = r'    r"canli=0 bilinen=\d+ job_olculemedi=\d+\s*$")  # MUTANT M8'
+M9_YAMA = r'    r"canli=\d+ bilinen=\d+ job_olculemedi=0\s*$")  # MUTANT M9'
+M10_CAPA = r'MEKANIK_KOL=ATLANDI sebep=CANLI_YOK "'
+M10_YAMA = r'MEKANIK_KOL=ATLANDI sebep=\S+ "'
+M11_CAPA = 'return bool(esles) and esles.group("tarih") == tarih.isoformat()'
+M11_YAMA = 'return bool(esles)  # MUTANT M11: TARIH sarti SILINDI'
+KAYIT_YESIL = ("MEKANIK_KOL=ATLANDI sebep=CANLI_YOK canli=0 bilinen=7 "
+               "job_olculemedi=0")
 
 
 def _sha(yol):
@@ -99,7 +125,7 @@ def _spec_metni(vaka):
     govde = ["- satir %d" % i for i in range(20)]
     if vaka in ("D1", "D5", "K1"):
         satirlar = [DAMGA] + bas + govde
-    elif vaka == "D2" or vaka.startswith("T"):
+    elif vaka == "D2" or vaka.startswith("T") or vaka.startswith("B"):
         # T* vakalari da damgasiz spec kullanir: hedef tamirci ISCI KOSTU
         # koludur (damgali spec onlari zaten YESIL'e cikarirdi).
         satirlar = bas + govde
@@ -181,6 +207,31 @@ def _tamirci_fikstur(vd, vaka, simdi, ay):
     return isci_yol, kutu_yol
 
 
+def _mekanik_kayit_fikstur(vaka, spec_yolu, tarih):
+    """B* vakalari: kral-sabah'in `<spec>.mekanik-kol` kaydinin taklidi."""
+    if not vaka.startswith("B") or vaka == "B2":
+        return
+    yol = spec_yolu + ".mekanik-kol"
+    if vaka == "B8":
+        os.makedirs(yol)                    # okunamaz (dizin) — fail-closed
+        return
+    gun = tarih
+    satir = KAYIT_YESIL
+    if vaka == "B3":
+        satir = satir.replace("job_olculemedi=0", "job_olculemedi=1")
+    elif vaka == "B4":
+        satir = satir.replace("canli=0", "canli=1")
+    elif vaka == "B5":
+        satir = satir.replace("sebep=CANLI_YOK", "sebep=KAPALI")
+    elif vaka == "B6":
+        gun = tarih - dt.timedelta(days=1)
+    elif vaka == "B7":
+        satir = ("MEKANIK_KOL=BASLADI pid=1 canli=1 bilinen=0 job_olculemedi=0 "
+                 "motor=minimax-m3 runlar=1")
+    with open(yol, "w", encoding="utf-8") as f:
+        f.write("TARIH=%s %s\n" % (gun.isoformat(), satir))
+
+
 def _vaka_kos(mod, td, vaka):
     """Tek `karar()` cagrisi; tum duzlem `td` altindaki fiksturden gelir."""
     vd = os.path.join(td, "vaka-%s" % vaka)
@@ -201,6 +252,7 @@ def _vaka_kos(mod, td, vaka):
     spec_yolu = mod.kanit_yolu(tarih, kanit)
     with open(spec_yolu, "w", encoding="utf-8") as f:
         f.write(_spec_metni(vaka))
+    _mekanik_kayit_fikstur(vaka, spec_yolu, tarih)
     log_yolu = os.path.join(vd, "bekci-bildirim.log")
     with open(log_yolu, "w", encoding="utf-8") as f:
         if vaka == "K1":
@@ -249,6 +301,14 @@ BEKLENEN = {
     "T4": ("KIRMIZI", "KANIT_VAR_CIP_DOGMADI"),
     "T5": ("KIRMIZI", "KANIT_VAR_CIP_DOGMADI"),
     "T6": ("KIRMIZI", "KANIT_VAR_CIP_DOGMADI"),
+    "B1": ("YESIL", "KANIT_VAR_TAMIR_BORCU_YOK"),
+    "B2": ("KIRMIZI", "KANIT_VAR_CIP_DOGMADI"),
+    "B3": ("KIRMIZI", "KANIT_VAR_CIP_DOGMADI"),
+    "B4": ("KIRMIZI", "KANIT_VAR_CIP_DOGMADI"),
+    "B5": ("KIRMIZI", "KANIT_VAR_CIP_DOGMADI"),
+    "B6": ("KIRMIZI", "KANIT_VAR_CIP_DOGMADI"),
+    "B7": ("KIRMIZI", "KANIT_VAR_CIP_DOGMADI"),
+    "B8": ("KIRMIZI", "KANIT_VAR_CIP_DOGMADI"),
 }
 # Mutant -> (hedef vaka, mutantta BEKLENEN yanlis hukum)
 MUTANTLAR = (
@@ -258,6 +318,12 @@ MUTANTLAR = (
     ("M4", M4_CAPA, M4_YAMA, "D6", "KIRMIZI"),
     ("M5", M5_CAPA, M5_YAMA, "T2", "YESIL"),
     ("M6", M5_CAPA, M6_YAMA, "T3", "YESIL"),
+    ("M7", M7_CAPA, M7_YAMA, "B1", "KIRMIZI"),
+    ("M8", M8_CAPA, M8_YAMA, "B3", "YESIL"),
+    ("M9", M8_CAPA, M9_YAMA, "B4", "YESIL"),
+    ("M10", M10_CAPA, M10_YAMA, "B5", "YESIL"),
+    ("M11", M11_CAPA, M11_YAMA, "B6", "YESIL"),
+    ("M12", M7_CAPA, M12_YAMA, "B8", "YESIL"),
 )
 
 

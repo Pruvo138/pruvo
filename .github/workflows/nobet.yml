@@ -888,8 +888,8 @@ jobs:
       # yazildigi an BILINEN (yalniz cron-nabzi / kutuda damgali) disinda CANLI
       # kirmizi varsa `isci.sh minimax-m3 <ev> <spec> tamir` ayrik oturumda baslar.
       # Hermetik: sahte isci.sh + gecici dizin; KAPALI anahtari ve batarya kumu
-      # (`_KRAL_SABAH_ROTASYON_KUTU`) gercek tamir turunu engeller. 15 vaka (M0-M14).
-      - name: K-SabahMekanik sabah mekanik kol kabul (15 vaka)
+      # (`_KRAL_SABAH_ROTASYON_KUTU`) gercek tamir turunu engeller. 18 vaka (M0-M17; M15-M17 mekanik kol kaydi, BaBa 14 Ara).
+      - name: K-SabahMekanik sabah mekanik kol kabul (18 vaka)
         if: ${{ !cancelled() }}
         run: python3 tools/sabah-teslim/kral-sabah-mekanik-test.py
 
@@ -899,9 +899,9 @@ jobs:
       # ise isci.log'daki O GUNUN `etiket=tamir` BASLANGIC satirini + kutudaki
       # `TAMİRCİ <gün> <Ay> YARGI` basligini IKISI BIRDEN arar (biri yoksa KIRMIZI).
       # Tamami fikstur (canli tamirci-spec/log/damga dizinine, isci.log'a ve kutuya
-      # dokunmaz); 16 vaka (D1-D8 + K1 + T1-T6) + 6 mutant izole kopyada;
+      # dokunmaz); 24 vaka (D1-D8 + K1 + T1-T6 + B1-B8 tamir borcu yok) + 12 mutant izole kopyada;
       # ev bicimi `HH:Mx` (BaBa 16 Eki 15:2x).
-      - name: K-BekciDamga cip-dogum bekcisi KAPANDI damgasi kabul (16 vaka + 6 mutant)
+      - name: K-BekciDamga cip-dogum bekcisi KAPANDI damgasi kabul (24 vaka + 12 mutant)
         if: ${{ !cancelled() }}
         run: python3 tools/sabah-teslim/bekci-damga-test.py
 
