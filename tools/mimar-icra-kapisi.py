@@ -597,6 +597,17 @@ AGENT_SINIFLARI = (
     "ölçüm", "olcum",
     "güvenlik", "guvenlik",
     "şema", "sema",
+    # 15 Ara 2026 (Okan onayi, BaBa 18:1x ④): m3 BITTI; mekanik is artik modeli yazili
+    # (haiku/sonnet) Claude iscisine gider -> "mekanik" gecerli beyan sinifidir.
+    "mekanik",
+)
+# 15 Ara 2026 (ayni karar ④): Agent/Task cagrisi `model:` alanini ACIKCA tasir. Bos/eksik
+# model = evin varsayilan (pahali) modeli -> beyan olsa da RED. ISCI (agent_id dolu) muaf.
+AGENT_MODEL_YOK_GEREKCE = (
+    "AGENT-KAPISI (15 Ara): Agent/Task çağrısında `model:` alanı BOŞ. m3 bitti; işçi modeli "
+    "her açılışta AÇIKÇA yazılır (haiku = sayım/log/dönüşüm/tarama/rapor · sonnet = kurallı "
+    "kod/panel/taslak · opus = sessiz-hata sınıfı). Çağrıya model: \"haiku\" | \"sonnet\" | "
+    "\"opus\" ekle."
 )
 # TEK makine-aranabilir regex (parser taklidi YOK — tek kaba tarama, fail-closed):
 #   'isci-muafiyet:'  (etikette buyuk/kucuk DUYARSIZ — re.IGNORECASE)
@@ -615,7 +626,7 @@ AGENT_MUAFIYET_RE = re.compile(
 # SURUM DAMGASI — tools/mimar-kapi-kur.py --agent-kapisi bu dizeyi arayarak "bu evde
 # AGENT-KAPISI kurali var mi" sorusunu MAKINE olarak yanitlar (idempotans + 6 ev). Kurali
 # degistirirsen damgayi da yukselt.
-AGENT_KURAL_SURUMU = "27eyl-1"
+AGENT_KURAL_SURUMU = "15ara-1"
 # emekli motor reddindeki gibi: AGENT reddinde GEREKCE_SONU KULLANILMAZ ("bu isi isciye delege et"
 # der — oysa AGENT cagrisi ZATEN isci acma girisimi). Yerine IKI CIKISI net soyleyen kuyruk.
 AGENT_SINIF_LISTESI = " / ".join(AGENT_SINIFLARI)
@@ -1847,6 +1858,9 @@ def _agent_karari(girdi):
             os.environ.get("PRUVO_CLAUDE_ISCI_IZNI") != "OKAN"):
         _sert_blok_tanisi("Agent/Task")
     ti = girdi.get("tool_input") or {}
+    model = ti.get("model")
+    if not isinstance(model, str) or not model.strip():
+        return AGENT_MODEL_YOK_GEREKCE
     prompt = ti.get("prompt")
     if not isinstance(prompt, str):
         prompt = ""

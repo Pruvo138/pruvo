@@ -759,6 +759,15 @@ AGENT_VAKALARI = [
     (711, "deny", "Agent", "isci-muafiyet: is — foobar", None,
      "Okan izninde gecersiz sinif yine RED",
      {"PRUVO_CLAUDE_ISCI_IZNI": "OKAN"}),
+    # === 15 ARA 2026 (Okan onayi "Evet, uygulansin", BaBa 18:1x ④): m3 bitti ===
+    (730, "deny", "Agent", "MODELSIZ::Is: X yap.\n" + AGENT_DECL, None,
+     "15Ara: gecerli beyan ama model BOS -> RED"),
+    (731, "deny", "Task", "MODELSIZ::" + AGENT_DECL, None,
+     "15Ara: Task + beyan + model BOS -> RED"),
+    (732, "allow", "Agent", "isci-muafiyet: sayim ve log isi — mekanik", None,
+     "15Ara: mekanik sinifi + model yazili -> GECER"),
+    (733, "allow", "Agent", "MODELSIZ::Beyansiz isci prompt'u.", ISCI_ID,
+     "15Ara: ISCI (agent_id dolu) model kuralindan muaf"),
 ]
 
 # === 8 AGU MCP-TARAYICI KAPISI VAKALARI (Okan teftisi K17 · 20 AGU: EV BAZLI) ===
@@ -1215,7 +1224,12 @@ def kancayi_kostur(arac, hedef, cwd=REPO, agent_id=None, ek_env=None, ek_payload
         # 28 TEM AGENT-KAPISI: Agent/Task araci da Bash icra kapisina (ICRA) baglanir;
         # spec alani 'prompt' (hedef = prompt metni).
         kanca = ICRA
-        tool_input = {"prompt": hedef}
+        # 15 Ara 2026: Agent/Task `model:` ACIK yazilir (bos model = RED). Vakalar varsayilan
+        # olarak modelli gelir; 'MODELSIZ::' onekli hedef model alanini HIC koymaz.
+        if hedef.startswith("MODELSIZ::"):
+            tool_input = {"prompt": hedef[len("MODELSIZ::"):]}
+        else:
+            tool_input = {"prompt": hedef, "model": "sonnet"}
     elif arac.startswith("mcp__"):
         # 8 AGU MCP-TARAYICI KAPISI: MCP araclari da ICRA kapisina baglanir. Karar YALNIZ
         # tool_name'den cikar (arac-ozel girdi semasi TAKLIT EDILMEZ) — hedef alani
