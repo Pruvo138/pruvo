@@ -428,6 +428,14 @@ etiket ödeme yolunda fail-closed reddedilir. Biçim:
 Alan kullanılırsa tüm seçenekler yazılır; istemcinin seçmediği/uydurduğu etiket kabul edilmez.
 👉 **Yap:** ekleme öncesi `python3 tools/boy-secenekleri-kabul.py` kapısını çalıştır.
 
+#### 9.4a `video` — ürün sayfasında YouTube videosu (15 Ara 2026)
+Ürünün YouTube videosu varsa (montaj, kullanım, tanıtım) **açıklamaya link YAZILMAZ**; tek
+standart `video` alanıdır: `"video": "https://www.youtube.com/watch?v=<11 karakter>"`
+(`https://youtu.be/<id>`, `/shorts/<id>`, `/embed/<id>` da kabul). Sayfa açıklamanın sonunda
+16:9 kutu basar (küçük resim + oynat düğmesi); tıklayınca video sayfada oynar.
+Geçersiz adres katalog tip kapısında KIRMIZI, build'de FAIL-LOUD. Mevcut ürüne:
+`python3 tools/duzelt.py <id> video "<adres>"`. Kabul testi: `python3 tools/urun-video-test.py`.
+
 ### 9.5 Feed politika jetonları başlığa/açıklamaya GİRMEZ
 Yasak kelimeler: **elektronik sigara · e-sigara · vape**. `tools/feed-politika-kapisi.py`
 bloklayıcıdır; giren **tek kelime** feed'i ve dolayısıyla **tüm ekibin yayınını** durdurur.
