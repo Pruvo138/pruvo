@@ -434,7 +434,7 @@ standart `video` alanıdır: `"video": "https://www.youtube.com/watch?v=<11 kara
 (`https://youtu.be/<id>`, `/shorts/<id>`, `/embed/<id>` da kabul). Sayfa açıklamanın sonunda
 16:9 kutu basar (küçük resim + oynat düğmesi); tıklayınca video sayfada oynar.
 Geçersiz adres katalog tip kapısında KIRMIZI, build'de FAIL-LOUD. Mevcut ürüne:
-`python3 tools/duzelt.py <id> video "<adres>"`. Kabul testi: `python3 tools/urun-video-test.py`.
+`python3 tools/duzelt.py <id> --alan video --deger "<adres>"`. Kabul testi: `python3 tools/urun-video-test.py`.
 
 ### 9.5 Feed politika jetonları başlığa/açıklamaya GİRMEZ
 Yasak kelimeler: **elektronik sigara · e-sigara · vape**. `tools/feed-politika-kapisi.py`
