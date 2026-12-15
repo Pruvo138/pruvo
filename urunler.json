@@ -1,5 +1,41 @@
 [
   {
+    "id": "citroen-c3-rally2-fren-hidrolik-haznesi-kapagi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen"
+      }
+    ],
+    "baslik": "Citroën C3 Rally2 Fren Hidroliği Haznesi Kapağı",
+    "aciklama": "Citroën C3 Rally2 için fren hidroliği haznesinin bulunduğu bölgeyi kapatan koruyucu kapak.\n- Hazne bölgesini toz, kir ve servis sırasındaki istenmeyen temaslara karşı korur\n- Temiz ve düzenli bir görünüm sağlar\n- Kolay takılıp çıkarılacak şekilde tasarlanmıştır\n- Ralli aracı hazırlığı ve atölye kullanımına uygun aksesuar parça",
+    "fiyat": "800 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/cgt7193298-1.jpg"
+    ]
+  },
+  {
+    "id": "citroen-c3-rally2-motor-tasma-toplama-tanki",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen"
+      }
+    ],
+    "baslik": "Citroën C3 Rally2 Motor Taşma Toplama Tankı",
+    "aciklama": "Citroën C3 Rally2 için motordan taşan sıvıyı toplayan, hafif ve kompakt taşma toplama tankı.\n- Zorlu ralli koşullarında taşan sıvıyı toplamak için tasarlanmıştır\n- Küçük hacmi ve hafif yapısıyla motor bölmesine kolay yerleşir\n- Bağlantı kulakları ve boru girişleriyle sabitlenip bağlanır\n- Ralli ekipleri ve atölyeler için yedek ya da özel yapım çözüm",
+    "fiyat": "800 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/cgt7193332-1.jpg"
+    ]
+  },
+  {
     "id": "kahve-picopresso-stand-398837",
     "kategori": "Elektronik",
     "marka": [
