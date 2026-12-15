@@ -667,22 +667,19 @@ BILEREK_DEGISEN_CSS = (
          "box-shadow:0 0 0 1px var(--red)}\n",
      "boy satırı eksikse kırmızı çerçeve (nobetci: boy-secenekleri-kabul.py B2)"),
     # 2026-12-15 — URUN VIDEOSU: `video` alanli urunde aciklamanin icindeki 16:9 YouTube
-    # kutusu (tikla-oynat). Saf eklenti (ESKI ""), hicbir kural SILINMEDI.
-    # 🔴 IDDIA TASINDI: tools/urun-video-test.py P1 (kutu aciklamada) + M1-M4 mutant.
+    # oynaticisi (16 Ara: gomulu iframe, kucuk resim vitrini kaldirildi) + `belgeler`
+    # alanli urunde PDF butonlari. Saf eklenti (ESKI ""), hicbir kural SILINMEDI.
+    # 🔴 IDDIA TASINDI: tools/urun-video-test.py P1 (oynatici) + B1 (buton) + mutantlar.
     ("",
      "  .yt-sarmal{position:relative;width:100%;aspect-ratio:16/9;margin:14px 0 4px;\n"
      "    border-radius:10px;overflow:hidden;background:#000}\n"
-     "  .yt-kutu{position:absolute;inset:0;display:block;color:#fff;text-decoration:none;cursor:pointer}\n"
-     "  .yt-kutu img{width:100%;height:100%;object-fit:cover;display:block}\n"
-     "  .yt-oynat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);\n"
-     "    line-height:0;opacity:.92;transition:opacity .15s}\n"
-     "  .yt-kutu:hover .yt-oynat,.yt-kutu:focus-visible .yt-oynat{opacity:1}\n"
-     "  .yt-baslik,.yt-izle{position:absolute;font-size:13px;font-weight:600;\n"
-     "    background:rgba(0,0,0,.62);padding:5px 10px;border-radius:6px;line-height:1.3}\n"
-     "  .yt-baslik{left:10px;top:10px}\n"
-     "  .yt-izle{right:10px;bottom:10px}\n"
-     "  .yt-cerceve{position:absolute;inset:0;width:100%;height:100%;border:0}\n",
-     "urun videosu kutusu, saf eklenti (nobetci: urun-video-test.py P1)"),
+     "  .yt-cerceve{position:absolute;inset:0;width:100%;height:100%;border:0}\n"
+     "  .belge-satir{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}\n"
+     "  .belge-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;\n"
+     "    border:1.5px solid var(--navy-2);border-radius:9px;background:#fff;color:var(--navy-2);\n"
+     "    font-size:14.5px;font-weight:700;line-height:1.2;text-decoration:none}\n"
+     "  .belge-btn:hover,.belge-btn:focus-visible{background:var(--navy-2);color:#fff}\n",
+     "urun videosu oynaticisi + belge butonlari, saf eklenti (nobetci: urun-video-test.py)"),
 )
 
 

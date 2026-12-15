@@ -3831,6 +3831,8 @@ TAVSIYE_FILAMENT_DIZI = "dizi"
 # burada yazan tip olmak zorundadir. Semada olmayan alan sessizce kabul edilmez.
 # `video` alan adi (bicim kurali asagida: VIDEO ALANI SOZLESMESI).
 VIDEO_ALAN = "video"
+# `belgeler` alan adi (bicim kurali asagida: BELGELER ALANI SOZLESMESI).
+BELGELER_ALAN = "belgeler"
 
 KATALOG_ALAN_TIPLERI = {
     "aciklama": str,
@@ -3856,6 +3858,9 @@ KATALOG_ALAN_TIPLERI = {
     # sayfasinda aciklamanin icinde tiklayinca oynayan YouTube kutusu. Deger bir
     # YouTube adresidir; bicim kurali VIDEO ALANI SOZLESMESI / video_sebebi().
     VIDEO_ALAN: str,
+    # 16 Ara 2026 (urun belgesi standardi): urun sayfasinda aciklamanin icinde PDF
+    # butonlari (montaj kilavuzu vb.); bicim kurali BELGELER ALANI SOZLESMESI.
+    BELGELER_ALAN: list,
 }
 
 
@@ -3891,6 +3896,39 @@ def video_sebebi(deger):
         return ("video alani gecerli bir YouTube adresi olmali "
                 "(https://www.youtube.com/watch?v=<11 karakter> ya da https://youtu.be/<11>); "
                 "gorulen=%r" % deger[:120])
+    return None
+
+
+# ---------------------------------------------------- BELGELER ALANI SOZLESMESI
+# `belgeler` = [{"ad": "<buton metni>", "url": "<bizim medya kovamizdaki PDF>"}, ...]
+#   * 1..BELGE_TAVANI oge; her oge TAM bu iki anahtarli nesne (fazla/eksik anahtar GECERSIZ).
+#   * ad: bosluksuz-bas/son, 1..60 karakter, < > " ` karakterlerini tasimaz.
+#   * url: yalniz https://media.pruvo3d.com/belgeler/<dosya>.pdf (yabanci alan, http,
+#     alt klasor, sorgu dizgesi GECERSIZ) — sayfa yalniz bizim kovamizdaki PDF'e baglanir.
+# Ihlal: katalog tip kapisi KIRMIZI, build sayfa uretmeden durur (fail-loud).
+BELGE_TAVANI = 5
+_BELGE_URL_RE = re.compile(
+    r"^https://media\.pruvo3d\.com/belgeler/[A-Za-z0-9][A-Za-z0-9._-]{0,120}\.pdf$")
+_BELGE_AD_YASAK_RE = re.compile(r'[<>"`]')
+
+
+def belgeler_sebebi(deger):
+    """`belgeler` alaninin bicim ihlali ya da None (gecerli)."""
+    if not isinstance(deger, list):
+        return "belgeler alani dizi olmali; gorulen tip=%s" % type(deger).__name__
+    if not 1 <= len(deger) <= BELGE_TAVANI:
+        return "belgeler alani 1..%d oge olmali; gorulen=%d" % (BELGE_TAVANI, len(deger))
+    for i, oge in enumerate(deger):
+        if not isinstance(oge, dict) or set(oge) != {"ad", "url"}:
+            return ("belgeler[%d] tam {\"ad\",\"url\"} anahtarli nesne olmali; gorulen=%r"
+                    % (i, oge if not isinstance(oge, dict) else sorted(oge)))
+        ad, url = oge["ad"], oge["url"]
+        if (not isinstance(ad, str) or not ad or ad != ad.strip() or len(ad) > 60
+                or _BELGE_AD_YASAK_RE.search(ad)):
+            return "belgeler[%d].ad 1..60 karakter duz metin olmali; gorulen=%r" % (i, ad)
+        if not isinstance(url, str) or not _BELGE_URL_RE.match(url):
+            return ("belgeler[%d].url https://media.pruvo3d.com/belgeler/<dosya>.pdf olmali; "
+                    "gorulen=%r" % (i, url if not isinstance(url, str) else url[:120]))
     return None
 
 
@@ -4044,6 +4082,8 @@ def katalog_alan_tip_sebebi(alan, deger):
             return fiyat_bicim_sebebi(deger)
         if alan == VIDEO_ALAN:
             return video_sebebi(deger)
+        if alan == BELGELER_ALAN:
+            return belgeler_sebebi(deger)
         return None
     return ("%s alani %s olmali; gorulen tip=%s, gorulen deger=%r"
             % (alan, beklenen.__name__, type(deger).__name__, deger))

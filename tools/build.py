@@ -2690,16 +2690,12 @@ PAGE_CSS = """
   .desc-bosluk{height:.85em}
   .yt-sarmal{position:relative;width:100%;aspect-ratio:16/9;margin:14px 0 4px;
     border-radius:10px;overflow:hidden;background:#000}
-  .yt-kutu{position:absolute;inset:0;display:block;color:#fff;text-decoration:none;cursor:pointer}
-  .yt-kutu img{width:100%;height:100%;object-fit:cover;display:block}
-  .yt-oynat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-    line-height:0;opacity:.92;transition:opacity .15s}
-  .yt-kutu:hover .yt-oynat,.yt-kutu:focus-visible .yt-oynat{opacity:1}
-  .yt-baslik,.yt-izle{position:absolute;font-size:13px;font-weight:600;
-    background:rgba(0,0,0,.62);padding:5px 10px;border-radius:6px;line-height:1.3}
-  .yt-baslik{left:10px;top:10px}
-  .yt-izle{right:10px;bottom:10px}
   .yt-cerceve{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .belge-satir{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+  .belge-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;
+    border:1.5px solid var(--navy-2);border-radius:9px;background:#fff;color:var(--navy-2);
+    font-size:14.5px;font-weight:700;line-height:1.2;text-decoration:none}
+  .belge-btn:hover,.belge-btn:focus-visible{background:var(--navy-2);color:#fff}
   .order-btn{background:var(--red);color:#fff;border:none;border-radius:9px;
     padding:15px 22px;font-size:16px;font-weight:700;cursor:pointer;
     text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
@@ -2907,47 +2903,45 @@ def esc(s):
 
 
 # ---------------------------------------------------------------------------
-# URUN VIDEOSU (15 Ara 2026 — urun sayfasinda YouTube videosu).
+# URUN VIDEOSU (15 Ara 2026; 16 Ara: Okan "videoyu pencere icinde" — GOMULU OYNATICI).
 # Standart: urun kaydinda `video` = YouTube adresi
 # (sema arama.VIDEO_ALAN / video_sebebi). Sayfada aciklamanin icinde tam genislik 16:9
-# kutu: YouTube kucuk resmi + ortada oynat dugmesi + sag altta "YouTube'da izle".
-#   * Tiklanana dek YouTube'a ISTEK YOK (kucuk resim i.ytimg.com'dan lazy gelir); oynatici
-#     tiklaninca youtube-nocookie.com/embed ile YERINDE acilir (LCP ve riza bandi etkisiz).
-#   * JS yoksa kutu duz bir YouTube baglantisidir (yeni sekme) — ozellik yine calisir.
+# GOMULU oynatici (iframe, youtube-nocookie.com/embed) — ziyaretci sayfadan ayrilmadan
+# oynatir; yeni sekmeye/YouTube'a atan baglanti ya da kucuk resim vitrini YOK.
+#   * loading="lazy": oynatici ekrana yaklasinca yuklenir (LCP etkisiz).
 #   * HTML'e yalniz dogrulanmis 11 karakterlik kimlik girer; adresin kendisi tasinmaz.
 # Olcer: tools/urun-video-test.py.
-VIDEO_KUTU_SCRIPT = (
-    "<script>(function(){var a=document.querySelectorAll('a.yt-kutu[data-yt]');"
-    "for(var i=0;i<a.length;i++)a[i].addEventListener('click',function(e){"
-    "var k=this.getAttribute('data-yt');if(!/^[A-Za-z0-9_-]{11}$/.test(k))return;"
-    "e.preventDefault();var f=document.createElement('iframe');"
-    "f.src='https://www.youtube-nocookie.com/embed/'+k+'?autoplay=1&rel=0&playsinline=1';"
-    "f.title=this.getAttribute('aria-label')||'Urun videosu';"
-    "f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; "
-    "picture-in-picture; web-share';f.allowFullscreen=true;f.className='yt-cerceve';"
-    "this.parentNode.replaceChild(f,this);});})();</script>")
-
-
 def video_kutusu_html(kimlik, baslik):
-    """Dogrulanmis YouTube kimligi icin tiklayinca oynayan kutu (+ tek seferlik script)."""
+    """Dogrulanmis YouTube kimligi icin sayfada oynayan gomulu 16:9 oynatici."""
     if not kimlik or not re.match(r"^[A-Za-z0-9_-]{11}$", kimlik):
         raise ValueError("video_kutusu_html: gecersiz YouTube kimligi %r" % (kimlik,))
-    etiket = "Videoyu oynat: " + (baslik or "Ürün videosu")
+    etiket = "Ürün videosu: " + (baslik or "")
     return (
         '<div class="yt-sarmal">'
-        '<a class="yt-kutu" href="https://www.youtube.com/watch?v=%(k)s" data-yt="%(k)s" '
-        'target="_blank" rel="noopener" aria-label="%(e)s">'
-        '<img src="https://i.ytimg.com/vi/%(k)s/hqdefault.jpg" alt="" loading="lazy" '
-        'decoding="async" width="480" height="360">'
-        '<span class="yt-baslik">Ürün videosu</span>'
-        '<span class="yt-oynat" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" '
-        'height="48"><path d="M66.5 7.7a8.6 8.6 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 '
-        '1.4a8.6 8.6 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.6 8.6 0 0 0 6 6C12.8 47.7 '
-        '34 47.7 34 47.7s21.2 0 26.5-1.4a8.6 8.6 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4'
-        '-16.3z" fill="#f00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span>'
-        '<span class="yt-izle">YouTube\'da izle</span>'
-        '</a></div>' % {"k": kimlik, "e": esc(etiket)}
-    ) + VIDEO_KUTU_SCRIPT
+        '<iframe class="yt-cerceve" src="https://www.youtube-nocookie.com/embed/%(k)s'
+        '?rel=0&amp;playsinline=1" title="%(e)s" loading="lazy" '
+        'allow="accelerometer; clipboard-write; encrypted-media; gyroscope; '
+        'picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" '
+        'allowfullscreen></iframe></div>' % {"k": kimlik, "e": esc(etiket)})
+
+
+# ---------------------------------------------------------------------------
+# URUN BELGELERI (16 Ara 2026, Okan: "pdf yi de sayfada buton olarak goster").
+# Standart: urun kaydinda `belgeler` = [{"ad": "Montaj kilavuzu", "url": "<medya>/belgeler/x.pdf"}]
+# (sema arama.BELGELER_ALAN / belgeler_sebebi). Sayfada aciklamanin icinde, videonun
+# altinda her belge icin bir buton: "<ad> (PDF)", yeni sekmede acilir.
+# Olcer: tools/urun-video-test.py (B vakalari).
+def belgeler_html(belgeler):
+    """Dogrulanmis `belgeler` listesi icin PDF butonlari."""
+    hata = arama.belgeler_sebebi(belgeler)
+    if hata:
+        raise ValueError("belgeler_html: %s" % hata)
+    return '<div class="belge-satir">%s</div>' % "".join(
+        '<a class="belge-btn" href="%s" target="_blank" rel="noopener" type="application/pdf">'
+        '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 2h8l6 '
+        '6v14H6zM14 2v6h6" fill="none" stroke="currentColor" stroke-width="2" '
+        'stroke-linejoin="round"/></svg>%s (PDF)</a>' % (esc(b["url"]), esc(b["ad"]))
+        for b in belgeler)
 
 
 # ---------------------------------------------------------------------------
@@ -3911,14 +3905,21 @@ def render_product(p, all_products, chip_map=None):
         ('<div class="desc-satir">%s</div>' % esc(ln)) if ln.strip()
         else '<div class="desc-bosluk" aria-hidden="true"></div>'
         for ln in _desc_satir)
-    # VIDEO (15 Ara 2026): `video` alani varsa aciklamanin SONUNA tiklayinca
-    # yerinde oynayan YouTube kutusu. Gecersiz adres fail-loud (katalog tip kapisi ile
+    # VIDEO (15 Ara 2026; 16 Ara gomulu): `video` alani varsa aciklamanin SONUNA sayfada
+    # oynayan gomulu YouTube oynaticisi. Gecersiz adres fail-loud (katalog tip kapisi ile
     # ayni kural: arama.video_sebebi) — sessizce atlanan video "calismayan ozellik" olur.
     if p.get("video") is not None:
         _video_hata = arama.video_sebebi(p.get("video"))
         if _video_hata:
             raise SystemExit("HATA: %s urununde gecersiz video alani: %s" % (pid, _video_hata))
         aciklama_html += video_kutusu_html(arama.youtube_kimligi(p["video"]), baslik)
+    # BELGELER (16 Ara 2026): `belgeler` varsa videonun altina PDF butonlari. Ayni
+    # fail-loud kurali (arama.belgeler_sebebi).
+    if p.get("belgeler") is not None:
+        _belge_hata = arama.belgeler_sebebi(p.get("belgeler"))
+        if _belge_hata:
+            raise SystemExit("HATA: %s urununde gecersiz belgeler alani: %s" % (pid, _belge_hata))
+        aciklama_html += belgeler_html(p["belgeler"])
 
     # --- JSON-LD Product
     # Fiyat temsili (GSC Merchant listings): FİYATSIZ Offer basmak «"price" alanı
