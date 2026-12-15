@@ -39,8 +39,9 @@ ISCI_MOTORLARI = ("minimax-m3", "kimi", "deepseek-pro", "deepseek-flash", "claud
 #
 # 🔴 YEDEK YOKTUR: m3 duserse kosum DURUR, Claude'a DUSMEZ. Bu hukmun MAKINEDEKI
 # karsiligi `~/.claude/cron/isci.sh` MOTOR-YOK KAPISI'dir (uc anahtari yoksa
-# rc=1 + `HAL=MOTOR-YOK`); olcen kol `tools/motor-yok-kapisi-test.py` (3 kol:
-# mutant + kontrol + kapi-kaldirildi). `PRUVO_CLAUDE_ISCI_IZNI` o kolu ACMAZ.
+# rc=1 + `HAL=MOTOR-YOK`). `PRUVO_CLAUDE_ISCI_IZNI` o kolu ACMAZ. 15 Ara 2026:
+# m3/agy EMEKLI -> kol ulasilamaz, eski olcer `motor-yok-kapisi-test.py` silindi;
+# yeni hal `tools/isci-modelli-motor-test.py` R1-R4 (HAL=MOTOR-EMEKLI).
 # 🔴 1 KAS 2026 (KARARLAR 92): m3 KARANTINADAYKEN `agy` YEDEK_ISCI_MOTORLARI'dan devralir; Claude'a DUSUS hala YOK.
 #
 # 🔴 m3 DE 9 EYL RAPORUNDA ORAN >=1,5 TUTMAZSA IPTAL (Okan, ayni karar).
