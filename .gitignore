@@ -67,6 +67,17 @@ gorseller/
 /varlik/
 
 # >>> uretilen-icerik-dizinleri (otomatik — elle duzenleme; tools/gitignore-kapisi.py dogrular)
+/citroen-c3-c4-ve-berlingo-telefon-tutucusu/
+/opel-corsa-astra-ve-zafira-telefon-tutucusu/
+/fiat-500-punto-doblo-ve-ducato-telefon-tutucusu/
+/ducati-multistrada-panigale-ve-monster-plastik-parca/
+/royal-enfield-himalayan-plastik-parca/
+/suzuki-vstrom-dl650-dl1000-ve-800de-plastik-parca/
+/oto-paspas-sabitleme-klipsi-ve-tutucusu/
+/mercury-ve-mariner-dis-motor-plastik-parca/
+/evinrude-johnson-ve-omc-dis-motor-plastik-parca/
+/makita-ve-ryobi-uyumlu-alet-ve-batarya-tutucusu/
+/peugeot-uyumlu-karabiber-degirmeni-dolum-hunisi-ve-standi/
 /hyundai-ioniq-ve-kompakt-serisi-telefon-tutucusu/
 /nissan-xtrail-rogue-ve-navara-telefon-tutucusu/
 /renault-megane-clio-ve-kadjar-telefon-tutucusu/
