@@ -3829,6 +3829,9 @@ TAVSIYE_FILAMENT_DIZI = "dizi"
 # Alanlar opsiyoneldir: katalogun tarihsel ve urun-sinifi farklari nedeniyle `marka`,
 # `lisans`, `parametrik` gibi alanlar her kayitta bulunmaz. Ancak bir alan VARSA tipi
 # burada yazan tip olmak zorundadir. Semada olmayan alan sessizce kabul edilmez.
+# `video` alan adi (bicim kurali asagida: VIDEO ALANI SOZLESMESI).
+VIDEO_ALAN = "video"
+
 KATALOG_ALAN_TIPLERI = {
     "aciklama": str,
     "altkategori": str,
@@ -3849,7 +3852,46 @@ KATALOG_ALAN_TIPLERI = {
     TAVSIYE_FILAMENT_ALAN: list,
     "tur": str,
     "uyum": list,
+    # 15 Ara 2026 (urun videosu standardi): urun
+    # sayfasinda aciklamanin icinde tiklayinca oynayan YouTube kutusu. Deger bir
+    # YouTube adresidir; bicim kurali VIDEO ALANI SOZLESMESI / video_sebebi().
+    VIDEO_ALAN: str,
 }
+
+
+# ------------------------------------------------------- VIDEO ALANI SOZLESMESI
+# `video` = tek YouTube adresi. Kabul edilen bicimler (www./m. onekli ya da onieksiz):
+#   https://www.youtube.com/watch?v=<ID>[&...]   https://youtu.be/<ID>[?...]
+#   https://www.youtube.com/shorts/<ID>          https://www.youtube.com/embed/<ID>
+# <ID> = tam 11 karakter [A-Za-z0-9_-]. Kimlik bu kapali kumeye uymazsa alan GECERSIZ:
+# katalog tip kapisi KIRMIZI yanar, build sayfa uretmeden durur (fail-loud, sessiz atlama yok).
+# Sayfaya yalniz dogrulanmis <ID> girer — adresin kendisi HTML'e tasinmaz (enjeksiyon yok).
+# Adres kalibi kimligi UZUNLUKSUZ yakalar; 11 karakter kurali TEK yerde (_YT_KIMLIK_RE).
+_YT_KIMLIK_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
+_YT_ADRES_RE = re.compile(
+    r"^https://(?:(?:www\.|m\.)?youtube\.com/(?:watch\?(?:[^#]*&)?v=|shorts/|embed/)"
+    r"|youtu\.be/)([A-Za-z0-9_-]+)(?=$|[?&#/])")
+
+
+def youtube_kimligi(deger):
+    """YouTube adresinden 11 karakterlik video kimligi; gecersizse None."""
+    if not isinstance(deger, str):
+        return None
+    m = _YT_ADRES_RE.match(deger.strip())
+    if not m or not _YT_KIMLIK_RE.match(m.group(1)):
+        return None
+    return m.group(1)
+
+
+def video_sebebi(deger):
+    """`video` alaninin bicim ihlali ya da None (gecerli)."""
+    if not isinstance(deger, str):
+        return "video alani str olmali; gorulen tip=%s" % type(deger).__name__
+    if youtube_kimligi(deger) is None:
+        return ("video alani gecerli bir YouTube adresi olmali "
+                "(https://www.youtube.com/watch?v=<11 karakter> ya da https://youtu.be/<11>); "
+                "gorulen=%r" % deger[:120])
+    return None
 
 
 # ------------------------------------------------------- FIYAT BICIM SOZLESMESI
@@ -4000,6 +4042,8 @@ def katalog_alan_tip_sebebi(alan, deger):
             # PARA ALANI: dogru JSON tipi (str) tek basina YETMEZ — "250.0 TL" de bir
             # str'dir ve okuyucularda 2500 TL olur. Bicim kurali bu yuzden tipin ICINDE.
             return fiyat_bicim_sebebi(deger)
+        if alan == VIDEO_ALAN:
+            return video_sebebi(deger)
         return None
     return ("%s alani %s olmali; gorulen tip=%s, gorulen deger=%r"
             % (alan, beklenen.__name__, type(deger).__name__, deger))

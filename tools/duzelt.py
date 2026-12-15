@@ -211,8 +211,11 @@ URL_GUVENLI_ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 # (acma) serbesttir. Bu kumeye `gizli` geri eklenirse duzelt-toplu-test e4 M-Y KIRMIZI.
 DEGISTIRILEBILIR = {"kategori", "marka", "baslik", "aciklama", "fiyat", "eski_fiyat",
                     "gorseller", "lisans", "konfigur", "altkategori",
-                    "tur", "gorselsiz", "uyum", "tavsiyeFilament",
+                    "tur", "gorselsiz", "uyum", "tavsiyeFilament", "video",
                     "boy_secenekleri"}
+# 15 Ara 2026: `video` = YouTube adresi (urun sayfasinda tiklayinca oynayan kutu).
+# Bicim kurali TEK kaynak arama.video_sebebi; burada kopyasi YAZILMAZ.
+VIDEO_ALANI = "video"
 
 UYUM_ALANI = "uyum"
 MARKA_ALANI = "marka"
@@ -697,6 +700,8 @@ def _alan_tip_hatasi(alan, deger):
         # `--toplu`), dolayisiyla TEK kablo iki yuzeyi birden kapatir — kabul testi
         # ikisini AYRI AYRI olcer, "kapattigini varsaymaz".
         return arama.boy_secenekleri_sebebi(deger)
+    if alan == VIDEO_ALANI:
+        return arama.video_sebebi(deger)
     return None
 
 
