@@ -2688,6 +2688,14 @@ PAGE_CSS = """
   .desc{font-size:15px;color:#39434f;line-height:1.7;margin-bottom:26px}
   .desc-satir{display:block}
   .desc-bosluk{height:.85em}
+  .yt-sarmal{position:relative;width:100%;aspect-ratio:16/9;margin:14px 0 4px;
+    border-radius:10px;overflow:hidden;background:#000}
+  .yt-cerceve{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .belge-satir{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+  .belge-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;
+    border:1.5px solid var(--navy-2);border-radius:9px;background:#fff;color:var(--navy-2);
+    font-size:14.5px;font-weight:700;line-height:1.2;text-decoration:none}
+  .belge-btn:hover,.belge-btn:focus-visible{background:var(--navy-2);color:#fff}
   .order-btn{background:var(--red);color:#fff;border:none;border-radius:9px;
     padding:15px 22px;font-size:16px;font-weight:700;cursor:pointer;
     text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
@@ -2892,6 +2900,48 @@ PAGE_CSS += CONTENT_CSS
 # ------------------------------------------------------------------ yardımcılar
 def esc(s):
     return html.escape(s or "", quote=True)
+
+
+# ---------------------------------------------------------------------------
+# URUN VIDEOSU (15 Ara 2026; 16 Ara: Okan "videoyu pencere icinde" — GOMULU OYNATICI).
+# Standart: urun kaydinda `video` = YouTube adresi
+# (sema arama.VIDEO_ALAN / video_sebebi). Sayfada aciklamanin icinde tam genislik 16:9
+# GOMULU oynatici (iframe, youtube-nocookie.com/embed) — ziyaretci sayfadan ayrilmadan
+# oynatir; yeni sekmeye/YouTube'a atan baglanti ya da kucuk resim vitrini YOK.
+#   * loading="lazy": oynatici ekrana yaklasinca yuklenir (LCP etkisiz).
+#   * HTML'e yalniz dogrulanmis 11 karakterlik kimlik girer; adresin kendisi tasinmaz.
+# Olcer: tools/urun-video-test.py.
+def video_kutusu_html(kimlik, baslik):
+    """Dogrulanmis YouTube kimligi icin sayfada oynayan gomulu 16:9 oynatici."""
+    if not kimlik or not re.match(r"^[A-Za-z0-9_-]{11}$", kimlik):
+        raise ValueError("video_kutusu_html: gecersiz YouTube kimligi %r" % (kimlik,))
+    etiket = "Ürün videosu: " + (baslik or "")
+    return (
+        '<div class="yt-sarmal">'
+        '<iframe class="yt-cerceve" src="https://www.youtube-nocookie.com/embed/%(k)s'
+        '?rel=0&amp;playsinline=1" title="%(e)s" loading="lazy" '
+        'allow="accelerometer; clipboard-write; encrypted-media; gyroscope; '
+        'picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" '
+        'allowfullscreen></iframe></div>' % {"k": kimlik, "e": esc(etiket)})
+
+
+# ---------------------------------------------------------------------------
+# URUN BELGELERI (16 Ara 2026, Okan: "pdf yi de sayfada buton olarak goster").
+# Standart: urun kaydinda `belgeler` = [{"ad": "Montaj kilavuzu", "url": "<medya>/belgeler/x.pdf"}]
+# (sema arama.BELGELER_ALAN / belgeler_sebebi). Sayfada aciklamanin icinde, videonun
+# altinda her belge icin bir buton: "<ad> (PDF)", yeni sekmede acilir.
+# Olcer: tools/urun-video-test.py (B vakalari).
+def belgeler_html(belgeler):
+    """Dogrulanmis `belgeler` listesi icin PDF butonlari."""
+    hata = arama.belgeler_sebebi(belgeler)
+    if hata:
+        raise ValueError("belgeler_html: %s" % hata)
+    return '<div class="belge-satir">%s</div>' % "".join(
+        '<a class="belge-btn" href="%s" target="_blank" rel="noopener" type="application/pdf">'
+        '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 2h8l6 '
+        '6v14H6zM14 2v6h6" fill="none" stroke="currentColor" stroke-width="2" '
+        'stroke-linejoin="round"/></svg>%s (PDF)</a>' % (esc(b["url"]), esc(b["ad"]))
+        for b in belgeler)
 
 
 # ---------------------------------------------------------------------------
@@ -3855,6 +3905,21 @@ def render_product(p, all_products, chip_map=None):
         ('<div class="desc-satir">%s</div>' % esc(ln)) if ln.strip()
         else '<div class="desc-bosluk" aria-hidden="true"></div>'
         for ln in _desc_satir)
+    # VIDEO (15 Ara 2026; 16 Ara gomulu): `video` alani varsa aciklamanin SONUNA sayfada
+    # oynayan gomulu YouTube oynaticisi. Gecersiz adres fail-loud (katalog tip kapisi ile
+    # ayni kural: arama.video_sebebi) — sessizce atlanan video "calismayan ozellik" olur.
+    if p.get("video") is not None:
+        _video_hata = arama.video_sebebi(p.get("video"))
+        if _video_hata:
+            raise SystemExit("HATA: %s urununde gecersiz video alani: %s" % (pid, _video_hata))
+        aciklama_html += video_kutusu_html(arama.youtube_kimligi(p["video"]), baslik)
+    # BELGELER (16 Ara 2026): `belgeler` varsa videonun altina PDF butonlari. Ayni
+    # fail-loud kurali (arama.belgeler_sebebi).
+    if p.get("belgeler") is not None:
+        _belge_hata = arama.belgeler_sebebi(p.get("belgeler"))
+        if _belge_hata:
+            raise SystemExit("HATA: %s urununde gecersiz belgeler alani: %s" % (pid, _belge_hata))
+        aciklama_html += belgeler_html(p["belgeler"])
 
     # --- JSON-LD Product
     # Fiyat temsili (GSC Merchant listings): FİYATSIZ Offer basmak «"price" alanı

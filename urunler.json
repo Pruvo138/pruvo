@@ -1,5 +1,41 @@
 [
   {
+    "id": "citroen-c3-rally2-fren-hidrolik-haznesi-kapagi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen"
+      }
+    ],
+    "baslik": "Citroën C3 Rally2 Fren Hidroliği Haznesi Kapağı",
+    "aciklama": "Citroën C3 Rally2 için fren hidroliği haznesinin bulunduğu bölgeyi kapatan koruyucu kapak.\n- Hazne bölgesini toz, kir ve servis sırasındaki istenmeyen temaslara karşı korur\n- Temiz ve düzenli bir görünüm sağlar\n- Kolay takılıp çıkarılacak şekilde tasarlanmıştır\n- Ralli aracı hazırlığı ve atölye kullanımına uygun aksesuar parça",
+    "fiyat": "800 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/cgt7193298-1.jpg"
+    ]
+  },
+  {
+    "id": "citroen-c3-rally2-motor-tasma-toplama-tanki",
+    "kategori": "Otomobil",
+    "marka": [
+      "Citroen"
+    ],
+    "uyum": [
+      {
+        "marka": "Citroen"
+      }
+    ],
+    "baslik": "Citroën C3 Rally2 Motor Taşma Toplama Tankı",
+    "aciklama": "Citroën C3 Rally2 için motordan taşan sıvıyı toplayan, hafif ve kompakt taşma toplama tankı.\n- Zorlu ralli koşullarında taşan sıvıyı toplamak için tasarlanmıştır\n- Küçük hacmi ve hafif yapısıyla motor bölmesine kolay yerleşir\n- Bağlantı kulakları ve boru girişleriyle sabitlenip bağlanır\n- Ralli ekipleri ve atölyeler için yedek ya da özel yapım çözüm",
+    "fiyat": "800 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/cgt7193332-1.jpg"
+    ]
+  },
+  {
     "id": "kahve-picopresso-stand-398837",
     "kategori": "Elektronik",
     "marka": [
@@ -56012,13 +56048,20 @@
     "marka": [],
     "uyum": [],
     "baslik": "Modüler 6 Eksenli Robot Kol Seti (Servo Motorlu, Eğitim ve Deneme Amaçlı)",
-    "aciklama": "Birbirine eklenen modüllerle farklı uzunluk ve eksen sayılarında robot kollar kurmayı sağlayan modüler sistem. Dişli kutusu olmayan, ucuz servo motorlar doğrudan bir sonraki parçayı döndürür; büyük modüllerde büyük, küçük modüllerde küçük servo kullanılır. Her ara modül için iki parça, bir rulman (20 × 32 × 7 mm), servo motor ve bağlantı cıvataları gerekir; servo, rulman ve cıvatalar ürüne dahil değildir. Eğitim ve deneme için uygundur, gerçek iş ve yük kaldırma için tasarlanmamıştır. Fotoğraflarda siyah robot kol ahşap zemin üzerinde, servo kabloları bağlı halde görülür.\nBir modül yaklaşık 120 × 36 × 36 mm boyutundadır.\nYaklaşık dış ölçüler: 120 × 36 × 36 mm (tek modül).",
+    "aciklama": "Birbirine eklenen modüllerle farklı uzunluk ve eksen sayılarında robot kollar kurmayı sağlayan modüler sistem. Dişli kutusu olmayan, ucuz servo motorlar doğrudan bir sonraki parçayı döndürür; büyük modüllerde büyük, küçük modüllerde küçük servo kullanılır. Her ara modül için iki parça, bir rulman (20 × 32 × 7 mm), servo motor ve bağlantı cıvataları gerekir; servo, rulman ve cıvatalar ürüne dahil değildir. Eğitim ve deneme için uygundur, gerçek iş ve yük kaldırma için tasarlanmamıştır. Fotoğraflarda siyah robot kol ahşap zemin üzerinde, servo kabloları bağlı halde görülür.\nBir modül yaklaşık 120 × 36 × 36 mm boyutundadır.\nKurulu 6 eksenli kol dik konumda yaklaşık 480 mm yükseklikte, tam yatay uzatıldığında yaklaşık 400 mm erişir; taban oturma yüzü Ø72 mm.\nYaklaşık dış ölçüler: 120 × 36 × 36 mm (tek modül).",
     "fiyat": "600 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr971320-1.jpg",
       "https://media.pruvo3d.com/urunler/pr971320-2.jpg",
       "https://media.pruvo3d.com/urunler/pr971320-3.jpg",
       "https://media.pruvo3d.com/urunler/pr971320-4.jpg"
+    ],
+    "video": "https://www.youtube.com/watch?v=d-5poqJMQYw",
+    "belgeler": [
+      {
+        "ad": "Montaj kılavuzu",
+        "url": "https://media.pruvo3d.com/belgeler/robot-kol-6-eksen-montaj.pdf"
+      }
     ]
   },
   {
@@ -339810,23 +339853,45 @@
   },
   {
     "id": "toyota-4400-sewing-machine-hook-drive-gear",
-    "kategori": "Otomobil",
+    "kategori": "Elektronik",
     "marka": [
-      "Toyota"
+      "Toyota",
+      "4300",
+      "4400",
+      "4500",
+      "4600"
     ],
-    "baslik": "Toyota 4400 Sewing Machine Hook Drive Gear",
-    "aciklama": "Kabin içi trim bölgesinde kol dayama, ashtray veya saklama gözünü tamamlayan parçadır; orijinal boşluğa geçme yöntemiyle tutunur.",
+    "baslik": "Toyota 4400 Dikiş Makinesi Çağanoz Tahrik Dişlisi",
+    "aciklama": "Toyota marka ev tipi dikiş makinelerinde alt milde bulunan, çağanozu (hook) döndüren helisel tahrik dişlisidir; otomobil parçası değildir.\nKaynak tasarım notunda Toyota 4300, 4400, 4500 ve 4600 serisi dikiş makineleri için hazırlandığı belirtilmiştir; malzeme ABS, doluluk %100 olarak önerilmiştir.\nÖlçülen geometri: 26 diş, dış çap Ø27,1 mm, diş dibi çapı Ø24,0 mm, helis açısı yaklaşık 45° (sol helis, normal modül yaklaşık 0,7), dişli genişliği 10 mm.\nİç delik Ø17,5 mm ve 7,9 mm derinliğinde; üst taraftaki 2,1 mm kalınlığındaki omuzda Ø14 mm delik vardır. Modelde kama yarığı veya vida deliği yoktur; takmadan önce eski parçanın diş sayısı ve delik çapıyla karşılaştırın.\nYaklaşık dış ölçüler: 27 × 27 × 10 mm.",
     "fiyat": "200 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th4653043-1.jpg",
       "https://media.pruvo3d.com/urunler/th4653043-2.jpg",
       "https://media.pruvo3d.com/urunler/th4653043-3.jpg"
     ],
-    "altkategori": "İç Aksam",
+    "altkategori": "Ev ve Mutfak Cihazları",
     "lisans": {
       "tasarimci": "Dima_asd",
       "tur": "CC BY 4.0"
-    }
+    },
+    "uyum": [
+      {
+        "marka": "Toyota",
+        "model": "4300"
+      },
+      {
+        "marka": "Toyota",
+        "model": "4400"
+      },
+      {
+        "marka": "Toyota",
+        "model": "4500"
+      },
+      {
+        "marka": "Toyota",
+        "model": "4600"
+      }
+    ]
   },
   {
     "id": "toyota-tacoma-bagaj-kapa-latch-bushing",
@@ -736286,7 +736351,7 @@
       "Toyota"
     ],
     "baslik": "Toyota Orta Konsol Mandalı",
-    "aciklama": "Orta konsol kapağı veya kilit mekanizması için kullanılan özel tasarım yedek parçadır.\nMontajı uyumlu yuvasına yapılır; mevcut kilit mekanizmasını tamamlamak veya yenilemek için kullanılır.\nYaklaşık dış ölçüler: 42 × 32 × 20 mm.",
+    "aciklama": "Orta konsol kapağı veya kilit mekanizması için kullanılan özel tasarım yedek parçadır.\nMontajı uyumlu yuvasına yapılır; mevcut kilit mekanizmasını tamamlamak veya yenilemek için kullanılır.\nYaklaşık dış ölçüler: 42 × 32 × 20 mm.\nTek parça plastik mandal gövdesidir; görseldeki yay ve metal pim pakete dahil değildir.\nTasarım kaynağına göre 2006-2012 arası çeşitli Toyota modellerinde kullanılan mandala uyar; güçlendirilmiş (kalın) sürümü de vardır.",
     "fiyat": "400 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th3659734-1.jpg",

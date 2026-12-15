@@ -4255,6 +4255,13 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 tools/test-jsonld-sku.py
 
+      # URUN VIDEOSU (15 Ara 2026): `video` alani = tek YouTube adresi; sema arama.py,
+      # sayfa build.video_kutusu_html (aciklamanin icinde tikla-oynat, youtube-nocookie).
+      # Sentetik urunle sozlesme + sayfa ciktisi + 4 mutant. Offline, yazma yok.
+      - name: Urun videosu kabul testi (YouTube alani + sayfa kutusu)
+        if: ${{ !cancelled() }}
+        run: python3 tools/urun-video-test.py
+
 
       # SADECE sitenin ihtiyac duydugu dosyalar yayina girer (beyaz liste).
       # Eskiden path: . tum repoyu yayinliyordu -> tools/*.py canli siteden
