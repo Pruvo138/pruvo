@@ -339846,23 +339846,45 @@
   },
   {
     "id": "toyota-4400-sewing-machine-hook-drive-gear",
-    "kategori": "Otomobil",
+    "kategori": "Elektronik",
     "marka": [
-      "Toyota"
+      "Toyota",
+      "4300",
+      "4400",
+      "4500",
+      "4600"
     ],
-    "baslik": "Toyota 4400 Sewing Machine Hook Drive Gear",
-    "aciklama": "Kabin içi trim bölgesinde kol dayama, ashtray veya saklama gözünü tamamlayan parçadır; orijinal boşluğa geçme yöntemiyle tutunur.",
+    "baslik": "Toyota 4400 Dikiş Makinesi Çağanoz Tahrik Dişlisi",
+    "aciklama": "Toyota marka ev tipi dikiş makinelerinde alt milde bulunan, çağanozu (hook) döndüren helisel tahrik dişlisidir; otomobil parçası değildir.\nKaynak tasarım notunda Toyota 4300, 4400, 4500 ve 4600 serisi dikiş makineleri için hazırlandığı belirtilmiştir; malzeme ABS, doluluk %100 olarak önerilmiştir.\nÖlçülen geometri: 26 diş, dış çap Ø27,1 mm, diş dibi çapı Ø24,0 mm, helis açısı yaklaşık 45° (sol helis, normal modül yaklaşık 0,7), dişli genişliği 10 mm.\nİç delik Ø17,5 mm ve 7,9 mm derinliğinde; üst taraftaki 2,1 mm kalınlığındaki omuzda Ø14 mm delik vardır. Modelde kama yarığı veya vida deliği yoktur; takmadan önce eski parçanın diş sayısı ve delik çapıyla karşılaştırın.\nYaklaşık dış ölçüler: 27 × 27 × 10 mm.",
     "fiyat": "200 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th4653043-1.jpg",
       "https://media.pruvo3d.com/urunler/th4653043-2.jpg",
       "https://media.pruvo3d.com/urunler/th4653043-3.jpg"
     ],
-    "altkategori": "İç Aksam",
+    "altkategori": "Ev ve Mutfak Cihazları",
     "lisans": {
       "tasarimci": "Dima_asd",
       "tur": "CC BY 4.0"
-    }
+    },
+    "uyum": [
+      {
+        "marka": "Toyota",
+        "model": "4300"
+      },
+      {
+        "marka": "Toyota",
+        "model": "4400"
+      },
+      {
+        "marka": "Toyota",
+        "model": "4500"
+      },
+      {
+        "marka": "Toyota",
+        "model": "4600"
+      }
+    ]
   },
   {
     "id": "toyota-tacoma-bagaj-kapa-latch-bushing",
