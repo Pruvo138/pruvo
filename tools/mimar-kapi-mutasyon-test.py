@@ -590,8 +590,11 @@ MUTASYONLAR = [
      # 🔴 26 EYL: 401/403/406/407/700/702/704/705 DUSTU — `5db1750f` (11 Eyl) sert blogu
      # RAPOR yapti; bu sekiz vaka (gecerli beyan) artik zaten GECER, kolu kapatmak onlari
      # degistirmez. Sert blogun kendi izi RAPOR_IZI (MOTOR-SECIMI) ile MT1/I3'te olculur.
-     {400, 402, 408, 409, 701, 710, 711, 720, 721, 811},
-     True, 10),
+     # 🔴 15 ARA 2026: 730/731 EKLENDI — `model:` bos Agent/Task (gecerli beyanla da) RED
+     # alir (Okan onayi BaBa 18:1x ④); red AGENT kolunda verilir, kolu olduren bu mutant
+     # onlari da acar (MA1 acmaz: beyan regex'i saglam, red model kosulundan gelir).
+     {400, 402, 408, 409, 701, 710, 711, 720, 721, 730, 731, 811},
+     True, 12),
     # MA3 (c): agent_id MUAFIYETI TERSINE — ICRA kimlik daima MIMAR (isci muafiyeti duser).
     # Boylece beyansiz ISCI Agent/Task cagrilari (404/405) reddedilir. Tekil dosya (ICRA)
     # patch'i M2'den (KILIT+ICRA birlikte) ayrisir; beklenen AGENT worker vakalaridir.
@@ -779,7 +782,9 @@ MUTASYONLAR = [
      # OLCULEMEDI'ye duser (K214 turunda: beklenen 8, gelen 12).
      # 26 Eyl: 614/707 (isci.sh claude + beyan) sert blok kalkinca kuraldan GECER; kural
      # kapaninca A/R2`ye duser ve RED alir -> kume 12`den 14`e.
-     {600, 601, 602, 603, 604, 614, 631, 707, 708, 709, 921, 922, 923, 924}, True, 14),
+     # 🔴 15 ARA 2026: 602/603 (m3-isci.sh yonlendirmesi) DUSTU — m3 EMEKLI, iki vaka
+     # artik kural ACIKKEN de RED bekler; kural kapaninca degismez -> kume 14'ten 12'ye.
+     {600, 601, 604, 614, 631, 707, 708, 709, 921, 922, 923, 924}, True, 12),
     # --- 13 AGU-2 SARMALAYICI KIMLIK EKSENI ---
     # J mutantlari yalniz 650-659 kimlik takiminda kosar. Boylece beklenen kume TAM
     # esitliktir; bir ekseni oldurmenin katalogdaki ilgisiz yuzlerce vakayi topluca
@@ -1137,7 +1142,9 @@ def sert_mutasyonu_kostur(ad, uygulayici, ek_env):
         "permission_mode": "bypassPermissions",
         "hook_event_name": "PreToolUse",
         "tool_name": "Agent",
-        "tool_input": {"prompt": "isci-muafiyet: kapi kodu — sessiz-hata"},
+        # 15 Ara 2026: `model:` ACIK (bos model = RED, Okan onayi BaBa 18:1x ④); yazilmasa
+        # TABAN sert blok yerine model kosulundan RED alir ve S1-S3 OLCULEMEZ'e duser.
+        "tool_input": {"prompt": "isci-muafiyet: kapi kodu — sessiz-hata", "model": "sonnet"},
     }
     ortam = dict(os.environ)
     ortam.pop("PRUVO_ISCI_KOSUMU", None)

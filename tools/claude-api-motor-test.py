@@ -30,8 +30,9 @@ KREDI-BITTI KOLU (12 Eki 2026 — BaBa 13:2x F; vaka adlari V1..V7 spec'teki sir
   V5 kredi-basarili      200 -> rc=0, isaret OLUSMAZ
   V5b kredi-metinde-imza basarili tur sonuc METNINDE imza -> isaret OLUSMAZ
   V6 kredi-sizinti       V3 senaryosu: sahte anahtar log/stderr/kok grep = 0
-  V7 m3-regresyon        isaret VARKEN minimax-m3: rc=0, model/taban/varsayilan
-                         modeller/sikistirma penceresi + argv iskeleti BIREBIR
+  V7 m3-regresyon        isaret VARKEN minimax-m3: 15 Ara 2026'dan beri m3 EMEKLI ->
+                         HAL=MOTOR-EMEKLI rc=1, claude CAGRILMAZ, kredi kolu devreye
+                         GIRMEZ (eski hal: rc=0 + argv iskeleti birebir)
   (model kimligi onekle DEGIL birebir olculur: 10 Eki isci tarifteki kimligi
    eski Haiku + var olmayan `claude-sonnet-5` ile degistirmisti, onek testi
    ikisini de GECIRIYORDU.)
@@ -440,18 +441,17 @@ def kredi_vaka(ad, tmp, kok):
             f.write("2026-10-12T00:00:00Z\n")
         os.chmod(os.path.join(kok, ISARET_ADI), 0o600)
         s = kos(tmp, kok, "", motor="minimax-m3")
-        c = s["claude"][0] if s["claude"] else {}
-        argv = list(c.get("argv", []))
-        if "--session-id" in argv and argv.index("--session-id") + 1 < len(argv):
-            argv[argv.index("--session-id") + 1] = "<uuid>"
-        ok = (s["rc"] == 0 and len(s["claude"]) == 1 and c.get("model") == M3_MODEL
-              and c.get("taban") == M3_TABAN and c.get("varsayilan") == [M3_MODEL] * 3
-              and c.get("pencere") == "1000000" and c.get("m3_anahtar") is True
-              and argv == M3_ARGV and "KREDI-BITTI" not in s["log"]
-              and "KUTU_SATIRI" not in s["cikti"])
-        return ok, "rc=%d claude_cagri=%d model=%s taban=%s varsayilan=%s pencere=%s argv=%s" % (
-            s["rc"], len(s["claude"]), c.get("model"), c.get("taban"),
-            c.get("varsayilan"), c.get("pencere"), argv)
+        # 🔴 15 ARA 2026 (Okan onayi "Evet, uygulansin", BaBa 18:1x): m3 BITTI. Eski
+        # olcut (isaret varken m3 rc=0 + argv iskeleti birebir) artik YANLIS hal olurdu.
+        # Yeni hal: isaret varken de m3 HAL=MOTOR-EMEKLI rc=1 alir, motor CAGRILMAZ,
+        # kredi kolu (KREDI-BITTI / KUTU_SATIRI) hic devreye GIRMEZ — emekli kapisi
+        # kredi isaretinden ONCE gelir. (Iskelet sabitleri M3_* tarih icin durur.)
+        emekli = hal_satirlari(s["log"], "MOTOR-EMEKLI")
+        ok = (s["rc"] == 1 and len(emekli) == 1 and not s["claude"]
+              and "KREDI-BITTI" not in s["log"] and "KUTU_SATIRI" not in s["cikti"])
+        return ok, "rc=%d motor_emekli_satiri=%d claude_cagri=%d kredi_kolu=%s" % (
+            s["rc"], len(emekli), len(s["claude"]),
+            "KREDI-BITTI" in s["log"] or "KUTU_SATIRI" in s["cikti"])
 
     anahtar_yaz(tmp, tam, 0o600)
     if ad in ("kredi-bitti", "kredi-sizinti", "kredi-isaret-var"):
