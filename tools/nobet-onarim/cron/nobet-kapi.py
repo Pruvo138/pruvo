@@ -1800,6 +1800,18 @@ def motor_ayakta(motor):
     """Anahtari olmayan canli motor dusmus sayilir (H5 on kontrolu)."""
     if motor in karantina_kayitlari():
         return False   # 15 Agu 2026: 6 saatlik kota karantinasinda, zincirden atlanir
+    # 15 Ara 2026 (Okan onayi, m3 bitti): canli kat = dogal Claude abonelik jetonu + acik
+    # model (`isci.sh sonnet|haiku`). Anahtari isci.sh CLAUDE KIMLIK KAPISI'nin olctugu
+    # `.ci-token`'dir; ayni olcut (108 bayt + sk-ant-oat onek) burada da aranir.
+    if motor in CANLI_ISCI_MOTORLARI:
+        yol = os.path.join(CRON_KOKU, ".ci-token")
+        try:
+            with open(yol, encoding="utf-8") as f:
+                jeton = f.read()
+        except OSError:
+            return False
+        return len(jeton) == 108 and jeton.startswith("sk-ant-oat") and not any(
+            c.isspace() for c in jeton)
     anahtarlar = {
         "minimax-m3": os.path.join(CRON_KOKU, ".minimax-anahtar"),
         "kimi": os.path.join(CRON_KOKU, ".kimi-anahtar"),

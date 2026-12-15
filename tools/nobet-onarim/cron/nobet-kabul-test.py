@@ -993,17 +993,22 @@ def vaka34_ikinci_atlama_eskalasyon_basar():
 
 
 def vaka35_karantina_motoru_ayakta_sayilmaz():
-    """35) Karantinadaki motor zincirden ATLANIR (kimi -> minimax-m3'e dusulur)."""
-    # Gercek evde kimi anahtari var; isci.sh kota yazmis gibi KARANTINA_YOLU'na
-    # bir satir dolduruyoruz. motor_ayakta("kimi") False, minimax-m3 hala True.
+    """35) Karantinadaki motor zincirden ATLANIR (birincil kat -> ikinci kata dusulur).
+
+    15 Ara 2026 (Okan onayi, m3 bitti): canli zincir (sonnet, haiku); kat adlari
+    KAYNAKTAN (CANLI_ISCI_MOTORLARI) okunur, ayakta olcutu `.ci-token` bicimidir."""
+    zincir_tam = tuple(kapi.TUR_MOTOR_ZINCIRI)
+    assert len(zincir_tam) >= 2, "zincir en az iki kat olmali: %r" % (zincir_tam,)
+    birincil, ikinci = zincir_tam[0], zincir_tam[1]
     with Tezgah(defter([])) as t:
         with open(kapi.KARANTINA_YOLU, "w", encoding="utf-8") as d:
-            d.write("kimi %d\n" % int(kapi.time.time()))
-        assert kapi.motor_ayakta("kimi") is False, "kimi karantinada, zincirden atlanmali"
-        assert kapi.motor_ayakta("minimax-m3") is True, "minimax-m3 karantinada degil"
+            d.write("%s %d\n" % (birincil, int(kapi.time.time())))
+        assert kapi.motor_ayakta(birincil) is False, (
+            "%s karantinada, zincirden atlanmali" % birincil)
+        assert kapi.motor_ayakta(ikinci) is True, "%s karantinada degil" % ikinci
         zincir = [m for m in kapi.TUR_MOTOR_ZINCIRI if kapi.motor_ayakta(m)]
-        assert zincir == ["minimax-m3"], "kimi atlanmadi: %s" % zincir
-    return "kimi karantinada -> motor_ayakta=False, zincir minimax-m3'e dustu"
+        assert zincir == list(zincir_tam[1:]), "%s atlanmadi: %s" % (birincil, zincir)
+    return "%s karantinada -> motor_ayakta=False, zincir %s'e dustu" % (birincil, ikinci)
 
 
 def vaka36_karantina_omru_dolunca_motor_geri_doner():
@@ -1034,18 +1039,20 @@ def vaka36_karantina_omru_dolunca_motor_geri_doner():
 def vaka37_karantina_tum_zincir_doldugunda_en_eskiyi_dener():
     """37) Tum zincir karantinadaysa en eski karantinaiyi sec (fail-open)."""
     with Tezgah(defter([])) as t:
-        # Zincir (kimi, minimax-m3). minimax-m3 daha eski karantinaya alinmis.
+        # 15 Ara 2026: zincir (sonnet, haiku) KAYNAKTAN. IKINCI kat daha eski
+        # karantinada -> sira degil damga secer (birincil secilirse KIRMIZI).
+        birincil, ikinci = tuple(kapi.TUR_MOTOR_ZINCIRI)[:2]
         eski = int(kapi.time.time()) - 2 * 3600         # 2h once
         yeni = int(kapi.time.time()) - 30 * 60          # 30dk once
         with open(kapi.KARANTINA_YOLU, "w", encoding="utf-8") as d:
-            d.write("kimi %d\nminimax-m3 %d\n" % (yeni, eski))
+            d.write("%s %d\n%s %d\n" % (birincil, yeni, ikinci, eski))
         secilen = kapi.karantina_en_eski(kapi.TUR_MOTOR_ZINCIRI)
-        assert secilen == "minimax-m3", "en eski minimax-m3 secildi, got=%s" % secilen
+        assert secilen == ikinci, "en eski %s secilmeli, got=%s" % (ikinci, secilen)
         # Hicbiri karantinada degilse None.
         with open(kapi.KARANTINA_YOLU, "w", encoding="utf-8") as d:
             d.write("")
         assert kapi.karantina_en_eski(kapi.TUR_MOTOR_ZINCIRI) is None
-    return "en eski karantinai minimax-m3 (2h once) · hicbiri karantinada None"
+    return "en eski karantinai %s (2h once) · hicbiri karantinada None" % ikinci
 
 
 def vaka38_karantina_kayitlari_ekle_mukerrer_engeli():
@@ -1088,9 +1095,11 @@ def vaka39_nobet_zincir_tam_turetilir():
     # (1) TAM TURETIM: kirpilmis ya da elle yazilmis zincir REDDEDILIR.
     assert zincir == canli, (
         "zincir CANLI kumeden TAM turemiyor: zincir=%r canli=%r" % (zincir, canli))
-    # (2) BIRINCIL KAT — BAGIMSIZ capa (Okan, 20 Agu: m3 BIRINCIL, kimi YEDEK).
-    assert zincir and zincir[0] == "minimax-m3", (
-        "nobet BIRINCIL kati minimax-m3 OLMALI (Okan 20 Agu karari): %r" % (zincir,))
+    # (2) BIRINCIL KAT — BAGIMSIZ capa. Okan 20 Agu (m3 BIRINCIL) karari 15 Ara 2026'da
+    # kapandi: "m3 BITTI, isci = sonnet ya da haiku" (BaBa 18:1x ④ onay aktarimi ->
+    # canli kume (sonnet, haiku)). Capa yine ELLE yazili ad: sira degisirse KIRMIZI.
+    assert zincir and zincir[0] == "sonnet", (
+        "nobet BIRINCIL kati sonnet OLMALI (Okan 15 Ara karari): %r" % (zincir,))
     # (3) BaBa 16 Agu GEREKCESI KORUNUR: kimi zincirde OLABILIR, BIRINCI OLAMAZ.
     assert "kimi" not in zincir or zincir.index("kimi") > 0, (
         "kimi BIRINCI olamaz — nobet Kimi'ye BAGLANAMAZ (BaBa 16 Agu): %r"
