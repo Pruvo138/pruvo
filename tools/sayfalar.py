@@ -24147,6 +24147,469 @@ PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar
 Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + """ Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Aracınızın modelini ve yılını yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
 
 
+# --- wave-67 (11 landing) ---
+def _citroen_c3_c4_ve_berlingo_telefon_tutucusu():
+    return _seo_md_to_html(r"""# Citroën Telefon Tutucusu: C3, C4, Berlingo, Jumper
+
+PRUVO, Citroën araçlarının telefon tutucusu ihtiyacını katalogdaki hazır kalemlerle karşılar: menfeze klipslenen, torpido ya da konsola oturan, radyo çerçevesiyle birlikte gelen ve bardaklığa yerleşen uyumlu tutucular. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+Citroën'de telefon tutucusu aramak aracın kuşağına göre değişen bir iştir. C3 ve C4'ün kabin düzeni, Berlingo, Jumper ve SpaceTourer gibi ticari gövdelerden; C1, C2 ve Xsara gibi eski modellerin radyo ve torpido yuvaları ise Cactus ve DS3'ün yeni konsollarından farklıdır. Bu yüzden tek bir evrensel kelepçe yerine, model adı katalogda geçen uyumlu kalemi seçmek parçanın düzgün oturmasını sağlar ve iç yüzeyi gereksiz yere zorlamaz. Bu parçalar Citroën'in ürünü ya da orijinal ekipmanı değildir; uyumlu yan ürünlerdir.
+
+## Citroën'de dört ayrı telefon tutucusu düzeni var
+
+**Menfez ve adaptör tipi.** Klima menfezine takılan tutucular ekranı göz hizasına yaklaştırır. Citroën SpaceTourer Menfez Klipsi Telefon Mesnedi ve Citroën C3 Picasso Menfez Arası Telefon Kelepçesi bu gruptadır. Citroën C4 Cactus Telefon Tutucu Adaptörü, Citroën C4 / C3 Telefon Taşıyıcı Adaptörü ve Citroën C4 Picasso Manyetik Telefon Tutucu Adaptörü ise adaptör sınıfında yer alır. Menfeze takılan her kalemde hava akışının tamamen kapatılmaması ve şarj kablosunun serbest bırakılması gerekir.
+
+**Torpido ve konsol tipi.** Citroën Jumper Torpido Telefon Tutucusu, Citroën Jumper Ön Konsol Telefon Tutucu Mesnedi, Citroën DS3 Torpido Kelepçeli MagSafe Telefon Tutucu ve Citroën BX Torpido Gözü Telefon Tutucusu torpido ya da konsol yüzeyini kullanır. Bu tip kalemlerde tutucunun taşıyacağı yük, bağlandığı yüzeyin taşıma kapasitesiyle sınırlıdır; Citroën Jumper Telefon Tutucu Mafsal Küresi gibi mafsallı kalemlerde ise açı ayarı sonrası sıkma noktası ayrıca kontrol edilmelidir.
+
+**Radyo çerçevesi ve eski kuşak tipi.** Citroën C5 X7 Radyo Çerçevesi / Telefon Yuvası, Citroën C2 1-DIN Telefon Tutucu, Citroën C1 Gösterge Paneli Telefon Tutucusu ve Citroen Xsara Hareketli Telefon Tutuculu Ön Panel, eski kabin düzenleri için hazırlanmıştır. Radyo çerçevesi ve panel kalemlerinde aracın model yılı ürün sayfasında mutlaka karşılaştırılmalıdır.
+
+**Bardaklık ve çoklu cihaz tipi.** Citroën C5 X7 Çift Bardaklık + Telefon Tutucu ile Citroen C3 Uyumlu Telefon ve Bardak Tutucu Konsol Aparatı bardaklık alanını telefon için de kullanır. Citroën Modüler 2 Telefon + 1 Tablet Tutucu ve Citroen C4 Picasso Spacetourer Tablet ve Telefon Tutucu ise tablet ve birden çok cihaz taşıyan kalemlerdir.
+
+## Doğru kalemi seçmek için kısa kontrol listesi
+
+Önce modelinizi ve üretim yılınızı not edin; aynı model adı altında farklı kuşaklar için ayrı kalemler bulunabilir. Sonra tutucunun yerini seçin: menfez, torpido, konsol, radyo çerçevesi ya da bardaklık. Menfez tipinde ızgaranın kanat yapısına, torpido tipinde yüzeyin düz olup olmadığına, radyo çerçevesi tipinde ise yuvanın boyutuna bakın. Üçüncü adımda telefonunuzun boyutunu ve kılıfın kalınlığını düşünün; MagSafe uyumlu olarak adlandırılan kalemlerde manyetik tutuş için telefonun ya da kılıfın uygun olması gerekir. Son adımda malzeme ve rengi ürün sayfasından seçin; iç mekânda koyu renkler yansımayı azaltır.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda Citroën'e özgü telefon tutucuları var; yukarıdakilere ek olarak Citroën Berlingo II Telefon Kılıfı Bağlantı Adaptörü, Citroën C3 Değiştirilebilir Telefon Tutucusu ve Citroen C3 telefon tutucu montaj aparatı gibi kalemler de bulunuyor. Aracınızın modeli katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Telefon tutucusu mantığının genel anlatımı <a href="/telefon-tutucu-ve-tablet-standi-plastik-parcasi-yaptirma/">telefon tutucu ve tablet standı</a> sayfasında; aynı eksendeki marka sayfaları <a href="/hyundai-ioniq-ve-kompakt-serisi-telefon-tutucusu/">Hyundai telefon tutucusu</a> ve <a href="/renault-megane-clio-ve-kadjar-telefon-tutucusu/">Renault telefon tutucusu</a> sayfalarında bulunuyor. Menfez tarafının mekaniği <a href="/oto-havalandirma-izgara-klipsi-yaptirma/">oto havalandırma ızgara klipsi</a> sayfasında; konsolun bardaklık bölümü <a href="/oto-bardaklik-ve-konsol-kapagi-yaptirma/">oto bardaklık ve konsol kapağı</a> sayfasında anlatılıyor.
+
+## Doğru malzeme: Citroën iç mekân tutucuları hangi koşulda çalışıyor
+
+Torpido üstü, konsol ve menfez çevresi araç içinin en sıcak ve en titreşimli bölgelerindendir; güneş altında kalan bir parçada PLA yumuşar ve zamanla şekil değiştirir. Bu yüzden iç mekân tutucularında PETG ve ASA önceliklidir: PETG darbeye iyi karşılık verir, ASA ise güneşe ve ısıya daha dayanıklıdır. ABS darbe ve kimyasal direnç için, TPU ise esnek tutuş ve titreşim sönümleme gereken kalemler içindir. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır; renk seçenekleri ürün sayfasında listelenir.
+
+## Dürüst sınır: telefon tutucusu neyi çözer, neyi çözmez
+
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Telefon tutucusu bir taşıyıcıdır; telefonun ağırlığını ve yol titreşimini taşır, ancak bağlandığı yüzeyin dayanımını aşamaz. Tutucu sürücünün görüş alanını, direksiyonu ve hava yastığı bölgelerini kapatmamalıdır; bu konuda karar aracın kullanıcısına aittir.
+
+İkinci sınır uyumla ilgilidir: aynı modelin farklı üretim yıllarında konsol ve torpido değişebilir, katalog satırında yıl yazmıyorsa ürün sayfasındaki bilgiler birlikte okunmalıdır. Fren, direksiyon, yakıt hattı ve basınç gövdesi gibi ayrı sınırlar bu sayfanın konusu değildir. Ürünler uyumlu parçalardır, aracın orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Aracınızın modelini ve yılını yazarak sitede uygun Citroën kalemi olup olmadığını sorabilirsiniz.""")
+
+
+def _opel_corsa_astra_ve_zafira_telefon_tutucusu():
+    return _seo_md_to_html(r"""# Opel Telefon Tutucusu: Corsa, Astra, Zafira, Combo
+
+PRUVO, Opel araçlarının telefon tutucusu ihtiyacını katalogdaki hazır kalemlerle karşılar: orta konsolun içine oturan, torpido üstüne yerleşen, havalandırmaya takılan ve bardaklık alanını kullanan uyumlu tutucular. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+Opel tarafında en kalabalık grup Astra'dır: G, H, J ve K kuşaklarının her birinin konsolu farklı olduğu için tutucu da kuşağa göre ayrılır. Corsa'nın B, C ve F sürümleri ile Zafira, Vectra ve Combo ise kendi kalemleriyle katalogda yer alır. Doğru yaklaşım ölçü uydurmak değil, kuşağa uygun hazır kalemi seçmektir. Bu parçalar Opel'in ürünü ya da orijinal ekipmanı değildir; uyumlu yan ürünlerdir.
+
+## Opel'de dört ayrı telefon tutucusu düzeni var
+
+**Astra K konsol içi tipi.** Astra K'nın orta konsolundaki boşluğa oturan kalemler en çok aranan gruptur. Opel Astra K Uyumlu Konsol İçi Telefon Tutucu — Orta Boşluk Tipi telefonu konsolun içinde dik tutar; Opel Astra K Uyumlu Konsol İçi Telefon Tutucu — Kablo Kanallı Bardaklık Tipi ise şarj kablosuna yol açan bir kanal taşır. Opel Astra K Bardaklık ve Telefon Tutucu Aparat bardaklık alanını iki işlevli kullanır; Opel Astra K Multimedya Ekranı Telefon Tutucu Aparatı multimedya ekranı çevresine göre hazırlanmıştır.
+
+**Astra G, H ve J eski kuşak tipi.** Opel Astra G MagSafe Uyumlu Telefon Tutucu Aparatı, Opel Astra H Orta Konsol Telefon Tutucu Aparat ve Opel Astra J Uyumlu Torpido Üstü Telefon Tutucu eski kuşakların konsol ve torpido yapısına göre ayrılmıştır. MagSafe uyumlu olarak adlandırılan kalemlerde telefonun ve kılıfın manyetik tutuşa uygunluğu ürün sayfasında kontrol edilmelidir.
+
+**Corsa torpido ve havalandırma tipi.** Opel Corsa Torpido MagSafe Telefon Tutucusu torpido üstünü, Opel Corsa Havalandırma Uyumlu Telefon Tutucu Aparatı ise havalandırmayı kullanır. Opel Corsa F Telefon Standı ve Bozuk Para Düzenleyici telefonu para bölmesiyle birlikte taşır; Opel Corsa B Telefon ve Navigasyon Tutucu Aparat ile Opel Corsa C Telefon Tutucu daha eski kabinler içindir.
+
+**Zafira, Vectra ve Combo tipi.** Opel Zafira Uyumlu Torpido Telefon Tutucu, Opel Vectra C Uyumlu Telefon Tutucu Araç Kiti ve Opel Combo Blue&Me Uyumlu Telefon Tutucu, model sütununda adı geçen araçlara göre seçilir.
+
+## Doğru kalemi seçmek için kısa kontrol listesi
+
+Opel'de seçim sırası kuşaktan başlar: Astra K ile Astra J'nin konsolları aynı değildir, Corsa B ile Corsa F de öyle. Katalog satırında kuşak harfi ve üretim yılı yazıyorsa bunu aracınızın ruhsatıyla karşılaştırın. İkinci adım yerleşimdir: konsol içi tutucu vites bölgesine yakın olduğu için elin hareket alanını daraltmamalıdır; torpido üstü tutucu görüş açısını, havalandırma tutucusu ise hava akışını etkiler. Üçüncü adımda şarj kablosunun nereden geçeceğini düşünün; kablo kanallı kalemler bunu çözer. Son adımda malzeme ve rengi ürün sayfasından seçin.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda Opel'e özgü telefon tutucuları var; yukarıdakilere ek olarak Opel Astra K Powerflex Uyumlu MagSafe Telefon Tutucu Adaptörü, Opel Astra K Telefon Tutucu, Opel Astra H Uyumlu Telefon Tutucu Aparatı, Opel Astra Uyumlu Konsol Telefon Tutucu ve Opel Astra Uyumlu Kılıflı Telefon Tutucu gibi kalemler de bulunuyor. Aracınızın kuşağı katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Marka eksenindeki sayfalar <a href="/nissan-xtrail-rogue-ve-navara-telefon-tutucusu/">Nissan telefon tutucusu</a>, <a href="/ford-focus-fiesta-orta-konsol-telefon-tutucu/">Ford Focus ve Fiesta orta konsol telefon tutucusu</a> ve <a href="/mercedes-w205-s205-orta-ekran-telefon-tutucu/">Mercedes W205 telefon tutucusu</a> olarak ayrıdır. Genel mantık <a href="/telefon-tutucu-ve-tablet-standi-plastik-parcasi-yaptirma/">telefon tutucu ve tablet standı</a> sayfasında; konsolun para ve küçük eşya bölümü <a href="/oto-konsol-alti-bozuk-para-tepsisi/">oto konsol altı bozuk para tepsisi</a> sayfasında anlatılıyor.
+
+## Doğru malzeme: Opel iç mekân tutucuları hangi koşulda çalışıyor
+
+Torpido üstü, konsol ve menfez çevresi araç içinin en sıcak ve en titreşimli bölgelerindendir; güneş altında kalan bir parçada PLA yumuşar ve zamanla şekil değiştirir. Bu yüzden iç mekân tutucularında PETG ve ASA önceliklidir: PETG darbeye iyi karşılık verir, ASA ise güneşe ve ısıya daha dayanıklıdır. ABS darbe ve kimyasal direnç için, TPU ise esnek tutuş ve titreşim sönümleme gereken kalemler içindir. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır; renk seçenekleri ürün sayfasında listelenir.
+
+## Dürüst sınır: telefon tutucusu neyi çözer, neyi çözmez
+
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Telefon tutucusu bir taşıyıcıdır; telefonun ağırlığını ve yol titreşimini taşır, ancak oturduğu yuvanın ve yüzeyin dayanımını aşamaz. Konsol içine oturan kalemler vites kolunun ve el frenin hareket alanını daraltmamalıdır; tutucu sürücünün görüşünü ve hava yastığı bölgelerini kapatmamalıdır.
+
+İkinci sınır kuşak ayrımıdır: Astra G, H, J ve K'nın konsolları birbirinin yerine geçmez, bu yüzden model adı ve yıl ürün sayfasında karşılaştırılmalıdır. Fren, direksiyon, yakıt hattı ve basınç gövdesi gibi ayrı sınırlar bu sayfanın konusu değildir. Ürünler uyumlu parçalardır, aracın orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Aracınızın kuşağını ve yılını yazarak sitede uygun Opel kalemi olup olmadığını sorabilirsiniz.""")
+
+
+def _fiat_500_punto_doblo_ve_ducato_telefon_tutucusu():
+    return _seo_md_to_html(r"""# Fiat Telefon Tutucusu: 500, Punto, Doblo, Ducato
+
+PRUVO, Fiat araçlarının telefon tutucusu ihtiyacını katalogdaki hazır kalemlerle karşılar: küçük şehir araçlarının torpido ve CD yuvası çözümlerinden Doblo, Fiorino ve Ducato gibi ticari gövdelerin menfez ve konsol tutucularına kadar uyumlu kalemler. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+Fiat'ın telefon tutucusu kalemleri iki ayrı kabin dünyasına bölünür. 500, Punto, Panda ve Bravo gibi küçük ve orta sınıf modellerde radyo, CD yuvası ve navigasyon soketi çevresindeki boşluklar tutucu için kullanılır; Doblo, Fiorino ve Ducato gibi ticari araçlarda ise geniş torpido üstü ve köşe menfezi öne çıkar. Doğru yaklaşım ölçü uydurmak değil, modele uygun hazır kalemi seçmektir. Bu parçalar Fiat'ın ürünü ya da orijinal ekipmanı değildir; uyumlu yan ürünlerdir.
+
+## Fiat'ta dört ayrı telefon tutucusu düzeni var
+
+**500 ailesi tipi.** Fiat 500 Torpido Telefon Tutucusu torpido yüzeyini kullanır; Fiat 500C Navigasyon Soketi Telefon Tutucusu ile Fiat 500e CD Yuvası Telefon Tutucusu ise radyo ve navigasyon çevresindeki mevcut yuvaları değerlendirir. Fiat 500X Konsol Telefon Tutucusu 500X modeli için ayrı bir kalemdir.
+
+**Punto, Bravo ve Linea tipi.** Fiat Grande Punto Yatay Telefon Tutucu telefonu yatay konumda taşır; Fiat Punto 176 Mk1 MagSafe Telefon Tutucu eski kuşak içindir. Fiat Punto Navigasyon Yuvası Telefon Tutucusu, Fiat Punto Evo Telefon Tutucu Adaptörü ve Fiat Linea / Punto / Doblò CD Yuvası Telefon Tutucu, aynı platformun yuvalarını farklı şekillerde kullanır.
+
+**Doblo ve Fiorino ticari tipi.** Fiat Doblo II Telefon Standı (2010+) ve Fiat Doblo Torpido Telefon Standı geniş torpido yüzeyine, Fiat Fiorino CD Yuvası Telefon Standı ise CD yuvasına dayanır. Ticari araçta yol titreşimi çoğu zaman yüksek olduğu için bağlantı noktasının sağlam seçilmesi gerekir.
+
+**Ducato ve karavan tipi.** Fiat Ducato 2018 Köşe Menfez Telefon Tutucusu, Fiat Ducato Telefon Tutucu Braketi (2002-2006), Fiat Ducato Bardak ve Telefon Tutucu, Fiat Ducato Torpido Üstü Telefon Tutucu ve Fiat Ducato Karavan Menfez Telefon Tutucusu üretim yılına ve gövdeye göre ayrılır; karavan dönüşümlü araçlarda ürün sayfasındaki uyum bilgisi özellikle okunmalıdır.
+
+## Doğru kalemi seçmek için kısa kontrol listesi
+
+Fiat'ta seçim, aracın küçük şehir modeli mi yoksa ticari gövde mi olduğuyla başlar. Küçük modellerde radyo, CD yuvası ve navigasyon soketi çevresindeki hazır boşluklar tutucu için kullanılır; ticari araçlarda geniş torpido üstü ve köşe menfezi daha elverişlidir. Yuvayı kullanan kalemlerde o yuvanın asıl işlevi, örneğin CD ya da navigasyon bağlantısı, kullanım dışı kalır; bunu seçimden önce düşünün. Ticari araçlarda yol titreşimi yüksek olacağından bağlantının sağlam oturması gerekir. Son adımda malzeme ve rengi ürün sayfasından seçin.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda Fiat'a özgü telefon tutucuları var; yukarıdakilere ek olarak Fiat Panda Telefon Tutucu Aparatı (2023-), Fiat Panda Teyp Bağlantılı Telefon Tutucusu, Fiat Bravo Telefon Tutucu Adaptörü, Fiat Brava Telefon Kelepçesi Montaj Mesnedi ve Fiat Palio (326) Telefon Mesnedi gibi kalemler de bulunuyor. Aracınızın modeli katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Genel anlatım <a href="/telefon-tutucu-ve-tablet-standi-plastik-parcasi-yaptirma/">telefon tutucu ve tablet standı</a> sayfasında; aynı marka ekseninde <a href="/renault-megane-clio-ve-kadjar-telefon-tutucusu/">Renault telefon tutucusu</a> ve <a href="/nissan-xtrail-rogue-ve-navara-telefon-tutucusu/">Nissan telefon tutucusu</a> sayfaları bulunuyor. Karavan ve yaşam alanı dönüşümlü araçlarda parça seçimi <a href="/karavan-plastik-parca-ozel-uretim/">karavan plastik parça</a> sayfasında; ticari gövdelerin genel mantığı <a href="/ticari-arac-kamyon-plastik-parca-ozel-uretim/">ticari araç plastik parça</a> sayfasında anlatılıyor.
+
+## Doğru malzeme: Fiat iç mekân tutucuları hangi koşulda çalışıyor
+
+Torpido üstü, konsol ve menfez çevresi araç içinin en sıcak ve en titreşimli bölgelerindendir; güneş altında kalan bir parçada PLA yumuşar ve zamanla şekil değiştirir. Bu yüzden iç mekân tutucularında PETG ve ASA önceliklidir: PETG darbeye iyi karşılık verir, ASA ise güneşe ve ısıya daha dayanıklıdır. ABS darbe ve kimyasal direnç için, TPU ise esnek tutuş ve titreşim sönümleme gereken kalemler içindir. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır; renk seçenekleri ürün sayfasında listelenir.
+
+## Dürüst sınır: telefon tutucusu neyi çözer, neyi çözmez
+
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Telefon tutucusu bir taşıyıcıdır; telefonun ağırlığını ve yol titreşimini taşır, ancak bağlandığı yuvanın ve yüzeyin dayanımını aşamaz. CD yuvası ya da navigasyon soketi kullanan kalemler o yuvanın asıl işlevini devre dışı bırakır; bu seçimi yapmadan önce yuvanın ihtiyacınız olup olmadığına bakmalısınız.
+
+İkinci sınır uyumla ilgilidir: aynı modelin farklı üretim yıllarında torpido ve menfez değişebilir. Fren, direksiyon, yakıt hattı ve basınç gövdesi gibi ayrı sınırlar bu sayfanın konusu değildir. Ürünler uyumlu parçalardır, aracın orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Aracınızın modelini ve yılını yazarak sitede uygun Fiat kalemi olup olmadığını sorabilirsiniz.""")
+
+
+def _ducati_multistrada_panigale_ve_monster_plastik_parca():
+    return _seo_md_to_html(r"""# Ducati Plastik Parça: Multistrada, Panigale, Monster
+
+PRUVO, Ducati motosikletler için katalogdaki hazır plastik parçaları sunar: Multistrada'da GPS, telefon ve kamera tutucuları, Panigale'de plaka tutucu, gidon başlığı adaptörü ve kapaklar, Monster'da gösterge, ayna ve şase kapakları. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+Ducati'nin parça ihtiyacı model ailesine göre keskin biçimde ayrılır. Multistrada seyahat motosikleti olduğu için navigasyon ve kamera tutucuları öne çıkar; Panigale'de gidon başlığı ve kapak kalemleri, Monster'da ise gösterge, ayna ve çerçeve tapaları ağırlıktadır. Bu sayfa tek bir 'Ducati parçası' vaadi değil, model ailesine göre ayrılmış hazır katalog kalemlerinin seçim rehberidir. Parçalar Ducati'nin ürünü ya da orijinal ekipmanı değildir; uyumlu yan ürünlerdir.
+
+## Ducati'de üç model ailesi, üç ayrı parça mantığı
+
+**Multistrada: navigasyon ve kamera tutucuları.** Ducati Multistrada V4/V4S GPS Telefon Tutucu, Ducati Multistrada V4 Telefon Tutucu Bağlantısı ve Ducati Multistrada V4 Navigasyon Braketi (Evrensel) yeni kuşak içindir. Ducati Multistrada GT TomTom Rider GPS Tutucu, Ducati Multistrada Givi Telefon Tutucu Adaptörü ve Ducati Multistrada 1200 Navigasyon Braketi (2010-2012) eski kuşak ve aksesuar uyumlu kalemlerdir. Ducati Multistrada GoPro Ayna Tutucu ve Ducati Multistrada 1260 Ayna Sapı Kamera/GPS Top Mount ayna sapını bağlantı noktası olarak kullanır.
+
+**Panigale: gidon başlığı, plaka ve kapaklar.** Ducati Panigale Quadlock Gidon Başlığı Adaptörü, Ducati Panigale V2 Quadlock Montajı ve Ducati Panigale Gidon Başlığı Adaptörü telefon montajını gidon başlığından yapar. Ducati Panigale 1199S (2012) Plaka Tutucu, Ducati Panigale 1199 GPS Kapağı, Ducati Panigale V4S Ayna Kapatma Kapağı, Ducati Panigale 959/1299 Kuyruk Kapağı Menteşesi ve Ducati Panigale V2/V4 Vites Kolu Kapağı kaporta ve donanım kalemleridir.
+
+**Monster: gösterge, ayna ve çerçeve parçaları.** Ducati Monster Hız Göstergesi Kapağı, Ducati Monster Ayna Kapağı, Ducati Monster 1200 Şase Tapası ve Ducati Monster Plaka Braketi çevre parçalarını tamamlar. Ducati Monster Yan Sehpa Tabanı sehpa ayağının altına giren tabandır; yumuşak zeminde batmayı azaltır, sehpanın kendisinin yerini almaz.
+
+**Heybe ve rüzgarlık tarafı.** Ducati Multistrada 1200S Yan Çanta Lastik Tapası ve Ducati Multistrada 1260 Rüzgarlık Ara Parçası yük taşımayan, yardımcı kalemlerdir.
+
+## Doğru kalemi seçmek için kısa kontrol listesi
+
+Ducati'de seçim model ailesinden başlar: Multistrada, Panigale ve Monster'in gidon, gösterge ve kaporta yapıları birbirinden farklıdır. Katalog satırındaki model adı ve üretim yılı motosikletinizinkiyle eşleşmiyorsa kalem uymaz. İkinci adım parçanın işlevidir: tutucu mu, kapak mı, tapa mı, plaka tutucu mu aradığınıza karar verin. Telefon ya da navigasyon tutucusu seçiyorsanız cihazın ağırlığını ve gidon titreşimini hesaba katın. Son adımda dış mekânda çalışacak parça için malzeme ve rengi ürün sayfasından seçin; ASA bu koşul için öncelikli seçenektir.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda Ducati'ye özgü kalemler var; yukarıdakilerin yanı sıra Ducati Panigale Quadlock Gidon Başlığı Adaptörü ve Ducati Multistrada V4 Telefon Tutucu Bağlantısı gibi montaj adaptörleri ile kapak ve tapa kalemleri bulunuyor. Motosikletinizin modeli ve üretim yılı katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Marka ve model ekseninde <a href="/bmw-r1200gs-plastik-parca/">BMW R1200GS plastik parça</a>, <a href="/ktm-duke-ve-adventure-plastik-parca/">KTM Duke ve Adventure plastik parça</a> ve <a href="/triumph-tiger-ve-street-triple-plastik-parca/">Triumph Tiger ve Street Triple plastik parça</a> sayfaları bulunuyor. Genel anlatım <a href="/motosiklet-plastik-parca-ozel-uretim/">motosiklet plastik parça</a> sayfasında; telefon montajı için <a href="/motosiklet-gidon-telefon-tutucusu/">motosiklet gidon telefon tutucusu</a> ve plaka ekseni için <a href="/motosiklet-plaka-tutucu-ve-numaraplaka-parcasi/">motosiklet plaka tutucu</a> sayfası var.
+
+## Doğru malzeme: Ducati parçaları hangi koşulda çalışıyor
+
+Motosiklet parçası açık havada çalışır: güneş, yağmur, yol tozu ve titreşim aynı anda etki eder. Bu yüzden dış kullanımda ASA önceliklidir; güneşe ve ısıya PLA'dan daha uygundur. PETG darbeye iyi karşılık verir ve nem ile yağmura PLA'dan daha uygundur; ABS darbe ve kimyasal direnç için, TPU ise lastik benzeri esnek tutuş isteyen kapak, tapa ve takozlar için seçilir. PLA açık havada kalacak parçalar için önerilmez. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır; renk seçenekleri ürün sayfasında listelenir.
+
+## Dürüst sınır: Ducati plastik parçası neyi çözer, neyi çözmez
+
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Bu sayfadaki kalemler tutucu, kapak, tapa ve adaptör sınıfındadır; yük taşıyan şasi elemanı, süspansiyon ya da bağlantı güvenliği gerektiren parçaların yerini almaz. Yan sehpa tabanı, çanta tapası ya da plaka tutucu gibi yüzeye temas eden kalemlerde parçanın tek başına yük taşıması beklenmemelidir.
+
+İkinci sınır çıkış kapsamıdır: katalogda Ducati için yakıt deposu, debriyaj kapağı conta ya da kayış gerdirme parçası gibi kalemler de görünebilir; fren, yakıt hattı, direksiyon ve basınç gövdesi sınıfındaki parçalar bu sayfanın konusu değildir. Ürünler uyumlu parçalardır, motosikletin orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Motosikletinizin modelini ve yılını yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _royal_enfield_himalayan_plastik_parca():
+    return _seo_md_to_html(r"""# Royal Enfield Himalayan Plastik Parça ve Aksesuar
+
+PRUVO, Royal Enfield Himalayan için katalogdaki hazır plastik parçaları sunar: çamurluk yükseltici ve aralayıcı, bagaj rafı, gösterge koruması, GPS ve kamera tutucusu, soket tutucu ve plaka adaptörü gibi uyumlu kalemler. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+Himalayan, uzun yolda ve zorlu zeminde kullanılan bir macera motosikleti olduğu için aksesuar ihtiyacı yüksektir: bagaj taşıma, elektronik cihaz bağlama, çamurluk ve far yüksekliği ve gösterge koruması başı çeker. Katalogda hem 411 hem 450 modeline ait kalemler ayrı ayrı yer alır; hangisinin motosikletinize uyduğu ürün sayfasındaki model bilgisinden okunur. Bu parçalar Royal Enfield'ın ürünü ya da orijinal ekipmanı değildir; uyumlu yan ürünlerdir.
+
+## Himalayan'da dört parça grubu
+
+**Çamurluk ve far grubu.** Royal Enfield Himalayan Çamurluk Yükseltici ve Royal Enfield Himalayan Çamurluk Aralayıcı çamurluğun konumunu değiştiren kalemlerdir; Royal Enfield Himalayan 450 Far Yükseltici Adaptör far konumunu değiştirir. Royal Enfield Himalayan Salıncak Kolu Tapası ise salıncak kolu çevresindeki tapa kalemidir.
+
+**Bagaj ve taşıma grubu.** Royal Enfield Himalayan 450 Arka Bagaj Rafı ve Royal Enfield Himalayan 450 Üst Kutu Montajı taşıma düzenini kurar; Royal Enfield Himalayan Saklama Kutusu küçük eşyalar içindir. Bu kalemlerde taşıma kapasitesi, kullanılan malzemenin ve bağlantı noktasının sınırıyla belirlenir.
+
+**Gösterge, GPS ve kamera grubu.** Royal Enfield Himalayan 450 Gösterge Koruması, Royal Enfield Himalayan 450 Saat Arka Koruması ve Royal Enfield Himalayan Gösterge Braketi gösterge çevresini düzenler. Royal Enfield Himalayan GoPro Desteği ve Royal Enfield Himalayan Scram 411 GPS Montajı gidon üzerine cihaz bağlar; Royal Enfield Himalayan 12V Gösterge Plakası ise gösterge çevresindeki plaka kalemidir.
+
+**Elektrik soketi ve küçük kapaklar.** Royal Enfield Himalayan 12V Soket Tutucu, Royal Enfield Himalayan Çakmak Girişi Desteği ve Royal Enfield Himalayan Şarj Anahtarı Tutucu soket ve şarj bağlantılarını yerinde tutan gövde parçalarıdır; elektrik iletimi bu parçaların işi değildir. Royal Enfield Himalayan Sinyal Kapatma Plakası sinyal yuvasını kapatan plaka kalemidir.
+
+## Doğru kalemi seçmek için kısa kontrol listesi
+
+Himalayan'da seçim iki modelden başlar: 411 ve 450 aynı ailede olsa da gövde ve gidon düzenleri aynı değildir. Ürün adında 411, 450 ya da Scram 411 yazıyorsa bunu motosikletinizle karşılaştırın; yazmıyorsa kalem model yılına göre ürün sayfasında kontrol edilir. İkinci adım işlevdir: çamurluk, bagaj, gösterge, GPS ya da kapak. Bagaj ve üst kutu gibi yük taşıyan kalemlerde taşınacak ağırlığın bağlantı noktasının sınırını aşmadığından emin olun. Son adımda dış kullanım için malzeme ve rengi ürün sayfasından seçin.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda Himalayan'a özgü kalemler var; yukarıdakilere ek olarak Royal Enfield Himalayan Plaka Adaptörü, Royal Enfield Himalayan Sehpa Ayağı Büyütücü, Royal Enfield Himalayan Yolcu Ayak Dayama Lastiği ve Royal Enfield Himalayan 411 Arka Aks Toz Kapağı gibi kalemler de bulunuyor. Motosikletinizin modeli katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Model ekseninde <a href="/ktm-duke-ve-adventure-plastik-parca/">KTM Duke ve Adventure plastik parça</a> ve <a href="/triumph-tiger-ve-street-triple-plastik-parca/">Triumph Tiger ve Street Triple plastik parça</a> sayfaları var. Genel anlatım <a href="/motosiklet-plastik-parca-ozel-uretim/">motosiklet plastik parça</a> sayfasında; yan çanta ve kutu tarafı <a href="/motosiklet-arka-canta-ve-kutu-kilit-parcasi-ozel-uretim/">motosiklet arka çanta ve kutu kilit parçası</a> sayfasında; çamurluk çözümleri <a href="/olcuye-ozel-motosiklet-camurluk-uretimi/">ölçüye özel motosiklet çamurluk</a> sayfasında anlatılıyor.
+
+## Doğru malzeme: Himalayan parçaları hangi koşulda çalışıyor
+
+Motosiklet parçası açık havada çalışır: güneş, yağmur, yol tozu ve titreşim aynı anda etki eder. Bu yüzden dış kullanımda ASA önceliklidir; güneşe ve ısıya PLA'dan daha uygundur. PETG darbeye iyi karşılık verir ve nem ile yağmura PLA'dan daha uygundur; ABS darbe ve kimyasal direnç için, TPU ise lastik benzeri esnek tutuş isteyen kapak, tapa ve takozlar için seçilir. PLA açık havada kalacak parçalar için önerilmez. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır; renk seçenekleri ürün sayfasında listelenir.
+
+## Dürüst sınır: Himalayan plastik parçası neyi çözer, neyi çözmez
+
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Bu sayfadaki kalemler tutucu, kapak, tapa, adaptör ve koruma sınıfındadır; yük taşıyan şasi elemanı ya da süspansiyon parçasının yerini almaz. Bagaj rafı ve üst kutu montajı gibi taşıma kalemlerinin taşıyacağı yük, malzemenin ve bağlandığı noktanın dayanımıyla sınırlıdır; yükü bu sınırın içinde tutmak kullanıcının sorumluluğundadır.
+
+İkinci sınır kapsamdır: fren, yakıt hattı ve basınç gövdesi gibi sınıflar bu sayfanın konusu değildir; katalogda Himalayan için fren silindiri toz botu gibi kalemler de görünse bile fren sistemi parçaları plastik bir yan ürüne bırakılmamalıdır. Ürünler uyumlu parçalardır, motosikletin orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Motosikletinizin modelini (411 ya da 450) yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _suzuki_vstrom_dl650_dl1000_ve_800de_plastik_parca():
+    return _seo_md_to_html(r"""# Suzuki V-Strom Plastik Parça: DL650, DL1000, 800DE
+
+PRUVO, Suzuki V-Strom için katalogdaki hazır plastik parçaları sunar: telefon ve navigasyon tutucuları, gidon aksesuar braketi, topcase taşıyıcı kapağı, tapa ve kör kapaklar gibi uyumlu kalemler. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+V-Strom tek bir model değil, 250SX'ten DL1000'e ve yeni 800DE'ye uzanan bir ailedir. Her sürümün gidon, gösterge ve yan panel yapısı farklı olduğu için tutucu ve kapak kalemleri sürüme göre ayrı ayrı katalogdadır. Doğru yaklaşım ölçü uydurmak değil, sürümünüze yazılmış hazır kalemi seçmektir. Bu parçalar Suzuki'nin ürünü ya da orijinal ekipmanı değildir; uyumlu yan ürünlerdir.
+
+## V-Strom'da dört parça grubu
+
+**Telefon ve navigasyon tutucuları.** Suzuki V-Strom 800DE Telefon/Navigasyon Tutucusu, Suzuki V-Strom DL1000 Telefon / Navigasyon Tutucusu, Suzuki DL650 V-Strom Navigasyon Tutucusu ve Suzuki V-Strom 650 (2008) Telefon Braketi sürümlere göre ayrılır. Suzuki V-Strom 650 Garmin Navigasyon Tutucusu ile Suzuki V-Strom DL1000 NaviFly Montaj Plakası belirli cihaz tiplerine yöneliktir. Suzuki V-Strom 250SX GPS / Aksiyon Kamera Tutucusu ise küçük kardeşin ön cam çerçevesine monte edilir.
+
+**Gidon ve gösterge çevresi.** Suzuki DL650 V-Strom Gidon Aksesuar Braketi ve Suzuki DL650 V-Strom Gidon Koruyucusu gidonun üstünü düzenler; Suzuki V-Strom Gösterge Plakası gösterge çevresindeki plaka kalemidir. Suzuki V-Strom 800DE USB kapak ve Suzuki V-Strom 800DE lastik ölçer tutucu 800DE'ye özgü küçük kalemlerdir.
+
+**Koltuk, ayak ve taşıma tarafı.** Suzuki V-Strom DL650 Koltuk Tabanı Pedleri ile Suzuki V-Strom Sele Lastik Takozu koltuk çevresindeki ped ve takoz kalemleridir; Suzuki V-Strom 800DE için ayaklık ve Suzuki V-Strom Basamak Kör Kapağı ayak bölgesine aittir. Suzuki DL 650 V-Strom topcase taşıyıcı kapağı arka kutu bağlantısı çevresindeki kapağı tamamlar.
+
+**Şase ve çamurluk koruması.** Suzuki V-Strom Şase Koruyucusu, Suzuki V-Strom Ön Çamurluk Sabitleyici, Suzuki V-Strom DL650 Yıkama Tapası ve Suzuki DL650 V-Strom Plaka Numarası Adaptörü yüzeyleri ve tapa noktalarını düzenleyen küçük kalemlerdir. Bu grupta parçanın görevi koruma ve kapatmadır; şase ya da çamurluk gibi taşıyıcı elemanın yerini almaz ve darbe altında kendi başına koruma garantisi vermez.
+
+## Doğru kalemi seçmek için kısa kontrol listesi
+
+V-Strom'da seçim sürümden başlar: 250SX, DL650, DL1000, 1050 ve 800DE'nin gidon, gösterge ve yan panel yapıları aynı değildir. Ürün adında DL650, DL1000 ya da 800DE yazıyorsa bunu motosikletinizin sürümüyle karşılaştırın. İkinci adım parçanın işlevidir: telefon ve navigasyon tutucusu, gidon braketi, kapak, tapa ya da koruma. Belirli bir cihaz adı geçen kalemlerde, örneğin Garmin ya da NaviFly, cihazın uyumunu ayrıca kontrol edin. Son adımda dış kullanım için malzeme ve rengi ürün sayfasından seçin.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda V-Strom'a özgü kalemler var; yukarıdakilere ek olarak Suzuki V-Strom 1050 Blackview BV5500 Telefon Montajı gibi belirli bir telefon tipine yazılmış kalemler de bulunuyor. Motosikletinizin sürümü ve yılı katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Aynı sınıftaki macera motosikletleri için <a href="/bmw-r1200gs-plastik-parca/">BMW R1200GS plastik parça</a>, <a href="/triumph-tiger-ve-street-triple-plastik-parca/">Triumph Tiger ve Street Triple plastik parça</a> ve <a href="/honda-africa-twin-navigasyon-ve-aksesuar-tutucusu/">Honda Africa Twin navigasyon ve aksesuar tutucusu</a> sayfalarına bakabilirsiniz. Telefon montajı mantığı <a href="/motosiklet-gidon-telefon-tutucusu/">motosiklet gidon telefon tutucusu</a> sayfasında; gidon ucu ve kumanda çevresi <a href="/motosiklet-gidon-ucu-ve-kumanda-kutusu-kapagi-ozel-uretim/">gidon ucu ve kumanda kutusu kapağı</a> sayfasında anlatılıyor.
+
+## Doğru malzeme: V-Strom parçaları hangi koşulda çalışıyor
+
+Motosiklet parçası açık havada çalışır: güneş, yağmur, yol tozu ve titreşim aynı anda etki eder. Bu yüzden dış kullanımda ASA önceliklidir; güneşe ve ısıya PLA'dan daha uygundur. PETG darbeye iyi karşılık verir ve nem ile yağmura PLA'dan daha uygundur; ABS darbe ve kimyasal direnç için, TPU ise lastik benzeri esnek tutuş isteyen kapak, tapa ve takozlar için seçilir. PLA açık havada kalacak parçalar için önerilmez. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır; renk seçenekleri ürün sayfasında listelenir.
+
+## Dürüst sınır: V-Strom plastik parçası neyi çözer, neyi çözmez
+
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Bu sayfadaki kalemler tutucu, braket, kapak, tapa, ayaklık ve koruma sınıfındadır; yük taşıyan şasi elemanı ya da süspansiyon parçasının yerini almaz. Telefon ve navigasyon tutucuları cihazın ağırlığını taşır ama gidonun titreşimini ve yolun darbesini sınırsız karşılamaz.
+
+İkinci sınır sürüm uyumudur: DL650, DL1000, 1050 ve 800DE'nin gidon ve gösterge yapıları birbirinden farklıdır. Fren, yakıt hattı, direksiyon ve basınç gövdesi gibi ayrı sınırlar bu sayfanın konusu değildir; katalogda V-Strom için sinyal ya da debriyaj sensörü gibi elektrikle ilgili kalemler görünse bile bu sayfa o sınıfı kapsamaz. Ürünler uyumlu parçalardır, motosikletin orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Motosikletinizin sürümünü ve yılını yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _oto_paspas_sabitleme_klipsi_ve_tutucusu():
+    return _seo_md_to_html(r"""# Oto Paspas Sabitleme Klipsi ve Tutucu Seçimi
+
+PRUVO, araç paspaslarını yerinde tutan klips, pim, kilit ve tutucu parçalarını katalogdaki hazır kalemlerle karşılar: Toyota, Hyundai, Ford, Mazda, BMW, Volkswagen ve Honda dahil onlarca modele yazılmış uyumlu parçalar. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+Paspas kayması küçük görünür, ama sürücü tarafında pedalın altına kayan paspas bir güvenlik sorunudur. Bu yüzden paspasın zemindeki klips, pim ya da yüzükle sabitlenmesi gerekir; kırılan ya da kaybolan sabitleme parçasını yenisiyle değiştirmek de kolay bir iş değildir, çünkü her marka ve çoğu zaman her model farklı bir klips kullanır. Doğru yaklaşım ölçü uydurmak değil, model adına yazılmış hazır kalemi seçmektir. Bu parçalar araç üreticilerinin ürünü ya da orijinal ekipmanı değildir; uyumlu yan ürünlerdir.
+
+## Paspas sabitleme parçalarının dört tipi
+
+**Klips tipi.** En yaygın sınıf klipstir. Toyota C-HR Paspas Tutucu Klipsi, Toyota Prius Paspas Klipsi, Hyundai Elantra Paspas Sabitleme Klipsi, Hyundai i30 Paspas Sabitleme Klipsi, Ford Kuga (2017) Paspas Sabitleme Klipsi, Mazda MX-5 NC Paspas Sabitleme Klipsi, Honda Civic Paspas Sabitleme Klipsi (8. Nesil) ve Subaru Forester Paspas Sabitleme Klipsi bu sınıftadır. Klips, zemindeki deliğe geçer ve paspasın göz deliğini tutar.
+
+**Pim ve gromet tipi.** Toyota RAV4 Paspas Sabitleme Pimi ve Paspas Sabitleme Pimi (BMW Uyumlu) pim mantığıyla çalışır; Kia Soul Paspas Sabitleme Grometi ise lastik halka tipidir. Volkswagen Polo 4 Paspas Kilit Yüzüğü ise paspasın göz yuvasında kullanılan yüzük tipidir.
+
+**Düğme, yay ve adaptör tipi.** Alfa Romeo Giulietta Paspas Sabitleme Düğmesi, Audi A3 6L (1998) Paspas Yayı, Ford Fiesta Mk7 Paspas Klips Adaptörü ve Skoda Octavia IV Paspas Sabitleme Adaptörü, paspas tipine göre farklı yuvalara bağlanan ara parçalardır.
+
+**Kilit ve tutucu tipi.** Cırt Bantlı Paspas Kilidi (BMW F10/F11 Uyumlu), Ford Focus MK2 Sürücü Paspası Sabitleyicisi ve Nissan Leaf paspas sabitleme tutucusu paspası zemine bantla ya da kilitle bağlar.
+
+## Doğru kalemi seçmek için kısa kontrol listesi
+
+Paspas klipsinde seçim marka ve modelden başlar; aynı markada bile kasa ve üretim yılına göre klips çapı ve yuvası değişir. Katalog satırında model ve yıl yazıyorsa bunu aracınızla karşılaştırın. İkinci adım sabitleme tipidir: klips, pim, gromet, yüzük, düğme ya da cırt bantlı kilit. Paspasınızın göz deliği klipsin tipine uymuyorsa doğru çözüm farklı bir kalem seçmektir. Sürücü tarafı için paspasın pedalın hareketini engellememesine özellikle dikkat edin. Son adımda malzeme ve rengi ürün sayfasından seçin.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda bu sınıfta çok sayıda model var; yukarıdakilere ek olarak Volkswagen Jetta Paspas Klipsi, Mazda 3 BM/BN Arka Paspas Sabitleme Klipsi, Nissan X-Trail (T32) paspas sabitleme klipsi, Peugeot 208 Paspas Sabitleme Klipsi, Dacia Duster Paspas Sabitleme Klipsi, Renault Master II Paspas Sabitleme Klipsi, Opel Astra J Uyumlu Araba Paspas Klipsi, Citroen Berlingo Uyumlu Araba Paspas Sabitleme Klipsi ve Mercedes W204 Uyumlu Paspas Sabitleme Klipsi gibi kalemler de bulunuyor. Aracınızın modeli katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. İç döşeme klipslerinin genel mantığı <a href="/oto-ic-trim-klips-parca-uretimi/">oto iç trim klips</a> sayfasında; eşik kaplaması ve marşpiyel tarafı <a href="/oto-marspiye-ve-kapi-esigi-kaplamasi-yaptirma/">oto marşpiyel ve kapı eşiği kaplaması</a> sayfasında; koltuk rayı çevresi <a href="/oto-koltuk-kizagi-kapagi-ve-ray-takozu-yaptirma/">oto koltuk kızağı kapağı ve ray takozu</a> sayfasında anlatılıyor. Aracın içindeki diğer küçük eşya parçaları için <a href="/oto-konsol-alti-bozuk-para-tepsisi/">oto konsol altı bozuk para tepsisi</a> sayfasına bakabilirsiniz.
+
+## Doğru malzeme: paspas sabitleme parçası hangi koşulda çalışıyor
+
+Paspas klipsi zemine yakın, ayakkabıdan gelen su, kum ve sıcaklık değişimine açık bir bölgede çalışır; yaz güneşinde kapalı kalan araçta zemin de ısınır. PLA bu koşulda yumuşayabileceği için önerilmez; PETG ve ASA öncelikli seçeneklerdir. TPU esnek bir tutuş gereken grometlerde ve yüzüklerde, ABS ise darbeye ve aşınmaya karşı dayanıklılık gereken sert klipslerde kullanılır. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır; renk seçenekleri ürün sayfasında listelenir.
+
+## Dürüst sınır: paspas sabitleme parçası neyi çözer, neyi çözmez
+
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Klips, pim ve tutucu paspası yerinde tutan küçük bir parçadır; paspasın kendisini, zemin deliğini ya da döşemeyi onarmaz. Zemindeki delik ya da yuva kırıksa klips tek başına tutunamaz; bu durumda doğru çözüm parçanın bağlandığı zemin yapısıdır. Paspasın pedalın altına kayması sürüş güvenliğini etkilediği için sabitleme sonrası paspasın pedal hareketini engellemediğini kontrol etmek kullanıcının sorumluluğundadır.
+
+İkinci sınır uyumdur: aynı marka içinde bile model, kasa ve yıla göre klips çapı ve yuva değişir. Fren, direksiyon, yakıt hattı ve basınç gövdesi gibi ayrı sınırlar bu sayfanın konusu değildir. Ürünler uyumlu parçalardır, aracın orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Aracınızın markasını, modelini ve yılını yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _mercury_ve_mariner_dis_motor_plastik_parca():
+    return _seo_md_to_html(r"""# Mercury ve Mariner Dış Motor Plastik Parça
+
+PRUVO, Mercury ve Mariner dıştan takma motorlar için katalogdaki hazır plastik parçaları sunar: gaz ve vites kolu düğmeleri, su süzgeci ve kılavuz boru, trim anahtarı kapağı, kaput kilidi ve montaj aletleri gibi uyumlu kalemler. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+Mercury ve Mariner dış motorlarının bir kısmı onlarca yıldır kullanımda; yedek parça bulmak özellikle eski modellerde zordur. Katalogda 3,3 beygirlik küçük tekne motorundan 200 beygirlik modele kadar farklı güç sınıflarına yazılmış kalemler bulunur; hangisinin motorunuza uyduğu ürün sayfasındaki model ve beygir bilgisinden okunur. Bu parçalar Mercury ya da Mariner'in ürünü veya orijinal ekipmanı değildir; uyumlu yan ürünlerdir.
+
+## Mercury ve Mariner'de dört parça grubu
+
+**Su alma ve soğutma çevresi.** Mercury 40HP Dış Motor İçin Su Emme Süzgeci, Mercury Dış Motor Su Pompası Boru Kılavuzu ve Mercury Dis Motor Icin Su Yikama Adaptoru soğutma suyunun yolunu düzenleyen çevre parçalarıdır. Mercury 200HP Dış Motor İçin Su Hızlı Bağlantı Adaptörü su bağlantısı için bir adaptördür; Dıştan Takma Motor Su Pompası Çarkı (Mercury Uyumlu) ise su pompasının çarkıdır ve ürün sayfasında seçtiğiniz malzemeyle hazırlanır.
+
+**Gaz ve vites kumandası.** Mercury Dış Motor Gaz Kolu (Throttle Lever), Mercury Quicksilver Gaz Kolu Düğmesi, Mercury 3.3HP Dış Motor Gaz/Jigle Düğmesi ve Mercury 30HP 2 Zamanlı Dış Motor İçin Gaz Kolu Limitleyici gaz tarafını; Mercury/Mariner 6-15HP Dış Motor Vites Kolu Tutamağı, Mercury Mercruiser Tekne Vites Kolu Kapağı ve Mercury Vites Bağlantı Kolu (Guide Block Link) vites tarafını kapsar. Mercury Uzaktan Gaz Kolu Nötr Kilidi ise nötr konumla ilgili bir kilit kalemidir.
+
+**Trim ve kapak grubu.** Mercury Big Tiller Trim/Tilt Anahtarı Kapağı ve Mercury/Force Dış Motor Trim Anahtarı Bracketi trim bölümünün kapak ve braket kalemleridir. Tohatsu/Mercury Dış Motor Kaput Kilidi motor kaputunu kapalı tutan parçadır; Mercury 40HP Dış Motor Pervane Nakliye Kapağı pervane taşıma sırasında bir koruma sağlar.
+
+**Küçük motor ve alet grubu.** Mercury/Mariner 4HP 'Gnat' Dış Motor İçin Tiller Somunu ve Eski Mercury/Mariner Dış Motorlar İçin Çift Kablo Kupası eski küçük motorlar içindir. Mercury Dış Motor Somun Anahtarı ve Mercury Dış Motor Vites Mili Burcu Sökme Aleti bakım sırasında kullanılan el aletleridir.
+
+## Doğru kalemi seçmek için kısa kontrol listesi
+
+Mercury ve Mariner dış motorda seçim motorun beygir gücünden ve yılından başlar; aynı marka altında 3,3 beygirlik küçük motor ile 200 beygirlik büyük motor birbirinden çok farklı parçalar kullanır. Katalog satırında HP değeri yazıyorsa bunu motorunuzun etiketiyle karşılaştırın. İkinci adım işlevdir: su, gaz, vites, trim ya da kaput. Eski modellerde parçanın görünüşü ürün sayfasındaki fotoğrafla karşılaştırılabilir. Son adımda tuzlu su ve güneş koşulları için malzeme ve rengi ürün sayfasından seçin; ASA öncelikli seçenektir.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda Mercury ve Mariner'e özgü kalemler var; yukarıdakilere ek olarak Mariner 30HP Dis Motor Icin Vites Mili Kelepcesi gibi eski modellere yazılmış kalemler de bulunuyor. Motorunuzun markası, beygir gücü ve yılı katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Dış motorların genel anlatımı <a href="/distan-takma-deniz-motoru-plastik-parca-uretimi/">dıştan takma deniz motoru plastik parça</a> sayfasında; kumanda kolu tarafı <a href="/tekne-motoru-kumanda-kolu-ve-gaz-kolu-plastik-parcasi-ozel-uretim/">tekne motoru kumanda kolu ve gaz kolu</a> sayfasında; tuz ve nem koşulları <a href="/deniz-suyuna-ve-tuza-dayanikli-plastik-parca-uretimi/">deniz suyuna ve tuza dayanıklı plastik parça</a> sayfasında anlatılıyor. Kumanda düğmelerinin genel mantığı <a href="/makine-kumanda-ve-potansiyometre-dugmesi/">makine kumanda düğmesi</a>, söküm ve hizalama aletleri ise <a href="/oto-debriyaj-hizalama-ve-merkezleme-aleti/">hizalama ve merkezleme aleti</a> sayfasında bulunuyor.
+
+## Doğru malzeme: dış motor çevresi parçaları hangi koşulda çalışıyor
+
+Dış motor çevresi tuz, nem, güneş ve titreşimin birlikte etki ettiği bir bölgedir. PLA bu koşulda uygun değildir; ASA güneşe ve açık hava koşullarına karşı öncelikli seçimdir, PETG ise darbe ve nem için iyi bir dengedir. ABS darbe ve kimyasal direnç, TPU ise esnek tutuş gereken tapa ve kapaklar için kullanılır. Sürekli suya batık çalışacak parçalarda malzeme ve kullanım koşulu birlikte netleştirilmelidir. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır; renk seçenekleri ürün sayfasında listelenir.
+
+## Dürüst sınır: dış motor plastik parçası neyi çözer, neyi çözmez
+
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Bu sayfadaki kalemler kumanda, kapak, tapa, adaptör ve aparat sınıfındadır; motorun sıkıştırma, yakıt ve ateşleme sistemlerinin yerini almaz. Su pompası çarkı gibi çalışan parçalar için ölçü ve kullanım koşulu birlikte netleştirilir; plastik çarkın ömrü suyun sıcaklığına, kum ve tortuya ve çalışma saatine bağlıdır.
+
+İkinci sınır kapsamdır: yakıt hattı, soğutma suyu basınç gövdesi, fren ve direksiyon gibi ayrı sınırlar bu sayfanın konusu değildir; katalogdaki Mercury için yakıt filtresi adaptörü ya da yağ enjeksiyonu kalemleri bu sayfanın kapsamı dışındadır. Ürünler uyumlu parçalardır, motorun orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Motorunuzun markasını, beygir gücünü ve yılını yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _evinrude_johnson_ve_omc_dis_motor_plastik_parca():
+    return _seo_md_to_html(r"""# Evinrude, Johnson ve OMC Dış Motor Plastik Parça
+
+PRUVO, Evinrude, Johnson ve OMC dıştan takma motorlar için katalogdaki hazır plastik parçaları sunar: su giriş süzgeci, gaz kolu tutamağı ve dişlisi, bobin konumlandırma halkası, hava susturucusu, model plakası ve montaj aletleri gibi uyumlu kalemler. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+Evinrude ve Johnson, OMC çatısı altındaki iki markadır; bu yüzden katalogdaki kalemler genellikle üç adı birlikte taşır. Motorların büyük kısmı onlarca yıllık olduğu için yedek parça bulmak zor, parçanın kendisi ise çoğu zaman küçük bir plastik halka, süzgeç ya da tutamaktır. Doğru yaklaşım ölçü uydurmak değil, motorun yılına ve beygir gücüne yazılmış hazır kalemi seçmektir. Bu parçalar Evinrude, Johnson ya da OMC'nin ürünü veya orijinal ekipmanı değildir; uyumlu yan ürünlerdir.
+
+## Evinrude, Johnson ve OMC'de dört parça grubu
+
+**Su alma ve soğutma çevresi.** Evinrude/Johnson Dış Motor Su Giriş Süzgeci ve OMC/Johnson/Evinrude Dış Motor Su Giriş Süzgeci soğutma suyunun girişindeki süzgeç kalemleridir; Johnson/Evinrude Dış Motor Su Kontrol Memesi aynı bölgede bir geçiş parçasıdır. Evinrude/Johnson 1979 6HP Dış Motor İçin Su İmpelleri ise su pompasının çarkıdır; çalışan bir parça olduğu için kullanım koşuluyla birlikte değerlendirilmelidir.
+
+**Gaz ve kumanda tarafı.** Evinrude Dis Motor Icin Gaz Kolu Tutamagi, Johnson Dış Motor İçin Gaz Dişlisi ve Johnson/Evinrude/OMC Dış Motor İçin Throttle Kablo Bağlantısı gaz kumandasını oluşturur. Johnson/Evinrude 2T Dış Motor İçin Nötr Sensörü Tutucusu nötr sensörünün gövdesini, Evinrude Dış Motor İçin Kam Takipçisi ve Kam Makarası ise mekanizmanın küçük hareketli parçalarıdır.
+
+**Bobin, ip çekme ve kapak çevresi.** Evinrude / OMC / Johnson Bobin Konumlandırma Halkası ile OMC Evinrude Dış Motor Bobin Konumlandırma Halkası bobinin konumunu sabitler; OMC Johnson/Evinrude/Gale Dış Motor İp-Çekme Pinyon Dişlisi marş ipinin dişlisidir. Johnson/Evinrude 20-35 2T Dış Motorlar İçin Hava Susturucusu ve Evinrude 150HP Tilt Ünitesi Plastik Burç Yedeği motorun diğer bölgelerindeki plastik kalemlerdir.
+
+**Gösterge ve plaka grubu.** Johnson/Evinrude/OMC Devir Sayacı Yan Montajı, Johnson GT737 Dis Motor Icin Model Plakasi ve Evinrude Scout Trolling Motor İçin Yön Göstergesi Halkası gösterge ve işaret kalemleridir.
+
+## Doğru kalemi seçmek için kısa kontrol listesi
+
+Evinrude, Johnson ve OMC motorlarda seçim motorun yılı ve beygir gücüyle başlar; ürün adlarındaki yıl ve HP değerleri çoğu zaman kalemin hangi motor serisine yazıldığını söyler. Aynı parça için hem Evinrude hem Johnson hem OMC adları geçiyorsa bunlar aynı aile için hazırlanmış uyumlu kalemlerdir. İkinci adım işlevdir: su girişi, gaz kumandası, bobin çevresi, gösterge ya da plaka. Eski motorlarda parçanın görünüşünü ürün sayfasındaki fotoğrafla karşılaştırmak yararlıdır. Son adımda malzeme ve rengi ürün sayfasından seçin.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda bu ailenin kalemleri var; yukarıdakilere ek olarak bakım sırasında kullanılan Evinrude Dis Motor Alt Kapak Somunu ve Sokme Anahtari ile Evinrude Vites Mili Detent Bilyesi Sökme Aleti (2 Lug, 35HP) gibi el aletleri de bulunuyor. Motorunuzun markası, beygir gücü ve yılı katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Dış motorların genel anlatımı <a href="/distan-takma-deniz-motoru-plastik-parca-uretimi/">dıştan takma deniz motoru plastik parça</a> sayfasında; yaşı çok ilerlemiş cihazlar için <a href="/antika-ve-eski-cihaz-parcasi-ozel-uretim/">antika ve eski cihaz parçası</a> sayfasında anlatılıyor. Kumanda düğmelerinin genel mantığı <a href="/makine-kumanda-ve-potansiyometre-dugmesi/">makine kumanda düğmesi</a>, söküm ve hizalama aletleri <a href="/oto-debriyaj-hizalama-ve-merkezleme-aleti/">hizalama ve merkezleme aleti</a> sayfasında bulunuyor.
+
+## Doğru malzeme: dış motor çevresi parçaları hangi koşulda çalışıyor
+
+Dış motor çevresi tuz, nem, güneş ve titreşimin birlikte etki ettiği bir bölgedir; eski motorlarda bu etkiler yıllar boyunca birikmiştir. PLA bu koşulda uygun değildir; ASA güneşe ve açık hava koşullarına karşı öncelikli seçimdir, PETG ise darbe ve nem için iyi bir dengedir. ABS darbe ve kimyasal direnç, TPU ise esnek tutuş gereken kapak ve halkalar için kullanılır. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır; renk seçenekleri ürün sayfasında listelenir.
+
+## Dürüst sınır: dış motor plastik parçası neyi çözer, neyi çözmez
+
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Bu sayfadaki kalemler halka, süzgeç, tutamak, kasa ve aparat sınıfındadır; motorun ateşleme, yakıt ve sıkıştırma sistemlerinin yerini almaz. Su pompası çarkı gibi çalışan parçalarda ölçü ve kullanım koşulu birlikte netleştirilir; bobin konumlandırma halkası gibi ateşleme çevresindeki kalemlerde ise parçanın yalnızca konumlandırma işini yaptığı, elektriksel bir işlevi olmadığı unutulmamalıdır.
+
+İkinci sınır kapsamdır: yakıt hattı, soğutma suyu basınç gövdesi, fren ve direksiyon gibi ayrı sınırlar bu sayfanın konusu değildir; katalogdaki yakıt hortumu bağlantısı ya da enjektör kapağı kalemleri bu sayfanın kapsamı dışındadır. Ürünler uyumlu parçalardır, motorun orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Motorunuzun markasını, beygir gücünü ve yılını yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _makita_ve_ryobi_uyumlu_alet_ve_batarya_tutucusu():
+    return _seo_md_to_html(r"""# Makita ve Ryobi Uyumlu Batarya ve Alet Tutucusu
+
+PRUVO, Makita ve Ryobi akülü el aletleri için katalogdaki hazır duvar askısı, batarya rafı, şarj cihazı tutucusu ve uç rafı kalemlerini sunar: atölyede aleti ve bataryayı duvara ya da rafa asan uyumlu parçalar. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+Akülü el aletlerinin ortak sorunu aletin, bataryanın ve şarj cihazının tezgâhta dağınık durmasıdır. Katalog bu sorunu aletin kendisine değil, aleti asan, saklayan ve düzenleyen küçük parçalara indirger: batarya rafı, çift pil montajı, matkap duvar yuvası, zımpara askısı ve uç tutucu. Hangi kalemin hangi alete uyduğu ürün adında yazılıdır. Bu parçalar Makita ya da Ryobi'nin ürünü veya orijinal ekipmanı değildir; uyumlu yan ürünlerdir.
+
+## Atölye düzeninde dört parça grubu
+
+**Batarya rafı ve yuvası.** Makita Batarya Rafı (1, 2 ve 3'lü), Makita 18V Batarya Duvar Yuvası ve Makita Çift Pil Duvar Montajı bataryayı duvara ya da rafın altına asan kalemlerdir. Ryobi 18V Batarya Kızağı ile Ryobi ONE+ 18V Batarya Duvar Tutucu Ryobi tarafında aynı işi yapar. Batarya ürüne dahil değildir; kalem yalnızca asma ve saklama işi görür.
+
+**Şarj cihazı ve alet askıları.** Makita DC18RD Çift Şarj Cihazı Askısı ve Makita DC18SD Şarj Cihazı Duvar Montajı şarj cihazını yerden kaldırır. Makita Matkap Duvar Montajı, Makita 12V Matkap ve Tornavida Tutucusu, Makita 18V Dikey Alet Tutucusu, Makita Pistonlu Testere Askısı, Makita Zincirli Testere Duvar Tutucusu, Makita DBO180 Zımpara Duvar Askısı, Ryobi R18PI Kompresör Askısı ve Ryobi One+ Orbital Zımpara Duvar Askısı aleti kendi şekline göre asar.
+
+**Uç ve küçük parça düzeni.** Makita Uç Tutucusu, Ryobi Sürücü Uç Rafı ve Ryobi Darbeli Tornavida Uç Tutucusu uçları sıralı tutar. Makita Evrensel Alet Kancası ve Ryobi Alet Tutucu ile Ryobi HSW Alet Tutucusu sık kullanılan aleti elin altında tutan kalemlerdir. Ryobi One+ Duvar Rafı raf düzenini tamamlar.
+
+**Kutu, kemer ve yardımcı kalemler.** Makita LXT Kemer Klipsi (BDF343) aleti kemere asar; Makita Makpac Kutu İç Bölmesi kutu içi düzen içindir. Ryobi Link Geniş ve Alçak Organizer Kutusu, Ryobi Link Uç Kapakları ve Ryobi Link Somun Anahtarı Askısı modüler sistem kalemleridir.
+
+## Doğru kalemi seçmek için kısa kontrol listesi
+
+Seçim aletin markasından ve voltajından başlar: Makita ve Ryobi'nin batarya ve alet gövdeleri birbirinin yerine geçmez. Ürün adındaki model kodu, örneğin DC18RD ya da DBO180, kalemin hangi alete yazıldığını söyler. İkinci adım montaj yeridir: duvar, raf altı, kemer ya da kutu içi. Duvara asılacak her kalemde vida ve dübel seçimini duvarın yapısına göre yapın. Üçüncü adımda kaç aleti ya da bataryayı asacağınızı belirleyin; 1, 2 ve 3'lü batarya rafı gibi çoklu sürümler bunu kolaylaştırır. Son adımda malzeme ve rengi ürün sayfasından seçin.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda Makita ve Ryobi'ye özgü kalemler var. Aletinizin marka, model ve batarya voltajı ürün adında karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Atölye aletleri için genel anlatım <a href="/el-aleti-matkap-taslama-plastik-parca-uretimi/">el aleti, matkap ve taşlama plastik parça</a> sayfasında; yağ ve benzine dayanıklı duvar panosu <a href="/yaga-ve-benzine-dayanikli-atolye-alet-tutucusu-ve-duvar-panosu-uretimi/">atölye alet tutucusu ve duvar panosu</a> sayfasında; bölmeli düzenleyiciler <a href="/olcuye-ozel-kutu-bolmeli-organizer-uretimi/">kutu bölmeli organizer</a> sayfasında anlatılıyor. Aynı atölye ekseninde <a href="/oto-debriyaj-hizalama-ve-merkezleme-aleti/">debriyaj hizalama ve merkezleme aleti</a> ile <a href="/makine-kumanda-ve-potansiyometre-dugmesi/">makine kumanda düğmesi</a> sayfaları da bulunuyor.
+
+## Doğru malzeme: atölye duvar tutucusu hangi koşulda çalışıyor
+
+Atölyede tutucu çoğu zaman yağ, toz ve ısı değişimine açık bir duvarda durur; ağır bir alet ya da batarya aynı noktaya sürekli yük bindirir. PLA bu kullanımda zamanla şekil değiştirebileceği için önerilmez; PETG darbeye ve dengeli bir dayanıma, ASA güneş ve ısıya, ABS ise darbe ve kimyasal dirence yöneliktir. TPU esnek tutuş gereken klips ve kapaklarda kullanılır. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır; renk seçenekleri ürün sayfasında listelenir.
+
+## Dürüst sınır: alet tutucusu neyi çözer, neyi çözmez
+
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Tutucu bir askı ve düzenleyici parçadır; aletin ağırlığını taşır, ancak bağlandığı duvarın, rafın ve vidanın dayanımını aşamaz. Ağır bir alet ya da testere gibi kesici bir alet asılırken duvar dübeli ve vida seçimi ayrıca değerlendirilmelidir. Batarya, şarj cihazı ve vidalar ürüne dahil değildir; tutucunun elektriksel bir işlevi yoktur ve şarj ya da batarya güvenliğini sağlamaz.
+
+İkinci sınır kapsamdır: kompresör ya da basınçlı alet askısı yalnız asma görevi yapar; basınç gövdesi, yakıt hattı, fren ve direksiyon gibi ayrı sınırlar bu sayfanın konusu değildir. Ürünler uyumlu parçalardır, aletin orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Aletinizin markasını ve modelini yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
+def _peugeot_uyumlu_karabiber_degirmeni_dolum_hunisi_ve_standi():
+    return _seo_md_to_html(r"""# Peugeot Uyumlu Karabiber Değirmeni Hunisi ve Standı
+
+PRUVO, Peugeot karabiber ve tuz değirmenleriyle uyumlu dolum hunisi, stand, altlık ve yedek parça kalemlerini katalogdaki hazır ürünlerle karşılar. Huni tanelerin dışarı dökülmeden değirmene dolmasını sağlar, stand ve altlık değirmeni tezgâhta düzenli tutar. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+
+Değirmeni doldurmak mutfağın küçük ama sık tekrarlanan işidir; dar ağızlı bir değirmene karabiber doldururken tanelerin etrafa saçılması en yaygın şikâyettir. Katalogda Peugeot'nun Bistro, Paris, Zanzibar, Madras ve Clermont gibi seri adlarına yazılmış huni, stand ve yedek parça kalemleri vardır; hangisinin değirmeninize uyduğu ürün adındaki seri ya da boydan okunur. Bu parçalar Peugeot'nun ürünü ya da orijinal ekipmanı değildir; uyumlu yan ürünlerdir.
+
+## Değirmen çevresinde dört parça grubu
+
+**Dolum hunisi.** Peugeot Karabiber Değirmeni Dolum Hunisi — 67 mm ve Peugeot Karabiber Değirmeni Dolum Hunisi — Model 23461 belirli boy ve model numarasına yazılmıştır. Peugeot Karabiber Değirmeni İçin Dolum Hunisi, Peugeot Tuz ve Karabiber Değirmeni Dolum Hunisi, Peugeot Paris Baharat Değirmeni Dolum Hunisi ve Peugeot Karabiber ve Tuz Değirmeni Kolay Dolum Hunisi seri ya da kullanım adına göre ayrılır; Peugeot Karabiber Değirmeni Hunili Dolum Adaptörü ise hunisi olan bir adaptör tipidir. Markasız Tuz ve Karabiber Değirmeni Doldurma Hunisi ve Karabiber Değirmeni Dolum Hunisi de bu sınıftadır.
+
+**Değirmen standı.** Peugeot Tuz ve Karabiber Değirmeni Standı, Peugeot Tuz ve Biber Değirmeni Standı, Peugeot Bistro Tuz ve Karabiber Değirmeni Standı, Peugeot Zanzibar Karabiber Değirmeni Standı ve Peugeot 15 cm Tuz ve Biber Değirmeni Standı değirmeni tezgâhta düzenli tutan stand kalemleridir; Peugeot Karabiber ve Tuz Değirmeni Altlığı ise değirmenin altına konan bir altlık kalemidir.
+
+**Tuzluk ve biberlik standı.** Peugeot Mini Tuzluk ve Biberlik Standı, Peugeot Paris Tuzluk ve Biberlik Standı ve Peugeot Bistro Tuzluk ve Biberlik Standı markaya özgüdür; Tuzluk Ve Biberlik Standı — Tepsi Tipi (145x63 mm) ve Tuzluk Ve Biberlik Standı — Kürdan Hazneli (130x107 mm) ise markasız tepsi ve kürdan hazneli sürümlerdir.
+
+**Yedek parça ve motor kilidi.** Peugeot Madras 16 cm Karabiber Değirmeni Yedek Parçası ve Peugeot Clermont 24 cm Tuz Değirmeni Yedek Parçası belirli boya yazılmış yedek kalemlerdir. Peugeot Zeli Karabiber Değirmeni Motor Kilidi adıyla geçen kalem yalnızca bir kilit parçasıdır; motorun kendisini ya da elektrik aksamını kapsamaz.
+
+## Doğru kalemi seçmek için kısa kontrol listesi
+
+Değirmen aksesuarında seçim serinin adından ve boydan başlar: Bistro, Paris, Zanzibar, Madras ve Clermont aynı boyda değildir. Ürün adındaki santimetre ya da milimetre değeri, kalemin hangi değirmene yazıldığını söyler. İkinci adım işlevdir: dolum hunisi, stand, altlık, tuzluk-biberlik standı ya da yedek parça. Huni seçerken değirmenin üst ağız ölçüsünü ürün adındaki ölçüyle karşılaştırın. Son adımda malzeme ve rengi ürün sayfasından seçin; tezgâh için yıkaması kolay bir yüzey ve açık renk çoğu mutfakta uygun düşer.
+
+## Nasıl çalışır: katalogdaki hazır kalemi seçmek
+
+Hazır kalem tarafında PRUVO kataloğunda değirmen çevresine özgü kalemler var. Değirmeninizin seri adı ve boyu ürün adında karşılık bulduğunda doğru adres hazır üründür; yedek parça kalemlerinde değirmenin boyu ürün adında, huni kalemlerinde ise ağız ölçüsü ya da model numarası ürün adında verilir; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+
+PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Huni mantığının genel anlatımı <a href="/olcuye-ozel-huni-uretimi/">ölçüye özel huni</a> sayfasında; öğütücü parçaları <a href="/kahve-degirmeni-parcasi-uretimi-durmus-ne-yapilir/">kahve değirmeni parçası</a> sayfasında; mutfak aletlerinin plastik parçaları <a href="/mutfak-robotu-ve-blender-plastik-parcasi-yaptirma/">mutfak robotu ve blender plastik parçası</a> sayfasında anlatılıyor. Motor kilidi gibi küçük kumanda parçalarının genel mantığı <a href="/makine-kumanda-ve-potansiyometre-dugmesi/">makine kumanda düğmesi</a> sayfasında bulunuyor.
+
+## Doğru malzeme: mutfak tezgâhında huni ve stand hangi koşulda çalışıyor
+
+Mutfak tezgâhı nem, buhar, yağ ve sık yıkama etkisindedir. PLA sıcak su ve buharda şekil değiştirebileceği için önerilmez; PETG nem ve yıkamaya karşı dengeli bir seçimdir, ASA ve ABS ise sert ve düzgün yüzey gereken stand ve altlıklarda kullanılabilir. TPU esnek tutuş ve kaymayı azaltan altlıklar için düşünülür. Sitede seçebileceğiniz malzemeler PLA, PETG, ASA, ABS ve TPU ile sınırlıdır; renk seçenekleri ürün sayfasında listelenir.
+
+## Dürüst sınır: değirmen aksesuarı neyi çözer, neyi çözmez
+
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Huni, stand ve altlık değirmeni doldurmayı ve tezgâhta düzenli tutmayı kolaylaştırır; değirmenin öğütme mekanizmasını değiştirmez ve öğütme kalitesini iyileştirmez. Yedek parça kalemlerinde parçanın hangi değirmen boyuna ve serisine uyduğu ürün sayfasında karşılaştırılmalıdır.
+
+Gıdayla temas eden kullanımlarda PRUVO gıda sertifikası vaadinde bulunmaz; sertifika gerektiren gıda temaslı üretimler kapsamımız dışındadır. Bu yüzden değirmenin içine giren ya da baharatla doğrudan temas eden kalemlerde kullanıcı kendi değerlendirmesini yapmalıdır. Ürünler uyumlu parçalardır, Peugeot'nun orijinal ekipmanı değildir.
+
+## Sipariş
+
+Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimini yaparak sepete ekler, kartla online ödeme yaparsınız. Ölçüsü sitede seçilen üründe cayma hakkı bulunmaz; """ + AYIP_HAKLARI_CUMLESI + r""" Ürün seçimi, malzeme danışmanlığı ya da sitedeki seçenekleri aşan sorular için WhatsApp hattımız +90 545 138 6526. Değirmeninizin seri adını ve boyunu yazarak sitede uygun kalem olup olmadığını sorabilirsiniz.""")
+
+
 # --- wave-66 (11 landing) ---
 def _hyundai_ioniq_ve_kompakt_serisi_telefon_tutucusu():
     return _seo_md_to_html(r"""# Hyundai Telefon Tutucusu: Ioniq, i10, i20, i30
@@ -24590,6 +25053,18 @@ Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimi
 
 
 CONTENT_PAGES = [
+# --- wave-67 (11 landing) ---
+    ("citroen-c3-c4-ve-berlingo-telefon-tutucusu", "Citroën Telefon Tutucusu: C3, C4, Berlingo, Jumper", "Citroën C3, C4, Berlingo, Jumper ve C5 için telefon tutucusu: menfez, torpido, konsol ve radyo çerçevesi çözümleri PRUVO kataloğunda; malzeme ürün sayfasında.", _citroen_c3_c4_ve_berlingo_telefon_tutucusu),
+    ("opel-corsa-astra-ve-zafira-telefon-tutucusu", "Opel Telefon Tutucusu: Corsa, Astra, Zafira, Combo", "Opel Corsa, Astra, Zafira ve Combo için telefon tutucusu: konsol içi, torpido, havalandırma ve bardaklık çözümleri PRUVO kataloğunda; malzeme ürün sayfasında.", _opel_corsa_astra_ve_zafira_telefon_tutucusu),
+    ("fiat-500-punto-doblo-ve-ducato-telefon-tutucusu", "Fiat Telefon Tutucusu: 500, Punto, Doblo, Ducato", "Fiat 500, Punto, Doblo ve Ducato için telefon tutucusu: torpido, menfez, CD yuvası ve navigasyon soketi çözümleri PRUVO kataloğunda; malzeme ürün sayfasında seçilir.", _fiat_500_punto_doblo_ve_ducato_telefon_tutucusu),
+    ("ducati-multistrada-panigale-ve-monster-plastik-parca", "Ducati Plastik Parça: Multistrada, Panigale, Monster", "Ducati Multistrada, Panigale ve Monster için uyumlu plastik parçalar: GPS ve telefon tutucu, plaka tutucu, kapak ve tapa PRUVO kataloğunda; malzeme seçilir.", _ducati_multistrada_panigale_ve_monster_plastik_parca),
+    ("royal-enfield-himalayan-plastik-parca", "Royal Enfield Himalayan Plastik Parça ve Aksesuar", "Royal Enfield Himalayan 411 ve 450 için uyumlu plastik parçalar: çamurluk yükseltici, bagaj rafı, GPS ve kamera tutucu, gösterge koruması PRUVO kataloğunda.", _royal_enfield_himalayan_plastik_parca),
+    ("suzuki-vstrom-dl650-dl1000-ve-800de-plastik-parca", "Suzuki V-Strom Plastik Parça: DL650, DL1000, 800DE", "Suzuki V-Strom 250SX, DL650, DL1000 ve 800DE için uyumlu plastik parçalar: navigasyon ve telefon tutucu, gidon braketi, kapaklar PRUVO kataloğunda; malzeme seçilir.", _suzuki_vstrom_dl650_dl1000_ve_800de_plastik_parca),
+    ("oto-paspas-sabitleme-klipsi-ve-tutucusu", "Oto Paspas Sabitleme Klipsi ve Tutucu Seçimi", "Oto paspas sabitleme klipsi, pimi ve tutucusu: Toyota, Hyundai, Ford, Mazda, BMW, VW ve Honda dahil model bazlı kalemler PRUVO kataloğunda; malzeme seçilir.", _oto_paspas_sabitleme_klipsi_ve_tutucusu),
+    ("mercury-ve-mariner-dis-motor-plastik-parca", "Mercury ve Mariner Dış Motor Plastik Parça", "Mercury ve Mariner dış motorlarla uyumlu plastik parçalar: gaz ve vites kolu düğmeleri, su süzgeci, kılavuz boru ve trim kapağı PRUVO kataloğunda; malzeme seçilir.", _mercury_ve_mariner_dis_motor_plastik_parca),
+    ("evinrude-johnson-ve-omc-dis-motor-plastik-parca", "Evinrude, Johnson ve OMC Dış Motor Plastik Parça", "Evinrude, Johnson ve OMC dış motorlar için uyumlu plastik parçalar: su giriş süzgeci, gaz kolu, bobin halkası ve kapak kalemleri PRUVO kataloğunda; malzeme seçilir.", _evinrude_johnson_ve_omc_dis_motor_plastik_parca),
+    ("makita-ve-ryobi-uyumlu-alet-ve-batarya-tutucusu", "Makita ve Ryobi Uyumlu Batarya ve Alet Tutucusu", "Makita ve Ryobi için uyumlu batarya rafı, şarj cihazı askısı, matkap ve zımpara duvar tutucusu, uç rafı PRUVO kataloğunda; malzeme ürün sayfasında seçilir.", _makita_ve_ryobi_uyumlu_alet_ve_batarya_tutucusu),
+    ("peugeot-uyumlu-karabiber-degirmeni-dolum-hunisi-ve-standi", "Peugeot Uyumlu Karabiber Değirmeni Hunisi ve Standı", "Peugeot uyumlu karabiber ve tuz değirmeni için dolum hunisi, stand, altlık ve yedek parça kalemleri PRUVO kataloğunda; malzeme ve renk ürün sayfasında seçilir.", _peugeot_uyumlu_karabiber_degirmeni_dolum_hunisi_ve_standi),
 # --- wave-66 (11 landing) ---
     ("hyundai-ioniq-ve-kompakt-serisi-telefon-tutucusu", "Hyundai Telefon Tutucusu: Ioniq, i10, i20, i30", "Hyundai Ioniq, i10, i20, i30 ve Tucson için telefon tutucusu: konsol, havalandırma, bardaklık ve göz seçenekleri PRUVO kataloğunda; malzeme ve renk ürün sayfasında.", _hyundai_ioniq_ve_kompakt_serisi_telefon_tutucusu),
     ("nissan-xtrail-rogue-ve-navara-telefon-tutucusu", "Nissan Telefon Tutucusu: X-Trail, Rogue, Navara", "Nissan X-Trail, Rogue, Navara ve Patrol için telefon tutucusu: konsol, menfez, havalandırma ve gösterge panosu çözümleri PRUVO kataloğunda; malzeme ürün sayfasında.", _nissan_xtrail_rogue_ve_navara_telefon_tutucusu),
