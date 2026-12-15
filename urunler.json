@@ -56048,7 +56048,7 @@
     "marka": [],
     "uyum": [],
     "baslik": "Modüler 6 Eksenli Robot Kol Seti (Servo Motorlu, Eğitim ve Deneme Amaçlı)",
-    "aciklama": "Birbirine eklenen modüllerle farklı uzunluk ve eksen sayılarında robot kollar kurmayı sağlayan modüler sistem. Dişli kutusu olmayan, ucuz servo motorlar doğrudan bir sonraki parçayı döndürür; büyük modüllerde büyük, küçük modüllerde küçük servo kullanılır. Her ara modül için iki parça, bir rulman (20 × 32 × 7 mm), servo motor ve bağlantı cıvataları gerekir; servo, rulman ve cıvatalar ürüne dahil değildir. Eğitim ve deneme için uygundur, gerçek iş ve yük kaldırma için tasarlanmamıştır. Fotoğraflarda siyah robot kol ahşap zemin üzerinde, servo kabloları bağlı halde görülür.\n- Montaj kılavuzu (PDF): https://media.pruvo3d.com/belgeler/robot-kol-6-eksen-montaj.pdf\nBir modül yaklaşık 120 × 36 × 36 mm boyutundadır.\nKurulu 6 eksenli kol dik konumda yaklaşık 480 mm yükseklikte, tam yatay uzatıldığında yaklaşık 400 mm erişir; taban oturma yüzü Ø72 mm.\nYaklaşık dış ölçüler: 120 × 36 × 36 mm (tek modül).",
+    "aciklama": "Birbirine eklenen modüllerle farklı uzunluk ve eksen sayılarında robot kollar kurmayı sağlayan modüler sistem. Dişli kutusu olmayan, ucuz servo motorlar doğrudan bir sonraki parçayı döndürür; büyük modüllerde büyük, küçük modüllerde küçük servo kullanılır. Her ara modül için iki parça, bir rulman (20 × 32 × 7 mm), servo motor ve bağlantı cıvataları gerekir; servo, rulman ve cıvatalar ürüne dahil değildir. Eğitim ve deneme için uygundur, gerçek iş ve yük kaldırma için tasarlanmamıştır. Fotoğraflarda siyah robot kol ahşap zemin üzerinde, servo kabloları bağlı halde görülür.\nBir modül yaklaşık 120 × 36 × 36 mm boyutundadır.\nKurulu 6 eksenli kol dik konumda yaklaşık 480 mm yükseklikte, tam yatay uzatıldığında yaklaşık 400 mm erişir; taban oturma yüzü Ø72 mm.\nYaklaşık dış ölçüler: 120 × 36 × 36 mm (tek modül).",
     "fiyat": "600 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr971320-1.jpg",
@@ -56056,7 +56056,13 @@
       "https://media.pruvo3d.com/urunler/pr971320-3.jpg",
       "https://media.pruvo3d.com/urunler/pr971320-4.jpg"
     ],
-    "video": "https://www.youtube.com/watch?v=d-5poqJMQYw"
+    "video": "https://www.youtube.com/watch?v=d-5poqJMQYw",
+    "belgeler": [
+      {
+        "ad": "Montaj kılavuzu",
+        "url": "https://media.pruvo3d.com/belgeler/robot-kol-6-eksen-montaj.pdf"
+      }
+    ]
   },
   {
     "id": "oyun-temel-disli-ornekleri-duz-konik-sonsuz-vida-pr1425715",
