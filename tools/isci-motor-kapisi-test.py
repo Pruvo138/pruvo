@@ -13,17 +13,26 @@ yalniz etiket `MOTOR_KAPISI_BEYAZ_LISTE` onekiyle basliyorsa GECER; aksi
 (`sebep=m3-dustu`; BASLANGIC<->BITIS `pid=` ile eslesir). m3 ETKILENMEZ.
 Beyaz liste isci.sh'te TEK satirdir; bu test o satiri OKUR (kopya TUTMAZ).
 
-VAKALAR (her biri izole CRON_KOKU + sahte claude/m3 ikilisi; GERCEK motor YOK):
-  V1 claude + onarim-x -> rc 1 + HAL=MOTOR-RED log satiri TAM 1 + motor CAGRILMADI
-     + stderr'de m3 ile dogru cagri bicimi
+15 ARA 2026 — m3 BITTI (Okan onayi "Evet, uygulansin", BaBa 18:1x): `claude`
+(modelsiz), `minimax-m3` ve `agy` HER etikette `HAL=MOTOR-EMEKLI rc=1` alir,
+MOTOR-KAPISI'na hic ULASMAZ. Kapinin olctugu Claude ailesinde kalan TEK motor
+`claude-api`; vakalar artik onu kosar. RED mesajindaki dogru cagri bicimi
+`isci.sh <sonnet|haiku>` (eski "m3-once" onerisi emekli motoru gosteriyordu).
+GECER olcutu = `MOTOR_KAPISI=GECTI` satiri + RED yok; izole kokte claude-api
+ucunun anahtari olmadigi icin motor sonra MOTOR-YOK ile durur (kapi gecti,
+motor ayri kapida) — bu test KAPIYI olcer, motoru degil.
+
+VAKALAR (her biri izole CRON_KOKU + sahte claude ikilisi; GERCEK motor YOK):
+  V1 claude-api + onarim-x -> rc 1 + HAL=MOTOR-RED log satiri TAM 1 + motor
+     CAGRILMADI + stderr'de `isci.sh <sonnet|haiku>` dogru cagri bicimi
   V2 sentetik log: 2 sa once ayni etiketle m3 BASLANGIC+BITIS rc=1 -> GECER
      (sebep=m3-dustu); ayni sey rc=0 hal=BOS ile de GECER
-  V3 claude + <her beyaz liste oneki>x (guvenlik-x dahil) -> GECER
+  V3 claude-api + <her beyaz liste oneki>x (guvenlik-x dahil) -> GECER
   V4 m3 BITIS rc=0 (basarili) -> RED surer
   V5 m3 kosumu 30 sa once rc=1 -> RED (24 sa disi)
-  V6 minimax-m3 + onarim-x -> kapi ETKILEMEZ (motor cagrildi, kapi satiri yok)
-  V7 claude-api + onarim-x -> RED
-  V8 `logo-` (21 Eki, BaBa — gorsel/logo yargisi iscisi): claude + logo-gorsel-yargi
+  V6 minimax-m3 + onarim-x -> HAL=MOTOR-EMEKLI rc 1 (kapi satiri yok, motor yok)
+  V7 claude (modelsiz) + guvenlik-x -> HAL=MOTOR-EMEKLI (beyaz liste ACMAZ)
+  V8 `logo-` (21 Eki, BaBa — gorsel/logo yargisi iscisi): claude-api + logo-gorsel-yargi
      -> GECER (sebep=beyaz-liste); tiresiz `logox` -> RED (onek TIRE dahil eslesir)
 MUTANTLAR (izole kopya; mutant OLMELI = ilgili vaka KIRMIZI yanmali):
   M1 beyaz liste kontrolu kaldirilir (her etiket gecer) -> V1 KIRMIZI
@@ -50,7 +59,8 @@ import tempfile
 import time
 
 GERCEK_CRON = "/Users/okan/.claude/cron"
-GERCEK_ISCI = os.path.join(GERCEK_CRON, "isci.sh")
+# ISCI_MOTOR_KAPISI_GOVDE=<yol>: aday betigi olcer (canli govde degismez).
+GERCEK_ISCI = os.environ.get("ISCI_MOTOR_KAPISI_GOVDE") or os.path.join(GERCEK_CRON, "isci.sh")
 GERCEK_SABITLER = os.path.join(GERCEK_CRON, "isci-sabitler.zsh")
 TMP_ONEK = "motor-kapisi-test-"
 
@@ -61,6 +71,8 @@ M2_CAPA = ("        if simdi - ts > PENCERE:\n            continue\n", "")
 M3_CAPA = ("olcum-canli- logo-)\n", "olcum-canli-)\n")
 LOGO_ETIKET = "logo-gorsel-yargi"
 M3_AD = "minimax-m3"
+AILE_MOTOR = "claude-api"   # MOTOR-KAPISI'nda kalan tek Claude ailesi motoru (15 Ara)
+CANLI_MODELLER = ("sonnet", "haiku")
 SAHTE_PID = "424242"
 
 SAHTE_CLAUDE = r'''#!%(py)s
@@ -125,7 +137,7 @@ def _m3_log(etiket, saat_once, rc, hal):
             % (ts, M3_AD, etiket, SAHTE_PID, ts, rc, hal, SAHTE_PID))
 
 
-def _kos(tmp, kok, ortak, ad, motor="claude", etiket="onarim-x", log_tohum=""):
+def _kos(tmp, kok, ortak, ad, motor=AILE_MOTOR, etiket="onarim-x", log_tohum=""):
     home, bin_d, ev = ortak
     iz = os.path.join(tmp, "iz-" + ad)
     os.makedirs(iz)
@@ -171,8 +183,9 @@ def red_olcut(r):
         hata.append("HAL=MOTOR-RED log satiri=%d" % len(satirlar))
     if r["motor"]:
         hata.append("motor CAGRILDI")
-    if "HAL=MOTOR-RED" not in r["stderr"] or ("isci.sh %s " % M3_AD) not in r["stderr"] \
-            or r["etiket"] not in r["stderr"]:
+    if "HAL=MOTOR-RED" not in r["stderr"] \
+            or ("isci.sh <%s> " % "|".join(CANLI_MODELLER)) not in r["stderr"] \
+            or ("isci.sh %s " % M3_AD) in r["stderr"] or r["etiket"] not in r["stderr"]:
         hata.append("stderr dogru cagri bicimi yok")
     if _gecti_satirlari(r["log"]):
         hata.append("MOTOR_KAPISI=GECTI basildi")
@@ -184,8 +197,6 @@ def gecer_olcut(sebep):
         hata = []
         if _red_satirlari(r["log"]) or "MOTOR-RED" in r["stderr"]:
             hata.append("HAL=MOTOR-RED basildi rc=%d" % r["rc"])
-        if not r["motor"]:
-            hata.append("motor cagrilmadi rc=%d" % r["rc"])
         g = _gecti_satirlari(r["log"])
         if len(g) != 1 or (" sebep=%s" % sebep) not in g[0] \
                 or (" etiket=%s " % r["etiket"]) not in g[0] + " ":
@@ -194,14 +205,19 @@ def gecer_olcut(sebep):
     return olc
 
 
-def etkilenmez_olcut(r):
+def emekli_olcut(r):
+    """15 Ara: emekli motor MOTOR-KAPISI'na ulasmadan HAL=MOTOR-EMEKLI rc=1 alir."""
     hata = []
-    if _red_satirlari(r["log"]) or "MOTOR-RED" in r["stderr"]:
-        hata.append("HAL=MOTOR-RED basildi")
-    if _gecti_satirlari(r["log"]) or "MOTOR_KAPISI" in r["log"]:
+    if r["rc"] != 1:
+        hata.append("rc=%d" % r["rc"])
+    emekli = [s for s in r["log"].splitlines() if s.startswith("=== ")
+              and (" HAL=MOTOR-EMEKLI motor=%s " % r["motor_adi"]) in s]
+    if len(emekli) != 1:
+        hata.append("HAL=MOTOR-EMEKLI log satiri=%d" % len(emekli))
+    if _red_satirlari(r["log"]) or "MOTOR_KAPISI" in r["log"]:
         hata.append("kapi satiri basildi")
-    if not r["motor"]:
-        hata.append("motor cagrilmadi rc=%d" % r["rc"])
+    if r["motor"]:
+        hata.append("motor CAGRILDI")
     return hata
 
 
@@ -270,8 +286,8 @@ def main():
             ("V3", v3_hata),
             ("V4", red_olcut(kos("v4", log_tohum=_m3_log("onarim-x", 2, 0, "TAMAM")))),
             ("V5", red_olcut(kos("v5", log_tohum=_m3_log("onarim-x", 30, 1, "HATA")))),
-            ("V6", etkilenmez_olcut(kos("v6", motor=M3_AD))),
-            ("V7", red_olcut(kos("v7", motor="claude-api"))),
+            ("V6", emekli_olcut(kos("v6", motor=M3_AD))),
+            ("V7", emekli_olcut(kos("v7", motor="claude", etiket="guvenlik-x"))),
             ("V8", (([] if "logo-" in onekler else ["logo- beyaz listede YOK"])
                     + gecer_olcut("beyaz-liste")(kos("v8", etiket=LOGO_ETIKET))
                     + ["logox: " + h for h in red_olcut(kos("v8-tiresiz", etiket="logox"))])),

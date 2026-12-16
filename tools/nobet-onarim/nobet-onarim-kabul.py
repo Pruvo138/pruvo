@@ -233,6 +233,10 @@ def _sandbox_kur():
         dosya.write(el_kitabi_fiksturu())
     with open(os.path.join(kok, SAHTE_ANAHTAR_ADI), "w", encoding="utf-8") as dosya:
         dosya.write("SAHTE-KUM-ANAHTARI")
+    # 15 Ara 2026: canli kat sonnet/haiku -> motor_ayakta `.ci-token` bicimini olcer
+    # (108 bayt, sk-ant-oat onek). Kumda SAHTE jeton; gercek jeton okunmaz/kopyalanmaz.
+    with open(os.path.join(kok, ".ci-token"), "w", encoding="utf-8") as dosya:
+        dosya.write("sk-ant-oat" + "0" * 98)
     with open(os.path.join(kok, PROB_ADI), "w", encoding="utf-8") as dosya:
         dosya.write(PROB_KAYNAGI)
     return kok
@@ -342,13 +346,19 @@ def mutant_k316_v2_arite_kolu():
 
     Tek motorlu kumede `KAT_MEKANIK = KAT_TARAMA` geri dususu OLDURULUNCE
     vaka 8 KIRMIZI yanmalidir. Oldurmeyen bir vaka o kolu OLCMUYOR demektir.
+
+    15 Ara 2026: canli kume yeniden IKI motorlu (sonnet, haiku) -> tek-motor dali
+    canlida ULASILAMAZ; yalniz onu bozan mutant hic olemez (olculdu: SERIT B
+    49667568799 "MUTANT OLMEDI"). Mutant artik IKI DALI BIRDEN bozar: cok motorda
+    mekanik kat tarama katina COKER (kat ayrimi kaybi), tek motorda geri dusus
+    None olur. Hangi arite canliysa vaka 8 o dalin bozulmasini KIRMIZI yakmali.
     """
     sandbox = _sandbox_kur()
     try:
         _mutant_uygula(
             sandbox, "nobet-kapi.py",
             "KAT_MEKANIK = CANLI_ISCI_MOTORLARI[1] if len(CANLI_ISCI_MOTORLARI) > 1 else KAT_TARAMA",
-            "KAT_MEKANIK = CANLI_ISCI_MOTORLARI[1] if len(CANLI_ISCI_MOTORLARI) > 1 else None")
+            "KAT_MEKANIK = KAT_TARAMA if len(CANLI_ISCI_MOTORLARI) > 1 else None")
         _, cikti = _kos(sandbox, "nobet-kabul-test.py")
         hukum = _vaka_hukmu(cikti, "8 sessiz-hata sinifi")
         assert hukum == "KIRMIZI", (

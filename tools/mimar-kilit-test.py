@@ -759,6 +759,15 @@ AGENT_VAKALARI = [
     (711, "deny", "Agent", "isci-muafiyet: is — foobar", None,
      "Okan izninde gecersiz sinif yine RED",
      {"PRUVO_CLAUDE_ISCI_IZNI": "OKAN"}),
+    # === 15 ARA 2026 (Okan onayi "Evet, uygulansin", BaBa 18:1x ④): m3 bitti ===
+    (730, "deny", "Agent", "MODELSIZ::Is: X yap.\n" + AGENT_DECL, None,
+     "15Ara: gecerli beyan ama model BOS -> RED"),
+    (731, "deny", "Task", "MODELSIZ::" + AGENT_DECL, None,
+     "15Ara: Task + beyan + model BOS -> RED"),
+    (732, "allow", "Agent", "isci-muafiyet: sayim ve log isi — mekanik", None,
+     "15Ara: mekanik sinifi + model yazili -> GECER"),
+    (733, "allow", "Agent", "MODELSIZ::Beyansiz isci prompt'u.", ISCI_ID,
+     "15Ara: ISCI (agent_id dolu) model kuralindan muaf"),
 ]
 
 # === 8 AGU MCP-TARAYICI KAPISI VAKALARI (Okan teftisi K17 · 20 AGU: EV BAZLI) ===
@@ -880,20 +889,23 @@ ISCI_SARMALAYICI_VAKALARI = [
     # idi. Okan karari (6 Eyl 17:4x) kimi'yi EMEKLI etti; vakalar ADI degil
     # EKSENI korumak icin CANLI motora (minimax-m3) cevrildi. Emekli motorun
     # REDDI ayri ve ACIK bir vakadir (619) — eksen bolunmus, kaybolmamistir.
+    # 🔴 15 ARA 2026 (Okan onayi "Evet, uygulansin", BaBa 18:1x): m3 BITTI, ayni
+    # gerekceyle 600/601/604/631/708 CANLI BIRINCIL kata (sonnet) cevrildi; m3-isci.sh
+    # yonlendirmesi (602/603) artik EMEKLI motora civili oldugu icin RED bekler.
     (600, "allow", "Bash",
-     ISCI_W + " minimax-m3 /Users/okan/dev/pruvo " + ISCI_SPEC_BEYANSIZ + " etiket", None,
+     ISCI_W + " sonnet /Users/okan/dev/pruvo " + ISCI_SPEC_BEYANSIZ + " etiket", None,
      "CANLI BIRINCIL kat + 4 argüman (etiketli) -> GECER [K214 sentinel]"),
     (601, "allow", "Bash",
-     ISCI_W + " minimax-m3 /Users/okan/dev/pruvo " + ISCI_SPEC_BEYANSIZ, None,
+     ISCI_W + " sonnet /Users/okan/dev/pruvo " + ISCI_SPEC_BEYANSIZ, None,
      "ayni cagri ETIKETSIZ (3 argüman) -> GECER"),
-    (602, "allow", "Bash",
+    (602, "deny", "Bash",
      ISCI_M3 + " /Users/okan/dev/pruvo " + ISCI_SPEC_BEYANSIZ, None,
-     "m3-isci.sh YONLENDIRME (motorsuz imza, motor minimax-m3'e CIVILI) -> GECER"),
-    (603, "allow", "Bash",
+     "m3-isci.sh YONLENDIRME (motor minimax-m3'e CIVILI, 15 Ara EMEKLI) -> RED"),
+    (603, "deny", "Bash",
      ISCI_M3 + " /Users/okan/dev/pruvo " + ISCI_SPEC_BEYANSIZ + " etiket", None,
-     "yonlendirme + ETIKET (motor dahil 4 argüman) -> GECER"),
+     "yonlendirme + ETIKET (EMEKLI m3'e civili) -> RED"),
     (604, "allow", "Bash",
-     ISCI_W + " minimax-m3 /Users/okan/dev/pruvo-hasat " + ISCI_SPEC_BEYANSIZ, None,
+     ISCI_W + " sonnet /Users/okan/dev/pruvo-hasat " + ISCI_SPEC_BEYANSIZ, None,
      "CAPRAZ EV delegasyonu (baska ev koku) -> GECER"),
     # --- DENY: kalite kapisinin cekirdegi ---
     (610, "deny", "Bash",
@@ -942,7 +954,9 @@ ISCI_SARMALAYICI_VAKALARI = [
     # bile sahte `/tmp/isci.sh` emekli-motor kolundan RED aldi -> I1 SURVIVOR (net=0).
     # Sentinel ancak CANLI motorla ayirt edicidir; 600/601 ile ayni kanonik motor.
     (620, "deny", "Bash",
-     "/tmp/isci.sh minimax-m3 /Users/okan/dev/pruvo " + ISCI_SPEC_BEYANSIZ, None,
+     # 15 Ara 2026: motor CANLI kata (sonnet) cevrildi — emekli m3 ile vaka I1 mutantinda
+     # da emekli gerekcesiyle RED alir ve yol eksenini OLCMEZDI (mutant YASARDI).
+     "/tmp/isci.sh sonnet /Users/okan/dev/pruvo " + ISCI_SPEC_BEYANSIZ, None,
      "AYNI ADDA baska betik (/tmp/isci.sh) -> RED [I1 sentinel: basename esitligi delerdi]"),
     (621, "deny", "Bash",
      "/Users/okan/.claude/cron/eski-isci.sh kimi /Users/okan/dev/pruvo " +
@@ -961,7 +975,7 @@ ISCI_SARMALAYICI_VAKALARI = [
      " | python3 tools/build.py", None,
      "sarmalayicinin YANINA baska ICRA eklenmis -> ikinci segment RED (yanlis-NEGATIF nobeti)"),
     (631, "allow", "Bash",
-     ISCI_W + " minimax-m3 /Users/okan/dev/pruvo " + ISCI_SPEC_BEYANSIZ +
+     ISCI_W + " sonnet /Users/okan/dev/pruvo " + ISCI_SPEC_BEYANSIZ +
      " && git -C /Users/okan/dev/pruvo status", None,
      "MESRU zincir (sarmalayici && git status) -> GECER (yanlis-POZITIF nobeti)"),
     # --- REGRESYON: ISCI kimligi (agent_id DOLU) kuraldan TAM muaf (main() basi) ---
@@ -975,8 +989,8 @@ ISCI_SARMALAYICI_VAKALARI = [
      ISCI_W + " claude /Users/okan/dev/pruvo " + ISCI_SPEC_BEYANLI, None,
      "KraL isci.sh claude + beyan -> RED"),
     (708, "allow", "Bash",
-     ISCI_W + " minimax-m3 /Users/okan/dev/pruvo " + ISCI_SPEC_BEYANSIZ, None,
-     "KraL sert blogu CANLI ucuz kati (minimax-m3) ETKILEMEZ -> ALLOW"),
+     ISCI_W + " sonnet /Users/okan/dev/pruvo " + ISCI_SPEC_BEYANSIZ, None,
+     "KraL sert blogu CANLI ucuz kati (sonnet; 15 Ara oncesi minimax-m3) ETKILEMEZ -> ALLOW"),
     (709, "allow", "Bash",
      ISCI_W + " claude /Users/okan/dev/pruvo " + ISCI_SPEC_BEYANLI, None,
      "Okan izni + beyan: eski claude kurali ALLOW",
@@ -1215,7 +1229,12 @@ def kancayi_kostur(arac, hedef, cwd=REPO, agent_id=None, ek_env=None, ek_payload
         # 28 TEM AGENT-KAPISI: Agent/Task araci da Bash icra kapisina (ICRA) baglanir;
         # spec alani 'prompt' (hedef = prompt metni).
         kanca = ICRA
-        tool_input = {"prompt": hedef}
+        # 15 Ara 2026: Agent/Task `model:` ACIK yazilir (bos model = RED). Vakalar varsayilan
+        # olarak modelli gelir; 'MODELSIZ::' onekli hedef model alanini HIC koymaz.
+        if hedef.startswith("MODELSIZ::"):
+            tool_input = {"prompt": hedef[len("MODELSIZ::"):]}
+        else:
+            tool_input = {"prompt": hedef, "model": "sonnet"}
     elif arac.startswith("mcp__"):
         # 8 AGU MCP-TARAYICI KAPISI: MCP araclari da ICRA kapisina baglanir. Karar YALNIZ
         # tool_name'den cikar (arac-ozel girdi semasi TAKLIT EDILMEZ) — hedef alani

@@ -245,7 +245,10 @@ def vakalar_kostur(kapi_yolu):
         else:
             print("VAKA %s gecti: %s" % (no, aciklama))
 
-    ti = lambda prompt, **ek: dict({"description": "is", "prompt": prompt}, **ek)
+    # 15 Ara 2026: Agent/Task `model:` alani BOSSA kapi Jev kolundan ONCE RED verir
+    # (AGENT_MODEL_YOK_GEREKCE; vakasi tools/mimar-kilit-test.py'de). Bu test Jev kolunu
+    # olcer -> varsayilan payload modeli ACIKCA tasir; bos-model kolu asagida ayrica olculur.
+    ti = lambda prompt, **ek: dict({"description": "is", "prompt": prompt, "model": "sonnet"}, **ek)
     try:
         # ---------------- POZITIF ----------------
         s = d.kostur(ti("Rakip sitelerin fiyat sayfasini incele, strateji oner."),
@@ -390,6 +393,14 @@ def vakalar_kostur(kapi_yolu):
         vaka("N13", "kume disi secim -> beyan sarti", s, [
             ("deny", s["karar"] == "deny"),
             ("AGENT_GEREKCE", s["gerekce"] == beyan_sarti),
+        ])
+        # 15 Ara: model alani BOS -> Jev'e HIC sorulmadan model-yok reddi (yargi 0.99 bile).
+        s = d.kostur(ti("Odeme akisinin kapi kodunu denetle.", model=""),
+                     {"secim": "yargi", "olasilik": 0.99})
+        vaka("N14", "model alani BOS -> AGENT_MODEL_YOK reddi, Jev'e sorulmaz", s, [
+            ("deny", s["karar"] == "deny"),
+            ("model-yok metni", k.AGENT_MODEL_YOK_GEREKCE in (s["gerekce"] or "")),
+            ("Jev 0 kez", len(s["cagri"]) == 0),
         ])
 
         # ---------------- GERCEK MODUL (yerel) ----------------

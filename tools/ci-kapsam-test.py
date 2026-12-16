@@ -3025,25 +3025,26 @@ IZIN_LISTESI = {
     ),
     # ═══════════════════════════════════════════════════════════════════════
     # 7 EYL 2026 — MOTOR-YOK KAPISI (cip KraL-KimiIptal-7Eyl; Okan karari 6 Eyl)
+    # 15 ARA 2026: `tools/motor-yok-kapisi-test.py` SILINDI — olctugu kol (m3
+    # ucu duserse Claude'a dusmeme + agy yedegi) m3/agy EMEKLI oldugu icin
+    # ULASILAMAZ; iddianin yeni hali `isci-modelli-motor-test.py` R1-R4
+    # (HAL=MOTOR-EMEKLI, motor CAGRILMAZ). claude-api'nin anahtar-yok kolu
+    # `claude-api-motor-test.py` `anahtar-yok` vakasinda olculur.
     # ═══════════════════════════════════════════════════════════════════════
-    "tools/motor-yok-kapisi-test.py": (
-        "OLCTUGU GOVDE CI KOSUCUSUNDA YOK: bu kapi `~/.claude/cron/isci.sh`'in "
-        "MOTOR-YOK kolunu olcer (m3 ucu duserse kosum rc=1 ile DURUR, Claude'a "
-        "DUSMEZ — Okan karari 6 Eyl 2026). O hat Okan'in MAKINESINDEDIR ve "
-        "depoya girmez (yaninda secret durur: `.minimax-anahtar`); CI klonunda "
-        "dizin dahi yoktur. CI'ya baglansaydi iki yanlistan biri olurdu: erken "
-        "`return` ile SAHTE YESIL ([[fail-closed-kol-arkasindaki-kolu-maskeler]]) "
-        "ya da her kosumda YANLIS-POZITIF kirmizi — ki `ci-kapsam-test.py` "
-        "deploy.yml'de `continue-on-error`siz kostugu icin TUM EKIBIN yayinini "
-        "durdururdu. Betik bu hali KENDISI olcer: canli hat yoksa `ONKOSUL_YOK` "
-        "+ `KABUL=OLCULEMEDI` basip rc=3 doner (ucuncu hal; 'yesil' DEMEZ). "
-        "HUKMU ELLE OKUNUR: yerelde `python3 tools/motor-yok-kapisi-test.py` -> "
-        "`KABUL=GECTI (3 vaka)`. Uc kol: mutant (uc bozuk -> rc=1 + "
-        "HAL=MOTOR-YOK + claude CAGRILMADI), kontrol (uc saglam -> MOTOR-YOK "
-        "basilmaz) ve kapi-kaldirildi (kapi izole kopyadan sokulunce olcut "
-        "DUSER — 7 Eyl olcumu: claude_cagrildi=True, yani eski sessiz dusus "
-        "BIREBIR gorulur). MUAFIYETIN OLUM SARTI: `~/.claude/cron` bir gun "
-        "depoya/CI'ya tasinirsa bu satir SILINIR ve kapi serit-b'ye baglanir."
+    # 15 ARA 2026 — MODELLI-MOTOR (Okan onayi "Evet, uygulansin", BaBa 18:1x)
+    "tools/isci-modelli-motor-test.py": (
+        "OLCTUGU GOVDE CI KOSUCUSUNDA YOK: `~/.claude/cron/isci.sh`'in "
+        "MODELLI-MOTOR kolunu (sonnet/haiku uc Claude bayrak dizisinde `--model` "
+        "acik + log `GERCEK_MODEL=`; modelsiz claude / minimax-m3 / agy HER "
+        "etikette HAL=MOTOR-EMEKLI rc=1, motor CAGRILMAZ; karantinada sessiz model "
+        "degisimi YOK) olcer; o hat Okan'in MAKINESINDEDIR, depoya girmez, CI "
+        "klonunda dizin dahi yoktur. CI'ya baglansaydi ya SAHTE YESIL ya da tum "
+        "yayini durduran yanlis-pozitif kirmizi olurdu (isci-gh-tavan-test "
+        "emsali). Betik bu hali KENDISI olcer: hat yoksa `ONKOSUL_YOK` rc=3. "
+        "HUKMU ELLE OKUNUR: yerelde `python3 tools/isci-modelli-motor-test.py` "
+        "-> `MODELLI-MOTOR VAKA=7/7 MUTANT=5/5`; gercek motor YOK (sahte ikili "
+        "fiksturu). MUAFIYETIN OLUM SARTI: `~/.claude/cron` depoya/CI'ya "
+        "tasinirsa bu satir SILINIR."
     ),
     # 13 EKI 2026 — ISCI URUN KAPISI (guvenlik-isci-urun-kapisi)
     "tools/isci-urun-kapisi.py": (
@@ -3100,15 +3101,17 @@ IZIN_LISTESI = {
     # 12 EKI 2026 — MOTOR KAPISI (BaBa 20:5x hukmu, guvenlik)
     "tools/isci-motor-kapisi-test.py": (
         "OLCTUGU GOVDE CI KOSUCUSUNDA YOK: `~/.claude/cron/isci.sh`'in MOTOR-"
-        "KAPISI kolunu (Claude ailesi motor yalniz `MOTOR_KAPISI_BEYAZ_LISTE` "
+        "KAPISI kolunu (Claude ailesi motor — 15 Ara'dan beri yalniz `claude-api`; "
+        "modelsiz claude/m3 MOTOR-EMEKLI — yalniz `MOTOR_KAPISI_BEYAZ_LISTE` "
         "onekli etiketle ya da son 24 sa icinde ayni etiketle dusen m3 kosumu "
-        "varsa GECER; aksi HAL=MOTOR-RED rc=1, motor CAGRILMAZ) olcer; o hat "
+        "varsa GECER; aksi HAL=MOTOR-RED rc=1, motor CAGRILMAZ, dogru cagri "
+        "`isci.sh <sonnet|haiku>`) olcer; o hat "
         "Okan'in MAKINESINDEDIR, depoya girmez, CI klonunda dizin dahi yoktur. "
         "CI'ya baglansaydi ya SAHTE YESIL ya da tum yayini durduran yanlis-pozitif "
         "kirmizi olurdu (isci-gh-tavan-test emsali). Betik bu hali KENDISI olcer: "
         "hat yoksa `ONKOSUL_YOK` + `VAKA=OLCULEMEDI`, rc=3. HUKMU ELLE OKUNUR: "
         "yerelde `python3 tools/isci-motor-kapisi-test.py` -> `MOTOR-KAPISI "
-        "VAKA=7/7 MUTANT=2/2`; gercek motor YOK (sahte ikili fiksturu). "
+        "VAKA=8/8 MUTANT=3/3`; gercek motor YOK (sahte ikili fiksturu). "
         "MUAFIYETIN OLUM SARTI: `~/.claude/cron` depoya/CI'ya tasinirsa bu satir "
         "SILINIR."
     ),

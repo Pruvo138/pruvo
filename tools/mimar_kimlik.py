@@ -26,7 +26,7 @@ import os
 # CANLI kat DEGIL (dagitim kumesine girmez), EMEKLI de DEGIL. Olcer:
 # tools/claude-api-motor-test.py.
 ISCI_MOTORLARI = ("minimax-m3", "kimi", "deepseek-pro", "deepseek-flash", "claude",
-                  "claude-api", "agy")
+                  "claude-api", "agy", "sonnet", "haiku")
 
 # 🔴 YENI IS BU KUMEYE GONDERILIR. Sira ANLAMLIDIR: [0] birincil.
 #
@@ -39,8 +39,9 @@ ISCI_MOTORLARI = ("minimax-m3", "kimi", "deepseek-pro", "deepseek-flash", "claud
 #
 # 🔴 YEDEK YOKTUR: m3 duserse kosum DURUR, Claude'a DUSMEZ. Bu hukmun MAKINEDEKI
 # karsiligi `~/.claude/cron/isci.sh` MOTOR-YOK KAPISI'dir (uc anahtari yoksa
-# rc=1 + `HAL=MOTOR-YOK`); olcen kol `tools/motor-yok-kapisi-test.py` (3 kol:
-# mutant + kontrol + kapi-kaldirildi). `PRUVO_CLAUDE_ISCI_IZNI` o kolu ACMAZ.
+# rc=1 + `HAL=MOTOR-YOK`). `PRUVO_CLAUDE_ISCI_IZNI` o kolu ACMAZ. 15 Ara 2026:
+# m3/agy EMEKLI -> kol ulasilamaz, eski olcer `motor-yok-kapisi-test.py` silindi;
+# yeni hal `tools/isci-modelli-motor-test.py` R1-R4 (HAL=MOTOR-EMEKLI).
 # 🔴 1 KAS 2026 (KARARLAR 92): m3 KARANTINADAYKEN `agy` YEDEK_ISCI_MOTORLARI'dan devralir; Claude'a DUSUS hala YOK.
 #
 # 🔴 m3 DE 9 EYL RAPORUNDA ORAN >=1,5 TUTMAZSA IPTAL (Okan, ayni karar).
@@ -52,12 +53,17 @@ ISCI_MOTORLARI = ("minimax-m3", "kimi", "deepseek-pro", "deepseek-flash", "claud
 # Sonuc: nobet 76 tur boyunca is "dagitti" ama hicbiri kosmadi (`ONARIM=0` `KAPANAN=0`,
 # `USTUSTE_ONARIMSIZ=63`). Bir kati emekli etmek o kata ATANMIS isleri tasimiyor
 # ([[goc-yolu-eski-kapiya-takilir]]); goc icin dagitimin CANLI kumeden turemesi sart.
-CANLI_ISCI_MOTORLARI = ("minimax-m3",)
+# 🔴🔴 15 ARA 2026 — OKAN ONAYI ("Evet, uygulansin", BaBa 18:1x): m3 BITTI. Canli kat =
+# dogal Claude abonelik jetonu + ACIK model adi (`isci.sh sonnet|haiku`, `--model` yazili).
+# [0] sonnet = parti/onarim/kurali kod · [1] haiku = sayim/log/donusum/tarama/rapor.
+# Karantinadaki canli motor oteki modele SESSIZCE DUSMEZ (isci.sh MODELLI-MOTOR kolu).
+CANLI_ISCI_MOTORLARI = ("sonnet", "haiku")
 
 # m3 KARANTINA yedegi (1 Kas 2026, KARARLAR 92): yalniz m3 karantinadayken devralir.
 # Model YALNIZ gemini-3.8-flash-*; claude-* / gpt-oss YASAK. Ucretli plan / API anahtari
 # ACILMAZ. CANLI DEGIL (dagitim kumesine girmez), EMEKLI de DEGIL.
-YEDEK_ISCI_MOTORLARI = ("agy",)
+# 15 Ara 2026: YEDEK BOS (agy yedegi kapandi — isci.sh HAL=MOTOR-EMEKLI ile reddeder).
+YEDEK_ISCI_MOTORLARI = ()
 
 # Emekli: yeni is YOLLANMAZ. Kimlik tanimada gecerli kalir.
 # 🔴 7 Eyl 2026: "kimi" BU KUMEYE ALINDI (Okan karari 6 Eyl). Yani ona artik
@@ -70,7 +76,7 @@ YEDEK_ISCI_MOTORLARI = ("agy",)
 # dizge capasi atmistir; sirayi bozmak o nobetciyi "YASAK KAYDI DUSTU" diye
 # kirmizi yakar. Ayni nobetci bu dosyadaki emekli ad gecisine NON-GROWTH
 # tavan da uygular — buraya aciklama yazarken adi TEKRARLAMA.
-EMEKLI_ISCI_MOTORLARI = ("codex", "deepseek-pro", "deepseek-flash", "kimi")
+EMEKLI_ISCI_MOTORLARI = ("codex", "deepseek-pro", "deepseek-flash", "kimi", "minimax-m3")
 
 # === 17 AGU 2026 (K159): emekli motor SURELI PENCERESI KIMLIK KAYNAGI ===
 # Okan karari: emekli motor 17->20 AGU arasinda kapali kumeden CIKTI; 20->22 AGU kapali; 22 AGU
