@@ -150423,8 +150423,8 @@
         "model": "Discovery 2"
       }
     ],
-    "baslik": "Land Rover Discovery 2 Tavan Su Kanalı Bitiş Parçası",
-    "aciklama": "Discovery 2 tavan yağmur oluğu (su kanalı) uçlarına takılan bitiş/kapatma parçası; sağ ve sol taraf için ayrı versiyonları vardır.\n- Model dosyası: 2 dosya, 2 parça (2 adet farklı biçimli 114,9 × 70,1 × 48,8 mm)\n- Uyum: Land Rover Discovery 2 (model üretim yılları 1998-2004)\nYaklaşık dış ölçüler: 115 × 70 × 49 mm.",
+    "baslik": "Land Rover Discovery 2 Tavan Su Kanalı Bitiş Parçası (Sağ / Sol)",
+    "aciklama": "Discovery 2 tavan yağmur oluğu (su kanalı) uçlarına takılan bitiş/kapatma parçası; Sağ ve Sol seçeneği vardır, fiyat tek taraf içindir (iki taraf için Sağ ve Sol ayrı ayrı sepete eklenir).\n- Model dosyası: 2 dosya, 2 parça (sağ ve sol, farklı biçimli 114,9 × 70,1 × 48,8 mm)\n- Uyum: Land Rover Discovery 2 (model üretim yılları 1998-2004)\nYaklaşık dış ölçüler: 115 × 70 × 49 mm.",
     "fiyat": "350 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th3883999-1.jpg",
@@ -150433,7 +150433,17 @@
     "lisans": {
       "tur": "CC BY 4.0",
       "tasarimci": "greisinb"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ]
   },
   {
     "id": "land-rover-discovery-2-sunroof-su-tahliye-koseligi",
@@ -150502,8 +150512,8 @@
         "model": "Discovery 2"
       }
     ],
-    "baslik": "Land Rover Discovery 2 Arka Su Kanalı Bitiş Parçası Seti",
-    "aciklama": "Discovery 2 arka yağmur oluğu bitiş parçalarının (orijinal parça no. DBC101400) yerine geçen set; sol taraf için tasarlanmıştır, ayna alınarak sağ taraf da elde edilebilir.\n- Uyum: Land Rover Discovery 2 (kaynakta 1998–2004 yılları belirtilir)\nYaklaşık dış ölçüler: 199 × 139 × 31 mm.",
+    "baslik": "Land Rover Discovery 2 Arka Su Kanalı Bitiş Parçası Seti (Sağ / Sol)",
+    "aciklama": "Discovery 2 arka yağmur oluğu bitiş parçalarının (orijinal parça no. DBC101400) yerine geçen set; Sağ ve Sol seçeneği vardır (sağ taraf sol tasarımın aynası olarak üretilir), fiyat tek taraf içindir (iki taraf için Sağ ve Sol ayrı ayrı sepete eklenir).\n- Uyum: Land Rover Discovery 2 (kaynakta 1998–2004 yılları belirtilir)\nYaklaşık dış ölçüler: 199 × 139 × 31 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th5892814-1.jpg",
@@ -150514,7 +150524,17 @@
     "lisans": {
       "tur": "CC BY 4.0",
       "tasarimci": "the_real_vittorio"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ]
   },
   {
     "id": "land-rover-lr3-orta-sira-emniyet-kemeri-toka-tutucu",
