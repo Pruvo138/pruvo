@@ -24319,15 +24319,15 @@ Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimi
 def _royal_enfield_himalayan_plastik_parca():
     return _seo_md_to_html(r"""# Royal Enfield Himalayan Plastik Parça ve Aksesuar
 
-PRUVO, Royal Enfield Himalayan için katalogdaki hazır plastik parçaları sunar: çamurluk yükseltici ve aralayıcı, bagaj rafı, gösterge koruması, GPS ve kamera tutucusu, soket tutucu ve plaka adaptörü gibi uyumlu kalemler. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+PRUVO, Royal Enfield Himalayan için katalogdaki hazır plastik parçaları sunar: çamurluk yükseltici ve aralayıcı, gösterge koruması, GPS ve kamera tutucusu, soket tutucu ve plaka adaptörü gibi uyumlu kalemler. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
 
-Himalayan, uzun yolda ve zorlu zeminde kullanılan bir macera motosikleti olduğu için aksesuar ihtiyacı yüksektir: bagaj taşıma, elektronik cihaz bağlama, çamurluk ve far yüksekliği ve gösterge koruması başı çeker. Katalogda hem 411 hem 450 modeline ait kalemler ayrı ayrı yer alır; hangisinin motosikletinize uyduğu ürün sayfasındaki model bilgisinden okunur. Bu parçalar Royal Enfield'ın ürünü ya da orijinal ekipmanı değildir; uyumlu yan ürünlerdir.
+Himalayan, uzun yolda ve zorlu zeminde kullanılan bir macera motosikleti olduğu için aksesuar ihtiyacı yüksektir: elektronik cihaz bağlama, çamurluk ve far yüksekliği ve gösterge koruması başı çeker. Katalogda hem 411 hem 450 modeline ait kalemler ayrı ayrı yer alır; hangisinin motosikletinize uyduğu ürün sayfasındaki model bilgisinden okunur. Bu parçalar Royal Enfield'ın ürünü ya da orijinal ekipmanı değildir; uyumlu yan ürünlerdir.
 
 ## Himalayan'da dört parça grubu
 
 **Çamurluk ve far grubu.** Royal Enfield Himalayan Çamurluk Yükseltici ve Royal Enfield Himalayan Çamurluk Aralayıcı çamurluğun konumunu değiştiren kalemlerdir; Royal Enfield Himalayan 450 Far Yükseltici Adaptör far konumunu değiştirir. Royal Enfield Himalayan Salıncak Kolu Tapası ise salıncak kolu çevresindeki tapa kalemidir.
 
-**Bagaj ve taşıma grubu.** Royal Enfield Himalayan 450 Arka Bagaj Rafı ve Royal Enfield Himalayan 450 Üst Kutu Montajı taşıma düzenini kurar; Royal Enfield Himalayan Saklama Kutusu küçük eşyalar içindir. Bu kalemlerde taşıma kapasitesi, kullanılan malzemenin ve bağlantı noktasının sınırıyla belirlenir.
+**Saklama grubu.** Royal Enfield Himalayan Saklama Kutusu küçük eşyalar içindir; yük taşıyan bir parça değildir.
 
 **Gösterge, GPS ve kamera grubu.** Royal Enfield Himalayan 450 Gösterge Koruması, Royal Enfield Himalayan 450 Saat Arka Koruması ve Royal Enfield Himalayan Gösterge Braketi gösterge çevresini düzenler. Royal Enfield Himalayan GoPro Desteği ve Royal Enfield Himalayan Scram 411 GPS Montajı gidon üzerine cihaz bağlar; Royal Enfield Himalayan 12V Gösterge Plakası ise gösterge çevresindeki plaka kalemidir.
 
@@ -24335,7 +24335,7 @@ Himalayan, uzun yolda ve zorlu zeminde kullanılan bir macera motosikleti olduğ
 
 ## Doğru kalemi seçmek için kısa kontrol listesi
 
-Himalayan'da seçim iki modelden başlar: 411 ve 450 aynı ailede olsa da gövde ve gidon düzenleri aynı değildir. Ürün adında 411, 450 ya da Scram 411 yazıyorsa bunu motosikletinizle karşılaştırın; yazmıyorsa kalem model yılına göre ürün sayfasında kontrol edilir. İkinci adım işlevdir: çamurluk, bagaj, gösterge, GPS ya da kapak. Bagaj ve üst kutu gibi yük taşıyan kalemlerde taşınacak ağırlığın bağlantı noktasının sınırını aşmadığından emin olun. Son adımda dış kullanım için malzeme ve rengi ürün sayfasından seçin.
+Himalayan'da seçim iki modelden başlar: 411 ve 450 aynı ailede olsa da gövde ve gidon düzenleri aynı değildir. Ürün adında 411, 450 ya da Scram 411 yazıyorsa bunu motosikletinizle karşılaştırın; yazmıyorsa kalem model yılına göre ürün sayfasında kontrol edilir. İkinci adım işlevdir: çamurluk, gösterge, GPS ya da kapak. Gösterge ve GPS gibi cihaz tutan kalemlerde cihazınızın boyutunun ürün sayfasındaki bilgiyle uyuştuğunu, gidon ya da gösterge çevresindeki yerleşimin motosikletinizin modeline ait olduğunu kontrol edin. Son adımda dış kullanım için malzeme ve rengi ürün sayfasından seçin.
 
 ## Nasıl çalışır: katalogdaki hazır kalemi seçmek
 
@@ -24349,7 +24349,7 @@ Motosiklet parçası açık havada çalışır: güneş, yağmur, yol tozu ve ti
 
 ## Dürüst sınır: Himalayan plastik parçası neyi çözer, neyi çözmez
 
-PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Bu sayfadaki kalemler tutucu, kapak, tapa, adaptör ve koruma sınıfındadır; yük taşıyan şasi elemanı ya da süspansiyon parçasının yerini almaz. Bagaj rafı ve üst kutu montajı gibi taşıma kalemlerinin taşıyacağı yük, malzemenin ve bağlandığı noktanın dayanımıyla sınırlıdır; yükü bu sınırın içinde tutmak kullanıcının sorumluluğundadır.
+PRUVO parçayı ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Bu sayfadaki kalemler tutucu, kapak, tapa, adaptör ve koruma sınıfındadır; yük taşıyan şasi elemanı ya da süspansiyon parçasının yerini almaz. Bagaj rafı, üst kutu taşıyıcısı ve kutuyu motosiklete bağlayan taşıyıcı plaka gibi yük taşıyan parçaları hiçbir koşulda üretmiyoruz; orası sürüş güvenliğinin alanıdır.
 
 İkinci sınır kapsamdır: fren, yakıt hattı ve basınç gövdesi gibi sınıflar bu sayfanın konusu değildir; katalogda Himalayan için fren silindiri toz botu gibi kalemler de görünse bile fren sistemi parçaları plastik bir yan ürüne bırakılmamalıdır. Ürünler uyumlu parçalardır, motosikletin orijinal ekipmanı değildir.
 
@@ -24734,9 +24734,9 @@ Hazır ürünü sipariş edecekseniz ürün sayfasından malzeme ve renk seçimi
 def _bmw_r1200gs_plastik_parca():
     return _seo_md_to_html(r"""# BMW R1200GS Plastik Parça: Navigasyon ve Çanta
 
-PRUVO, BMW R1200GS ve R1200GS Adventure için plastik parçaları katalogdaki hazır kalemlerle hazırlar: navigasyon ve telefon tutucu braketleri, aksiyon kamera plakası, yan çanta kilit kapağı, çarpma bariyeri koruyucu seti ve bagaj rafı bağlantı parçaları. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
+PRUVO, BMW R1200GS ve R1200GS Adventure için plastik parçaları katalogdaki hazır kalemlerle hazırlar: navigasyon ve telefon tutucu braketleri, aksiyon kamera plakası, yan çanta kilit kapağı ve çarpma bariyeri koruyucu seti. Doğru kalem ürün sayfasından seçilir; malzeme ve renk aynı sayfada belirlenir, ardından sepete eklenip kartla online ödeme tamamlanır.
 
-R1200GS'te çoğu zaman aranan şey gövde paneli değil, üzerine takılan aksesuarın taşıyıcısıdır. Navigasyon cihazının askı, telefonun yuvası, aksiyon kameranın plakası ve yan çantanın kilidi ayrı ayrı kalemlerdir ve birbirinin yerine geçmez. Doğru yaklaşım ölçü uydurmak değil, modele uygun hazır kalemi seçmektir.
+R1200GS'te çoğu zaman aranan şey gövde paneli değil, üzerine takılan aksesuarın tutucusudur. Navigasyon cihazının askı, telefonun yuvası, aksiyon kameranın plakası ve yan çantanın kilidi ayrı ayrı kalemlerdir ve birbirinin yerine geçmez. Doğru yaklaşım ölçü uydurmak değil, modele uygun hazır kalemi seçmektir.
 
 ## R1200GS'te en çok sorulan beş parça
 
@@ -24746,13 +24746,13 @@ R1200GS'te çoğu zaman aranan şey gövde paneli değil, üzerine takılan akse
 
 **Aksiyon kamera ve ekran plakaları.** BMW R1200GS Aksiyon Kamera Montaj Plakası ve BMW R1200GS CarPlay Ekran Desteği (Uyarlanmış) gövde üzerindeki boş vidalı noktalara geçer. Bu plakaların görevi cihazı taşımaktır; kameranın ya da ekranın kendisi PRUVO ürünü değildir.
 
-**Yan çanta ve bagaj parçaları.** BMW R1200GS Yan Çanta Kilit Kapağı, BMW R1200GS LC Vario Yan Çanta Tutucu ve BMW R1200GS LC Vario Yan Çanta Tutucu farklı çanta sistemlerine aittir. Bagaj Rafı Vida Bağlantı Seti (BMW R1200GS K50 Uyumlu) ise rafın üst plakasını birleştiren bağlantı elemanıdır; çantanın kendisini taşımaz.
+**Yan çanta ve bagaj parçaları.** BMW R1200GS Yan Çanta Kilit Kapağı çantanın kilit mekanizmasına ait bir kapaktır; çantanın kendisini ve çantayı motosiklete bağlayan taşıyıcıyı kapsamaz.
 
 **Gövde ve çamurluk kalemleri.** BMW R1200GS / R1200GS Adventure Yan Rüzgâr Savuran (46637727241 / 46637727242), Ön Çamurluk Yükseltme Adaptörü +40mm (BMW R1200 R Roadster K53 Uyumlu), Far Izgarası Montaj Parçası (BMW R1200GS Hepco&Becker Uyumlu), Yardımcı Far LED Ayırıcı Halka (BMW R1200GS Adventure Uyumlu), Yan Sehpa Taban Genişletici (BMW R1200GS Rally 2013 Uyumlu) ve Koltuk Tutucusu (BMW R1200GS 2010 Uyumlu) gövdeyle ilgili kalemlerdir. Ön Çamurluk Yükseltme Adaptörü +40mm (BMW R1200 R Roadster K53 Uyumlu) R1200GS'e değil, R1200 R (K53) Roadster'a takılır.
 
 ## Nasıl çalışır: katalogdaki hazır kalemi seçmek
 
-Hazır kalem tarafında PRUVO kataloğunda BMW R1200GS'e özgü plastik parçalar var: BMW R1200GS USB Tutucu Braketi, BMW R1200GS Aksiyon Kamera Montaj Plakası, BMW R1200GS Garmin Zumo XT Navigasyon Montaj Braketi, BMW R1200GS Navigasyon Uzatma Braketi, BMW R1200GS Navigator V Navigasyon Desteği, BMW R1200GS TomTom Rider Navigasyon Desteği, Navigasyon Yuvası RAM Top Montajı (BMW Motosiklet Uyumlu), BMW R1200GS Yan Çanta Kilit Kapağı, BMW R1200GS LC Vario Yan Çanta Tutucu, BMW R1200GS LC Vario Yan Çanta Tutucu, BMW R1150GS/R1200GS Çarpma Bariyeri Koruyucu Seti, Bagaj Rafı Vida Bağlantı Seti (BMW R1200GS K50 Uyumlu), BMW R1200GS Samsung Galaxy S5 Neo Telefon Tutucu ve BMW R1200GS CarPlay Ekran Desteği (Uyarlanmış) gibi kalemler. Model yılı ve donanımınız katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
+Hazır kalem tarafında PRUVO kataloğunda BMW R1200GS'e özgü plastik parçalar var: BMW R1200GS USB Tutucu Braketi, BMW R1200GS Aksiyon Kamera Montaj Plakası, BMW R1200GS Garmin Zumo XT Navigasyon Montaj Braketi, BMW R1200GS Navigasyon Uzatma Braketi, BMW R1200GS Navigator V Navigasyon Desteği, BMW R1200GS TomTom Rider Navigasyon Desteği, Navigasyon Yuvası RAM Top Montajı (BMW Motosiklet Uyumlu), BMW R1200GS Yan Çanta Kilit Kapağı, BMW R1150GS/R1200GS Çarpma Bariyeri Koruyucu Seti, BMW R1200GS Samsung Galaxy S5 Neo Telefon Tutucu ve BMW R1200GS CarPlay Ekran Desteği (Uyarlanmış) gibi kalemler. Model yılı ve donanımınız katalogda karşılık bulduğunda doğru adres hazır üründür; ürün sayfasından malzeme ve rengi seçip siparişi tamamlarsınız.
 
 PRUVO'da katalog dışı bir parçayı sizin ölçünüzle tasarlayan bir akış yok; üretim, sitede hazır duran katalog kalemleriyle yapılır. Aradığınız kalemi katalogda bulamadıysanız WhatsApp hattımızdan yalnız sitede olup olmadığını sorabilirsiniz. Motosiklet parçalarının genel çerçevesi <a href="/motosiklet-plastik-parca-ozel-uretim/">motosiklet plastik parça üretimi</a> sayfasında; gidon ucu ve kumanda kutusu kapağı çözümleri <a href="/motosiklet-gidon-ucu-ve-kumanda-kutusu-kapagi-ozel-uretim/">motosiklet gidon ucu ve kumanda kutusu kapağı</a> sayfasında anlatılıyor.
 
@@ -24764,7 +24764,7 @@ Motosiklet parçaları yol, yağmur, çamur ve yaz güneşiyle birlikte çalış
 
 ## Dürüst sınır: R1200GS parçası neyi çözer, neyi çözmez
 
-PRUVO parçayı, ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Bu sayfadaki kalemler taşıyıcı, kapak ve koruyucu parçalardır; BMW R1150GS/R1200GS Çarpma Bariyeri Koruyucu Seti bir darbe önleyici değil, bariyerin üst yüzeyini koruyan kaplamadır ve yapısal dayanım sağlamaz. Yan çanta kilit kapağı çantanın kilit mekanizmasına aittir, çantanın kendisi ve kilit gövdesi PRUVO ürünü değildir. Navigasyon ve telefon tutucuları cihazı taşır, cihazın kendisi PRUVO ürünü değildir; tutucu ve cihaz, gidon tam sağa ve sola çevrildiğinde kumanda kollarına, kablolara ve depoya değmemelidir.
+PRUVO parçayı, ürün sayfasında seçtiğiniz geometri ve malzemeyle hazırlar. Bu sayfadaki kalemler tutucu, kapak ve koruyucu parçalardır; BMW R1150GS/R1200GS Çarpma Bariyeri Koruyucu Seti bir darbe önleyici değil, bariyerin üst yüzeyini koruyan kaplamadır ve yapısal dayanım sağlamaz. Yan çanta kilit kapağı çantanın kilit mekanizmasına aittir, çantanın kendisi ve kilit gövdesi PRUVO ürünü değildir. Navigasyon ve telefon tutucuları cihazı taşır, cihazın kendisi PRUVO ürünü değildir; tutucu ve cihaz, gidon tam sağa ve sola çevrildiğinde kumanda kollarına, kablolara ve depoya değmemelidir. Bagaj rafı, yan çanta ya da üst kutu taşıyıcısı ve kutuyu motosiklete bağlayan taşıyıcı plaka gibi yük taşıyan parçaları hiçbir koşulda üretmiyoruz; orası sürüş güvenliğinin alanıdır.
 
 İkinci sınır güvenlikle ilgilidir: fren, direksiyon, süspansiyon ve yakıt hattı gibi kalemler bizim işimizin dışında kalır. Yakıt hattı ve basınç gövdesi türü parçalar için özel bir sınır vardır; bu sayfa o alanı kapsamaz. Ürünler uyumlu parçalardır, BMW'nin orijinal ekipmanı değildir.
 
@@ -25058,7 +25058,7 @@ CONTENT_PAGES = [
     ("opel-corsa-astra-ve-zafira-telefon-tutucusu", "Opel Telefon Tutucusu: Corsa, Astra, Zafira, Combo", "Opel Corsa, Astra, Zafira ve Combo için telefon tutucusu: konsol içi, torpido, havalandırma ve bardaklık çözümleri PRUVO kataloğunda; malzeme ürün sayfasında.", _opel_corsa_astra_ve_zafira_telefon_tutucusu),
     ("fiat-500-punto-doblo-ve-ducato-telefon-tutucusu", "Fiat Telefon Tutucusu: 500, Punto, Doblo, Ducato", "Fiat 500, Punto, Doblo ve Ducato için telefon tutucusu: torpido, menfez, CD yuvası ve navigasyon soketi çözümleri PRUVO kataloğunda; malzeme ürün sayfasında seçilir.", _fiat_500_punto_doblo_ve_ducato_telefon_tutucusu),
     ("ducati-multistrada-panigale-ve-monster-plastik-parca", "Ducati Plastik Parça: Multistrada, Panigale, Monster", "Ducati Multistrada, Panigale ve Monster için uyumlu plastik parçalar: GPS ve telefon tutucu, plaka tutucu, kapak ve tapa PRUVO kataloğunda; malzeme seçilir.", _ducati_multistrada_panigale_ve_monster_plastik_parca),
-    ("royal-enfield-himalayan-plastik-parca", "Royal Enfield Himalayan Plastik Parça ve Aksesuar", "Royal Enfield Himalayan 411 ve 450 için uyumlu plastik parçalar: çamurluk yükseltici, bagaj rafı, GPS ve kamera tutucu, gösterge koruması PRUVO kataloğunda.", _royal_enfield_himalayan_plastik_parca),
+    ("royal-enfield-himalayan-plastik-parca", "Royal Enfield Himalayan Plastik Parça ve Aksesuar", "Royal Enfield Himalayan 411 ve 450 için uyumlu plastik parçalar: çamurluk yükseltici, GPS ve kamera tutucu, gösterge koruması PRUVO kataloğunda.", _royal_enfield_himalayan_plastik_parca),
     ("suzuki-vstrom-dl650-dl1000-ve-800de-plastik-parca", "Suzuki V-Strom Plastik Parça: DL650, DL1000, 800DE", "Suzuki V-Strom 250SX, DL650, DL1000 ve 800DE için uyumlu plastik parçalar: navigasyon ve telefon tutucu, gidon braketi, kapaklar PRUVO kataloğunda; malzeme seçilir.", _suzuki_vstrom_dl650_dl1000_ve_800de_plastik_parca),
     ("oto-paspas-sabitleme-klipsi-ve-tutucusu", "Oto Paspas Sabitleme Klipsi ve Tutucu Seçimi", "Oto paspas sabitleme klipsi, pimi ve tutucusu: Toyota, Hyundai, Ford, Mazda, BMW, VW ve Honda dahil model bazlı kalemler PRUVO kataloğunda; malzeme seçilir.", _oto_paspas_sabitleme_klipsi_ve_tutucusu),
     ("mercury-ve-mariner-dis-motor-plastik-parca", "Mercury ve Mariner Dış Motor Plastik Parça", "Mercury ve Mariner dış motorlarla uyumlu plastik parçalar: gaz ve vites kolu düğmeleri, su süzgeci, kılavuz boru ve trim kapağı PRUVO kataloğunda; malzeme seçilir.", _mercury_ve_mariner_dis_motor_plastik_parca),
