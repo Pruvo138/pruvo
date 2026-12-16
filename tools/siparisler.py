@@ -276,6 +276,10 @@ def format_siparis(row, acik=False):
             baslik = k.get("baslik") or k.get("id") or "?"
             mr = " / ".join(p for p in (k.get("malzeme"), k.get("renk")) if p)
             lines.append("  - %s" % baslik)
+            # Boy/varyant secimi (Sol/Sag, S/M/L): KATALOG etiketidir (Worker D1 listesine
+            # karsi dogrular, serbest metin DEGIL) -> kanal kapisina tabi degil, her zaman basilir.
+            if k.get("boy_etiket"):
+                lines.append("      secenek: %s" % k.get("boy_etiket"))
             lines.append("      %s | adet: %s | tutar: %s"
                           % (mr or "-", k.get("adet", "?"),
                              tl(k.get("tutar_kurus") or 0)))

@@ -96,9 +96,14 @@ function katalog(kolonsuz) {
       const out = {};
       for (const c of secilen) { if (c in urun) out[c] = urun[c]; }
       return {results: idler.includes(urun.id) ? [out] : []};
-    }}; }};
+    },
+    // /baslat yolu: siparis no carpisma sorgusu (yok) + INSERT (D1 kaydi yakalanir).
+    async first() { return null; },
+    async run() { if (/^\s*INSERT INTO siparisler/.test(sql)) yazilan.push(idler); return {}; },
+    }; }};
   }};
 }
+const yazilan = [];
 
 let ip = 1;
 async function prova(boy, kolonsuz=false) {
@@ -129,6 +134,43 @@ const gocYok = await prova("L", true);
 if (gocYok.kod !== 400 || gocYok.govde.hata !== "boy-desteklenmiyor") {
   throw new Error("D1 kolonu yokken fail-closed davranmadi: " + JSON.stringify(gocYok));
 }
+// URETIME GIDEN BILGI (17 Ara 2026): dogrulanan boy_etiket siparis satirina YAZILMALI —
+// yoksa D1 kaydi / Telegram / e-posta / panel Sol mu Sag mi bilmez (yanlis parca basilir).
+if (gecerli.govde.satirlar[0].boy_etiket !== "L") {
+  throw new Error("/fiyat satiri boy_etiket tasimiyor (sepetiFiyatla dusuruyor): " +
+    JSON.stringify(gecerli.govde.satirlar[0]));
+}
+// /baslat havale yolu (iyzico'suz; Turnstile/hiz siniri binding'i yok -> fail-open kollari):
+// D1 INSERT'in urunler JSON'u + Telegram mesaji boy_etiket'i tasir.
+const telegramlar = [];
+globalThis.fetch = async (u, o) => {
+  if (String(u).indexOf("/sendMessage") !== -1) telegramlar.push(JSON.parse(o.body).text);
+  return new Response("{}", {status: 200});
+};
+const bekleyen = [];
+const hv = await worker.fetch(new Request("https://pruvo3d.com/api/shop/baslat", {method:"POST",
+  headers:{"Content-Type":"application/json", "CF-Connecting-IP":"10.0.1.1"},
+  body:JSON.stringify({odeme:"havale", sozlesme_onay:true,
+    sepet:[{id:urun.id, malzeme:"PLA", renk:"Siyah", renk_ozel:"", boy_etiket:"L", adet:1}],
+    musteri:{ad:"Test Musteri", tel:"5425551122", eposta:"test@example.com", sehir:"Mugla",
+             adres:"Test mahallesi no 1"}})}),
+  {SITE_URL:"https://pruvo3d.com", KATALOG:katalog(false), HAVALE_IBAN:"TR00TEST",
+   HAVALE_UNVAN:"TEST", TELEGRAM_TOKEN:"t", TELEGRAM_CHAT:"c"},
+  {waitUntil(p){ bekleyen.push(p); }});
+await Promise.all(bekleyen);
+const hvGovde = await hv.json();
+if (hv.status !== 200 || !hvGovde.havale) {
+  throw new Error("/baslat havale 200 donmedi: " + hv.status + " " + JSON.stringify(hvGovde));
+}
+const d1Urunler = (yazilan[0] || []).find((x) => typeof x === "string" && x.startsWith("[{"));
+const d1Satir = d1Urunler ? JSON.parse(d1Urunler)[0] : null;
+if (!d1Satir || d1Satir.boy_etiket !== "L") {
+  throw new Error("D1 siparis kaydi boy_etiket tasimiyor: " + d1Urunler);
+}
+if (!telegramlar.length || telegramlar[0].indexOf("[Seçenek: L]") === -1) {
+  throw new Error("Okan Telegram bildirimi secenegi soylemiyor: " + JSON.stringify(telegramlar));
+}
+console.log("URETIM_BILGISI D1=L TELEGRAM=L");
 '''
 
 

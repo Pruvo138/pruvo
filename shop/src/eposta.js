@@ -98,7 +98,9 @@ function satirTablosu(satirlar, sinif) {
     const sinifEtiketi = etiketBas
       ? "<br><small style='color:#6b7280'>" + kac(S.satirBeyani(s && s.tur)) + "</small>"
       : "";
-    const detay = s.parametre_detay ? "<br><small>" + kac(s.parametre_detay) + "</small>" : "";
+    const detay = (s.parametre_detay ? "<br><small>" + kac(s.parametre_detay) + "</small>" : "") +
+      // Boy/varyant secimi (S/M/L, Sol/Sag) — uretim bilgisi, musteri de gorsun.
+      (s.boy_etiket ? "<br><small>Seçenek: " + kac(s.boy_etiket) + "</small>" : "");
     const renk = s.renk_ozel || s.renk || "";
     const baslikMetin = kac(s.baslik);
     // Baslik urunun kalici sayfasina link (id varsa) — mail istemcisi resmi engellese de link

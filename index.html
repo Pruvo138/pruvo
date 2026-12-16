@@ -2314,6 +2314,7 @@ setTimeout(L,5000);})();
                   adet: PRUVO_SECENEK.adetDuzelt(satir.adet) };
     if(satir.parametreler){ kalem.parametreler = satir.parametreler; }
     if(satir.yazi_renk){ kalem.yazi_renk = satir.yazi_renk; }
+    if(satir.boy_etiket){ kalem.boy_etiket = satir.boy_etiket; }
     return kalem;
   }
   function provaSonucu(satir){
@@ -2802,6 +2803,9 @@ setTimeout(L,5000);})();
     "gecersiz-adet": "Adet 1-99 arasında olmalı.",
     "renk-ozel-bos": "Özel renk seçtiniz — hangi rengi istediğinizi yazın.",
     "boy-desteklenmiyor": "Bu üründe boy seçimi şu an ödeme ile alınamıyor; WhatsApp'tan yazın.",
+    // Worker boy kolunun 400'leri (17 Ara 2026): seçim yok / katalogda olmayan seçim.
+    "boy-secimi-zorunlu": "Sepetinizdeki bir üründe seçenek seçilmemiş. Lütfen ürünü sepetten çıkarıp ürün sayfasından seçeneği (ör. Sol/Sağ, boy) seçerek tekrar ekleyin.",
+    "gecersiz-boy": "Sepetinizdeki bir ürünün seçeneği artık geçerli değil. Lütfen ürünü sepetten çıkarıp ürün sayfasından seçeneği (ör. Sol/Sağ, boy) yeniden seçerek ekleyin.",
     "musteri-ad": "Ad Soyad en az 3 karakter olmalı.",
     "musteri-tel": "Telefon numarası geçersiz görünüyor.",
     "musteri-eposta": "E-posta adresi geçersiz görünüyor.",
@@ -2888,6 +2892,10 @@ setTimeout(L,5000);})();
         // + secenekler.js IKI_RENK_EK_KURUS ek ucretini uygular — bugun 0; gonderilmezse
         // Worker 2. rengi goremez -> ucret geri acilirsa eksik tahsilat).
         if(L.satir.yazi_renk){ kalem.yazi_renk = L.satir.yazi_renk; }
+        // Boy/varyant secimi (S/M/L, Sol/Sag): Worker D1 boy_secenekleri dolu urunde
+        // boy_etiket'siz kalemi 400 boy-secimi-zorunlu ile reddeder, fiyati boy farkiyla
+        // hesaplar ve uretime giden siparis kalemine yazar (17 Ara 2026 canli kirik).
+        if(L.satir.boy_etiket){ kalem.boy_etiket = L.satir.boy_etiket; }
         return kalem;
       });
       // Foto kalemi varsa aydınlatma onayı gövdede gider: TÜM foto satırları onaylı ve AYNI metin sürümünde

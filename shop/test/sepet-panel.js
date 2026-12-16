@@ -168,6 +168,8 @@ function kartOzeti(p) {
   // (cayma hakki metni) yolunu surer; aynadan dusmesi edge modunda ikisini birden
   // sessizce bozardi -> test 15 bu ekseni kosar.
   if (p.tur === "fiziksel") { k.tur = "fiziksel"; }
+  // Boy varyanti (canli kart_ozeti, tools/build.py: kosullu tasinir) — sepet fiyati boyFarki.
+  if (p.boy_secenekleri && p.boy_secenekleri.length) { k.boy_secenekleri = p.boy_secenekleri; }
   return k;
 }
 
@@ -240,7 +242,8 @@ async function sayfaKur(ayar) {
         return cevap(p.govde || {}, p.ok !== false, p.durum || (p.ok === false ? 400 : 200));
       }
       // POST /api/shop/baslat — test 9 yalniz ISTEGI inceler; cevap notr 400.
-      if (u.indexOf("/baslat") !== -1) { return cevap({ hata: "test-baslat" }, false, 400); }
+      // ayar.baslatCevap (test 19): Worker 400 govdesi (or. {hata:"boy-secimi-zorunlu"}).
+      if (u.indexOf("/baslat") !== -1) { return cevap(ayar.baslatCevap || { hata: "test-baslat" }, false, 400); }
 
       // Firsat tazelemesi: sepetteki eksik id'ler (/katalog?ids=a,b) — havuz tazeKatalog.
       if (u.indexOf("ids=") !== -1) {
@@ -1194,6 +1197,83 @@ async function test18KargoNotu() {
   }
 }
 
+
+// ================================================================ BOY (Sol/Sag, S/M/L) ODEME
+/* 19 — CANLI SATIS KIRIGI (17 Ara 2026, Okan "odemede sorun nerde"): odeme dugmesi /baslat
+   kalemini {id, malzeme, renk, renk_ozel, adet, ...} kuruyor, sepet satirindaki boy_etiket'i
+   GONDERMIYORDU. Worker (shop/src/index.js sepetiFiyatla) D1 boy_secenekleri dolu urunde
+   boy_etiket'siz kalemi 400 {hata:"boy-secimi-zorunlu"} ile reddeder; bu kod HATA_METNI'nde
+   de olmadigindan musteri jenerik "Odeme baslatilamadi" goruyordu. Kirik 116128af'dan
+   (14 Agu) beri S/M/L urunlerinde, 16 Ara'dan beri Sol/Sag urunlerinde (4 urun).
+   Sozlesme: (a) /baslat govdesindeki kalem satirin boy_etiket'ini AYNEN tasir; boysuz satirda
+   alan HIC basilmaz. (b) boy-secimi-zorunlu / gecersiz-boy 400'u jenerik metne DUSMEZ.
+   Fix'siz index.html'de KIRMIZI yanar (olculdu: 19a + 19b + 19c kirmizi). */
+
+const BOY_URUN = {
+  id: "nissan-xtrail-t32-arka-koltuk-kaydirma-kolu", kategori: "Otomobil", marka: ["Nissan"],
+  baslik: "Test Sol/Sag Urun", aciklama: "test", fiyat: "220 TL", gorseller: [],
+  boy_secenekleri: [{ etiket: "Sol", fark_tl: 0 }, { etiket: "Sağ", fark_tl: 0 }],
+};
+const BOY_GENERIK = "Ödeme başlatılamadı. WhatsApp'tan sipariş verebilirsiniz.";
+
+function odemeFormuDoldur(s) {
+  s.el("oAd").value = "Test Musteri"; s.el("oTel").value = "5425551122";
+  s.el("oEposta").value = "test@pruvo3d.com"; s.el("oSehir").value = "Fethiye";
+  s.el("oAdres").value = "Test mahallesi no 1 Fethiye";
+  s.el("oOnay").checked = true;
+}
+
+async function test19BoyEtiketiOdemede() {
+  // 19a — boy secili satir: kalem.boy_etiket = "Sağ" (unicode dahil AYNEN); boysuz satirda alan yok.
+  {
+    const hatalar = [];
+    const s = await sayfaKur({
+      sepet: [
+        { id: BOY_URUN.id, malzeme: "PLA", renk: "Siyah", renk_ozel: "", boy_etiket: "Sağ", adet: 1 },
+        { id: GERCEK.id, malzeme: "PLA", renk: "Siyah", renk_ozel: "", boy_etiket: null, adet: 1 },
+      ],
+      katalog: [GERCEK, BOY_URUN],
+    });
+    odemeFormuDoldur(s);
+    s.el("odemeForm").tetikle("submit", { preventDefault() {} });
+    await bekle(30);
+    const istek = s.fetchIzi.find((f) => f.url.indexOf("/baslat") !== -1);
+    if (!istek) {
+      hatalar.push("odeme istegi hic gitmedi");
+    } else {
+      const sepet = JSON.parse(istek.opts.body).sepet || [];
+      const boylu = sepet.find((k) => k.id === BOY_URUN.id) || {};
+      const boysuz = sepet.find((k) => k.id === GERCEK.id) || {};
+      if (boylu.boy_etiket !== "Sağ") {
+        hatalar.push("boy secili kalemde boy_etiket=" + JSON.stringify(boylu.boy_etiket) +
+          " (\"Sağ\" olmali) — Worker 400 boy-secimi-zorunlu doner");
+      }
+      if ("boy_etiket" in boysuz) {
+        hatalar.push("boysuz kalemde boy_etiket alani basildi: " + JSON.stringify(boysuz.boy_etiket));
+      }
+    }
+    rapor("19a /baslat kalemi boy_etiket tasir (boysuzda alan yok)", hatalar,
+      "boylu kalem boy_etiket=\"Sağ\", boysuz kalemde alan yok");
+  }
+  // 19b/19c — Worker boy 400'leri musteriye jenerik metin olarak DUSMEZ.
+  for (const [harf, kod] of [["b", "boy-secimi-zorunlu"], ["c", "gecersiz-boy"]]) {
+    const hatalar = [];
+    const s = await sayfaKur({
+      sepet: [{ id: BOY_URUN.id, malzeme: "PLA", renk: "Siyah", renk_ozel: "", boy_etiket: "Sol", adet: 1 }],
+      katalog: [BOY_URUN],
+      baslatCevap: { hata: kod, id: BOY_URUN.id },
+    });
+    odemeFormuDoldur(s);
+    s.el("odemeForm").tetikle("submit", { preventDefault() {} });
+    await bekle(30);
+    const metin = s.el("odemeHata").textContent || "";
+    if (!metin) { hatalar.push("odemeHata bos (istek gitmedi mi?)"); }
+    else if (metin === BOY_GENERIK) { hatalar.push("'" + kod + "' jenerik metne dustu: " + metin); }
+    else if (!/seçeneği/.test(metin)) { hatalar.push("metin secenek secimini soylemiyor: " + metin); }
+    rapor("19" + harf + " HATA_METNI['" + kod + "'] musteriye secenegi sectirir", hatalar, metin);
+  }
+}
+
 // ---------------------------------------------------------------- akis
 
 async function main() {
@@ -1216,6 +1296,7 @@ async function main() {
   test16MusteriNotuKablosu();
   test17SepetWaButonuYok();
   await test18KargoNotu();
+  await test19BoyEtiketiOdemede();
   console.log("\nSONUC: " + gecen + " gecti, " + kalan + " kaldi" +
     (kalan ? "" : " — HEPSI YESIL ✅"));
   process.exit(kalan ? 1 : 0);

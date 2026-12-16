@@ -87,6 +87,11 @@ function cors(env) {
  *  fiziksel urunde alanlar BOS yazilir); burasi yalnizca BICIMLEYICI — bos alan "beyan yok"
  *  demektir ve "" doner, cagiran yuzey o zaman ibareyi HIC basmaz. Kural burada TEKRARLANMAZ
  *  (`tur` kontrolu yok): tek karar noktasi satirin kuruldugu yerdir. */
+/** Siparis satirinin BOY/VARYANT secimi (S/M/L, Sol/Sag) — uretim bilgisi; yoksa "". */
+function secenekEki(s) {
+  return (s && s.boy_etiket) ? " [Seçenek: " + s.boy_etiket + "]" : "";
+}
+
 function kalemSecimi(s, ayrac) {
   const m = (s && s.malzeme) || "";
   const r = (s && (s.renk_ozel || s.renk)) || "";
@@ -499,6 +504,10 @@ async function sepetiFiyatla(env, kalemler) {
       renk: fizikselKalem ? "" : k.renk,
       renk_ozel: fizikselKalem ? "" : k.renk_ozel,
       ...(fizikselKalem ? { tur: SECENEK.TUR_FIZIKSEL } : {}),
+      // Boy/varyant secimi (S/M/L, Sol/Sag) URETIM BILGISIDIR: yukarida D1 kanonik listesine
+      // karsi dogrulandi; satira yazilmazsa D1 kaydi/e-posta/Telegram/panel Sol mu Sag mi
+      // bilmez -> yanlis parca basilir (17 Ara 2026: alan dogrulanip DUSURULUYORDU).
+      ...(k.boy_etiket ? { boy_etiket: k.boy_etiket } : {}),
       adet: k.adet,
       birim_kurus: birimKurus, tutar_kurus: tutar, ...ekAlanlar,
     });
@@ -709,7 +718,8 @@ async function baslat(request, env, url, ctx) {
     // musteri dekontunda "Tekne boyasi (ASA, turuncu)" GORMEZ.
     const secim = kalemSecimi(s, ", ");
     const adetMetni = s.adet > 1 ? s.adet + " adet" : "";
-    const parantez = [secim, adetMetni].filter(Boolean).join(", ");
+    // Boy/varyant (Sol/Sag) dekontta da gorunur: ayni urunun Sol + Sag iki satiri ayirt edilsin.
+    const parantez = [secim, s.boy_etiket || "", adetMetni].filter(Boolean).join(", ");
     return {
       id: bid,
       name: (s.baslik + (parantez ? " (" + parantez + ")" : "") + detay).slice(0, 120),
@@ -916,6 +926,8 @@ async function fiyatProva(request, env) {
       const c = { id: s.id, adet: s.adet, birim_kurus: s.birim_kurus,
                   tutar_kurus: s.tutar_kurus };
       if (s.parametre_detay) { c.parametre_detay = s.parametre_detay; }
+      // Musterinin kendi sectigi (D1 listesine karsi dogrulanmis) secenek — yeni bilgi sizmaz.
+      if (s.boy_etiket) { c.boy_etiket = s.boy_etiket; }
       return c;
     }),
     urun_kurus: toplamKurus,
@@ -1374,7 +1386,7 @@ function havaleMesaji(siparisNo, satirlar, urunKurus, kargoKurus, tahsilatKurus,
   // Beyan bos ise (fiziksel kalem) " — ASA / turuncu" ibaresi HIC basilmaz; bkz. kalemSecimi.
   const kalemler = satirlar.map((s) =>
     "• " + s.baslik + (kalemSecimi(s) ? " — " + kalemSecimi(s) : "") +
-    (s.parametre_detay ? " [" + s.parametre_detay + "]" : "") +
+    (s.parametre_detay ? " [" + s.parametre_detay + "]" : "") + secenekEki(s) +
     " × " + s.adet + " = " + kurusTL(s.tutar_kurus)).join("\n");
   return "🏦 HAVALE BEKLENIYOR: " + siparisNo + " " + kurusTL(tahsilatKurus) +
     "\n" + kalemler +
@@ -1393,7 +1405,7 @@ function siparisMesaji(siparis, det) {
   try { satirlar = JSON.parse(siparis.urunler) || []; } catch (e) { satirlar = []; }
   const kalemler = satirlar.map((s) =>
     "• " + s.baslik + (kalemSecimi(s) ? " — " + kalemSecimi(s) : "") +
-    (s.parametre_detay ? " [" + s.parametre_detay + "]" : "") +
+    (s.parametre_detay ? " [" + s.parametre_detay + "]" : "") + secenekEki(s) +
     " × " + s.adet + " = " + kurusTL(s.tutar_kurus)).join("\n");
   const kargo = siparis.kargo_kurus || 0;
   return "🛒 YENI SIPARIS (odendi) — " + siparis.siparis_no +

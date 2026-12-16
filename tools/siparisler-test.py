@@ -126,6 +126,8 @@ SAHTE_SATIR = {
         "malzeme": "PLA",
         "renk": "Kirmizi",
         "adet": 3,
+        # Boy/varyant secimi (17 Ara 2026): uretim bilgisi, TTY'den bagimsiz basilir.
+        "boy_etiket": "Sağ",
         "birim_kurus": 4115,
         "tutar_kurus": 12345,
         "parametre_detay": "Bu cok uzun bir parametre detayidir ve kisaltilmasi beklenir " * 2,
@@ -163,6 +165,7 @@ def test_5_format_alanlari():
         "******2233",                # musteri_tel "5551112233"  -> maskeli
         "Test Urun Basligi",
         "PLA / Kirmizi",
+        "secenek: Sağ",              # boy_etiket (Sol/Sag) — TTY disinda da basilir
         "adet: 3",
         siparisler.tl(12345),
     ]

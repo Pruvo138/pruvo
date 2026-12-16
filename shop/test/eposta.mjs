@@ -189,5 +189,20 @@ console.log("S) SADE CERCEVE (Okan 14 Eki 12:5x: sehir satiri + WhatsApp kapanis
   }
 }
 
+console.log("B) BOY/VARYANT SECIMI (17 Ara 2026: Sol/Sag uretim bilgisi e-postada gorunur)");
+{
+  const BOYLU = { ...RESIMSIZ, id: "nissan-kol", baslik: "Nissan Kol", boy_etiket: "Sağ" };
+  const BOY_XSS = { ...RESIMSIZ, boy_etiket: "<b>x</b>" };
+  for (const [ad, h] of [["onay musteri", onayEpostasiHtml(SIPARIS, [BOYLU], DOKUM, false)],
+                         ["onay satici", onayEpostasiHtml(SIPARIS, [BOYLU], DOKUM, false, true)],
+                         ["kargo", kargoEpostasiHtml(SIPARIS, [BOYLU], "Yurtici", "123")]]) {
+    ol("B " + ad + ": 'Seçenek: Sağ' satirda", h.includes("Seçenek: Sağ"));
+  }
+  const bos = onayEpostasiHtml(SIPARIS, [RESIMSIZ], DOKUM, false);
+  ol("B boysuz kalemde 'Seçenek:' YOK", !bos.includes("Seçenek:"));
+  const xss = onayEpostasiHtml(SIPARIS, [BOY_XSS], DOKUM, false);
+  ol("B boy_etiket kacisli", !xss.includes("Seçenek: <b>x</b>"));
+}
+
 console.log("\nSONUC: " + gecen + " gecti, " + kalan + " kaldi" + (kalan ? "" : " — HEPSI YESIL ✅"));
 process.exit(kalan ? 1 : 0);
