@@ -451284,12 +451284,22 @@
       "Nissan"
     ],
     "baslik": "Nissan X-Trail (T32) arka koltuk kaydırma kolu",
-    "aciklama": "04.2014-01.2017 model X-Trail T32'nin arka koltuk kaydırma kolunun (OE 885234BK0A/885734BK0B) yedeğidir.\n- Model dosyası: 1 dosya, 1 parça (83,1 × 62,9 × 46,5 mm)\n- Uyum: Nissan X-Trail (T32) (kaynakta 04.2014 - 01.2017 model yılı belirtilir)\nYaklaşık dış ölçüler: 83 × 63 × 46 mm.",
+    "aciklama": "04.2014-01.2017 model X-Trail T32'nin arka koltuk kaydırma kolunun (OE 885234BK0A/885734BK0B) yedeğidir.\n- Model dosyası: 1 dosya, 1 parça (83,1 × 62,9 × 46,5 mm)\n- Uyum: Nissan X-Trail (T32) (kaynakta 04.2014 - 01.2017 model yılı belirtilir)\n- Sol = sürücü tarafı (OE 88573-4BK0B), Sağ = yolcu tarafı (OE 88523-4BK0A); sipariş verirken tarafı seçin, iki taraf için her birinden birer adet ekleyin.\nYaklaşık dış ölçüler: 83 × 63 × 46 mm.",
     "fiyat": "220 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th7081199-1.jpg",
       "https://media.pruvo3d.com/urunler/th7081199-2.jpg",
       "https://media.pruvo3d.com/urunler/th7081199-3.jpg"
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
     ]
   },
   {
