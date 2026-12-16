@@ -1577,6 +1577,21 @@ jobs:
       - name: "Boy varyanti kabul kapisi (D1 -> edge kart -> odeme fiyat paritesi)"
         run: python3 tools/boy-secenekleri-kabul.py
 
+      # BOY KURALI TEK KARAR (17 Ara 2026 canli satis kirigi sonrasi, Okan: "bundan sonra
+      # eklenecek varyasyonlu urunler icin de duzelt"): katalog yazim kurali (arama.py) ile
+      # Worker okuyucusu (shop/src/boy-secenek.js) ortak vaka dosyasinda + CANLI katalogdaki
+      # her boy urununde AYNI karari verir; Worker satir-ici ikinci kural tasimaz. Eski
+      # satir-ici kural 28 vakanin 8'inde ayrisiyordu (olculdu). BLOKLAYICI: para yolu.
+      - name: "Boy kurali paritesi (katalog arama.py == Worker boy-secenek.js)"
+        run: python3 tools/boy-secenek-parite-test.py
+
+      # BOY URUNLERI UCTAN UCA: urunler.json'daki HER boy_secenekleri urunu x HER etiket
+      # (sayi sabit DEGIL) GERCEK urun sayfasi JS'i -> index.html /baslat govdesi -> Worker
+      # /fiyat zincirinden gecer. Yeni boylu urun eklendiginde kendiliginden kapsama girer.
+      # 17 Ara kirigi (index.html /baslat boy_etiket'i dusuruyordu) H2'de KIRMIZI yanar.
+      - name: "Boy urunleri uctan uca (sayfa -> sepet -> /baslat -> Worker)"
+        run: python3 tools/boy-sepet-odeme-test.py
+
       # ABS: FIYAT TUREMESI + KATEGORI SUZGECI (shop/test/abs-kapisi.mjs). Okan 14 Agu:
       # ABS satisa geri acildi, fiyati ASA ile BIREBIR; Ev/Ofis/Dekorasyon/Skan Art/
       # Oyun-Hobi'de SECILEMEZ. Iki sessiz-hata sinifi olculur:

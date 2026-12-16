@@ -1,0 +1,33 @@
+{
+  "_aciklama": "Boy/varyant secenekleri ORTAK vaka dosyasi. Beklenen karar BURADA YAZILMAZ (ucuncu kopya olurdu): tools/boy-secenek-parite-test.py her vakayi tools/arama.py boy_secenekleri_sebebi ve shop/src/boy-secenek.js boySecenekleriSebebi ile kosar, iki kararin AYNI oldugunu olcer. 'json' alani JSON METNIDIR (iki dil de ayni metni ayristirir).",
+  "vakalar": [
+    {"ad": "gecerli Sol/Sag", "json": "[{\"etiket\":\"Sol\",\"fark_tl\":0},{\"etiket\":\"Sağ\",\"fark_tl\":0}]"},
+    {"ad": "gecerli S/M/L farkli", "json": "[{\"etiket\":\"S\",\"fark_tl\":0},{\"etiket\":\"M\",\"fark_tl\":40},{\"etiket\":\"L\",\"fark_tl\":90}]"},
+    {"ad": "bos dizi", "json": "[]"},
+    {"ad": "fark_tl alani yok (0 sayilir)", "json": "[{\"etiket\":\"Sol\"},{\"etiket\":\"Sağ\"}]"},
+    {"ad": "fark_tl negatif", "json": "[{\"etiket\":\"L\",\"fark_tl\":-1}]"},
+    {"ad": "fark_tl ondalik", "json": "[{\"etiket\":\"L\",\"fark_tl\":1.5}]"},
+    {"ad": "fark_tl metin", "json": "[{\"etiket\":\"L\",\"fark_tl\":\"50\"}]"},
+    {"ad": "fark_tl null", "json": "[{\"etiket\":\"L\",\"fark_tl\":null}]"},
+    {"ad": "fark_tl bool", "json": "[{\"etiket\":\"L\",\"fark_tl\":true}]"},
+    {"ad": "fark_tl 1.0 (BEYANLI KOR NOKTA: JS 1'i ayirt edemez)", "json": "[{\"etiket\":\"L\",\"fark_tl\":1.0}]", "beyanli_kor_nokta": true},
+    {"ad": "etiket bos", "json": "[{\"etiket\":\"\",\"fark_tl\":0}]"},
+    {"ad": "etiket yalniz bosluk", "json": "[{\"etiket\":\"   \",\"fark_tl\":0}]"},
+    {"ad": "etiket bas bosluk", "json": "[{\"etiket\":\" Sol\",\"fark_tl\":0}]"},
+    {"ad": "etiket son sekme", "json": "[{\"etiket\":\"Sol\\t\",\"fark_tl\":0}]"},
+    {"ad": "etiket NBSP sonek", "json": "[{\"etiket\":\"Sol\\u00a0\",\"fark_tl\":0}]"},
+    {"ad": "etiket sayi", "json": "[{\"etiket\":5,\"fark_tl\":0}]"},
+    {"ad": "etiket yok", "json": "[{\"fark_tl\":0}]"},
+    {"ad": "etiket 60 karakter", "json": "[{\"etiket\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"fark_tl\":0}]"},
+    {"ad": "etiket 61 karakter", "json": "[{\"etiket\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"fark_tl\":0}]"},
+    {"ad": "etiket 31 emoji (kod noktasi 31, UTF-16 62)", "json": "[{\"etiket\":\"\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\\ud83d\\ude97\",\"fark_tl\":0}]"},
+    {"ad": "cift etiket", "json": "[{\"etiket\":\"Sol\",\"fark_tl\":0},{\"etiket\":\"Sol\",\"fark_tl\":10}]"},
+    {"ad": "bilinmeyen alan", "json": "[{\"etiket\":\"Sol\",\"fark_tl\":0,\"stok\":3}]"},
+    {"ad": "eleman nesne degil", "json": "[\"Sol\",\"Sağ\"]"},
+    {"ad": "eleman null", "json": "[null]"},
+    {"ad": "eleman dizi", "json": "[[\"Sol\",0]]"},
+    {"ad": "dizi degil (nesne)", "json": "{\"etiket\":\"Sol\",\"fark_tl\":0}"},
+    {"ad": "dizi degil (metin)", "json": "\"Sol\""},
+    {"ad": "dizi degil (null)", "json": "null"}
+  ]
+}

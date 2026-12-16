@@ -41,6 +41,8 @@ import { uretimVekil, VEKIL_ONEK } from "./uretim-vekil.js";
 // Siparis numarasi ureteci TEK KAYNAK (ortak modulde; 1 Agu 2026'da WhatsApp siparis ucu
 // icin ayrildi, uc 6 Eki 2026'da emekli — modul yine tek kaynak).
 import { yeniSiparisNo } from "./siparis-no.js";
+// Boy/varyant (S/M/L, Sol/Sag) D1 kolon okuyucusu — katalog kuraliyla parite testli tek okuyucu.
+import { boySecenekleriCoz } from "./boy-secenek.js";
 import { epostaAkisi, onayEpostasiHtml, okanaBildir } from "./eposta.js";
 import { olcumGonder, olcumLog } from "./olcum.js";
 import { biletUret, biletDogrula } from "./olcum-bilet.js";
@@ -389,15 +391,10 @@ async function sepetiFiyatla(env, kalemler) {
     // ile tahsil edilen fiyatin kaynagi TEKTIR. Cevirmenin sarti canlida olculdu: FAZ 3 golge
     // raporu 17/17 urunde `ayni`, fark_kurus_toplam = 0 (bkz. konfigur-golge.js).
     const d1Konfigur = d1Coz(u.konfigur);   // obje | null (bos/kolonsuz) | undefined (bozuk)
-    let boySecenekleri = null;
-    if (typeof u.boy_secenekleri === "string") {
-      try {
-        const aday = JSON.parse(u.boy_secenekleri);
-        if (Array.isArray(aday) && aday.every((s) => s && typeof s === "object" &&
-            typeof s.etiket === "string" && s.etiket !== "" &&
-            Number.isInteger(s.fark_tl) && s.fark_tl >= 0)) boySecenekleri = aday;
-      } catch (e) { /* asagidaki fail-closed hukum */ }
-    }
+    // Kural TEK: katalog yazim kapisiyla (tools/arama.py boy_secenekleri_sebebi) AYNI karari
+    // veren okuyucu (./boy-secenek.js; parite: tools/boy-secenek-parite-test.py). Kolon yok /
+    // bozuk / kurala aykiri -> null -> asagidaki fail-closed hukum.
+    let boySecenekleri = boySecenekleriCoz(u.boy_secenekleri);
     if (boySecenekleri === null) {
       if (k.boy_etiket) return { hata: { hata: "boy-desteklenmiyor", id: k.id }, kod: 400 };
       boySecenekleri = [];

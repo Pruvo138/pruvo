@@ -3943,6 +3943,39 @@ def kendini_test():
     dogrula("V27 TABAN NEGATIF: taban_fiyat yazmasi kacti -> sifir-disi + kolon adi mesajda",
             kod != 0 and "taban_fiyat" in cikti, (kod, cikti[-400:]))
 
+    # ── BOY/VARYANT (boy_secenekleri) — 17 Ara 2026 ───────────────────────────────
+    # Odeme (Worker sepetiFiyatla) boy listesini YALNIZ bu kolondan okur: kolon bos/bayat
+    # inerse Sol/Sag urunu "boy-desteklenmiyor"/"gecersiz-boy" ile 400 doner (sessiz satis
+    # kaybi). Yeni boylu urun NORMAL senkron yolundan iner mi, fark degisince upsert kolonu
+    # gunceller mi, yazma kacinca geri-okuma kolonu ADIYLA yakalar mi — uc eksen.
+    connB = _kt_baglan()
+    _kt_kos(connB, urunler, [])
+    boylu = _kt_urun("boy1")
+    boylu["boy_secenekleri"] = [{"etiket": "Sol"}, {"etiket": "Sağ", "fark_tl": 15}]
+    kod, cikti, _ = _kt_kos(connB, urunler + [boylu], [])
+    _bd = _kt_deger(connB, "boy1", "boy_secenekleri")
+    dogrula("V90 BOY POZITIF: YENI boylu urun senkronla iner, kolon KANONIK "
+            "(fark_tl'siz etiket 0 yazilir)",
+            kod == 0 and _bd is not None and json.loads(_bd) ==
+            [{"etiket": "Sol", "fark_tl": 0}, {"etiket": "Sağ", "fark_tl": 15}], (kod, _bd))
+    degisen_boy = dict(boylu, boy_secenekleri=[{"etiket": "Sol", "fark_tl": 5},
+                                               {"etiket": "Sağ", "fark_tl": 15}])
+    kod, cikti, sayac = _kt_kos(connB, urunler + [degisen_boy], [])
+    _bd = _kt_deger(connB, "boy1", "boy_secenekleri")
+    dogrula("V91 BOY POZITIF: fark degisimi upsert ile kolona islenir (hash farki tetikler)",
+            kod == 0 and sayac["yazma"] > 0 and _bd is not None
+            and json.loads(_bd)[0]["fark_tl"] == 5, (kod, sayac, _bd))
+    connB2 = _kt_baglan()
+    _kt_kos(connB2, urunler + [boylu], [])
+    kod, cikti, _ = _kt_kos(connB2, urunler + [degisen_boy], [], dusur=dus_hep)
+    # Boy kolonu hash ile AYNI upsert ifadesinde yazilir (KOLONLAR) -> kacan boy yazimi hash
+    # geri-okumasinda id ile yakalanir (uyum/tavsiye_filament ile ayni garanti; ayri SELECT yok).
+    dogrula("V92 BOY NEGATIF: boy degisimini tasiyan upsert kacti -> sifir-disi + urun id'si "
+            "mesajda; D1 kolonu ESKI degerde (sessiz 'yazildi' YOK)",
+            kod != 0 and "boy1" in cikti
+            and json.loads(_kt_deger(connB2, "boy1", "boy_secenekleri"))[0]["fark_tl"] == 0,
+            (kod, cikti[-400:]))
+
     # ── --kuru: yazma da geri-okuma da YOK ────────────────────────────────────────
     conn10 = _kt_baglan()
     _kt_kos(conn10, urunler, [])

@@ -88,7 +88,7 @@ def _urunler():
         return json.load(f)
 
 
-def sayfalari_uret(gecici, mod=build):
+def sayfalari_uret(gecici, mod=build, fiksturler=None):
     """Fikstur urunlerinin GERCEK sayfalarini gecici dizine uretir (build.py LOKALDE
     TUM katalogla KOSTURULMAZ — spec siniri). /varlik/ referanslari icerikleriyle
     yerine konur (yayin_yuzey) ki olculen metin tarayiciya inen metin olsun."""
@@ -97,7 +97,8 @@ def sayfalari_uret(gecici, mod=build):
     mod.VARLIK_DIR = os.path.join(gecici, "varlik")
     mod._VARLIK_ONBELLEK = {}
     cikti = {}
-    for fx in FIKSTURLER:
+    # fiksturler: tools/boy-sepet-odeme-test.py TUM boy_secenekleri urunlerini ayni yoldan uretir.
+    for fx in (fiksturler if fiksturler is not None else FIKSTURLER):
         pid = fx["id"]
         p = ix.get(pid)
         if not p:
@@ -230,6 +231,7 @@ El.prototype.removeChild = function (c) {
 };
 El.prototype.focus = function () {};
 El.prototype.scrollIntoView = function () {};
+El.prototype.closest = function () { return null; };
 El.prototype.addEventListener = function (tur, f) {
   (this._dinleyici[tur] = this._dinleyici[tur] || []).push(f);
 };
@@ -325,6 +327,12 @@ const depo = new Map();
    doner. "Bilinmeyen her id icin bos eleman uret" saplamasi kolay olurdu ama #secimHata'yi
    SAYFADAN SOKEN mutant (M4) o saplamada da yesil kalirdi — kapi olurdu. */
 function idVarMi(id) { return html.indexOf('id="' + id + '"') !== -1; }
+/* Boy/varyant secicisi (boy_secenekleri urunu): sayfada VARSA select olarak girer; degeri
+   PRUVO_BOY_ETIKET ortamindan (yoksa "" = "Seciniz", on secim YOK). Fikstur urunlerinde
+   boySec yoktur -> bu kapinin davranisi DEGISMEZ (tools/boy-sepet-odeme-test.py surer). */
+if (idVarMi("boySec")) {
+  ekle(new El("select"), "boySec").value = process.env.PRUVO_BOY_ETIKET || "";
+}
 const belge = {
   getElementById: (id) => {
     if (kimlik.has(id)) { return kimlik.get(id); }

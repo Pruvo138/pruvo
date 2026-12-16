@@ -1302,6 +1302,47 @@ async function main() {
   process.exit(kalan ? 1 : 0);
 }
 
+/** 20 — KATALOG GENELI (tools/boy-sepet-odeme-test.py H2 surer): urun SAYFALARININ yazdigi
+ *  boy satirlarinin HEPSI tek sepette odeme dugmesinden gecer; /baslat govdesinde her kalem
+ *  kendi boy_etiket'ini tasir. Girdi {satirlar, urunler}; sayi sabit DEGIL, katalogdan gelir. */
+async function test20BoySatirlariDisaridan(yol) {
+  const hatalar = [];
+  const g = JSON.parse(fs.readFileSync(yol, "utf8"));
+  const s = await sayfaKur({ sepet: g.satirlar, katalog: g.urunler });
+  odemeFormuDoldur(s);
+  s.el("odemeForm").tetikle("submit", { preventDefault() {} });
+  await bekle(30);
+  const istek = s.fetchIzi.find((f) => f.url.indexOf("/baslat") !== -1);
+  if (!istek) {
+    hatalar.push("odeme istegi hic gitmedi (odenebilirlik kapisi kilitledi; panel: " +
+      s.metin("cartItems").slice(0, 200) + ")");
+  } else {
+    const sepet = JSON.parse(istek.opts.body).sepet || [];
+    if (sepet.length !== g.satirlar.length) {
+      hatalar.push("kalem sayisi " + sepet.length + " != satir " + g.satirlar.length);
+    }
+    g.satirlar.forEach((r, i) => {
+      const k = sepet[i] || {};
+      if (k.id !== r.id || k.boy_etiket !== r.boy_etiket) {
+        hatalar.push(r.id + "/" + r.boy_etiket + " -> kalem " + JSON.stringify(k).slice(0, 120));
+      }
+    });
+  }
+  rapor("20 katalog geneli: " + g.satirlar.length + " boy satiri /baslat'ta boy_etiket tasir",
+    hatalar.slice(0, 10), g.satirlar.length + "/" + g.satirlar.length + " kalem");
+}
+
+const BOY_ARG = process.argv.indexOf("--boy-satirlari");
+if (BOY_ARG !== -1) {
+  main = async function () {
+    console.log("PRUVO sepet paneli — katalog geneli boy satirlari (test 20)\n");
+    await test20BoySatirlariDisaridan(process.argv[BOY_ARG + 1]);
+    console.log("\nSONUC: " + gecen + " gecti, " + kalan + " kaldi" +
+      (kalan ? "" : " — HEPSI YESIL ✅"));
+    process.exit(kalan ? 1 : 0);
+  };
+}
+
 main().catch((e) => {
   console.error("\nTEST ALTYAPI HATASI:", e && e.stack || e);
   process.exit(1);

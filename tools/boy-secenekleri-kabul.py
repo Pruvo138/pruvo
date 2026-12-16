@@ -175,6 +175,12 @@ console.log("URETIM_BILGISI D1=L TELEGRAM=L");
 
 
 def js_ekseni():
+    worker_kos(NODE_KABUL, etiket="Worker boy kabul ekseni")
+
+
+def worker_kos(betik, etiket="Worker kosucusu"):
+    """shop/src'nin JSON-gomulu gecici kopyasinda `betik`i (ESM, ./index.js import eder)
+    kosar; stdout doner. tools/boy-sepet-odeme-test.py H3 de bu kosucuyu kullanir."""
     gecici = tempfile.mkdtemp(prefix="src-boy-kabul-", dir=SHOP)
     try:
         for ad in os.listdir(SRC):
@@ -198,12 +204,13 @@ def js_ekseni():
             json.dump({"type": "module"}, f)
         kabul = os.path.join(gecici, "kabul.mjs")
         with open(kabul, "w", encoding="utf-8") as f:
-            f.write(NODE_KABUL)
+            f.write(betik)
         sonuc = subprocess.run(
             ["node", kabul], cwd=ROOT,
-            text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)
+            text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
         if sonuc.returncode != 0:
-            raise AssertionError("Worker boy kabul ekseni KIRMIZI:\n%s" % sonuc.stdout)
+            raise AssertionError("%s KIRMIZI:\n%s%s" % (etiket, sonuc.stdout, sonuc.stderr))
+        return sonuc.stdout
     finally:
         shutil.rmtree(gecici, ignore_errors=True)
 
