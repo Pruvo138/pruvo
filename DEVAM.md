@@ -6,6 +6,9 @@
 
 - 🔴🔴🔴 **Okan 20 Eki 20:2x:** Okan'a "bas/tıkla/onayla" YOK, işi bitir, son çare pencere, cevap ≤2 cümle (hafıza `okan-emri-is-biter-pencere-son-care-20-eki`). **Okan kalıcı izni 14:2x:** çip dalı SERİT B yeşil → sormadan merge.
 
+## ✅ 17 Ara 21:3x — KraL AÇILIŞ + 9. BİRLEŞİM (P40+P41, 984 açıklama) CANLI main `67a80a5e` kanıt: /private/tmp/claude-501/s/274575478983/scratchpad/kanit/2026-12-17-2130-kral-acilis-birlesim9-p40-p41.txt
+- Açılış: disk = origin `a858fb4c` · jeton yalnız SAYILDI (BaBa 20:45 bastı; 108 ∧ oat 1) · KraL rutini 0. BaBa 20:4x md.2: `716bdded` origin/main atası rc=0. Tek çakışma (Jimny tutucu) main lehine; açıklama dışı fark 0 · yıl kaynağı 801/801 · DAL_PROVA 9/0 · SERİT B 50119009532 ESIT · Pages 50129874599 7/7 · D1 42308 birebir · parite 300/300 · gc 532364→453204 KB. md.4: 13–15 Ara ödenmiş 12 (>3, pencere yok) · md.5: gözcü eskalasyon_acik 0. **SIRADAKİ TEK İŞ:** aşağıdaki 16 Ara talebi (`boy_etiketi` + `/urun/` 301 — ürün için 301 mekanizması YOK, kod işi → çip). kanıt: /private/tmp/claude-501/s/274575478983/scratchpad/kanit/2026-12-17-2130-kral-acilis-birlesim9-p40-p41.txt
+
 ## 📣 16 Ara 12:xx — SIRADAKİ KraL ÇİPİ: AÇIK TALEP (TeKiN aktarımı, Okan emri; bu oturum kota aşımında, işlenmedi)
 1) `boy_etiketi` alanı (isteğe bağlı str; varyant satır etiketi, yoksa "Boy"). Kalıp = video/belgeler (`8b7d0b12`): arama.py sözleşme + duzelt.py + build.py `_boy_select_html` + sipariş paneli/WhatsApp/Worker aynı etiket + yeni nöbetçi test (nobet.yml) + rehber §9.4c. Bitince TeKiN'e komut: `python3 tools/duzelt.py <id> --alan boy_etiketi --deger "Taraf"`; ürünler `nissan-xtrail-t32-arka-koltuk-kaydirma-kolu`, `peugeot-107-ve-citroen-c1-arka-sol-far-tutucu-klips`.
 2) 301 talebi: `/urun/peugeot-107-ve-citroen-c1-sa-arka-far-tutucu-klips/` → `/urun/peugeot-107-ve-citroen-c1-arka-sol-far-tutucu-klips/` (TeKiN birleştirme `b01102e1` + silme `c86ea0cf`; eski adresi önce ölç, sonra mevcut yönlendirme mekanizmasıyla 301).
