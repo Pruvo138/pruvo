@@ -197,6 +197,7 @@ CREATE TABLE IF NOT EXISTS urunler (
   -- D1, edge karti ve odeme Worker'i ayni degeri okur; istemci etiketi sunucuda bu
   -- listeye karsi dogrulanmadan fiyat hesaplanmaz.
   boy_secenekleri TEXT NOT NULL DEFAULT '[]',
+  boy_etiketi TEXT NOT NULL DEFAULT '',
   fiyat     TEXT NOT NULL DEFAULT '',
   gorsel    TEXT,                         -- gorseller[0] (kart kapagi)
   parametrik INTEGER NOT NULL DEFAULT 0,

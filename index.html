@@ -2499,7 +2499,7 @@ setTimeout(L,5000);})();
     if(satir.renk){
       parca.push("Renk: " + (satir.renk === "Diğer" ? (satir.renk_ozel || "özel renk") : satir.renk));
     }
-    if(satir.boy_etiket){ parca.push("Boy: " + satir.boy_etiket); }
+    if(satir.boy_etiket){ parca.push((satir.boy_baslik || "Boy") + ": " + satir.boy_etiket); }
     if(satir.adet > 1){ parca.push("Adet: " + satir.adet); }
     return parca.join(" · ");
   }
