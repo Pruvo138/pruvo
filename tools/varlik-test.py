@@ -198,6 +198,18 @@ BILEREK_DEGISEN = (
      'try { boySec.scrollIntoView({ behavior:"smooth", block:"center" }); } catch(e) {} '
      'try { boySec.focus(); } catch(e) {} return; }',
      "YENI: KART_SECIM DIŞINDA da boy kapısı — titreme + kırmızı çerçeve + metinli uyarı"),
+    # 2026-12-18 — BOY ETIKETI: varyant satirinin adi urune ozel olabilir ("Taraf" gibi,
+    # yoksa "Boy"). Sepet satiri etiketi `data-etiket`ten tasir, eksik/uyari metni
+    # `data-ad`dan okur. Varliga-tasima kaybi DEGIL: boy kolu ve kapisi yerinde durur.
+    # 🔴 IDDIA TASINDI: tools/boy-etiketi-test.py S1-S4/P1-P3 + M1-M5 mutant.
+    ("if(boySec){ s.boy_etiket = boySec.value || null; }",
+     "ESKI: sepet satiri boy secimini etiketsiz tasiyordu"),
+    ('s.boy_baslik = boySec.getAttribute("data-etiket") || "Boy"; }',
+     "YENI: sepet satiri varyant satir adini da tasir"),
+    ('eksikAd.push(boySec.getAttribute("data-ad") || "boy"); }',
+     "YENI: eksik listesine urunun varyant satir adi girer"),
+    ('hataGoster("Sepete eklemek için " + (boySec.getAttribute("data-ad") || "boy") + " seçin.");',
+     "YENI: uyari metni urunun varyant satir adiyla"),
 )
 
 # TAM SATIR eslesmeli girisler. NEDEN AYRI: yukaridaki liste ALT DIZE arar; ayirt edici

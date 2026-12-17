@@ -318,6 +318,7 @@ _TIP_KAPATMA = (
 _KOLONLAR_GIRISI = (
     '    "tavsiye_filament",\n'
     '    "boy_secenekleri",\n'
+    '    "boy_etiketi",\n'
     ']\n')
 
 MUTANTLAR = [
@@ -355,7 +356,7 @@ MUTANTLAR = [
      ARAMA, _TIP_KAPATMA, "    sebep = None\n",
      True, "TIP_ISTISNA/NORMALIZE_YOK/SAYIM_DOKUMU"),
     ("M-6 UPSERT KILIDI SOKULDU: kolon KOLONLAR'dan cikti (ilk yazim dogru, guncelleme BAYAT)",
-     D1SYNC, _KOLONLAR_GIRISI, '    "boy_secenekleri",\n]\n', True, "KOLON_KILIDI"),
+     D1SYNC, _KOLONLAR_GIRISI, '    "boy_secenekleri",\n    "boy_etiketi",\n]\n', True, "KOLON_KILIDI"),
     ("M-7 KONTROL: tip dokumu raporunun AYIRACI degisti (davranis DEGISMEZ) — YESIL kalmali",
      D1SYNC, '    return " · ".join("%s=%d" % (k, dokum[k]) for k in sorted(dokum))\n',
      '    return " | ".join("%s=%d" % (k, dokum[k]) for k in sorted(dokum))\n',
