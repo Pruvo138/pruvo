@@ -73,8 +73,11 @@ CSV_BASLIK = ["source", "target", "status", "preserve_query_string",
 
 def esleme_tablosu():
     """[(kaynak_url, hedef_url, gerekce)] — TEK KAYNAK'tan turetilir."""
-    return [("%s/%s/" % (KOK, eski), "%s/%s/" % (KOK, hedef), gerekce)
-            for eski, hedef, gerekce in _yon.YONLENDIRMELER]
+    return ([("%s/%s/" % (KOK, eski), "%s/%s/" % (KOK, hedef), gerekce)
+             for eski, hedef, gerekce in _yon.YONLENDIRMELER]
+            # Urun adresleri (17 Ara 2026): /urun/<eski>/ -> /urun/<yeni>/, ayni liste.
+            + [("%s/urun/%s/" % (KOK, eski), "%s/urun/%s/" % (KOK, yeni), gerekce)
+               for eski, yeni, gerekce in _yon.URUN_YONLENDIRMELERI])
 
 
 def csv_metni(basliklI=True):
@@ -254,7 +257,7 @@ def dogrula():
 def kendini_test():
     hata = 0
     tablo = esleme_tablosu()
-    if len(tablo) != len(_yon.YONLENDIRMELER):
+    if len(tablo) != len(_yon.YONLENDIRMELER) + len(_yon.URUN_YONLENDIRMELERI):
         hata += 1
         print("❌ A1 tablo uzunlugu TEK KAYNAK ile ayrisiyor")
     else:
@@ -314,6 +317,23 @@ def kendini_test():
     else:
         hata += 1
         print("❌ A8 source_url sema tasiyor")
+
+    # A10 — urun adresi tablosu katalogla tutarli (hedef VAR, eski YOK); iki yonlu.
+    import json as _json
+    with open(os.path.join(os.path.dirname(_BURASI), "urunler.json"), encoding="utf-8") as f:
+        idler = [u.get("id") for u in _json.load(f) if isinstance(u, dict)]
+    h_gercek, _n = _yon.dogrula_urun(idler)
+    eskiler = [e for e, _y, _g in _yon.URUN_YONLENDIRMELERI]
+    yeniler = {y for _e, y, _g in _yon.URUN_YONLENDIRMELERI}
+    h_dirilt, _n = _yon.dogrula_urun(idler + eskiler)
+    h_hedefsiz, _n = _yon.dogrula_urun([i for i in idler if i not in yeniler])
+    if not h_gercek and (not eskiler or (h_dirilt and h_hedefsiz)):
+        print("✅ A10 urun yonlendirmeleri katalogla tutarli (%d); eski id geri gelirse ve "
+              "hedef silinirse KIRMIZI" % len(eskiler))
+    else:
+        hata += 1
+        print("❌ A10 urun yonlendirme tablosu: gercek=%r dirilt=%r hedefsiz=%r"
+              % (h_gercek, bool(h_dirilt), bool(h_hedefsiz)))
 
     # KONTROL: gecerli bir tabloda ihlal URETILMEMELI
     print("(kontrol) K1 TEK KAYNAK okundu, ag cagrisi yapilmadi")

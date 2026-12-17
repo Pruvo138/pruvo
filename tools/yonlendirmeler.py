@@ -56,6 +56,39 @@ YONLENDIRMELER = [
      "kapak mentesesi/mandali sinifi; parca tipi ayni, kapsam ICI"),
 ]
 
+# URUN ADRESI YONLENDIRMELERI (17 Ara 2026) — (eski_id, yeni_id, gerekce): birlestirilip
+# silinen urunun /urun/<eski>/ adresi, isini devralan urunun /urun/<yeni>/ adresine GERCEK
+# 301 ile gider. Mekanizma YALNIZ Cloudflare Bulk Redirects listesidir (cf-bulk-yonlendirme.py
+# bu tablodan uretir/olcer); build bu kayitlar icin stub sayfa YAZMAZ (urun/ dizini her
+# build'de sifirdan kurulur ve urun/*/index.html'i tarayan JSON-LD/butunluk kapilari stub'i
+# urun sayilirdi). Kural (dogrula_urun): yeni_id katalogda VAR, eski_id katalogda YOK.
+URUN_YONLENDIRMELERI = [
+    ("peugeot-107-ve-citroen-c1-sa-arka-far-tutucu-klips",
+     "peugeot-107-ve-citroen-c1-arka-sol-far-tutucu-klips",
+     "Sag/Sol tek urunde birlesti (boy_secenekleri Sol/Sag); eski Sag adresi bu urune"),
+]
+
+
+def urun_hedef_haritasi():
+    """{eski_id: yeni_id} — urun adresi yonlendirmeleri."""
+    return {eski: yeni for eski, yeni, _g in URUN_YONLENDIRMELERI}
+
+
+def dogrula_urun(urun_idleri):
+    """(hata_listesi, kayit_sayisi) — hedef urun katalogda VAR, eski urun YOK, dongu yok."""
+    mevcut = set(urun_idleri)
+    hatalar = []
+    eskiler = {e for e, _y, _g in URUN_YONLENDIRMELERI}
+    for eski, yeni, _g in URUN_YONLENDIRMELERI:
+        if yeni not in mevcut:
+            hatalar.append("hedef urun katalogda YOK: %s -> %s" % (eski, yeni))
+        if eski in mevcut:
+            hatalar.append("eski urun HALA katalogda (yonlendirme cakisiyor): %s" % eski)
+        if eski == yeni or yeni in eskiler:
+            hatalar.append("dongu/zincir: %s -> %s" % (eski, yeni))
+    return hatalar, len(URUN_YONLENDIRMELERI)
+
+
 # Stub sayfa iskeleti. Gorunur metinde kapsam disi HICBIR ibare gecmez: baslik ve link
 # etiketi HEDEF sayfadan gelir, eski slug yalnizca URL olarak (dizin adi) yasar.
 STUB_SABLON = u"""<!DOCTYPE html>
