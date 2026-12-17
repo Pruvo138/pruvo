@@ -202,8 +202,8 @@ class _BellekMutasyonu:
 
 def _m1():
     """M1: boy_secenekleri alanini sozlukten dusur."""
-    eski = '"tavsiyeFilament", "konfigur", "boy_secenekleri")'
-    yeni = '"tavsiyeFilament", "konfigur")'
+    eski = '"tavsiyeFilament", "konfigur", "boy_secenekleri", "boy_etiketi")'
+    yeni = '"tavsiyeFilament", "konfigur", "boy_etiketi")'
     modul, _kaynak, hata = _BellekMutasyonu(
         BUILD_PY, "build_k165_m1", [(eski, yeni)]
     ).yukle()

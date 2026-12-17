@@ -589,7 +589,7 @@ def test_gizli_yasak():
 
 def test_gizli_yasak_mutasyonu():
     print("\n(e4m) M-Y: `gizli` DEGISTIRILEBILIR'e geri eklenince yazma GECER (mutant oldu)")
-    repo, mod = _duzelt_mutant_yukle("M-Y", '"boy_secenekleri"}', '"boy_secenekleri", "gizli"}')
+    repo, mod = _duzelt_mutant_yukle("M-Y", '"boy_etiketi"}', '"boy_etiketi", "gizli"}')
     urunler_yol = os.path.join(repo, "urunler.json")
     hedef = KATALOG[1]["id"]
     yol = islem_yaz(repo, [{"id": hedef, "alan": "gizli", "deger": True}])
