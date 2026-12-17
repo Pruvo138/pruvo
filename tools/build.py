@@ -5923,14 +5923,10 @@ def main():
         with open(os.path.join(ydir, "index.html"), "w", encoding="utf-8") as f:
             f.write(yonlendirmeler.stub_html(eski_slug, CONTENT_PAGES, SITE, GA_HEAD_SNIPPET))
     print("YONLENDIRME: %d stub sayfa uretildi (sitemap DISI, yayin manifesti ICI)." % yon_sayi)
-    # URUN ADRESI YONLENDIRMELERI — stub YAZILMAZ (gercek 301 Cloudflare listesinde); build
-    # yalniz tabloyu katalogla DOGRULAR: hedef urun silinirse ya da eski id geri eklenirse
-    # yonlendirme 404'e/cakismaya duser -> fail-closed.
-    u_yon_hatalar, u_yon_sayi = yonlendirmeler.dogrula_urun([p["id"] for p in products])
-    if u_yon_hatalar:
-        raise SystemExit("URUN YONLENDIRME TABLOSU BOZUK (fail-closed):\n  "
-                         + "\n  ".join(u_yon_hatalar))
-    print("URUN YONLENDIRME: %d kayit katalogla dogrulandi (Cloudflare 301 listesi)." % u_yon_sayi)
+    # URUN ADRESI YONLENDIRMELERI — stub YAZILMAZ (gercek 301 Cloudflare listesinde).
+    # Tablo-katalog tutarliligi build'de DEGIL nobette olculur
+    # (`cf-bulk-yonlendirme.py --kendini-test` A10): kirpilmis katalogla koşan kopya
+    # nobetcileri hedef urunu bulamaz ve build'i yanlis yere durdururdu.
 
     # LANDING HUB — additive ek modül (tools/landing_hub_build.py). 166+ uzun-kuyruk landing'i
     # (CONTENT_PAGES) TEK crawlable dizin sayfasında listeler; landing'ler bugüne dek yalnız

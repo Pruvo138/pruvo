@@ -4269,6 +4269,9 @@ jobs:
       - name: Boy etiketi kabul testi (varyant satir adi uctan uca)
         if: ${{ !cancelled() }}
         run: python3 tools/boy-etiketi-test.py
+      - name: Urun adresi 301 tablosu katalogla tutarli (hedef var, eski id katalogda yok)
+        if: ${{ !cancelled() }}
+        run: python3 tools/cf-bulk-yonlendirme.py --kendini-test
 
 
       # SADECE sitenin ihtiyac duydugu dosyalar yayina girer (beyaz liste).
