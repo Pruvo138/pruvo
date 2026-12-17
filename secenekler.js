@@ -1375,7 +1375,10 @@
       } else if (satir.renk) {
         parcalar.push("Renk: " + satir.renk);
       }
-      if (satir.boy_etiket) { parcalar.push("Boy: " + satir.boy_etiket); }
+      // Varyant satir adi (17 Ara 2026): urunun `boy_etiketi`'si ("Taraf") ya da "Boy".
+      if (satir.boy_etiket) {
+        parcalar.push(((urun && urun.boy_etiketi) || satir.boy_baslik || "Boy") + ": " + satir.boy_etiket);
+      }
     }
     var adet = adetDuzelt(satir.adet);
     if (fonksiyonel && adet > 1) { parcalar.push("Adet: " + adet); }

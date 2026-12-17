@@ -57,3 +57,14 @@ export function boySecenekleriCoz(metin) {
   if (boySecenekleriSebebi(aday) !== null) return null;
   return aday.map((s) => ({ etiket: s.etiket, fark_tl: s.fark_tl === undefined ? 0 : s.fark_tl }));
 }
+
+/** Varyant SATIR ADI (D1 `boy_etiketi` kolonu, 17 Ara 2026) -> etiket ya da "" (kolon yok /
+ *  bos / kurala aykiri). KURAL KAYNAGI: tools/arama.py `boy_etiketi_sebebi` — 30 karakter,
+ *  harf/rakamla baslar ve biter, icinde yalniz harf, rakam, bosluk, "/", "-", ".".
+ *  Parite: tools/boy-etiketi-test.py (ayni vaka kumesi iki tarafta). "" donerse Worker
+ *  satira etiket YAZMAZ ve yuzeyler bugunku "Seçenek" metnini basar (fail-closed). */
+export const BOY_ETIKETI_EN_COK = 30;
+export function boyEtiketiCoz(deger) {
+  if (typeof deger !== "string" || !deger || [...deger].length > BOY_ETIKETI_EN_COK) return "";
+  return /^[\p{L}\p{N}](?:[\p{L}\p{N} /.\-]*[\p{L}\p{N}])?$/u.test(deger) ? deger : "";
+}

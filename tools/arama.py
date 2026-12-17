@@ -3833,6 +3833,8 @@ TAVSIYE_FILAMENT_DIZI = "dizi"
 VIDEO_ALAN = "video"
 # `belgeler` alan adi (bicim kurali asagida: BELGELER ALANI SOZLESMESI).
 BELGELER_ALAN = "belgeler"
+# `boy_etiketi` alan adi (bicim kurali asagida: BOY ETIKETI SOZLESMESI).
+BOY_ETIKETI_ALAN = "boy_etiketi"
 
 KATALOG_ALAN_TIPLERI = {
     "aciklama": str,
@@ -3861,6 +3863,9 @@ KATALOG_ALAN_TIPLERI = {
     # 16 Ara 2026 (urun belgesi standardi): urun sayfasinda aciklamanin icinde PDF
     # butonlari (montaj kilavuzu vb.); bicim kurali BELGELER ALANI SOZLESMESI.
     BELGELER_ALAN: list,
+    # 17 Ara 2026 (varyant satir etiketi): boy_secenekleri seciminin satir adi
+    # ("Taraf", "Olcu"...). Yoksa "Boy". Bicim kurali BOY ETIKETI SOZLESMESI.
+    BOY_ETIKETI_ALAN: str,
 }
 
 
@@ -4054,6 +4059,52 @@ def boy_secenekleri_sebebi(deger):
     return None
 
 
+# ------------------------------------------------------- BOY ETIKETI SOZLESMESI
+# `boy_etiketi` = boy_secenekleri seciminin SATIR ADI. Urun sayfasindaki secici, sepet
+# ozeti, siparis paneli, e-posta, dekont ve uretim notu AYNI metni gosterir. Alan yoksa
+# varsayilan "Boy" (BOY_ETIKETI_VARSAYILAN, tek kaynak). Metin: basta/sonda bosluksuz,
+# bos-olmayan, en cok 30 karakter, harf/rakamla baslayip biten; icinde yalniz harf, rakam,
+# bosluk, "/", "-", "." olur. Neden kapali kume: deger katalog metnidir ve siparis aracinin
+# KANAL KAPISINDAN muaf basilir (serbest metin degil).
+# Anlami yalniz boy_secenekleri dolu urunde vardir: secenegi olmayan urunde alan GECERSIZ
+# (boy_etiketi_baglam_sebebi) — hicbir yerde gorunmeyen veri katalogda durmaz.
+BOY_ETIKETI_VARSAYILAN = "Boy"
+BOY_ETIKETI_EN_COK = 30
+_BOY_ETIKETI_RE = re.compile(r"^[^\W_](?:[^\W_]|[ /.\-])*$")
+
+
+def boy_etiketi_sebebi(deger):
+    """`boy_etiketi` alaninin bicim ihlali ya da None (gecerli)."""
+    if type(deger) is not str:
+        return "boy_etiketi str olmali; gorulen tip=%s" % type(deger).__name__
+    if not deger or deger != deger.strip():
+        return "boy_etiketi bosluksuz, bos-olmayan metin olmali; gorulen=%r" % deger[:60]
+    if len(deger) > BOY_ETIKETI_EN_COK:
+        return "boy_etiketi %d karakteri gecemez; gorulen=%d" % (BOY_ETIKETI_EN_COK, len(deger))
+    if not _BOY_ETIKETI_RE.match(deger) or not (deger[-1].isalnum()):
+        return ("boy_etiketi yalniz harf, rakam, bosluk, '/', '-', '.' tasir "
+                "(harf/rakamla baslar ve biter); gorulen=%r" % deger)
+    return None
+
+
+def boy_etiketi_baglam_sebebi(u):
+    """Kayit duzeyi: boy_etiketi VAR ama boy_secenekleri bos -> ihlal; yoksa None."""
+    if BOY_ETIKETI_ALAN in u and not u.get("boy_secenekleri"):
+        return ("boy_etiketi yalniz boy_secenekleri dolu urunde anlamlidir; "
+                "secenek listesi bos (id=%s)" % u.get("id"))
+    return None
+
+
+def boy_etiketi_kanonik(u):
+    """Gorunen satir adi: gecerli boy_etiketi ya da "Boy". Kusurda ISTISNA (fail-closed)."""
+    if BOY_ETIKETI_ALAN not in u:
+        return BOY_ETIKETI_VARSAYILAN
+    sebep = boy_etiketi_sebebi(u[BOY_ETIKETI_ALAN]) or boy_etiketi_baglam_sebebi(u)
+    if sebep:
+        raise ValueError(sebep)
+    return u[BOY_ETIKETI_ALAN]
+
+
 def boy_secenekleri_kanonik(u):
     """D1/hash/istemci icin ayni boy secenekleri; kusurda sessizce bosaltma YOK."""
     deger = u.get("boy_secenekleri") or []
@@ -4084,6 +4135,8 @@ def katalog_alan_tip_sebebi(alan, deger):
             return video_sebebi(deger)
         if alan == BELGELER_ALAN:
             return belgeler_sebebi(deger)
+        if alan == BOY_ETIKETI_ALAN:
+            return boy_etiketi_sebebi(deger)
         return None
     return ("%s alani %s olmali; gorulen tip=%s, gorulen deger=%r"
             % (alan, beklenen.__name__, type(deger).__name__, deger))
@@ -4110,6 +4163,8 @@ def katalog_tip_ihlalleri(kayitlar):
                         sebep = "%s[%d] BOS metin — malzeme adi tasimayan oge yazilmaz" % (
                             alan, i)
                         break
+            if sebep is None and alan == BOY_ETIKETI_ALAN:
+                sebep = boy_etiketi_baglam_sebebi(u)
             if sebep is not None:
                 ihlaller.append((uid, alan, deger, sebep))
     return ihlaller
@@ -4234,5 +4289,12 @@ def urun_hash(u):
         # BOY SECENEKLERI: fiyat girdisi D1'e icerik upsert'iyle gider. Hash kapsaminda
         # olmazsa fark/etiket degisimi D1'e yazilmaz ve edge/odeme eski tutari kullanir.
         boy_secenekleri_kanonik(u),
-    ], ensure_ascii=False, sort_keys=True)
+    ] + (
+        # BOY ETIKETI (17 Ara 2026): D1 `boy_etiketi` kolonu icerik upsert'iyle yazilir ->
+        # HASH'E GIRMESI SART (girmezse etiket degisimi D1'e hic yazilmaz, siparis paneli ve
+        # e-posta eski etiketi basar). YALNIZ alani TASIYAN kayitta listeye eklenir: alansiz
+        # kayitlarin hash'i BIREBIR korunur (tum katalogun yeniden yazimi gerekmez). Kanonik
+        # deger kusurda istisna atar (fail-closed) -> bozuk etiket D1'e akamaz.
+        [boy_etiketi_kanonik(u)] if BOY_ETIKETI_ALAN in u else []
+    ), ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(ozet.encode("utf-8")).hexdigest()[:16]

@@ -795,6 +795,8 @@ async function liste(env, url, arama) {
         parametre_detay: k.parametre_detay || "",
         // Boy/varyant secimi (Sol/Sag, S/M/L) — hangi parcanin basilacagini belirler.
         boy_etiket: k.boy_etiket || "",
+        // Varyant satir adi ("Taraf") — Worker satira D1'den yazar; yoksa "Seçenek".
+        boy_baslik: k.boy_baslik || "",
         baski_oneri: baskiOnerisi(k, ur.baski, sema),
         // URETIM DOSYASI KAYNAKLARI (Drive). Ayristirma girdisi, panelde basilan
         // metnin TA KENDISIDIR (asagida ayrica hesaplanmaz) — ikiz kaynak olsaydi
@@ -2523,7 +2525,7 @@ function satirHtml(no,k){
   (k.tur==='fiziksel'?'Hazır ürün':'');
  return '<div class="satir">'+
   '<div class="filrenk">'+filrenk+' × '+esc(k.adet)+'</div>'+
-  '<div>'+baslikLink+(k.parametre_detay?' <span class="kucuk">['+esc(k.parametre_detay)+']</span>':'')+(k.boy_etiket?' <b>[Seçenek: '+esc(k.boy_etiket)+']</b>':'')+'</div>'+
+  '<div>'+baslikLink+(k.parametre_detay?' <span class="kucuk">['+esc(k.parametre_detay)+']</span>':'')+(k.boy_etiket?' <b>['+esc(k.boy_baslik||'Seçenek')+': '+esc(k.boy_etiket)+']</b>':'')+'</div>'+
   '<div class="kucuk">Ürün kodu: '+esc(k.id)+'</div>'+
   '<div class="baski">🖨️ '+esc(k.baski_oneri)+'</div>'+
   (k.foto?'':'<div class="kaynak">📁 Üretim dosyası (Drive): '+kaynakHtml(k)+'</div>'+

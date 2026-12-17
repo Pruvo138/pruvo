@@ -226,12 +226,12 @@ def worker_kos(betik, etiket="Worker kosucusu"):
 BOY_JS_KALIBI = (
     "var eksikB = !!boySec && !boySec.value;",
     'titret(boySec.closest(".opsiyon-row") || boySec)',
-    'eksikAd.push("boy")',
-    'hataGoster("Sepete eklemek için boy seçin.");',
+    'eksikAd.push(boySec.getAttribute("data-ad") || "boy")',
+    'hataGoster("Sepete eklemek için " + (boySec.getAttribute("data-ad") || "boy") + " seçin.");',
 )
 # Bu metin YALNIZCA KART_SECIM bloğunun DIŞındaki boy kapısında bulunur →
 # "KART_SECIM dışında da çalışır" iddiasının SAYFA üzerindeki kanıtı.
-BOY_JS_DIS_KAPI = 'hataGoster("Sepete eklemek için boy seçin.");'
+BOY_JS_DIS_KAPI = 'hataGoster("Sepete eklemek için " + (boySec.getAttribute("data-ad") || "boy") + " seçin.");'
 
 
 def _sayfa(mod, p, havuz):
@@ -256,7 +256,7 @@ def boy_kontrol(mod):
     for p in boylu:
         havuz = [x for x in tum if x.get("kategori") == p.get("kategori")][:12]
         html = _sayfa(mod, p, havuz)
-        m = re.search(r'<select id="boySec">(.*?)</select>', html, re.S)
+        m = re.search(r'<select id="boySec"[^>]*>(.*?)</select>', html, re.S)
         if not m:
             b1 = False
             hatalar.append("B1: %s sayfasında boySec YOK" % p.get("id"))
@@ -334,9 +334,9 @@ MUTANT_BM2 = (
     ("    var eksikB = !!boySec && !boySec.value;",
      "    var eksikB = false;"),
     ('        if(eksikB){{ titret(boySec.closest(".opsiyon-row") || boySec); '
-     'eksikAd.push("boy"); }}\n', ""),
+     'eksikAd.push(boySec.getAttribute("data-ad") || "boy"); }}\n', ""),
     ('    if(eksikB){{ titret(boySec.closest(".opsiyon-row") || boySec); '
-     'hataGoster("Sepete eklemek için boy seçin."); '
+     'hataGoster("Sepete eklemek için " + (boySec.getAttribute("data-ad") || "boy") + " seçin."); '
      'try {{ boySec.scrollIntoView({{ behavior:"smooth", block:"center" }}); }} catch(e) {{}} '
      'try {{ boySec.focus(); }} catch(e) {{}} return; }}\n', ""),
 )

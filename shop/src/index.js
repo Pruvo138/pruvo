@@ -42,7 +42,7 @@ import { uretimVekil, VEKIL_ONEK } from "./uretim-vekil.js";
 // icin ayrildi, uc 6 Eki 2026'da emekli — modul yine tek kaynak).
 import { yeniSiparisNo } from "./siparis-no.js";
 // Boy/varyant (S/M/L, Sol/Sag) D1 kolon okuyucusu — katalog kuraliyla parite testli tek okuyucu.
-import { boySecenekleriCoz } from "./boy-secenek.js";
+import { boySecenekleriCoz, boyEtiketiCoz } from "./boy-secenek.js";
 import { epostaAkisi, onayEpostasiHtml, okanaBildir } from "./eposta.js";
 import { olcumGonder, olcumLog } from "./olcum.js";
 import { biletUret, biletDogrula } from "./olcum-bilet.js";
@@ -91,7 +91,13 @@ function cors(env) {
  *  (`tur` kontrolu yok): tek karar noktasi satirin kuruldugu yerdir. */
 /** Siparis satirinin BOY/VARYANT secimi (S/M/L, Sol/Sag) — uretim bilgisi; yoksa "". */
 function secenekEki(s) {
-  return (s && s.boy_etiket) ? " [Seçenek: " + s.boy_etiket + "]" : "";
+  return (s && s.boy_etiket) ? " [" + boyBasligi(s) + ": " + s.boy_etiket + "]" : "";
+}
+
+/** Siparis satirindaki varyant SATIR ADI: urunun D1 `boy_etiketi`'si ("Taraf") satira
+ *  sepetiFiyatla'da yazilir (istemciden gelen etiket KULLANILMAZ); yoksa "Seçenek". */
+function boyBasligi(s) {
+  return (s && typeof s.boy_baslik === "string" && s.boy_baslik) ? s.boy_baslik : "Seçenek";
 }
 
 function kalemSecimi(s, ayrac) {
@@ -310,7 +316,9 @@ async function sepetiFiyatla(env, kalemler) {
   // birini tasimiyorsa SELECT "no such column" ile PATLAR. `tur` (hazir ticari mal isareti,
   // 31 Tem) `konfigur`a BAGLANMAZ: tek listede olsalardi `tur`u olmayan bir sema (ornegin
   // geri alinmis bir ALTER) konfigur kalemlerini de fail-closed 400'e dusururdu.
-  const EK_KOLONLAR = ["konfigur", "tur", "boy_secenekleri"];
+  // `boy_etiketi` (17 Ara 2026) EN SONDA: kolon canli D1'de yoksa merdiven ILK onu dusurur,
+  // boy_secenekleri (fiyat girdisi) okunmaya devam eder; etiket o zaman "Seçenek" kalir.
+  const EK_KOLONLAR = ["konfigur", "tur", "boy_secenekleri", "boy_etiketi"];
   // `konfigur` (D1'deki sema) AYNI SELECT'e kolon olarak eklendi — EK SORGU ve EK ROUND-TRIP
   // YOK, satirla birlikte gelir (maliyet O(sepet kalemi), katalog buyuklugunden BAGIMSIZ).
   // FAZ 4'ten beri bu kolon PARA YOLUDUR: konfigur kaleminin fiyati BUNDAN hesaplanir.
@@ -505,6 +513,10 @@ async function sepetiFiyatla(env, kalemler) {
       // karsi dogrulandi; satira yazilmazsa D1 kaydi/e-posta/Telegram/panel Sol mu Sag mi
       // bilmez -> yanlis parca basilir (17 Ara 2026: alan dogrulanip DUSURULUYORDU).
       ...(k.boy_etiket ? { boy_etiket: k.boy_etiket } : {}),
+      // Varyant satir adi ("Taraf") D1'DEN gelir; yalniz secim varsa ve urun etiket
+      // tasiyorsa yazilir (yoksa yuzeyler "Seçenek" der — bugunku metin).
+      ...(k.boy_etiket && boyEtiketiCoz(u.boy_etiketi)
+        ? { boy_baslik: boyEtiketiCoz(u.boy_etiketi) } : {}),
       adet: k.adet,
       birim_kurus: birimKurus, tutar_kurus: tutar, ...ekAlanlar,
     });
@@ -716,7 +728,8 @@ async function baslat(request, env, url, ctx) {
     const secim = kalemSecimi(s, ", ");
     const adetMetni = s.adet > 1 ? s.adet + " adet" : "";
     // Boy/varyant (Sol/Sag) dekontta da gorunur: ayni urunun Sol + Sag iki satiri ayirt edilsin.
-    const parantez = [secim, s.boy_etiket || "", adetMetni].filter(Boolean).join(", ");
+    const boyMetni = s.boy_etiket ? (s.boy_baslik ? s.boy_baslik + ": " : "") + s.boy_etiket : "";
+    const parantez = [secim, boyMetni, adetMetni].filter(Boolean).join(", ");
     return {
       id: bid,
       name: (s.baslik + (parantez ? " (" + parantez + ")" : "") + detay).slice(0, 120),
@@ -925,6 +938,8 @@ async function fiyatProva(request, env) {
       if (s.parametre_detay) { c.parametre_detay = s.parametre_detay; }
       // Musterinin kendi sectigi (D1 listesine karsi dogrulanmis) secenek — yeni bilgi sizmaz.
       if (s.boy_etiket) { c.boy_etiket = s.boy_etiket; }
+      // Satir adi ("Taraf") PUBLIC katalog metnidir (D1 boy_etiketi) — yeni bilgi sizmaz.
+      if (s.boy_baslik) { c.boy_baslik = s.boy_baslik; }
       return c;
     }),
     urun_kurus: toplamKurus,

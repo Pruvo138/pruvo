@@ -1520,6 +1520,10 @@ GOC_KOLON = [
     ("tavsiye_filament", "TEXT NOT NULL DEFAULT '[]'"),
     # BOY SECENEKLERI — PUBLIC fiyat girdisi; icerik upsert'i + hash kapsaminda.
     ("boy_secenekleri", "TEXT NOT NULL DEFAULT '[]'"),
+    # BOY ETIKETI (17 Ara 2026) — boy seciminin satir adi; '' = varsayilan ("Boy").
+    # PUBLIC katalog metni; icerik upsert'i + hash kapsaminda (arama.urun_hash).
+    # Worker siparis kalemine buradan yazar (istemciden gelen etiket KULLANILMAZ).
+    ("boy_etiketi", "TEXT NOT NULL DEFAULT ''"),
 ]
 
 # siparisler icin ayni mekanizma (shop kargo + siparis yonetimi paketleri): DEFAULT'lu
@@ -1597,6 +1601,7 @@ KOLONLAR = [
     # "senkron" der, tutar ayrisir = sessiz fiyat sapmasi.
     "tavsiye_filament",
     "boy_secenekleri",
+    "boy_etiketi",
 ]
 
 # satir_sql INSERT'inde YAZILAN ama ON CONFLICT/UPDATE yolunda BILEREK guncellenmeyen
@@ -2796,6 +2801,14 @@ def boy_secenekleri_metin(u):
                       sort_keys=True, separators=(",", ":"))
 
 
+def boy_etiketi_metin(u):
+    """D1 kolon degeri: alan YOKSA '' (varsayilan "Boy" okuyucuda), varsa kanonik etiket.
+    Kusurlu etiket arama.boy_etiketi_kanonik'te istisna atar (fail-closed)."""
+    if arama.BOY_ETIKETI_ALAN not in u:
+        return ""
+    return arama.boy_etiketi_kanonik(u)
+
+
 def satir_sql(u, seq, hs, h, baski=""):
     """Tek urun icin upsert. ON CONFLICT -> rid/seq korunur (FTS rowid'i sabit kalir)."""
     g = (u.get("gorseller") or [None])[0]
@@ -2823,6 +2836,7 @@ def satir_sql(u, seq, hs, h, baski=""):
         # -> "hash degisti ama kolon degismedi" ayrismasi imkansiz).
         q(tavsiye_filament_metin(u)),
         q(boy_secenekleri_metin(u)),
+        q(boy_etiketi_metin(u)),
     ]
     # ATOMIK YAYIN: YENI satir DAIMA taslak (yayinda=0) girer. Kolon SQL'de ACIKCA
     # yazilir (DEFAULT'a guvenilmez): DEFAULT sonradan degistirilirse ya da tablo baska
@@ -2832,7 +2846,7 @@ def satir_sql(u, seq, hs, h, baski=""):
     return (
         "INSERT INTO urunler (id,hash,seq,baslik,kategori,marka,fiyat,gorsel,parametrik,hs,"
         "aciklama,ege,hs_baslik,hs_baslik_kok,hs_govde,hs_govde_kok,baski,tur,stokta,"
-        "altkategori,uyum,tavsiye_filament,boy_secenekleri,yayinda) VALUES ("
+        "altkategori,uyum,tavsiye_filament,boy_secenekleri,boy_etiketi,yayinda) VALUES ("
         + ",".join(degerler) + ",0"
         + ") ON CONFLICT(id) DO UPDATE SET "
         + ", ".join("%s=excluded.%s" % (k, k) for k in KOLONLAR) + ";"
@@ -2864,7 +2878,8 @@ GERI_OKUMA_KOLONLARI = ["hash", "baslik", "kategori", "baski", "taban_fiyat",
 # konfigur'un aksine bunlar atlanabilir DEGIL: satir_sql'in INSERT listesindedirler,
 # yoksa HER upsert "no such column" ile duser. Bu yuzden main() basinda GURULTULU
 # olculur — kriptik yarim yazma yerine tek satirlik "kos: --sema" tanisi.
-ZORUNLU_KOLONLAR = ["tur", "stokta", "uyum", "tavsiye_filament", "boy_secenekleri"]
+ZORUNLU_KOLONLAR = ["tur", "stokta", "uyum", "tavsiye_filament", "boy_secenekleri",
+                    "boy_etiketi"]
 
 # NEDEN `uyum` GERI_OKUMA_KOLONLARI'nda DEGIL (bilincli, gerekceli): uyum icerik upsert'i ile
 # hash ile AYNI ifadede yazilir -> hash D1'de dogruysa o upsert FIILEN uygulanmistir (baslik/
@@ -3361,7 +3376,8 @@ CREATE TABLE urunler (
   model_kanon TEXT NOT NULL DEFAULT '[]',
   marka_arama TEXT NOT NULL DEFAULT '[]',
   tavsiye_filament TEXT NOT NULL DEFAULT '[]',
-  boy_secenekleri TEXT NOT NULL DEFAULT '[]'
+  boy_secenekleri TEXT NOT NULL DEFAULT '[]',
+  boy_etiketi TEXT NOT NULL DEFAULT ''
 );
 CREATE TABLE senkron (anahtar TEXT PRIMARY KEY, deger TEXT NOT NULL);
 """

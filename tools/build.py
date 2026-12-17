@@ -2359,7 +2359,12 @@ def _sayi_metni(v):
     return "%g" % v
 
 
-def _boy_select_html(boy_secenekleri):
+def _kucuk_tr(metin):
+    """Türkçe küçük harf (I→ı, İ→i); uyarı cümlesi içi ad için."""
+    return metin.replace("I", "ı").replace("İ", "i").lower()
+
+
+def _boy_select_html(boy_secenekleri, etiket=arama.BOY_ETIKETI_VARSAYILAN):
     """Boy varyant seçicisi — TEK KAYNAK (ürün sayfasının iki dalı da buradan üretir).
 
     🔴 ÖN SEÇİM YOK (Okan, 3 Ara): "bu tür varyasyonlarda ön seçim olmamalı müşteri
@@ -2374,8 +2379,11 @@ def _boy_select_html(boy_secenekleri):
         opts.append('<option value="%s">%s%s</option>' % (
             esc(b.get("etiket") or ""), esc(b.get("etiket") or ""),
             (" (+%d TL)" % b["fark_tl"]) if b.get("fark_tl") else ""))
-    return ('<div class="opsiyon-row"><label for="boySec">Boy</label>'
-            '<select id="boySec">%s</select></div>' % "".join(opts))
+    # Satır adı (17 Ara 2026): `boy_etiketi` ("Taraf") ya da "Boy". Aynı metin sepete
+    # (data-etiket → satir.boy_baslik) ve eksik-seçim uyarısına (data-ad) gider.
+    return ('<div class="opsiyon-row"><label for="boySec">%s</label>'
+            '<select id="boySec" data-etiket="%s" data-ad="%s">%s</select></div>'
+            % (esc(etiket), esc(etiket), esc(_kucuk_tr(etiket)), "".join(opts)))
 
 
 def _konfigur_boy_html(konfigur):
@@ -3565,7 +3573,7 @@ function pv(el,src){{
       s.renk_ozel = (seciliRenk === "Diğer" && renkOzel)
         ? renkOzel.value.trim().slice(0, 60) : "";
     }}
-    if(boySec){{ s.boy_etiket = boySec.value || null; }}
+    if(boySec){{ s.boy_etiket = boySec.value || null; s.boy_baslik = boySec.getAttribute("data-etiket") || "Boy"; }}
     if(adetSec){{ s.adet = PRUVO_SECENEK.adetDuzelt(adetSec.value); }}
     /* Parametrik urun: konfigurator parametreleri + hacim + (taban fiyat varsa) kurusu satira
        yazar. Adet YUKARIDA set edildi -> parametrik satirda da gecerli. */
@@ -3683,7 +3691,7 @@ function pv(el,src){{
         var eksikAd = [];
         if(eksikM){{ eksikAd.push("malzeme"); }}
         if(eksikR){{ eksikAd.push("renk"); }}
-        if(eksikB){{ titret(boySec.closest(".opsiyon-row") || boySec); eksikAd.push("boy"); }}
+        if(eksikB){{ titret(boySec.closest(".opsiyon-row") || boySec); eksikAd.push(boySec.getAttribute("data-ad") || "boy"); }}
         hataGoster(eksikAd.length ? ("Sepete eklemek için " + eksikAd.join(" ve ") + " seçin.") : "Sepete eklemek için istediğiniz rengi yazın.");
         var hedef = eksikM ? cipler : (eksikR ? renkBtnlar : (eksikO ? renkOzel : (boySec.closest(".opsiyon-row") || boySec)));
         if(hedef){{
@@ -3696,7 +3704,7 @@ function pv(el,src){{
         return;
       }}
     }}
-    if(eksikB){{ titret(boySec.closest(".opsiyon-row") || boySec); hataGoster("Sepete eklemek için boy seçin."); try {{ boySec.scrollIntoView({{ behavior:"smooth", block:"center" }}); }} catch(e) {{}} try {{ boySec.focus(); }} catch(e) {{}} return; }}
+    if(eksikB){{ titret(boySec.closest(".opsiyon-row") || boySec); hataGoster("Sepete eklemek için " + (boySec.getAttribute("data-ad") || "boy") + " seçin."); try {{ boySec.scrollIntoView({{ behavior:"smooth", block:"center" }}); }} catch(e) {{}} try {{ boySec.focus(); }} catch(e) {{}} return; }}
     var c = PRUVO_SECENEK.sepetYukle();
     var satir = currentSatir();
     var anahtar = PRUVO_SECENEK.satirAnahtari(satir);
@@ -4134,6 +4142,8 @@ def render_product(p, all_products, chip_map=None):
     # --- malzeme/renk/boy seçicisi (fonksiyonel kategoriler) / konfigüratör (parametrik+şemalı)
     fonksiyonel = kategori in FONKSIYONEL_KATEGORILER
     boy_secenekleri = p.get("boy_secenekleri") or []
+    # Varyant satır adı — TEK kaynak arama.boy_etiketi_kanonik (kusurda build DURUR).
+    boy_etiketi = arama.boy_etiketi_kanonik(p)
     # sema yukarıda (JSON-LD taban fiyatı için) TEK KEZ yüklendi.
     if fiziksel:
         # FIZIKSEL URUN paneli — 3D baski secimi YOK: renk butonlari, malzeme cipleri ve
@@ -4282,7 +4292,7 @@ def render_product(p, all_products, chip_map=None):
         # Kart-secim (Okan, 16 Tem): malzeme dropdown YOK — malzeme aşağıdaki filament
         # KARTLARINDAN seçilir. Burada yalnız Renk + Adet + fiyat kalır. Önden seçili
         # malzeme yok; fiyat, seçim yapılana kadar "…'den başlayan" (taban PLA) gösterir.
-        boy_html = _boy_select_html(boy_secenekleri)
+        boy_html = _boy_select_html(boy_secenekleri, boy_etiketi)
         # JS öncesi/JS'siz görünüm: fiyatlı üründe taban "…'den başlayan" (JS kuruşlu tazeler).
         # 🔴 ÖN-SEÇİM AÇIKKEN "başlayan" YOK: malzeme+renk zaten seçilidir, JS ilk render'da
         # KESİN tutarı yazar. Statik metin liste fiyatında bırakılsaydı sayfa açılışta düşük
@@ -4318,7 +4328,7 @@ def render_product(p, all_products, chip_map=None):
     elif fonksiyonel:
         # Parametrik ama şemasız (bugün böyle ürün YOK — 18/18 şemalı) fonksiyonel ürün için
         # güvenli geri dönüş: eski malzeme dropdown'lu düzen aynen korunur.
-        boy_html = _boy_select_html(boy_secenekleri)
+        boy_html = _boy_select_html(boy_secenekleri, boy_etiketi)
         opsiyonlar_html = ("""
     <div class="opsiyonlar" id="opsiyonlar">
       {malzeme_renk}
@@ -4409,6 +4419,10 @@ def render_product(p, all_products, chip_map=None):
                   "fiyat": fiyat, "parametrik": parametrik, "boy_secenekleri": boy_secenekleri}
     if fiziksel:
         _urun_veri["tur"] = "fiziksel"
+    # Varyant satır adı: YALNIZ alanı taşıyan üründe basılır (diğer sayfalar bayt-eşit).
+    # secenekler.js satirOzeti sepet/WhatsApp özetinde "Taraf: Sol" yazar.
+    if arama.BOY_ETIKETI_ALAN in p:
+        _urun_veri["boy_etiketi"] = boy_etiketi
     urun_json = json.dumps(
         _urun_veri,
         ensure_ascii=False, separators=(",", ":")).replace("</script>", "<\\/script>")
@@ -4984,7 +4998,7 @@ ILK_YUK_BUTCE = 500 * 1024
 # (`index.html ozetAc`) onları indeksle okur.
 OZET_KART_ALANLARI = ("id", "baslik", "kategori", "marka", "fiyat", "gorsel",
                       "parametrik", "aciklama", "eski_fiyat", "tur",
-                      "tavsiyeFilament", "konfigur", "boy_secenekleri")
+                      "tavsiyeFilament", "konfigur", "boy_secenekleri", "boy_etiketi")
 # 🔴 ARTEFAKT SÜRÜMÜ — istemci sözleşmesi. v1 = sözlük kartları · v2 = sabit sıralı dizi ·
 # v3 = dizi + görsel ortak öneki başlıkta (`gorselOnek`) + `yeni` kesiti havuz kartlarını
 # ID ile REFERANSLAR (`yeniRef`) · v4 = v3 + `konfigur` SÖZLÜĞÜ başlıkta
@@ -5137,6 +5151,9 @@ def kart_ozeti(p):
     # Boy varyanti sepet fiyatini surer; edge kartinda yoksa boyFarki sessizce 0 olur.
     if p.get("boy_secenekleri"):
         kart["boy_secenekleri"] = p.get("boy_secenekleri")
+    # Varyant satır adı: sepet özeti (secenekler.js satirOzeti) "Taraf: Sol" yazsın.
+    if p.get("boy_etiketi"):
+        kart["boy_etiketi"] = p.get("boy_etiketi")
     return kart
 
 

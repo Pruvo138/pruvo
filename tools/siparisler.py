@@ -279,7 +279,10 @@ def format_siparis(row, acik=False):
             # Boy/varyant secimi (Sol/Sag, S/M/L): KATALOG etiketidir (Worker D1 listesine
             # karsi dogrular, serbest metin DEGIL) -> kanal kapisina tabi degil, her zaman basilir.
             if k.get("boy_etiket"):
-                lines.append("      secenek: %s" % k.get("boy_etiket"))
+                # Satir adi (`boy_baslik`, "Taraf") Worker'in D1 katalogundan yazdigi metindir
+                # -> ayni kanal muafiyeti; yoksa bugunku "secenek".
+                lines.append("      %s: %s" % (k.get("boy_baslik") or "secenek",
+                                               k.get("boy_etiket")))
             lines.append("      %s | adet: %s | tutar: %s"
                           % (mr or "-", k.get("adet", "?"),
                              tl(k.get("tutar_kurus") or 0)))
