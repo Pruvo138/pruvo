@@ -2878,8 +2878,7 @@ GERI_OKUMA_KOLONLARI = ["hash", "baslik", "kategori", "baski", "taban_fiyat",
 # konfigur'un aksine bunlar atlanabilir DEGIL: satir_sql'in INSERT listesindedirler,
 # yoksa HER upsert "no such column" ile duser. Bu yuzden main() basinda GURULTULU
 # olculur — kriptik yarim yazma yerine tek satirlik "kos: --sema" tanisi.
-ZORUNLU_KOLONLAR = ["tur", "stokta", "uyum", "tavsiye_filament", "boy_secenekleri",
-                    "boy_etiketi"]
+ZORUNLU_KOLONLAR = ["tur", "stokta", "uyum", "tavsiye_filament", "boy_secenekleri", "boy_etiketi"]
 
 # NEDEN `uyum` GERI_OKUMA_KOLONLARI'nda DEGIL (bilincli, gerekceli): uyum icerik upsert'i ile
 # hash ile AYNI ifadede yazilir -> hash D1'de dogruysa o upsert FIILEN uygulanmistir (baslik/
