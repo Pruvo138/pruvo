@@ -446,6 +446,17 @@ sorgu dizgesi GEÇERSİZ). Sayfa videonun altında her belge için "<ad> (PDF)" 
 Mevcut ürüne: `python3 tools/duzelt.py <id> --alan belgeler --deger '[{"ad":"Montaj kılavuzu","url":"https://media.pruvo3d.com/belgeler/<dosya>.pdf"}]'`.
 Kabul testi: `python3 tools/urun-video-test.py` (B vakaları).
 
+#### 9.4c `boy_etiketi` — varyant satırının adı (17 Ara 2026)
+`boy_secenekleri` dolu üründe seçicinin adı varsayılan **"Boy"**dur. Seçim boy değilse
+(Sol/Sağ → "Taraf") ad `boy_etiketi` alanıyla verilir: `"boy_etiketi": "Taraf"`. Aynı ad ürün
+sayfasındaki seçicide, "Sepete eklemek için taraf seçin." uyarısında, sepet/WhatsApp özetinde
+("Taraf: Sol"), sipariş panelinde, e-postada, dekontta ve `siparisler.py` çıktısında görünür
+(Worker adı D1'deki katalogdan okur). Kural: 1–30 karakter, harf/rakamla başlar ve biter,
+içinde yalnız harf, rakam, boşluk, `/`, `-`, `.`; `boy_secenekleri` boş üründe alan GEÇERSİZ.
+Geçersiz değer katalog tip kapısında KIRMIZI, build'de FAIL-LOUD. Mevcut ürüne:
+`python3 tools/duzelt.py <id> --alan boy_etiketi --deger "Taraf"`.
+Kabul testi: `python3 tools/boy-etiketi-test.py`.
+
 ### 9.5 Feed politika jetonları başlığa/açıklamaya GİRMEZ
 Yasak kelimeler: **elektronik sigara · e-sigara · vape**. `tools/feed-politika-kapisi.py`
 bloklayıcıdır; giren **tek kelime** feed'i ve dolayısıyla **tüm ekibin yayınını** durdurur.

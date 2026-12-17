@@ -4262,6 +4262,14 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 tools/urun-video-test.py
 
+      # BOY ETIKETI (17 Ara 2026): `boy_etiketi` = boy seciminin satir adi ("Taraf"; yoksa
+      # "Boy"); sema arama.py, D1 kolonu d1-sync, sayfa build._boy_select_html, sepet ozeti
+      # secenekler.js, Worker satiri D1'den (istemciden DEGIL), e-posta/panel/dekont/siparis
+      # araci. Sentetik urunle 12 vaka + 5 mutant; node ister (setup-node yukarida). Offline.
+      - name: Boy etiketi kabul testi (varyant satir adi uctan uca)
+        if: ${{ !cancelled() }}
+        run: python3 tools/boy-etiketi-test.py
+
 
       # SADECE sitenin ihtiyac duydugu dosyalar yayina girer (beyaz liste).
       # Eskiden path: . tum repoyu yayinliyordu -> tools/*.py canli siteden
