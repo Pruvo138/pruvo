@@ -144121,32 +144121,6 @@
     "altkategori": "Lens Kapakları"
   },
   {
-    "id": "dslr-omuz-tasima-rig-seti",
-    "kategori": "Kamera",
-    "marka": [
-      "Canon"
-    ],
-    "uyum": [
-      {
-        "marka": "Canon"
-      }
-    ],
-    "baslik": "DSLR Omuz Taşıma Rig Seti (Follow Focus + Mattebox)",
-    "aciklama": "Video çekimi için modüler omuz taşıma sistemi; çift tutamaklı omuz desteği, follow-focus (odak) kolu ve mattebox (güneşlik/filtre kutusu) tek raya monte edilir. 15mm çubuk sistemiyle uyumlu, parçalar ayrı ayrı da kullanılabilir.\nYaklaşık dış ölçüler: 314 × 126 × 6 mm.",
-    "fiyat": "650 TL",
-    "gorseller": [
-      "https://media.pruvo3d.com/urunler/th364743-1.jpg",
-      "https://media.pruvo3d.com/urunler/th364743-2.jpg",
-      "https://media.pruvo3d.com/urunler/th364743-3.jpg",
-      "https://media.pruvo3d.com/urunler/th364743-4.jpg"
-    ],
-    "lisans": {
-      "tur": "CC BY-SA 4.0",
-      "tasarimci": "folkommen"
-    },
-    "altkategori": "Filtre ve Parasoley"
-  },
-  {
     "id": "canon-ef-uzatma-tup-seti-3lu",
     "kategori": "Kamera",
     "marka": [

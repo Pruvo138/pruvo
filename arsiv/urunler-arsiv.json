@@ -5394,8 +5394,16 @@
   {
     "id": "peugeot-107-ve-citroen-c1-sa-arka-far-tutucu-klips",
     "silinme_ts": "2026-12-16T13:30:42Z",
-    "silme_commit": null,
+    "silme_commit": "c86ea0cf8a930937b8ab8e38938d1fea9fbb6fbb",
     "govde_sha256": "50ed97ffec21de16e59ecda906490ea1798352df5ddac6af1f1d37a2472d7bec",
+    "yazan": "duzelt.py",
+    "kuyruk_id": null
+  },
+  {
+    "id": "dslr-omuz-tasima-rig-seti",
+    "silinme_ts": "2026-12-18T20:31:06Z",
+    "silme_commit": null,
+    "govde_sha256": "2d3d0c1ffd8e4ac8ea85ee1ae02918061ccfae53b8df4d16312387ff8c45197e",
     "yazan": "duzelt.py",
     "kuyruk_id": null
   }
