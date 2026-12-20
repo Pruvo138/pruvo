@@ -6,6 +6,9 @@
 
 - 🔴🔴🔴 **Okan 20 Eki 20:2x:** Okan'a "bas/tıkla/onayla" YOK, işi bitir, son çare pencere, cevap ≤2 cümle (hafıza `okan-emri-is-biter-pencere-son-care-20-eki`). **Okan kalıcı izni 14:2x:** çip dalı SERİT B yeşil → sormadan merge.
 
+## ✅ 20 Ara 17:0x — KraL: SIPARIS-01..12 tam tema seti + reel videoları CANLI (main `915619ff`) kanıt: /private/tmp/claude-501/s/492843084303/scratchpad/kanit/2026-12-20-kral-siparis-tam-set-reel.txt
+- Galeri: 79 tema görseli (ana görsel carousel kapağı), 10/11/12 yeni yazısız set; yeni `reel` alanı (R2 mp4 + poster, dikey oynatıcı, ses kapalı, preload=none) + `tools/r2-video-yukle.py` (görsel yükleyicinin mp4 reddi korundu), rehber 9.4d. Test 15/15 · 12/12 · DAL_PROVA 9/0 · SERİT B ESIT · Pages 50625690010 success · canlı 12/12 birebir · D1 42307. kanıt: /private/tmp/claude-501/s/492843084303/scratchpad/kanit/2026-12-20-kral-siparis-tam-set-reel.txt
+
 ## ✅ 19 Ara 15:2x — KraL: 10. BİRLEŞİM (P42–P45, 1917 açıklama) CANLI main `24af78e2` + SIPARIS-07/08/09 galerileri `a23e1fcf` + peugeot 301 CANLI kanıt: /private/tmp/claude-501/s/492843084303/scratchpad/kanit/2026-12-19-1310-kral-galeri-boy-etiketi-birlesim10.txt
 - Birleşim: dal 1919 açıklama, 2'si main lehine (`-X ours`, 9. emsal) · açıklama dışı fark 0 · aday bütçesi için iki merge (`7c34c6af`, `24af78e2`) · DAL_PROVA 9/0 · SERİT B 50478625595 ESIT · Pages 50486226836 deploy+yayin success · D1 42307 birebir · parite 300 BİREBİR · gc .git 1090360→471592 KB. kanıt: /private/tmp/claude-501/s/492843084303/scratchpad/kanit/2026-12-19-1310-kral-galeri-boy-etiketi-birlesim10.txt
 - 301: CF panelindeki listeye 1 kayıt eklendi (Okan'ın Chrome oturumu), `--dogrula` 6/6. TAMİRCİ 18 Ara: tek kırmızı yarış, kapandı. Açık: TeKiN iki ürüne `boy_etiketi` yazacak; MaCiT p40–p45 ağaçları onun (içerik main'de). kanıt: /private/tmp/claude-501/s/492843084303/scratchpad/kanit/2026-12-19-1310-kral-galeri-boy-etiketi-birlesim10.txt
