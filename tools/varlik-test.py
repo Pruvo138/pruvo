@@ -690,7 +690,12 @@ BILEREK_DEGISEN_CSS = (
      "  .belge-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;\n"
      "    border:1.5px solid var(--navy-2);border-radius:9px;background:#fff;color:var(--navy-2);\n"
      "    font-size:14.5px;font-weight:700;line-height:1.2;text-decoration:none}\n"
-     "  .belge-btn:hover,.belge-btn:focus-visible{background:var(--navy-2);color:#fff}\n",
+     "  .belge-btn:hover,.belge-btn:focus-visible{background:var(--navy-2);color:#fff}\n"
+     # 2026-12-20 — URUN REEL'I: `reel` alanli urunde dikey 9:16 mp4 oynaticisi.
+     # Saf eklenti; 🔴 IDDIA: tools/urun-video-test.py R2 (oynatici) + mutantlar.
+     "  .reel-sarmal{width:100%;max-width:340px;margin:14px 0 4px;border-radius:10px;\n"
+     "    overflow:hidden;background:#000}\n"
+     "  .reel-oynatici{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000}\n",
      "urun videosu oynaticisi + belge butonlari, saf eklenti (nobetci: urun-video-test.py)"),
 )
 

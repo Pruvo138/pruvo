@@ -2704,6 +2704,9 @@ PAGE_CSS = """
     border:1.5px solid var(--navy-2);border-radius:9px;background:#fff;color:var(--navy-2);
     font-size:14.5px;font-weight:700;line-height:1.2;text-decoration:none}
   .belge-btn:hover,.belge-btn:focus-visible{background:var(--navy-2);color:#fff}
+  .reel-sarmal{width:100%;max-width:340px;margin:14px 0 4px;border-radius:10px;
+    overflow:hidden;background:#000}
+  .reel-oynatici{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000}
   .order-btn{background:var(--red);color:#fff;border:none;border-radius:9px;
     padding:15px 22px;font-size:16px;font-weight:700;cursor:pointer;
     text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
@@ -2931,6 +2934,29 @@ def video_kutusu_html(kimlik, baslik):
         'allow="accelerometer; clipboard-write; encrypted-media; gyroscope; '
         'picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" '
         'allowfullscreen></iframe></div>' % {"k": kimlik, "e": esc(etiket)})
+
+
+# ---------------------------------------------------------------------------
+# URUN REEL'I (20 Ara 2026, Okan: "reelsleri video olarak urun sayfasinda goster").
+# Standart: urun kaydinda `reel` = {"mp4","poster"} — bizim medya kovamizdaki dikey (9:16)
+# video (sema arama.REEL_ALAN / reel_sebebi). Sayfada aciklamanin icinde, YouTube
+# oynaticisinin altinda, belgelerin ustunde dikey kutu:
+#   * muted + playsinline + controls: ses KAPALI baslar, kendiliginden oynamaz (autoplay YOK).
+#   * preload="none" + poster: ziyaretci oynat'a basana kadar video baytlari INDIRILMEZ
+#     (sayfa hizi/LCP etkisiz); kutu ilk andan posterle dolu gorunur.
+#   * width/height ozniteligi: kutu yerlesim kaymasi (CLS) uretmez.
+# Olcer: tools/urun-video-test.py (R vakalari).
+def reel_kutusu_html(reel, baslik):
+    """Dogrulanmis `reel` nesnesi icin sayfada oynayan dikey mp4 oynaticisi."""
+    hata = arama.reel_sebebi(reel)
+    if hata:
+        raise ValueError("reel_kutusu_html: %s" % hata)
+    etiket = "Ürün videosu: " + (baslik or "")
+    return (
+        '<div class="reel-sarmal"><video class="reel-oynatici" controls muted playsinline '
+        'preload="none" width="1080" height="1920" poster="%(p)s" aria-label="%(e)s">'
+        '<source src="%(m)s" type="video/mp4"></video></div>'
+        % {"p": esc(reel["poster"]), "m": esc(reel["mp4"]), "e": esc(etiket)})
 
 
 # ---------------------------------------------------------------------------
@@ -3921,6 +3947,13 @@ def render_product(p, all_products, chip_map=None):
         if _video_hata:
             raise SystemExit("HATA: %s urununde gecersiz video alani: %s" % (pid, _video_hata))
         aciklama_html += video_kutusu_html(arama.youtube_kimligi(p["video"]), baslik)
+    # REEL (20 Ara 2026): `reel` varsa YouTube oynaticisinin altina dikey mp4 oynaticisi.
+    # Ayni fail-loud kurali (arama.reel_sebebi).
+    if p.get("reel") is not None:
+        _reel_hata = arama.reel_sebebi(p.get("reel"))
+        if _reel_hata:
+            raise SystemExit("HATA: %s urununde gecersiz reel alani: %s" % (pid, _reel_hata))
+        aciklama_html += reel_kutusu_html(p["reel"], baslik)
     # BELGELER (16 Ara 2026): `belgeler` varsa videonun altina PDF butonlari. Ayni
     # fail-loud kurali (arama.belgeler_sebebi).
     if p.get("belgeler") is not None:
