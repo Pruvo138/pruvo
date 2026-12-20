@@ -1,5 +1,590 @@
 [
   {
+    "id": "canon-ters-takili-objektif-makro-lens-siperligi",
+    "kategori": "Kamera",
+    "marka": [
+      "Canon"
+    ],
+    "uyum": [
+      {
+        "marka": "Canon"
+      }
+    ],
+    "baslik": "Canon Bağlantılı Ters Takılı Objektif İçin Makro Lens Siperliği",
+    "aciklama": "Canon bağlantılı objektiflerin ters çevrilerek kullanıldığı makro fotoğrafçılık için hazırlanmış lens siperliğidir.\n- Huni biçimli gövdesi yandan ve önden gelen ışığı keserek ters takılı objektifin ön tarafını gölgeler\n- Kaynakta yalnızca Canon bağlantısı için tanıtılır; belirli bir objektif modeli verilmez, sipariş öncesi objektif ön çapınızı karşılaştırın\n- Kamera ve objektif ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 90 × 90 × 31 mm.",
+    "fiyat": "300 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th3488534-1.jpg",
+      "https://media.pruvo3d.com/urunler/th3488534-2.jpg",
+      "https://media.pruvo3d.com/urunler/th3488534-3.jpg",
+      "https://media.pruvo3d.com/urunler/th3488534-4.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "altproductions"
+    }
+  },
+  {
+    "id": "nikon-hb-71-lens-parasoleyi-200-500-mm",
+    "kategori": "Kamera",
+    "marka": [
+      "Nikon"
+    ],
+    "uyum": [
+      {
+        "marka": "Nikon"
+      }
+    ],
+    "baslik": "Nikon HB-71 Lens Parasoleyi (200-500 mm Zoom Objektif)",
+    "aciklama": "Nikon 200-500 mm zoom objektifin HB-71 parasoleyi yerine kullanılan silindirik lens parasoleyidir.\n- Objektifin önüne gelen güneş ışığını keserek parlamayı azaltır\n- Kaynakta objektife tam oturması için hafif bir düzeltme gerekebileceği belirtilir\n- Kamera ve objektif ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 135 × 135 × 103 mm.",
+    "fiyat": "400 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th4890796-1.jpg",
+      "https://media.pruvo3d.com/urunler/th4890796-2.jpg",
+      "https://media.pruvo3d.com/urunler/th4890796-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "mwbrown42"
+    }
+  },
+  {
+    "id": "dji-osmo-action-1-nesil-lens-parasoleyi",
+    "kategori": "Kamera",
+    "marka": [
+      "DJI"
+    ],
+    "uyum": [
+      {
+        "marka": "DJI"
+      }
+    ],
+    "baslik": "DJI Osmo Action (1. Nesil) Lens Parasoleyi",
+    "aciklama": "DJI Osmo Action (1. nesil) aksiyon kameranın lensinin önüne takılan, yağmur damlalarının ve yandan gelen ışığın lense ulaşmasını azaltan parasoleydir.\n- Kaynakta tripod üstünde zaman atlamalı (timelapse) çekimlerde yağmura karşı tasarlandığı belirtilir\n- Osmo Action 2 ve 3 ile denenmediği, 4K 4:3 ayarında parasoleyin kadraja girdiği kaynakta belirtilir\n- Kamera ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 78 × 55 × 34 mm.",
+    "fiyat": "300 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th6203217-1.jpg",
+      "https://media.pruvo3d.com/urunler/th6203217-2.jpg",
+      "https://media.pruvo3d.com/urunler/th6203217-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "maxpax00"
+    }
+  },
+  {
+    "id": "sony-rx100-m3-m4-flas-difuzoru-noktali-kubbe",
+    "kategori": "Kamera",
+    "marka": [
+      "Sony"
+    ],
+    "uyum": [
+      {
+        "marka": "Sony"
+      }
+    ],
+    "baslik": "Sony RX100 M3 / M4 Flaş Difüzörü (Noktalı Kubbe)",
+    "aciklama": "Sony RX100 M3 ve M4 kameraların flaşı için hazırlanmış, kubbe biçimli flaş difüzörüdür.\n- Üst yüzeyindeki yarım küre çıkıntılar ışığı dağıtmaya yardımcı olur\n- Kaynakta yarı saydam malzemeyle kullanılması önerilir\n- Kamera ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 66 × 40 × 37 mm.",
+    "fiyat": "300 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th1003837-1.jpg",
+      "https://media.pruvo3d.com/urunler/th1003837-2.jpg",
+      "https://media.pruvo3d.com/urunler/th1003837-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "pfliegel"
+    }
+  },
+  {
+    "id": "nikon-hb-n106-uyumlu-bayonetli-lens-parasoleyi",
+    "kategori": "Kamera",
+    "marka": [
+      "Nikon"
+    ],
+    "uyum": [
+      {
+        "marka": "Nikon"
+      }
+    ],
+    "baslik": "Nikon HB-N106 Uyumlu Bayonetli Lens Parasoleyi (AF-P 18-55 mm)",
+    "aciklama": "Nikon AF-P NIKKOR 18-55 mm f/3.5-5.6G objektif için tasarlanmış, HB-N106 bayonet bağlantılı diğer objektiflerle de uyumlu olması umulan lens parasoleyidir.\n- Orijinal parasoley gibi objektifin önüne çevrilerek takılır\n- Kaynakta bayonet bağlantısı olmayan AF-S sürümüyle uyumlu olmadığı belirtilir\n- Fotoğraflarda Nikon DSLR'a takılı objektifin önünde görünür\n- Kamera ve objektif ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 80 × 78 × 30 mm.",
+    "fiyat": "300 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th4732735-1.jpg",
+      "https://media.pruvo3d.com/urunler/th4732735-2.jpg",
+      "https://media.pruvo3d.com/urunler/th4732735-3.jpg",
+      "https://media.pruvo3d.com/urunler/th4732735-4.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "hames"
+    }
+  },
+  {
+    "id": "sony-dt-11-18-mm-alc-sh0009-lens-parasoleyi",
+    "kategori": "Kamera",
+    "marka": [
+      "Sony"
+    ],
+    "uyum": [
+      {
+        "marka": "Sony"
+      }
+    ],
+    "baslik": "Sony DT 11-18 mm (ALC-SH0009) Lens Parasoleyi",
+    "aciklama": "Sony APS-C DT 11-18 mm objektifin ALC-SH0009 parasoleyi yerine kullanılan, çiçek biçimli lens parasoleyidir.\n- Kaynakta objektife iki yönde de (ters takılarak taşıma dahil) takılabildiği belirtilir\n- Orijinal parasoleyin bulunamadığı durumlar için tasarlandığı belirtilir\n- Kamera ve objektif ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 99 × 97 × 36 mm.",
+    "fiyat": "300 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th1594898-1.jpg",
+      "https://media.pruvo3d.com/urunler/th1594898-2.jpg",
+      "https://media.pruvo3d.com/urunler/th1594898-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "skewcrap"
+    }
+  },
+  {
+    "id": "sony-fe-24-70-mm-f2-8-gm-ii-kompakt-lens-parasoleyi",
+    "kategori": "Kamera",
+    "marka": [
+      "Sony"
+    ],
+    "uyum": [
+      {
+        "marka": "Sony"
+      }
+    ],
+    "baslik": "Sony FE 24-70 mm f/2.8 GM II Kompakt Lens Parasoleyi",
+    "aciklama": "Sony FE 24-70 mm f/2.8 GM II objektif için tasarlanmış, orijinal parasoleye göre daha kompakt lens parasoleyidir.\n- Kaynakta çanta içinde daha az yer kapladığı ve objektife tam oturduğu belirtilir\n- Modelde parasoley gövdesi ve ayrı bir halka parçası bulunur\n- Kamera ve objektif ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 94 × 94 × 25 mm.",
+    "fiyat": "350 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th6488688-1.jpg",
+      "https://media.pruvo3d.com/urunler/th6488688-2.jpg",
+      "https://media.pruvo3d.com/urunler/th6488688-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "HISOKA_SEVEN"
+    }
+  },
+  {
+    "id": "sony-fe-50-mm-f1-4-gm-kompakt-lens-parasoleyi",
+    "kategori": "Kamera",
+    "marka": [
+      "Sony"
+    ],
+    "uyum": [
+      {
+        "marka": "Sony"
+      }
+    ],
+    "baslik": "Sony FE 50 mm f/1.4 GM Kompakt Lens Parasoleyi",
+    "aciklama": "Sony FE 50 mm f/1.4 GM objektif için tasarlanmış, orijinal parasoleye göre daha kompakt lens parasoleyidir.\n- Kaynakta çanta içinde daha az yer kapladığı ve objektife tam oturduğu belirtilir\n- Modelde parasoley gövdesi ve ayrı bir halka parçası bulunur\n- Kamera ve objektif ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 86 × 86 × 22 mm.",
+    "fiyat": "300 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th6488668-1.jpg",
+      "https://media.pruvo3d.com/urunler/th6488668-2.jpg",
+      "https://media.pruvo3d.com/urunler/th6488668-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "HISOKA_SEVEN"
+    }
+  },
+  {
+    "id": "sony-e-pz-18-105-mm-f4-g-oss-xdcam-tarzi-lens-parasoleyi",
+    "kategori": "Kamera",
+    "marka": [
+      "Sony"
+    ],
+    "uyum": [
+      {
+        "marka": "Sony"
+      }
+    ],
+    "baslik": "Sony E PZ 18-105 mm f/4 G OSS XDCAM Tarzı Lens Parasoleyi",
+    "aciklama": "Sony E PZ 18-105 mm f/4 G OSS objektif için, Sony XDCAM PXW/PMW kamkorderlerinin parasoleyine benzer kutu biçimli lens parasoleyidir.\n- İç ve dış olmak üzere iki parçadan oluşur; altı küçük vida ile birleştirilir (vidalar dahil değildir)\n- Kaynakta oturmayı doğrulamak için önce yalnızca bağlantı kısmını denemek önerilir\n- Fotoğraflarda kamera ve objektifin önünde takılı görünür\n- Kamera ve objektif ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 138 × 106 × 55 mm (dış parça).",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th6935054-1.jpg",
+      "https://media.pruvo3d.com/urunler/th6935054-2.jpg",
+      "https://media.pruvo3d.com/urunler/th6935054-3.jpg",
+      "https://media.pruvo3d.com/urunler/th6935054-4.jpg",
+      "https://media.pruvo3d.com/urunler/th6935054-5.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "Dabinielson"
+    }
+  },
+  {
+    "id": "nikon-af-s-17-55-mm-lens-parasoleyi",
+    "kategori": "Kamera",
+    "marka": [
+      "Nikon"
+    ],
+    "uyum": [
+      {
+        "marka": "Nikon"
+      }
+    ],
+    "baslik": "Nikon AF-S 17-55 mm Lens Parasoleyi",
+    "aciklama": "Nikon AF-S 17-55 mm objektif için çiçek biçimli lens parasoleyidir.\n- Halka ve parasoley gövdesi tek parça olarak hazırlanmıştır\n- Yandan gelen ışığı keserek parlamayı azaltır\n- Fotoğraflarda Nikon DSLR'a takılı objektifin önünde görünür\n- Kamera ve objektif ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 83 × 83 × 35 mm.",
+    "fiyat": "300 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th2618928-1.jpg",
+      "https://media.pruvo3d.com/urunler/th2618928-2.jpg",
+      "https://media.pruvo3d.com/urunler/th2618928-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "caj"
+    }
+  },
+  {
+    "id": "sony-rx1-serisi-leica-tarzi-gecmeli-lens-parasoleyi",
+    "kategori": "Kamera",
+    "marka": [
+      "Sony"
+    ],
+    "uyum": [
+      {
+        "marka": "Sony"
+      }
+    ],
+    "baslik": "Sony RX1 Serisi Leica Tarzı Geçmeli Lens Parasoleyi",
+    "aciklama": "Sony RX1 / RX1R serisi kameraların lensine geçerek oturan, Leica tarzı dörtköşeli lens parasoleyidir.\n- Kaynakta kilitleme yerine yerine tıklayarak oturacak biçimde tasarlandığı belirtilir\n- Kaynakta tüp kısmının tam dairesel olmayıp hafif köşeli çıkabildiği belirtilir\n- Kamera ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 65 × 65 × 28 mm.",
+    "fiyat": "300 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th5234525-1.jpg",
+      "https://media.pruvo3d.com/urunler/th5234525-2.jpg",
+      "https://media.pruvo3d.com/urunler/th5234525-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "kingkongkim"
+    }
+  },
+  {
+    "id": "nikon-hb-57-uyumlu-lens-parasoleyi-af-s-dx-55-300-mm",
+    "kategori": "Kamera",
+    "marka": [
+      "Nikon"
+    ],
+    "uyum": [
+      {
+        "marka": "Nikon"
+      }
+    ],
+    "baslik": "Nikon HB-57 Uyumlu Lens Parasoleyi (AF-S DX 55-300 mm)",
+    "aciklama": "Nikon AF-S DX NIKKOR 55-300 mm f/4.5-5.6G VR objektif için HB-57 yerine kullanılabilen silindirik lens parasoleyidir.\n- Kaynakta objektife kolayca takılıp çıktığı ve taşıma için ters takılabildiği belirtilir\n- Fotoğraflarda Nikon DSLR'a takılı objektifin önünde görünür\n- Kamera ve objektif ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 82 × 82 × 53 mm.",
+    "fiyat": "350 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th7159266-1.jpg",
+      "https://media.pruvo3d.com/urunler/th7159266-2.jpg",
+      "https://media.pruvo3d.com/urunler/th7159266-3.jpg",
+      "https://media.pruvo3d.com/urunler/th7159266-4.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "villetahtinen"
+    }
+  },
+  {
+    "id": "nikon-af-s-dx-16-80-mm-kisa-lens-parasoleyi",
+    "kategori": "Kamera",
+    "marka": [
+      "Nikon"
+    ],
+    "uyum": [
+      {
+        "marka": "Nikon"
+      }
+    ],
+    "baslik": "Nikon AF-S DX 16-80 mm Kısa Lens Parasoleyi",
+    "aciklama": "Nikon AF-S DX NIKKOR 16-80 mm objektifin önüne takılan, 16,5 mm boyunda kısa lens koruma parasoleyidir.\n- Yandan gelen ışığı keserken lens ön elemanını korur\n- Fotoğraflarda Nikon DSLR'a takılı objektifin önünde görünür\n- Kamera ve objektif ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 90 × 90 × 17 mm.",
+    "fiyat": "300 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th3609259-1.jpg",
+      "https://media.pruvo3d.com/urunler/th3609259-2.jpg",
+      "https://media.pruvo3d.com/urunler/th3609259-3.jpg",
+      "https://media.pruvo3d.com/urunler/th3609259-4.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "Syumijin"
+    }
+  },
+  {
+    "id": "sony-sel2870-fe-28-70-mm-cift-yaprakli-lens-parasoleyi",
+    "kategori": "Kamera",
+    "marka": [
+      "Sony"
+    ],
+    "uyum": [
+      {
+        "marka": "Sony"
+      }
+    ],
+    "baslik": "Sony SEL2870 (FE 28-70 mm) Çift Yapraklı Ters Çevrilebilir Lens Parasoleyi",
+    "aciklama": "Sony FE 28-70 mm f/3.5-5.6 OSS (SEL2870) kit objektif için çift yapraklı (bipetal), ters çevrilebilir lens parasoleyidir.\n- Kilit halkasıyla objektife sabitlenir\n- Kaynakta kenar kararması (vinyet) yapmaması için ters çevrilebilir çift yapraklı sürümün tercih edildiği belirtilir\n- Fotoğraflarda kameraya takılı objektifin önünde görünür\n- Kamera ve objektif ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 89 × 89 × 47 mm.",
+    "fiyat": "350 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th6072025-1.jpg",
+      "https://media.pruvo3d.com/urunler/th6072025-2.jpg",
+      "https://media.pruvo3d.com/urunler/th6072025-3.jpg",
+      "https://media.pruvo3d.com/urunler/th6072025-4.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "jdcc"
+    }
+  },
+  {
+    "id": "nikon-af-vr-zoom-nikkor-80-400-mm-f4-5-5-6d-lens-parasoleyi",
+    "kategori": "Kamera",
+    "marka": [
+      "Nikon"
+    ],
+    "uyum": [
+      {
+        "marka": "Nikon"
+      }
+    ],
+    "baslik": "Nikon AF VR Zoom-Nikkor 80-400 mm f/4.5-5.6D Lens Parasoleyi",
+    "aciklama": "Nikon AF VR Zoom-Nikkor 80-400 mm f/4.5-5.6D objektif için silindirik lens parasoleyidir.\n- Objektifin önüne gelen güneş ışığını keserek parlamayı azaltır\n- Kamera ve objektif ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 107 × 107 × 90 mm.",
+    "fiyat": "400 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th6719838-1.jpg",
+      "https://media.pruvo3d.com/urunler/th6719838-2.jpg",
+      "https://media.pruvo3d.com/urunler/th6719838-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "payoh"
+    }
+  },
+  {
+    "id": "sony-e-35-mm-f1-8-oss-mini-lens-parasoleyi",
+    "kategori": "Kamera",
+    "marka": [
+      "Sony"
+    ],
+    "uyum": [
+      {
+        "marka": "Sony"
+      }
+    ],
+    "baslik": "Sony E 35 mm f/1.8 OSS Mini Lens Parasoleyi",
+    "aciklama": "Sony E 35 mm f/1.8 OSS objektif için kısa boyda, kompakt lens parasoleyidir.\n- Dikdörtgen açıklıklı yapısı kadrajı kesmeden yandan gelen ışığı azaltmayı amaçlar\n- Kamera ve objektif ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 62 × 62 × 14 mm.",
+    "fiyat": "300 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th6504206-1.jpg",
+      "https://media.pruvo3d.com/urunler/th6504206-2.jpg",
+      "https://media.pruvo3d.com/urunler/th6504206-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "enderpicture"
+    }
+  },
+  {
+    "id": "nikon-1-nikkor-10-30-mm-lens-parasoleyi",
+    "kategori": "Kamera",
+    "marka": [
+      "Nikon"
+    ],
+    "uyum": [
+      {
+        "marka": "Nikon"
+      }
+    ],
+    "baslik": "Nikon 1 Nikkor 10-30 mm Lens Parasoleyi",
+    "aciklama": "Nikon 1 serisi aynasız kameraların 1 NIKKOR 10-30 mm objektifine takılan kısa lens parasoleyidir.\n- Yandan gelen ışığı keserek parlamayı azaltır\n- Kamera ve objektif ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 69 × 69 × 15 mm.",
+    "fiyat": "300 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th6577804-1.jpg",
+      "https://media.pruvo3d.com/urunler/th6577804-2.jpg",
+      "https://media.pruvo3d.com/urunler/th6577804-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "ender3v2user456"
+    }
+  },
+  {
+    "id": "olympus-lh-66b-25-mm-lens-parasoleyi",
+    "kategori": "Kamera",
+    "marka": [
+      "Olympus"
+    ],
+    "uyum": [
+      {
+        "marka": "Olympus"
+      }
+    ],
+    "baslik": "Olympus LH-66B 25 mm Lens Parasoleyi",
+    "aciklama": "Olympus 25 mm objektifle birlikte verilen LH-66B parasoleyin yerine kullanılan lens parasoleyidir.\n- Kaynakta orijinali kırılan bir kullanıcı tarafından yeniden çizildiği belirtilir\n- Kamera ve objektif ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 64 × 64 × 33 mm.",
+    "fiyat": "300 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th7115254-1.jpg",
+      "https://media.pruvo3d.com/urunler/th7115254-2.jpg",
+      "https://media.pruvo3d.com/urunler/th7115254-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "alexfirstmate"
+    }
+  },
+  {
+    "id": "olympus-m-zuiko-17-mm-25-mm-kare-lens-parasoleyi-kapakli",
+    "kategori": "Kamera",
+    "marka": [
+      "Olympus"
+    ],
+    "uyum": [
+      {
+        "marka": "Olympus"
+      }
+    ],
+    "baslik": "Olympus M.Zuiko 17 mm / 25 mm Kare Lens Parasoleyi (Kapaklı)",
+    "aciklama": "Olympus M.Zuiko 17 mm ve 25 mm objektifler için kare biçimli, kapaklı lens parasoleyidir.\n- Parasoley içinde yaklaşık 4 mm kalınlığında (dişler hariç) bir UV filtre için yer bırakılmıştır\n- Modelde parasoley gövdesi, kapak ve kapak kilidi bulunur\n- Kamera ve objektif ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler (parasoley gövdesi): 54 × 54 × 25 mm.",
+    "fiyat": "350 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th7352385-1.jpg",
+      "https://media.pruvo3d.com/urunler/th7352385-2.jpg",
+      "https://media.pruvo3d.com/urunler/th7352385-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "danilovitch"
+    }
+  },
+  {
+    "id": "nikon-sb-r200-makro-flas-difuzoru",
+    "kategori": "Kamera",
+    "marka": [
+      "Nikon"
+    ],
+    "uyum": [
+      {
+        "marka": "Nikon"
+      }
+    ],
+    "baslik": "Nikon SB-R200 Makro Flaş Difüzörü (R1C1 Seti)",
+    "aciklama": "Nikon R1C1 makro flaş setinde yer alan SB-R200 flaş ünitelerine takılan, makro fotoğrafçılık için yumuşak ışık sağlayan flaş difüzörüdür.\n- Flaş ünitesinin üstüne yuvasına geçerek oturur\n- Flaş ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 140 × 70 × 64 mm.",
+    "fiyat": "350 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th7406678-1.jpg",
+      "https://media.pruvo3d.com/urunler/th7406678-2.jpg",
+      "https://media.pruvo3d.com/urunler/th7406678-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "akomortensen"
+    }
+  },
+  {
+    "id": "sony-nex-7-sekme-flas-blogu",
+    "kategori": "Kamera",
+    "marka": [
+      "Sony"
+    ],
+    "uyum": [
+      {
+        "marka": "Sony"
+      }
+    ],
+    "baslik": "Sony NEX-7 Sekme Flaş Bloğu (Bounce Flash)",
+    "aciklama": "Sony NEX-7 kameranın flaşını yüzeylerden yansıtarak ışığı yumuşatmak için hazırlanmış sekme flaş bloğudur.\n- Kaynakta sıfırdan tasarlandığı ve küçük, uygun fiyatlı bir çözüm olarak hedeflendiği belirtilir\n- Fotoğraflarda NEX-7 gövdesinin flaşı üzerinde beyaz blok olarak görünür\n- Kamera ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 50 × 29 × 16 mm.",
+    "fiyat": "300 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th5565750-1.jpg",
+      "https://media.pruvo3d.com/urunler/th5565750-2.jpg",
+      "https://media.pruvo3d.com/urunler/th5565750-3.jpg",
+      "https://media.pruvo3d.com/urunler/th5565750-4.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "-MOAI-"
+    }
+  },
+  {
+    "id": "dji-hd-fpv-kamera-lens-koruyucu-parasoleyi",
+    "kategori": "Kamera",
+    "marka": [
+      "DJI"
+    ],
+    "uyum": [
+      {
+        "marka": "DJI"
+      }
+    ],
+    "baslik": "DJI HD FPV Kamera Lens Koruyucu Parasoleyi",
+    "aciklama": "DJI dijital (HD) FPV kameranın lensinin önüne takılan, koruyucu parasoleydir.\n- Kaynakta kameranın lens ve sensör yapısına göre tasarlandığı belirtilir\n- Sert ve esnek (daha sıkı oturan) olmak üzere iki sürüm dosyası bulunur\n- Kaynakta siyah renkte güneş parlamasını azalttığı belirtilir\n- Kamera ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 26 × 24 × 18 mm.",
+    "fiyat": "300 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th4361428-1.jpg",
+      "https://media.pruvo3d.com/urunler/th4361428-2.jpg",
+      "https://media.pruvo3d.com/urunler/th4361428-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "harkal"
+    }
+  },
+  {
+    "id": "sony-sel55f18z-lens-parasoleyi",
+    "kategori": "Kamera",
+    "marka": [
+      "Sony"
+    ],
+    "uyum": [
+      {
+        "marka": "Sony"
+      }
+    ],
+    "baslik": "Sony SEL55F18Z (Sonnar T* FE 55 mm f/1.8 ZA) Lens Parasoleyi",
+    "aciklama": "Sony Sonnar T* FE 55 mm f/1.8 ZA (SEL55F18Z) objektif için dörtgen biçimli lens parasoleyidir.\n- Yandan gelen ışığı keserek parlamayı ve kontrast kaybını azaltır\n- Kamera ve objektif ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 86 × 68 × 26 mm.",
+    "fiyat": "350 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th3214349-1.jpg",
+      "https://media.pruvo3d.com/urunler/th3214349-2.jpg",
+      "https://media.pruvo3d.com/urunler/th3214349-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "bostwickenator"
+    }
+  },
+  {
+    "id": "canon-speedlite-el-1-flas-yansitici-bouncer",
+    "kategori": "Kamera",
+    "marka": [
+      "Canon"
+    ],
+    "uyum": [
+      {
+        "marka": "Canon"
+      }
+    ],
+    "baslik": "Canon Speedlite EL-1 Flaş Yansıtıcı (Bouncer)",
+    "aciklama": "Canon Speedlite EL-1 flaşının başlığına takılan, ışığı yönlendirip yumuşatan flaş yansıtıcıdır (bouncer).\n- Gövde ve ayrı bir kapak parçasından oluşur\n- Fotoğrafta parlak gümüş yüzeyli olarak görünür\n- Flaş ürüne dahil değildir\nDayanıklı malzemeyle özel olarak üretilir.\nYaklaşık dış ölçüler: 206 × 180 × 122 mm.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/th6231620-1.jpg",
+      "https://media.pruvo3d.com/urunler/th6231620-2.jpg",
+      "https://media.pruvo3d.com/urunler/th6231620-3.jpg",
+      "https://media.pruvo3d.com/urunler/th6231620-4.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "fronsholt"
+    }
+  },
+  {
     "id": "gopro-hero-3-ultra-hafif-lens-parasoleyi",
     "kategori": "Kamera",
     "marka": [
