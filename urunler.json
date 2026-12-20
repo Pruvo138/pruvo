@@ -451371,7 +451371,8 @@
     "reel": {
       "mp4": "https://media.pruvo3d.com/videolar/nissan-xtrail-t32-arka-koltuk-kaydirma-kolu-siparis-reel.mp4",
       "poster": "https://media.pruvo3d.com/videolar/nissan-xtrail-t32-arka-koltuk-kaydirma-kolu-siparis-reel.jpg"
-    }
+    },
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "nissan-xtrail-t30-on-panel-kor-tapasi-lpg",
@@ -564698,8 +564699,8 @@
     "marka": [
       "Toyota"
     ],
-    "baslik": "Toyota RAV4 XA50 Arka Tavan Çıtası Kapağı (Sol)",
-    "aciklama": "Toyota RAV4 XA50 kasasının sol arka tavan çıtasının uç kapağıdır; ilgili orijinal parça numaraları ilanda beyan edilmiştir. Yıllar içinde güneşte kırılganlaşan orijinal kapak kopup düştüğünde çıtanın içindeki bağlantı cıvatası ve boşluk açıkta kalır; yağmur suyu doğrudan bağlantı noktasına dolar, cıvata paslanır ve seyir hâlinde açık ağızdan ıslık sesi gelir. Bu parça çıtanın ucundaki kendi yuvasına oturur, alt yüzündeki iki tırnak çıtanın kenarına kenetlenir ve elle bastırılarak kilitlenir. Dış yüzü orijinaldeki gibi tamamen düz ve kavislidir, tavan hattını bozmaz. Vida, delme ya da yapıştırıcı gerektirmez. Sağ taraf için ayrıca üretilir. Güneşe ve dış ortam koşullarına dayanıklı sert malzemeyle üretilir.\n- Model dosyası: 1 dosya, 1 parça (155 × 27,5 × 12,2 mm)\n- Uyum: Toyota RAV4 (XA50); üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 155 × 28 × 12 mm.",
+    "baslik": "Toyota RAV4 XA50 Arka Tavan Çıtası Kapağı (Sağ / Sol)",
+    "aciklama": "Toyota RAV4 XA50 kasasının sol ve sağ arka tavan çıtasının uç kapağıdır; ilgili orijinal parça numaraları ilanda beyan edilmiştir. Yıllar içinde güneşte kırılganlaşan orijinal kapak kopup düştüğünde çıtanın içindeki bağlantı cıvatası ve boşluk açıkta kalır; yağmur suyu doğrudan bağlantı noktasına dolar, cıvata paslanır ve seyir hâlinde açık ağızdan ıslık sesi gelir. Bu parça çıtanın ucundaki kendi yuvasına oturur, alt yüzündeki iki tırnak çıtanın kenarına kenetlenir ve elle bastırılarak kilitlenir. Dış yüzü orijinaldeki gibi tamamen düz ve kavislidir, tavan hattını bozmaz. Vida, delme ya da yapıştırıcı gerektirmez. Güneşe ve dış ortam koşullarına dayanıklı sert malzemeyle üretilir.\n- Model dosyası: 1 dosya, 1 parça (155 × 27,5 × 12,2 mm)\n- Sol ve sağ kapak ayna simetrik iki ayrı parçadır; sipariş verirken tarafı seçin, iki taraf için her birinden birer adet ekleyin.\n- Uyum: Toyota RAV4 (XA50); üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 155 × 28 × 12 mm.",
     "fiyat": "200 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th7111929-1.jpg"
@@ -564714,7 +564715,18 @@
       {
         "marka": "Toyota"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "toyota-tacoma-far-dolgu-paneli-klipsi",
@@ -845043,7 +845055,8 @@
         "etiket": "Sağ",
         "fark_tl": 0
       }
-    ]
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "peugeot-206-arka-koltuk-yat-rma-mandal",
