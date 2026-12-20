@@ -212,7 +212,7 @@ URL_GUVENLI_ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DEGISTIRILEBILIR = {"kategori", "marka", "baslik", "aciklama", "fiyat", "eski_fiyat",
                     "gorseller", "lisans", "konfigur", "altkategori",
                     "tur", "gorselsiz", "uyum", "tavsiyeFilament", "video", "belgeler",
-                    "boy_secenekleri", "boy_etiketi"}
+                    "reel", "boy_secenekleri", "boy_etiketi"}
 # 17 Ara 2026: `boy_etiketi` = boy_secenekleri seciminin satir adi ("Taraf"); yoksa "Boy".
 # Bicim kurali TEK kaynak arama.boy_etiketi_sebebi; kayit baglami (secenek listesi dolu
 # olmali) arama.boy_etiketi_baglam_sebebi — ikisi de yazimdan ONCE, kilit altinda.
@@ -223,6 +223,9 @@ RC_BOY_ETIKETI = 2
 VIDEO_ALANI = "video"
 # 16 Ara 2026: `belgeler` = [{"ad","url"}] PDF butonlari. Kural TEK kaynak arama.belgeler_sebebi.
 BELGELER_ALANI = "belgeler"
+# 20 Ara 2026: `reel` = {"mp4","poster"} bizim kovamizdaki dikey video. Kural TEK kaynak
+# arama.reel_sebebi.
+REEL_ALANI = "reel"
 
 UYUM_ALANI = "uyum"
 MARKA_ALANI = "marka"
@@ -711,6 +714,8 @@ def _alan_tip_hatasi(alan, deger):
         return arama.video_sebebi(deger)
     if alan == BELGELER_ALANI:
         return arama.belgeler_sebebi(deger)
+    if alan == REEL_ALANI:
+        return arama.reel_sebebi(deger)
     if alan == BOY_ETIKETI_ALANI:
         return arama.boy_etiketi_sebebi(deger)
     return None

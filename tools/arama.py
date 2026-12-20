@@ -3863,6 +3863,9 @@ KATALOG_ALAN_TIPLERI = {
     # 16 Ara 2026 (urun belgesi standardi): urun sayfasinda aciklamanin icinde PDF
     # butonlari (montaj kilavuzu vb.); bicim kurali BELGELER ALANI SOZLESMESI.
     BELGELER_ALAN: list,
+    # 20 Ara 2026 (siparis reel'i): urun sayfasinda aciklamanin icinde dikey 9:16 mp4
+    # oynaticisi (bizim medya kovamiz); bicim kurali REEL ALANI SOZLESMESI / reel_sebebi().
+    "reel": dict,
     # 17 Ara 2026 (varyant satir etiketi): boy_secenekleri seciminin satir adi
     # ("Taraf", "Olcu"...). Yoksa "Boy". Bicim kurali BOY ETIKETI SOZLESMESI.
     BOY_ETIKETI_ALAN: str,
@@ -3934,6 +3937,40 @@ def belgeler_sebebi(deger):
         if not isinstance(url, str) or not _BELGE_URL_RE.match(url):
             return ("belgeler[%d].url https://media.pruvo3d.com/belgeler/<dosya>.pdf olmali; "
                     "gorulen=%r" % (i, url if not isinstance(url, str) else url[:120]))
+    return None
+
+
+# -------------------------------------------------------- REEL ALANI SOZLESMESI
+# 20 Ara 2026 (Okan: "reelsleri video olarak urun sayfasinda goster").
+# `reel` = {"mp4": "<medya>/videolar/<ad>.mp4", "poster": "<medya>/videolar/<ad>.jpg"}
+#   * TAM bu iki anahtarli nesne (fazla/eksik anahtar GECERSIZ).
+#   * mp4: yalniz https://media.pruvo3d.com/videolar/<ad>.mp4
+#   * poster: yalniz https://media.pruvo3d.com/videolar/<ad>.jpg — poster ZORUNLU: oynatici
+#     preload="none" ile acilir, posterli kutu sayfa hizini (LCP) bozmaz; postersiz kutu
+#     ilk kareye kadar SIYAH gorunurdu.
+#   * yabanci alan, http, alt klasor, sorgu dizgesi GECERSIZ — sayfa yalniz bizim
+#     kovamizdaki videoya baglanir (YouTube `video` alanindan AYRI; ikisi birlikte olabilir).
+# Dosyalar `tools/r2-video-yukle.py` ile yuklenir (gorsel yukleyicisi mp4'u BILEREK reddeder).
+# Ihlal: katalog tip kapisi KIRMIZI, build sayfa uretmeden durur (fail-loud).
+REEL_ALAN = "reel"
+_REEL_MP4_RE = re.compile(
+    r"^https://media\.pruvo3d\.com/videolar/[a-z0-9][a-z0-9-]{0,150}\.mp4$")
+_REEL_POSTER_RE = re.compile(
+    r"^https://media\.pruvo3d\.com/videolar/[a-z0-9][a-z0-9-]{0,150}\.jpg$")
+
+
+def reel_sebebi(deger):
+    """`reel` alaninin bicim ihlali ya da None (gecerli)."""
+    if not isinstance(deger, dict) or set(deger) != {"mp4", "poster"}:
+        return ("reel alani tam {\"mp4\",\"poster\"} anahtarli nesne olmali; gorulen=%r"
+                % (deger if not isinstance(deger, dict) else sorted(deger)))
+    mp4, poster = deger["mp4"], deger["poster"]
+    if not isinstance(mp4, str) or not _REEL_MP4_RE.match(mp4):
+        return ("reel.mp4 https://media.pruvo3d.com/videolar/<ad>.mp4 olmali; gorulen=%r"
+                % (mp4 if not isinstance(mp4, str) else mp4[:120]))
+    if not isinstance(poster, str) or not _REEL_POSTER_RE.match(poster):
+        return ("reel.poster https://media.pruvo3d.com/videolar/<ad>.jpg olmali; gorulen=%r"
+                % (poster if not isinstance(poster, str) else poster[:120]))
     return None
 
 
@@ -4135,6 +4172,8 @@ def katalog_alan_tip_sebebi(alan, deger):
             return video_sebebi(deger)
         if alan == BELGELER_ALAN:
             return belgeler_sebebi(deger)
+        if alan == REEL_ALAN:
+            return reel_sebebi(deger)
         if alan == BOY_ETIKETI_ALAN:
             return boy_etiketi_sebebi(deger)
         return None

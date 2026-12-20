@@ -446,6 +446,17 @@ sorgu dizgesi GEÇERSİZ). Sayfa videonun altında her belge için "<ad> (PDF)" 
 Mevcut ürüne: `python3 tools/duzelt.py <id> --alan belgeler --deger '[{"ad":"Montaj kılavuzu","url":"https://media.pruvo3d.com/belgeler/<dosya>.pdf"}]'`.
 Kabul testi: `python3 tools/urun-video-test.py` (B vakaları).
 
+#### 9.4d `reel` — ürün sayfasında dikey video (mp4) (20 Ara 2026)
+Sipariş reel'i (dikey 1080×1920 mp4) YouTube'a gitmeden bizim medya kovamızdan oynar.
+Dosyalar `tools/r2-video-yukle.py` ile `videolar/<ad>.mp4` + `videolar/<ad>.jpg` (poster,
+ZORUNLU) olarak yüklenir (görsel yükleyicisi mp4'ü bilerek reddeder), sonra alan yazılır:
+`"reel": {"mp4": "https://media.pruvo3d.com/videolar/<ad>.mp4", "poster": "https://media.pruvo3d.com/videolar/<ad>.jpg"}`.
+Sayfa YouTube oynatıcısının altında, belgelerin üstünde dikey kutu basar: ses kapalı,
+kendiliğinden oynamaz, `preload="none"` (oynat'a basılana kadar video indirilmez).
+Geçersiz değer katalog tip kapısında KIRMIZI, build'de FAIL-LOUD. Mevcut ürüne:
+`python3 tools/duzelt.py <id> --alan reel --deger '{"mp4":"…/videolar/<ad>.mp4","poster":"…/videolar/<ad>.jpg"}'`.
+Kabul testi: `python3 tools/urun-video-test.py` (R ve V vakaları).
+
 #### 9.4c `boy_etiketi` — varyant satırının adı (17 Ara 2026)
 `boy_secenekleri` dolu üründe seçicinin adı varsayılan **"Boy"**dur. Seçim boy değilse
 (Sol/Sağ → "Taraf") ad `boy_etiketi` alanıyla verilir: `"boy_etiketi": "Taraf"`. Aynı ad ürün
