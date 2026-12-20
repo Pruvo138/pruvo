@@ -1,0 +1,31 @@
+# pruvo-parca-dizini — 7 platformun oto/moto/arac parca dosya sayfalarinin UST VERI dizini.
+# Amac: katalogda olmayan bir parca icin taslaktan once yapilan platform taramasini tek sorguya
+# indirmek (20 Ara 2026). Dosya INDIRILMEZ; yalniz baslik/link/kapak/etiket/fiyat/olcu/tarih ve
+# ham lisans metni tutulur.
+# pruvo-shop'tan (odeme) ve pruvo-bot'tan (/ara, /katalog) TAMAMEN AYRI worker + AYRI D1:
+# katalog/odeme veritabanina tek satir yazilmaz.
+# Uclar (salt okuma): GET /api/parca-dizini/ara?q=...  ·  GET /api/parca-dizini/durum
+# Veri yukleme worker'dan GECMEZ: `python3 tools/parca-dizini.py yukle <ndjson>` (wrangler oturumu).
+# SIR YOK.
+name = "pruvo-parca-dizini"
+main = "src/index.js"
+compatibility_date = "2026-07-01"
+workers_dev = false
+
+routes = [
+  { pattern = "pruvo3d.com/api/parca-dizini/*", zone_name = "pruvo3d.com" }
+]
+
+[[d1_databases]]
+binding = "DIZIN"
+database_name = "pruvo-parca-dizini"
+database_id = "bc69f9b3-4860-4555-88a2-ea5f57668352"
+
+# IP basina tavan (public uc kotuye kullanim modeli, 17 Eyl dersi): bir bot dakikada 1000 kez
+# cagirirsa D1 okuma kotasini tuketmesin. namespace_id hesap genelinde benzersiz: shop 1001-1003,
+# 1007-1009, onizleme 1004 kullanir. period yalniz 10 veya 60.
+[[unsafe.bindings]]
+name = "PARCA_RATE_LIMIT"
+type = "ratelimit"
+namespace_id = "1010"
+simple = { limit = 60, period = 60 }

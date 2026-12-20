@@ -4269,6 +4269,14 @@ jobs:
       - name: Boy etiketi kabul testi (varyant satir adi uctan uca)
         if: ${{ !cancelled() }}
         run: python3 tools/boy-etiketi-test.py
+
+      # PARCA DOSYA DIZINI (21 Ara 2026): ayri D1 `pruvo-parca-dizini` + Worker
+      # parca-dizini/ (salt okuma /api/parca-dizini/ara). Yukleyicinin SQL'i bellek-ici
+      # sqlite FTS5'te kosulur; Worker ftsSorgu == Python fts_sorgu (node ister). 22 iddia +
+      # 7 mutant. Offline, ag yok, yazma yok.
+      - name: Parca dosya dizini kabul testi (yukleyici + arama sorgusu)
+        if: ${{ !cancelled() }}
+        run: python3 tools/parca-dizini-test.py
       - name: Urun adresi 301 tablosu katalogla tutarli (hedef var, eski id katalogda yok)
         if: ${{ !cancelled() }}
         run: python3 tools/cf-bulk-yonlendirme.py --kendini-test
