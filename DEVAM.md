@@ -6,6 +6,9 @@
 
 - 🔴🔴🔴 **Okan 20 Eki 20:2x:** Okan'a "bas/tıkla/onayla" YOK, işi bitir, son çare pencere, cevap ≤2 cümle (hafıza `okan-emri-is-biter-pencere-son-care-20-eki`). **Okan kalıcı izni 14:2x:** çip dalı SERİT B yeşil → sormadan merge.
 
+## ✅ 20 Ara 22:2x — KraL: 11. BİRLEŞİM (FOTO-IŞIK d1+d2, 29 Kamera ürünü) CANLI main `98189316` kanıt: /private/tmp/claude-501/s/492843084303/scratchpad/kanit/2026-12-20-kral-birlesim11-foto-isik.txt
+- 42307→42336, yalnız urunler.json +707/−0 · DAL_PROVA 9/0 · SERİT B 50658886939 ESIT · Pages 50664650073 deploy+yayin success · D1 42336 birebir · parite 300 BİREBİR · canlı 29/29 · gc 439236→424852 KB. kanıt: /private/tmp/claude-501/s/492843084303/scratchpad/kanit/2026-12-20-kral-birlesim11-foto-isik.txt
+
 ## ✅ 20 Ara 17:0x — KraL: SIPARIS-01..12 tam tema seti + reel videoları CANLI (main `915619ff`) kanıt: /private/tmp/claude-501/s/492843084303/scratchpad/kanit/2026-12-20-kral-siparis-tam-set-reel.txt
 - Galeri: 79 tema görseli (ana görsel carousel kapağı), 10/11/12 yeni yazısız set; yeni `reel` alanı (R2 mp4 + poster, dikey oynatıcı, ses kapalı, preload=none) + `tools/r2-video-yukle.py` (görsel yükleyicinin mp4 reddi korundu), rehber 9.4d. Test 15/15 · 12/12 · DAL_PROVA 9/0 · SERİT B ESIT · Pages 50625690010 success · canlı 12/12 birebir · D1 42307. kanıt: /private/tmp/claude-501/s/492843084303/scratchpad/kanit/2026-12-20-kral-siparis-tam-set-reel.txt
 
