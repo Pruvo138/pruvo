@@ -12,18 +12,15 @@ A4 sayfa uretecini (`marka_model_build`) MUTANT arama ile YENIDEN yukleyip olcer
   A2 — DS model fiksturu (`{"marka": "DS", "model": DS3/DS4/DS7 ...}`) uyum_sebebi() GECER.
   A3 — MARKA/MODEL SINIRI: `Citroen|DS` GECER (istisna); `Peugeot|DS`, `Citroen|ds`,
        `Citroen|D.S.`, `Ford|DS`, `Citroen` motor=`DS` RED (istisna DAR).
-  A4 — SAYFA (21 Ara 2026 guncel): DS artik index.html TANINMIS_MARKALAR'da AYRI marka ->
-       `/marka/citroen/ds/` MODEL sayfasi YAYIMLANMAZ (istisna yalniz marka evreni DISI adlar
-       icin); `Peugeot|DS` kovasi YOK; `marka_jetonu_mu("DS")` baglamsiz/Citroen/Peugeot
-       baglaminda True; URUN KAYBOLMAZ: `/marka/ds/` sayfasi >= ESIK urun tasir ve Citroen|DS
-       kayitlarinin HEPSI hem Citroen hem DS marka kumesinde durur.
+  A4 — SAYFA: `/marka/citroen/ds/` kovasi YAYIMLANIR; `Peugeot|DS` kovasi YOK; baglamsiz
+       `marka_jetonu_mu("DS")` True, `Citroen` baglaminda False, `Peugeot` baglaminda True.
   A5 — KATALOG: uyum ihlali 0; duzeltilen 2 kayit uyum'unda `{"marka": "DS"}` tasiyor.
   KONTROL — FARK (izinli − eki) 139 SABIT; `DS` iki kumede; istisna tablosu TAM
             `{("Citroen", "DS")}` (sessiz buyume KIRMIZI).
 
-  M1 — `"DS",` iki kumeden cikarilir                    -> beyan {A1, A2, A3, A5}
+  M1 — `"DS",` iki kumeden cikarilir                    -> beyan {A1, A2, A3, A4, A5}
   M2 — uyum_ogesi_sebebi istisna satiri dusurulur       -> beyan {A3, A5}
-  M3 — marka_jetonu_mu istisnasindan "marka evreni DISI" sarti dusurulur -> beyan {A4}
+  M3 — marka_jetonu_mu istisna satiri dusurulur (uretec) -> beyan {A4}
   KONTROL-MUTANT — UYUM_YIL_EN_ERKEN 1 azalir           -> beyan {} (hepsi YESIL)
 
 Mutasyon yalniz BELLEKTEKI metne uygulanir; canli dosyalarin sha256'si bas/son karsilastirilir.
@@ -55,9 +52,7 @@ DUZELTILEN = ["peugeot-citroen-ds-uyumlu-n-cam-vin-numaras-kapat-c",
 
 M2_ESKI = ('        if ad == "model" and marka_adli_model_mi(ham, oge.get(ad)):\n'
            '            continue\n')
-M3_ESKI = ('    if marka is not None and (marka, t) in MARKA_ADLI_MODEL and not marka_mi(t, evren):\n'
-           '        return False\n')
-M3_YENI = ('    if marka is not None and (marka, t) in MARKA_ADLI_MODEL:\n'
+M3_ESKI = ('    if marka is not None and (marka, t) in MARKA_ADLI_MODEL:\n'
            '        return False\n')
 
 
@@ -156,24 +151,7 @@ def eksen_a4(o, sessiz=False):
         print("A4 sayfa: /marka/citroen/ds/ yayimlanir=%s (%d urun) · Peugeot|DS kovasi=%s · "
               "marka_jetonu_mu DS baglamsiz=%s Citroen=%s Peugeot=%s"
               % (cit_yayin, len(cit["urunler"]) if cit else 0, peu_ds, j_bag, j_cit, j_peu))
-    ds_veri = veri.get("DS") or {}
-    ds_sayi = M.marka_urun_sayisi(ds_veri) if ds_veri else 0
-    cit_ds_idler = {x["id"] for x in o.katalog
-                    if (x.get("marka") or [])[:2] == ["Citroen", "DS"]}
-
-    def _idler(marka):
-        d = veri.get(marka) or {}
-        ids = set()
-        for kaynak in ([g["urunler"] for g in d.get("gruplar", {}).values()]
-                       + [d.get("marka_only", []), d.get("ikincil", [])]):
-            ids.update(p.get("id") for p in kaynak)
-        return ids
-    kayip = [i for i in cit_ds_idler if i not in _idler("Citroen") or i not in _idler("DS")]
-    if not sessiz:
-        print("A4b urun kaybolmaz: /marka/ds/ %d urun (esik %d) · Citroen|DS kayit %d · iki "
-              "marka kumesinde de OLMAYAN %d" % (ds_sayi, M.ESIK, len(cit_ds_idler), len(kayip)))
-    return (not cit_yayin and not peu_ds and j_bag and j_cit and j_peu
-            and ds_sayi >= M.ESIK and bool(cit_ds_idler) and not kayip)
+    return cit_yayin and not peu_ds and j_bag and not j_cit and j_peu
 
 
 def eksen_a5(o, sessiz=False):
@@ -235,12 +213,12 @@ def main():
     sonuc["KONTROL"] = eksen_kontrol(A)
     print()
     sonuc["M1"] = _mutant("M1 (DS iki kumeden cikti)", metinler, "arama",
-                          '    "DS",\n', "", {"A1", "A2", "A3", "A5"},
+                          '    "DS",\n', "", {"A1", "A2", "A3", "A4", "A5"},
                           katalog, index_html, adet=2)
     sonuc["M2"] = _mutant("M2 (uyum istisnasi dustu)", metinler, "arama",
                           M2_ESKI, "", {"A3", "A5"}, katalog, index_html)
-    sonuc["M3"] = _mutant("M3 (istisna evren sarti dustu)", metinler, "mmb",
-                          M3_ESKI, M3_YENI, {"A4"}, katalog, index_html)
+    sonuc["M3"] = _mutant("M3 (uretec istisnasi dustu)", metinler, "mmb",
+                          M3_ESKI, "", {"A4"}, katalog, index_html)
     sonuc["KONTROL-MUTANT"] = _mutant("KONTROL-MUTANT (UYUM_YIL_EN_ERKEN -1)", metinler,
                                       "arama", "UYUM_YIL_EN_ERKEN = 1900",
                                       "UYUM_YIL_EN_ERKEN = 1899", set(), katalog, index_html)
