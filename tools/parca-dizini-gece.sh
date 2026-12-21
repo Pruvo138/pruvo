@@ -78,6 +78,8 @@ for f in "$DIZIN"/*.ndjson; do
   fi
   son=$(printf '%s\n' "$cikti" | grep -E '^YUKLENEN=' | tail -1)
   echo "DOSYA $(basename "$f") rc=$yrc $son"
+  # red gerekcesi dosya silinmeden once loga dussun (21 Ara: parti-003 RED=1 gerekcesi kayboldu)
+  printf '%s\n' "$cikti" | grep -E '^RED ' | head -20
   if [ "$yrc" = "0" ] && [ -n "$son" ]; then
     n=$(printf '%s' "$son" | sed -E 's/^YUKLENEN=([0-9]+).*/\1/')
     satir=$((satir + n)); yuklenen=$((yuklenen + 1))
