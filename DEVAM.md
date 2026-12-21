@@ -6,6 +6,9 @@
 
 - 🔴🔴🔴 **Okan 20 Eki 20:2x:** Okan'a "bas/tıkla/onayla" YOK, işi bitir, son çare pencere, cevap ≤2 cümle (hafıza `okan-emri-is-biter-pencere-son-care-20-eki`). **Okan kalıcı izni 14:2x:** çip dalı SERİT B yeşil → sormadan merge.
 
+## ✅ 22 Ara 00:xx — KraL: 12. BİRLEŞİM (69 yeni araç parçası + DS marka sayfası) main `2f2ae629` + 13. BİRLEŞİM (P46, 477 açıklama) main `ce3969db` CANLI kanıt: /private/tmp/claude-501/s/167845430368/scratchpad/kanit/2026-12-22-kral-birlesim12-13.txt
+- Açık: `cip-indeks-test.py --mutasyon` M11 çapası bayat (CI dışı, 31 Eki'den) · R2'de 3 yetim görsel silmesi Okan onayında.
+
 ## ✅ 20 Ara 22:2x — KraL: 11. BİRLEŞİM (FOTO-IŞIK d1+d2, 29 Kamera ürünü) CANLI main `98189316` kanıt: /private/tmp/claude-501/s/492843084303/scratchpad/kanit/2026-12-20-kral-birlesim11-foto-isik.txt
 - 42307→42336, yalnız urunler.json +707/−0 · DAL_PROVA 9/0 · SERİT B 50658886939 ESIT · Pages 50664650073 deploy+yayin success · D1 42336 birebir · parite 300 BİREBİR · canlı 29/29 · gc 439236→424852 KB. kanıt: /private/tmp/claude-501/s/492843084303/scratchpad/kanit/2026-12-20-kral-birlesim11-foto-isik.txt
 
