@@ -632,7 +632,12 @@ def marka_jetonu_mu(deger, evren, marka=None):
     t = (deger or "").strip()
     if not t:
         return False
-    if marka is not None and (marka, t) in MARKA_ADLI_MODEL:
+    # 🔴 İSTİSNA YALNIZ SİTENİN MARKA EVRENİ DIŞINDAKİ ADLAR İÇİN (21 Ara 2026): değer index.html
+    # TANINMIS_MARKALAR'da AYRI BİR MARKA olarak durduğu anda "başka markanın modeli" sayılamaz —
+    # ayrı marka olarak sayfası/çipi (`/marka/<ad>/`) zaten var, model sayfası da doğurmak aynı
+    # adı iki yüzeyde (marka + model) sunar. Kural marka-BAĞIMSIZ; ürün KAYBOLMAZ (üst markanın
+    # marka sayfasında ve ayrı markanın sayfasında durur — çok-markalı üyelik).
+    if marka is not None and (marka, t) in MARKA_ADLI_MODEL and not marka_mi(t, evren):
         return False
     return marka_mi(t, evren) or model_kanon._marka_norm(t) in KAPALI_MARKA_NORMLU
 
