@@ -5406,5 +5406,13 @@
     "govde_sha256": "2d3d0c1ffd8e4ac8ea85ee1ae02918061ccfae53b8df4d16312387ff8c45197e",
     "yazan": "duzelt.py",
     "kuyruk_id": null
+  },
+  {
+    "id": "vw-passat-octavia3-kalorifer-aktuator-dislisi",
+    "silinme_ts": "2026-12-21T15:36:56Z",
+    "silme_commit": null,
+    "govde_sha256": "47a512fd9b60a81ceddea389223fa1ca90c891fe2577316e14d9d28c07764de8",
+    "yazan": "panel-uygulayici",
+    "kuyruk_id": 106
   }
 ]
