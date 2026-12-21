@@ -449,7 +449,13 @@ def indeks_uret(urunler, index_metni, uyelik=None):
         kat = (u.get("kategori") or "").strip()
         altk = (u.get("altkategori") or "").strip()
         ham = _ham_kume(u)
-        _bir = _mmb.birincil_marka(sorted(ham), mevren) if ham else None
+        # 🔴 BIRINCIL = marka[0]'IN KATLANMISI: SIRA anlamlidir (sayfa ureticisi
+        # `gruplandir` ayni fonksiyonu urunun KENDI marka sirasiyla cagirir). `sorted(ham)`
+        # sirayi bozuyordu: `['Opel','Chevrolet','Corsa']` icin sayfa birincil=Opel derken cip
+        # birincil=Chevrolet sayiyor, kova "baslik kolu olmadan da sayfa olur" saniliyor ve
+        # SAYFASI OLMAYAN OLU CIP (Chevrolet/Corsa) dogardi. Tek kaynak: ayni sira, ayni yuklem.
+        _sirali = [(x or "").strip() for x in (u.get("marka") or []) if (x or "").strip()]
+        _bir = _mmb.birincil_marka(_sirali, mevren) if _sirali else None
         for b in _markalari(u, kat):
             tam, katlanan, yazim = model_uyeligi(b, ham, mevren)
             # SAYFA BIRIMINDE jeton-yolu sayimi: cip elemesi "bu kova BASLIK KOLU OLMADAN

@@ -515,6 +515,12 @@ for marka, d in veri.items():
     for g in d["gruplar"].values():
         if len(g["urunler"]) < mm.ESIK:
             continue
+        # KAPALI CIFT ISTISNASI (22 Eki BaBa hukmu, arama.MARKA_ADLI_MODEL_IZINLI): adi ayri bir
+        # markayla AYNI olan GERCEK model (klasik Citroen DS 1955-75, canli /marka/citroen/ds/).
+        # Istisna TAM yazimla DAR: (marka, display) cifti kumede degilse NEG yine KIRMIZI.
+        # Kume buyumesi ds-marka-kabul-kapisi A5'te ayrica KIRMIZI (sessiz buyume yok).
+        if (marka, g["display"]) in mm.MARKA_ADLI_MODEL:
+            continue
         if EVREN.taninmis_mi(g["display"]) or EVREN.taninmis_mi(g["slug"].replace("-", " ")):
             anlamsiz.append("/marka/%s/%s/" % (mm._slug(marka), g["slug"]))
 kontrol("NEG: MARKA adıyla model sayfası ÜRETİLMİYOR (bulunan: %d %s)"

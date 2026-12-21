@@ -18,7 +18,7 @@ A4 sayfa uretecini (`marka_model_build`) MUTANT arama ile YENIDEN yukleyip olcer
   KONTROL — FARK (izinli − eki) 139 SABIT; `DS` iki kumede; istisna tablosu TAM
             `{("Citroen", "DS")}` (sessiz buyume KIRMIZI).
 
-  M1 — `"DS",` iki kumeden cikarilir                    -> beyan {A1, A2, A3, A4, A5}
+  M1 — `"DS",` iki kumeden cikarilir                    -> beyan {A1, A2, A3, A5}  (A4 artik TANINMIS_MARKALAR DS ile de tasinir, 21 Ara)
   M2 — uyum_ogesi_sebebi istisna satiri dusurulur       -> beyan {A3, A5}
   M3 — marka_jetonu_mu istisna satiri dusurulur (uretec) -> beyan {A4}
   KONTROL-MUTANT — UYUM_YIL_EN_ERKEN 1 azalir           -> beyan {} (hepsi YESIL)
@@ -213,7 +213,7 @@ def main():
     sonuc["KONTROL"] = eksen_kontrol(A)
     print()
     sonuc["M1"] = _mutant("M1 (DS iki kumeden cikti)", metinler, "arama",
-                          '    "DS",\n', "", {"A1", "A2", "A3", "A4", "A5"},
+                          '    "DS",\n', "", {"A1", "A2", "A3", "A5"},
                           katalog, index_html, adet=2)
     sonuc["M2"] = _mutant("M2 (uyum istisnasi dustu)", metinler, "arama",
                           M2_ESKI, "", {"A3", "A5"}, katalog, index_html)
