@@ -455586,7 +455586,10 @@
     "lisans": {
       "tasarimci": "Mattrubbermouldings",
       "tur": "CC BY 4.0"
-    }
+    },
+    "tavsiyeFilament": [
+      "TPU"
+    ]
   },
   {
     "id": "nissan-vanette-hc23-fren-sensoru-hedef-parcasi",
