@@ -742,7 +742,7 @@ MUTANTLAR = [
      '        if(false){', "KIRMIZI",
      "GUARD'IN MODEL EKSENINI KALDIR: yalniz marka dogrulanir, model fail-open kalir"),
     ("index.html",
-     '      modelRowEl.style.display =\n        (activeCat !== "Tümü" && activeBrand !== "Tümü" && modelSatiriVar()) ? "" : "none";',
+     '      modelRowEl.style.display =\n        (!resimdenSayfasi && activeCat !== "Tümü" && activeBrand !== "Tümü" && modelSatiriVar()) ? "" : "none";',
      '      modelRowEl.style.display = (activeCat !== "Tümü") ? "" : "none";', "KIRMIZI",
      "MODEL SATIRINI HER KATEGORIDE GOSTER: marka secili degilken BOS KUTU"),
     ("index.html", '      overflow-x:auto;', '      overflow-x:visible;', "KIRMIZI",
@@ -1030,11 +1030,42 @@ def mutasyon():
     return 0
 
 
+def capa_kontrol(kok):
+    """CAPA TAZELIGI (22 Ara 2026) — her mutantin `eski` capasi hedef dosyada TAM 1 kez
+    gecmeli. Agac KOPYALANMAZ, mutant UYGULANMAZ, DISKE YAZILMAZ (<1 sn) -> CI'da her
+    kosumda calisir. NEDEN: tam batarya (`--mutasyon`) elle kosuyor; index.html degisince
+    capa SESSIZCE bayatliyor ve o eksen OLCULMEDEN kaliyor (olculdu: M11 capasi 31 Eki'den
+    22 Ara'ya dek bayatti, `!resimdenSayfasi && ` eki capayi kaydirmisti). Bu kol bayat
+    capayi DOGDUGU push'ta kirmizi yakar; mutantin OLDURUCU olup olmadigini OLCMEZ (o
+    `--mutasyon` isidir)."""
+    bayat = []
+    metinler = {}
+    for i, (dosya, eski, _yeni, _beklenen, aciklama) in enumerate(MUTANTLAR, 1):
+        hedef = _hedef(kok, dosya)
+        if hedef not in metinler:
+            with open(hedef, encoding="utf-8") as f:
+                metinler[hedef] = f.read()
+        sayi = metinler[hedef].count(eski)
+        if sayi != 1:
+            bayat.append("M%02d CAPA BAYAT (%d eslesme) %s | %s" % (i, sayi, dosya, aciklama))
+    print("=== CAPA TAZELIGI (kok: %s) — mutant %d · bayat %d"
+          % (kok, len(MUTANTLAR), len(bayat)))
+    for s in bayat:
+        print("  KALDI " + s)
+    print("CAPA_KONTROL MUTANT=%d BAYAT=%d SONUC=%s"
+          % (len(MUTANTLAR), len(bayat), "KIRMIZI" if bayat else "YESIL"))
+    return 1 if bayat else 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kok", default=GERCEK_KOK, help="agac (mutasyon kopyasi icin)")
     ap.add_argument("--mutasyon", action="store_true", help="cift yonlu mutasyon (elle)")
+    ap.add_argument("--capa-kontrol", action="store_true",
+                    help="mutant capalari hedef dosyada TAM 1 kez geciyor mu (CI, <1 sn)")
     a = ap.parse_args()
+    if a.capa_kontrol:
+        return capa_kontrol(a.kok)
     if a.mutasyon:
         return mutasyon()
     print("=== CIP SATIRLARI (MARKA · GRUP · MODEL) KAPISI (kok: %s)" % a.kok)

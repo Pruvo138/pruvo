@@ -5671,6 +5671,12 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 tools/cip-indeks-test.py
 
+      # Mutant capalari taze mi: tam batarya (--mutasyon) elle kosulur; bu adim bayat
+      # capayi dogdugu push'ta yakalar (M11 31 Eki-22 Ara arasi bayat kaldi).
+      - name: "Cip mutant capalari taze mi (capa tazeligi, <1 sn)"
+        if: ${{ !cancelled() }}
+        run: python3 tools/cip-indeks-test.py --capa-kontrol
+
       # KATEGORI PANEL BASLIGINDAKI URUN SAYISI — tools/kat-sayisi-test.py.
       # NEDEN AYRI BIR ADIM (ustteki kapi bu ekseni GORMEZ): cip-indeks-test.py CIP
       # SATIRLARININ birbirine gore daralmasini olcer; bu kapi PANEL BASLIGINI ve indeksin
