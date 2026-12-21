@@ -31,7 +31,7 @@ FIKSTUR = [
     {"platform": "cults3d", "model_id": "abc", "baslik": "Kapı kolu Fiat Doblo",
      "url": "https://cults3d.com/en/abc", "etiketler": "doblo", "fiyat": "2.50 EUR"},
     {"platform": "grabcad", "model_id": "o'brien", "baslik": "Bracket O'Brien; DROP TABLE parca;--",
-     "url": "https://grabcad.com/library/x"},
+     "url": "https://grabcad.com/library/x", "aciklama": "Fits Yamaha Tenere 700 rally tower"},
 ]
 GECERSIZ = [
     {"platform": "ebay", "model_id": "1", "baslik": "x", "url": "https://e/1"},
@@ -92,6 +92,10 @@ def iddialar(m, node_sonuc=None):
     iddia("Turkce: KAPI -> kapı kolu", ara("KAPI") == [("cults3d", "abc")])
     iddia("aksan: kapagi -> kapağı", ara("kapagi") == [("printables", "202")])
     iddia("etiket aranir: ayna", ara("ayna") == [("printables", "202")])
+    iddia("aciklama aranir: tenere", ara("tenere") == [("grabcad", "o'brien")])
+    iddia("aciklama 4000'e kadar kabul, 4001 red",
+          m.satir_dogrula(dict(FIKSTUR[0], aciklama="a" * 4000))[0] is not None and
+          m.satir_dogrula(dict(FIKSTUR[0], aciklama="a" * 4001))[1] is not None)
     iddia("FTS operatoru kacmaz", ara('"doblo" OR NEAR(') == [])
     iddia("bos sorgu None", m.fts_sorgu("  ;; ") is None and m.fts_sorgu(None) is None)
 
@@ -140,6 +144,7 @@ MUTANTLAR = [
     ("guncelleme tetigi susturuldu", "AFTER UPDATE ON parca BEGIN", "AFTER UPDATE ON parca WHEN 0 BEGIN"),
     ("kelime tavani kaldirildi", "kelimeler = kelimeler[:8]", "kelimeler = kelimeler"),
     ("aksan sokme kaldirildi", "if not unicodedata.combining(c)", "if True"),
+    ("aciklama aramadan cikarildi", "{s['etiketler']} {s['aciklama']}", "{s['etiketler']}"),
 ]
 
 

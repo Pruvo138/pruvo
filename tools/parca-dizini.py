@@ -4,6 +4,7 @@
 Girdi: NDJSON, satir basina bir obje. Alanlar (sabit, kutu 21 Ara 00:5x):
   platform · model_id · baslik · url · kapak_url · etiketler (dizi ya da virgullu metin)
   fiyat (ham) · olcu (ham) · tarih (ISO) · lisans_ham (ham, yorumsuz)
+  aciklama (ham, F2 21 Ara; yoksa bos — eski 10 alanli dosya da kabul edilir; aranir)
 Anahtar (platform, model_id): ayni anahtar tekrar gelirse UZERINE yazilir (artimli tarama).
 
 Kullanim:
@@ -31,9 +32,10 @@ D1_ADI = "pruvo-parca-dizini"
 PLATFORMLAR = ("thingiverse", "printables", "makerworld", "cgtrader",
                "cults3d", "grabcad", "3dfilemarket")
 ALANLAR = ("platform", "model_id", "baslik", "url", "kapak_url", "etiketler",
-           "fiyat", "olcu", "tarih", "lisans_ham")
+           "fiyat", "olcu", "tarih", "lisans_ham", "aciklama")
 ZORUNLU = ("platform", "model_id", "baslik", "url")
 ALAN_TAVAN = 2000          # tek alan icin karakter tavani (bozuk girdi D1'i sisirmesin)
+ACIKLAMA_TAVAN = 4000      # aciklama tavani (toplayici 4000'de keser, F2 spec)
 PARTI = 400                # bir wrangler --file cagrisindaki satir sayisi
 
 SEMA = """
@@ -48,6 +50,7 @@ CREATE TABLE IF NOT EXISTS parca (
   olcu TEXT,
   tarih TEXT,
   lisans_ham TEXT,
+  aciklama TEXT,
   ara_metin TEXT NOT NULL,
   guncellendi TEXT NOT NULL,
   PRIMARY KEY (platform, model_id)
@@ -110,7 +113,7 @@ def satir_dogrula(obj):
         if not isinstance(d, (str, int, float)):
             return None, f"{alan} tipi gecersiz"
         d = str(d).strip()
-        if len(d) > ALAN_TAVAN:
+        if len(d) > (ACIKLAMA_TAVAN if alan == "aciklama" else ALAN_TAVAN):
             return None, f"{alan} cok uzun"
         s[alan] = d
     for alan in ZORUNLU:
@@ -122,7 +125,7 @@ def satir_dogrula(obj):
         return None, "url https degil"
     if s["kapak_url"] and not s["kapak_url"].startswith("https://"):
         return None, "kapak_url https degil"
-    s["ara_metin"] = normal_metin(f"{s['baslik']} {s['etiketler']}")
+    s["ara_metin"] = normal_metin(f"{s['baslik']} {s['etiketler']} {s['aciklama']}")
     return s, None
 
 
@@ -198,8 +201,17 @@ def _dosyayla_kos(ifadeler):
         shutil.rmtree(gecici, ignore_errors=True)
 
 
+GOC_ACIKLAMA = "ALTER TABLE parca ADD COLUMN aciklama TEXT;"
+
+
 def komut_sema():
     _dosyayla_kos([SEMA])
+    # 21 Ara: canli tablo 10 alanla kuruldu; aciklama kolonu yoksa ekle (tekrar kosmak zararsiz)
+    sonuc = _wrangler(["--command", "SELECT name FROM pragma_table_info('parca')"])
+    kolonlar = {r["name"] for blok in sonuc for r in blok.get("results", [])}
+    if "aciklama" not in kolonlar:
+        _wrangler(["--command", GOC_ACIKLAMA])
+        print("GOC=aciklama_eklendi")
     print("SEMA=KURULDU")
 
 
