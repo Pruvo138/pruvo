@@ -537,9 +537,12 @@ def main():
             index_mut("M5 K1: form ozeti yazilmaz (form acikken ozet yok)",
                       "    kutu.innerHTML = \"\";\n    var lines = cartLines();\n    var h = sepetHesap(lines);\n    if(!lines.length || !(h.ara > 0)){ return; }",
                       "    kutu.innerHTML = \"\";\n    return;", "V-K1a")
+            # 23 Ara 2026: kargo 0 oldugundan `h.ara` == `h.toplam`; eski mutant (toplam yerine
+            # ara toplam) ESDEGERDI ve sag kaliyordu. Ikiz hesap artik GERCEKTEN farkli sayi uretir:
+            # ozet, kalkmis kargo ucretini kendi basina ekler.
             index_mut("M6 K1: ozet toplami sepet toplamindan AYRI hesaplanir (ikiz hesap)",
                       '    satir("oz-toplam", "Toplam", PRUVO_SECENEK.kurusMetni(h.toplam));',
-                      '    satir("oz-toplam", "Toplam", PRUVO_SECENEK.kurusMetni(h.ara));', "V-K1b")
+                      '    satir("oz-toplam", "Toplam", PRUVO_SECENEK.kurusMetni(h.ara + 15000));', "V-K1b")
             # K3
             index_mut("M7 K3: onay isaretsizken neden satiri bos",
                       '      return "Devam etmek için sözleşme onay kutusunu işaretleyin.";\n    }\n    if(turnstileWidget',
