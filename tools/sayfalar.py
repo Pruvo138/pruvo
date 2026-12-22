@@ -285,10 +285,9 @@ def _teslimat_iade():
         "<li>" + OZEL_OLCU_TESLIM_CUMLESI + "</li>"
         "<li>" + STOK_TESLIM_CUMLESI + "</li>"
         "<li>Kargo transit süresi adrese ve kargo firmasına göre ayrıdır.</li>"
-        # Kargo metni ACIK KURAL olarak yazilir (mimar karari, 16 Tem; Okan kurali —
-        # tutarlar secenekler.js kargoKurus ile birebir, degisirse burasi da guncellenir).
-        "<li>Gönderiler <strong>%s</strong> ile yapılır. 2.500 TL altındaki siparişlerde "
-        "kargo ücreti 250 TL'dir; 2.500 TL ve üzeri siparişlerde kargo ücretsizdir.</li>"
+        # Kargo metni ACIK KURAL olarak yazilir (Okan karari, 22 Ara: tum urunlerde ucretsiz
+        # kargo; secenekler.js kargoKurus her tutarda 0 doner, degisirse burasi da guncellenir).
+        "<li>Gönderiler <strong>%s</strong> ile yapılır. Tüm ürünlerde ücretsiz kargo.</li>"
         "<li>Teslimatta pakedi kontrol edin; hasarlıysa tutanak tutturup teslim almayın "
         "ve bizimle iletişime geçin.</li>"
         "</ul>"

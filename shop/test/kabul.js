@@ -1220,15 +1220,14 @@ async function test25KonfigurOdeme() {
     (hatalar.length ? " | HATA: " + hatalar.join(" ; ") : ""));
 }
 
-/** 10 — KARGO KURALI (Okan, 16 Tem — KESIN; tools/paket-shop-kargo.md).
- *  Beklenen degerler SPEC'ten SABIT (secenekler.js'ten TURETILMEZ — kural yanlis
- *  degistirilirse test yakalasin): urun toplami < 2.500,00 TL -> kargo 250,00 TL;
- *  >= 2.500,00 TL (tam 2.500 DAHIL) -> kargo 0. Kargo iyzico'ya AYRI kalem, D1'e
- *  kargo_kurus kolonu; istemcinin yolladigi kargo/tutar alanlari YOK SAYILIR. */
+/** 10 — KARGO KURALI (Okan karari, 22 Ara: tum urunlerde ucretsiz kargo).
+ *  Beklenen degerler SABIT (secenekler.js'ten TURETILMEZ — kural yanlis degistirilirse test
+ *  yakalasin): kargo HER tutarda 0; tahsilat = urun toplami; iyzico sepetine gonderim kalemi
+ *  GIRMEZ, D1'e kargo_kurus = 0; istemcinin yolladigi kargo/tutar alanlari YOK SAYILIR. */
 async function test10Kargo() {
   const hatalar = [];
 
-  // (a) 2.499,99 TL urun toplami -> kargo 250,00, tahsilat 2.749,99 (kurus birebir).
+  // (a) 2.499,99 TL urun toplami -> kargo 0, tahsilat 2.499,99 (kurus birebir).
   //     Istemci sahte kargo/tutar da yollar (spec d) -> yok sayilmali.
   //     2346 PLA (234600) + 103 PETG 'Diger' (15398,5 -> 15399) = 249999 kurus.
   const ca = await baslatIstek(
@@ -1238,24 +1237,24 @@ async function test10Kargo() {
   const ia = ca.kod === 200 ? (await mockOku()).sonInit : null;
   const aFiyat = ia ? ia.price : "HATA/" + ca.kod;
   const aPaid = ia ? ia.paidPrice : "?";
-  if (aFiyat !== "2749.99" || aPaid !== "2749.99") {
+  if (aFiyat !== "2499.99" || aPaid !== "2499.99") {
     hatalar.push("2.499,99'luk sepet tahsilati: " + aFiyat + "/" + aPaid +
-      " (olmasi gereken 2749.99 — kargo 250,00 eklenmiyor ya da istemcinin kargo:0'i kazandi)");
+      " (olmasi gereken 2499.99 — kargo eklenmemeli)");
   }
-  // Kargo iyzico'ya AYRI kalem gider; basketItems toplami = price kurali mock'ta da sinaniyor.
+  // Kargo ucretsiz: iyzico sepetine gonderim kalemi GIRMEZ.
   const aKargoKalem = ia ? (ia.basketItems || []).filter((b) => b.id === "gonderim") : [];
-  if (aKargoKalem.length !== 1 || (aKargoKalem[0] || {}).price !== "250.00") {
-    hatalar.push("kargo kalemi iyzico sepetinde yok/yanlis: " + JSON.stringify(aKargoKalem));
+  if (aKargoKalem.length !== 0) {
+    hatalar.push("iyzico sepetine gonderim kalemi girdi: " + JSON.stringify(aKargoKalem));
   }
   // (e) D1: urun toplami ve kargo AYRI kolonlarda, kurusuyla.
   const aSatir = d1Sorgu("SELECT tutar_kurus, kargo_kurus FROM siparisler WHERE siparis_no = '" +
     ((ca.govde || {}).no || "-") + "'")[0] || {};
-  if (aSatir.tutar_kurus !== 249999 || aSatir.kargo_kurus !== 25000) {
+  if (aSatir.tutar_kurus !== 249999 || aSatir.kargo_kurus !== 0) {
     hatalar.push("D1 (a): " + JSON.stringify(aSatir) +
-      " (olmasi gereken tutar_kurus=249999, kargo_kurus=25000)");
+      " (olmasi gereken tutar_kurus=249999, kargo_kurus=0)");
   }
 
-  // (b) TAM 2.500,00 TL -> kargo 0 (sinir DAHIL bedava).
+  // (b) TAM 2.500,00 TL -> kargo 0 (eski esik; artik her tutarda 0).
   const cb = await baslatIstek([{ id: "test-kargo-2500", malzeme: "PLA", renk: "Siyah", adet: 1 }]);
   const ib = cb.kod === 200 ? (await mockOku()).sonInit : null;
   const bFiyat = ib ? ib.price : "HATA/" + cb.kod;
@@ -1288,10 +1287,10 @@ async function test10Kargo() {
     { kargo: "bedava", kargo_kurus: 0, tutar: 999999 });
   const idd = cd.kod === 200 ? (await mockOku()).sonInit : null;
   const dFiyat = idd ? idd.price : "HATA/" + cd.kod;
-  // 333 x 1.30 = 432,90 + kargo 250,00 = 682,90
-  if (dFiyat !== "682.90") {
+  // 333 x 1.30 = 432,90; kargo 0 (istemcinin "tutar: 999999" alani yok sayilir)
+  if (dFiyat !== "432.90") {
     hatalar.push("kucuk sepette istemci kargo alanlari: " + dFiyat +
-      " (olmasi gereken 682.90 — sunucu degeri kazanmali)");
+      " (olmasi gereken 432.90 — sunucu degeri kazanmali)");
   }
 
   rapor("10 kargo kurali", hatalar.length === 0,
@@ -1401,7 +1400,7 @@ async function test13Havale() {
   const hatalar = [];
   const once = await mockOku();
 
-  // urun 100,00 TL -> kargo kurali havalede de AYNEN: +250,00 -> odenecek TAM tutar 350,00
+  // urun 100,00 TL -> kargo kurali havalede de AYNEN: kargo 0 -> odenecek TAM tutar 100,00
   const c = await baslatIstek([{ id: "test-urun-100", malzeme: "PLA", renk: "Siyah", adet: 1,
     tutar: 1 }], { odeme: "havale", tutar: 1, toplam: 1 });
   const g = c.govde || {};
@@ -1412,9 +1411,9 @@ async function test13Havale() {
   if (g.iban !== TEST_IBAN || g.unvan !== TEST_UNVAN) {
     hatalar.push("iban/unvan tek kaynaktan gelmedi: " + g.iban + " / " + g.unvan);
   }
-  if (g.tutar_kurus !== 35000 || g.tutar !== "350,00 TL") {
+  if (g.tutar_kurus !== 10000 || g.tutar !== "100,00 TL") {
     hatalar.push("musteri ekrani tutari: " + g.tutar_kurus + " / " + g.tutar +
-      " (olmasi gereken 35000 / 350,00 TL — kargo dahil TAM tutar)");
+      " (olmasi gereken 10000 / 100,00 TL — kargo 0, TAM tutar)");
   }
 
   const satir = g.no ? d1Sorgu("SELECT durum, tutar_kurus, kargo_kurus, odeme_yontemi, token " +
@@ -1423,8 +1422,8 @@ async function test13Havale() {
     hatalar.push("D1 durumu: " + JSON.stringify(satir || null) + " (havale-bekliyor olmali)");
   }
   // Konvansiyon (devir notu): tutar_kurus = URUN toplami, kargo ayri; tahsilat = toplam.
-  if (satir && (satir.tutar_kurus !== 10000 || satir.kargo_kurus !== 25000)) {
-    hatalar.push("D1 tutar/kargo: " + JSON.stringify(satir) + " (10000/25000 olmali)");
+  if (satir && (satir.tutar_kurus !== 10000 || satir.kargo_kurus !== 0)) {
+    hatalar.push("D1 tutar/kargo: " + JSON.stringify(satir) + " (10000/0 olmali)");
   }
   if (satir && g.tutar_kurus !== satir.tutar_kurus + satir.kargo_kurus) {
     hatalar.push("EKRAN != D1 tahsilati: " + g.tutar_kurus + " != " +
@@ -1480,30 +1479,30 @@ async function test13Havale() {
 async function test14Kdv() {
   const hatalar = [];
 
-  // (a) SPEC ornegi: 75 PLA (7500) + kargo 25000 = brut 32500 -> net 27083 + KDV 5417.
-  const bek = specKdv(32500);
-  if (bek.net !== 27083 || bek.kdv !== 5417) {
-    hatalar.push("spec ornegi hesap: " + JSON.stringify(bek) + " (27083/5417 olmali)");
+  // (a) SPEC ornegi: 75 PLA (7500) + kargo 0 = brut 7500 -> net 6250 + KDV 1250.
+  const bek = specKdv(7500);
+  if (bek.net !== 6250 || bek.kdv !== 1250) {
+    hatalar.push("spec ornegi hesap: " + JSON.stringify(bek) + " (6250/1250 olmali)");
   }
   const ca = await baslatIstek([{ id: "test-kdv-75", malzeme: "PLA", renk: "Siyah", adet: 1 }]);
   const ia = ca.kod === 200 ? (await mockOku()).sonInit : null;
-  if (!ia || ia.price !== "325.00") {
+  if (!ia || ia.price !== "75.00") {
     hatalar.push("tahsilat degisti: " + (ia ? ia.price : "HATA/" + ca.kod) +
-      " (325.00 kalmali — KDV yalniz dokum)");
+      " (75.00 kalmali — KDV yalniz dokum)");
   }
   const da = (ca.govde || {}).no ? d1Sorgu("SELECT tutar_kurus, kargo_kurus, kdv_kurus " +
     "FROM siparisler WHERE siparis_no = '" + ca.govde.no + "'")[0] : null;
-  if (!da || da.kdv_kurus !== 5417) {
-    hatalar.push("D1 kdv_kurus: " + JSON.stringify(da || null) + " (5417 olmali)");
+  if (!da || da.kdv_kurus !== 1250) {
+    hatalar.push("D1 kdv_kurus: " + JSON.stringify(da || null) + " (1250 olmali)");
   }
-  if (da && da.tutar_kurus + da.kargo_kurus !== 32500) {
+  if (da && da.tutar_kurus + da.kargo_kurus !== 7500) {
     hatalar.push("D1 brut bozuldu: " + JSON.stringify(da));
   }
 
   // Donus sayfasi dokumu: yonlendirmede tutar+kdv paramlari (istemci dokumu bunlardan basar).
   const ta = (await mockOku()).sonToken;
   const dn = await donusIstek(ta);
-  if (dn.kod !== 303 || dn.yer.indexOf("t=32500") === -1 || dn.yer.indexOf("kdv=5417") === -1) {
+  if (dn.kod !== 303 || dn.yer.indexOf("t=7500") === -1 || dn.yer.indexOf("kdv=1250") === -1) {
     hatalar.push("donus dokum paramlari yok: " + dn.yer);
   }
 
@@ -1520,13 +1519,13 @@ async function test14Kdv() {
   const cc = await baslatIstek([{ id: "test-kdv-75", malzeme: "PLA", renk: "Siyah", adet: 1 }],
     { odeme: "havale" });
   const gc = cc.govde || {};
-  if (gc.kdv_kurus !== 5417 || gc.net_kurus !== 27083) {
+  if (gc.kdv_kurus !== 1250 || gc.net_kurus !== 6250) {
     hatalar.push("havale cevabi dokum: kdv=" + gc.kdv_kurus + " net=" + gc.net_kurus +
-      " (5417/27083 olmali)");
+      " (1250/6250 olmali)");
   }
 
   rapor("14 kdv ayristirmasi", hatalar.length === 0,
-    "325,00 brut -> D1 " + JSON.stringify(da || null) + " (net+kdv=brut birebir); " +
+    "75,00 brut -> D1 " + JSON.stringify(da || null) + " (net+kdv=brut birebir); " +
     "donus paramlari: " + (dn ? dn.yer.split("?")[1] : "?") + "; kargosuz kdv=" +
     ((db || {}).kdv_kurus) + "; havale dokumu net=" + gc.net_kurus + "/kdv=" + gc.kdv_kurus +
     (hatalar.length ? " | HATA: " + hatalar.join(" ; ") : ""));

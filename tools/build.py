@@ -2518,7 +2518,8 @@ BUYUK_BUTONLAR_HTML = (
 #      panelden "14 gun cayma hakkiniz vardir" ibaresini BILEREK kaldirmisti.
 #      `cayma-beyani-kapisi.py` CAYMA_RE deseni "iade" kelimesini YAKALAMIYOR —
 #      kapinin korlugu izin DEGILDIR. Onun yerine yasal sayfaya LINK verilir.
-#   2. KARGO UCRETI / bedava esigi YAZILMAZ (marka kurali; `kargo-pazarlama-kapisi.py`).
+#   2. KARGO UCRETI / bedava esigi YAZILMAZ (tutar/esik; fiyat blogundaki sabit
+#      "Tüm ürünlerde ücretsiz kargo" seridi Okan kararidir, 22 Ara — KARGO_SERIT_HTML).
 #   3. TESLIM SURESI BURAYA KOPYALANMAZ. Sure zaten SINIF BEYANI blogunda
 #      (`.sinif-beyan`, tek kaynak `secenekler.js` BEYAN) yazilidir ve serit o blogun
 #      HEMEN ALTINA konumlanir. Ikinci kopya B4'un "blok bayt-birebir" iddiasini ve
@@ -3202,12 +3203,19 @@ def eski_fiyat_html(p):
             % (kurus, esc(metin)))
 
 
+# Ucretsiz kargo seridi (Okan karari, 22 Ara): tum urunlerde gonderim ucretsiz; fiyatin hemen
+# altinda sabit metin (tutar/esik YOK). Stil SATIR-ICI: ortak CSS'e kural eklenmez (varlik-test CSS
+# bayt-esitligi beyan tablosuna satir eklemeyi gerektirirdi). Her urun sayfasinda fiyat blogu bu yardimciyla kurulur.
+KARGO_SERIT_HTML = ('<div class="kargo-serit" style="margin:6px 0 14px;font-size:13px;font-weight:700;'
+                     'line-height:1.4;color:#178a44">Tüm ürünlerde ücretsiz kargo</div>')
+
+
 def fiyat_satiri(eski_html, ic_html):
     """Eski fiyat VARSA guncel fiyatla yan yana tek satir; YOKSA fiyat blogu bugunku gibi
-    TEK BASINA basilir (eski_fiyat tasimayan sayfalar bayt-esit kalir)."""
+    TEK BASINA basilir. Her iki durumda fiyatin altina ucretsiz kargo seridi eklenir."""
     if not eski_html:
-        return ic_html
-    return '<div class="fiyat-satiri">%s%s</div>' % (eski_html, ic_html)
+        return ic_html + KARGO_SERIT_HTML
+    return '<div class="fiyat-satiri">%s%s</div>' % (eski_html, ic_html) + KARGO_SERIT_HTML
 
 
 def feed_id(pid):

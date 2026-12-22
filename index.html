@@ -1205,9 +1205,8 @@ setTimeout(L,5000);})();
     </div>
 
     <!-- V5 KARGO kümesi: logolar + ücretsiz kargo metni, ödeme satırından belirgin dikey
-         mesafeyle AYRI (mobilde arada marka satırı var). #hgKargoMetinYazi BOŞ gelir; aşağıdaki
-         inline script secenekler.js KARGO_BEDAVA_ESIK_KURUS'tan (>= eşik, TEK KAYNAK) doldurur —
-         burada elle sayı YAZILMAZ. Troy rozeti YOK (resmî paket yok). -->
+         mesafeyle AYRI (mobilde arada marka satırı var). Tüm ürünlerde gönderim ücretsizdir;
+         metin sabittir (tutar/eşik YOK). Troy rozeti YOK (resmî paket yok). -->
     <div class="hg5-kargo" role="note" aria-label="Kargo bilgisi">
       <span class="hg-kargo-logolar">
         <img class="hg-yk" src="https://media.pruvo3d.com/rozet/yurtici-beyaz-6b55d1de.svg" width="61" height="15" alt="Yurtiçi Kargo" decoding="async" fetchpriority="low">
@@ -1215,7 +1214,7 @@ setTimeout(L,5000);})();
       </span>
       <span class="hg-item hg-kargo-metin" id="hgKargoMetin">
         <svg viewBox="0 0 24 24" width="13" height="13" fill="#9fe3b5" aria-hidden="true"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9 1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
-        <span id="hgKargoMetinYazi"></span>
+        <span id="hgKargoMetinYazi">Tüm ürünlerde ücretsiz kargo</span>
       </span>
     </div>
 
@@ -1446,15 +1445,11 @@ setTimeout(L,5000);})();
     </div>
     <div id="cartKargoRow" class="cart-alt-row" style="display:none">
       <span>Gönderim</span>
-      <span id="cartKargo">250,00 TL</span>
+      <span id="cartKargo">Ücretsiz</span>
     </div>
-    <!-- ÜCRETSİZ GÖNDERİM NOTU: eşik metni + kalan tutar secenekler.js'ten
-         (KARGO_BEDAVA_ESIK_KURUS / kargoBedavaKalanKurus) — sayı burada ELLE yazılmaz. -->
+    <!-- ÜCRETSİZ KARGO ŞERİDİ: tüm ürünlerde gönderim ücretsiz; sabit metin, tutar/eşik YOK. -->
     <div id="cartKargoEsikRow" class="cart-alt-row kargo-not" style="display:none">
-      <span id="cartKargoEsik"></span>
-    </div>
-    <div id="cartKargoKalanRow" class="cart-alt-row kargo-not" style="display:none">
-      <span id="cartKargoKalan"></span>
+      <span id="cartKargoEsik">Tüm ürünlerde ücretsiz kargo</span>
     </div>
     <!-- KDV DÖKÜMÜ (kalem 8, %20 KESİN): fiyatlar KDV dahil, tahsilat DEĞİŞMEZ —
          kargo dahil genel toplam üzerinden tek döküm (secenekler.js kdvAyristir). -->
@@ -1522,21 +1517,6 @@ setTimeout(L,5000);})();
      yüzey aynı sayıyı gösterir. Dosya inmezse (build'siz/404) kural güvenli varsayılana
      düşer ve kart bugünkü metni basar — fail-closed, sessiz sapma yok. -->
 <script src="/filament-veri.js"></script>
-
-<!-- V5 header kargo rozeti METNİ: eşik secenekler.js KARGO_BEDAVA_ESIK_KURUS (>= eşik, Worker'ın
-     tahsil ettiği kuralla AYNI sabit) — TEK KAYNAK, burada elle sayı YOK. Tam TL'de ondalık
-     basılmaz ("2.500 TL"), kuruşlu eşikte iki hane. secenekler.js inmezse metin BOŞ kalır
-     (logolar durur), uydurma tutar basılmaz. -->
-<script>
-(function(){
-  var yazi = document.getElementById("hgKargoMetinYazi");
-  var S = window.PRUVO_SECENEK;
-  if(!yazi || !S || !(S.KARGO_BEDAVA_ESIK_KURUS > 0)) return;
-  var k = S.KARGO_BEDAVA_ESIK_KURUS, hane = (k % 100) ? 2 : 0;
-  yazi.textContent = (k / 100).toLocaleString("tr-TR",
-    { minimumFractionDigits: hane, maximumFractionDigits: hane }) + " TL üzeri ücretsiz kargo";
-})();
-</script>
 
 <script>
 (function(){
@@ -2414,19 +2394,8 @@ setTimeout(L,5000);})();
     satir.style.display = goster ? "flex" : "none";
     araRow.style.display = parasal ? "flex" : "none";
     kargoRow.style.display = parasal ? "flex" : "none";
-    // Ücretsiz gönderim notu: yalnız parasal iken (boş sepette YOK). Eşik ve kalan TEK
-    // kaynaktan; kalan 0 ise eşik aşılmıştır (kargoKurus da 0 döner — aynı sabit).
+    // Ücretsiz kargo şeridi: yalnız parasal iken (boş sepette YOK); sabit metin, eşik yok.
     document.getElementById("cartKargoEsikRow").style.display = parasal ? "flex" : "none";
-    document.getElementById("cartKargoKalanRow").style.display = parasal ? "flex" : "none";
-    if(parasal){
-      var kalan = PRUVO_SECENEK.kargoBedavaKalanKurus(ara);
-      document.getElementById("cartKargoEsik").textContent =
-        (PRUVO_SECENEK.KARGO_BEDAVA_ESIK_KURUS / 100).toLocaleString("tr-TR") +
-        " TL ve üzeri siparişlerde gönderim ücretsiz.";
-      document.getElementById("cartKargoKalan").textContent = kalan > 0
-        ? "Ücretsiz gönderime " + PRUVO_SECENEK.kurusMetni(kalan) + " kaldı"
-        : "Ücretsiz gönderim uygulandı";
-    }
     // KDV DOKUMU (kalem 8): kargo dahil genel toplam uzerinden tek ayristirma; tahsilat
     // degismez. Parasal durumda dokum satirlari gorunur, eski "KDV dahil" notu gizlenir
     // (ayni bilgi Genel toplam etiketinde).
@@ -2474,7 +2443,7 @@ setTimeout(L,5000);})();
     if(!goster){ return; }
     document.getElementById("cartAra").textContent = PRUVO_SECENEK.kurusMetni(ara);
     var kargoEl = document.getElementById("cartKargo");
-    kargoEl.textContent = PRUVO_SECENEK.kurusMetni(kargo);
+    kargoEl.textContent = kargo > 0 ? PRUVO_SECENEK.kurusMetni(kargo) : "Ücretsiz";
     kargoEl.className = "";
     toplam.textContent = PRUVO_SECENEK.kurusMetni(ara + kargo);
   }
