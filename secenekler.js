@@ -299,8 +299,11 @@
      bedava. Eşik ÜRÜN toplamına bakar (kargo hariç); kargo ayrı kalemdir, ürün fiyatına
      yedirilmez. Sepet paneli, WhatsApp metni ve shop Worker'ı (/api/shop/baslat) AYNI
      fonksiyonu okur — asıl hesap sunucuda, istemciden gelen kargo/tutar alanları okunmaz. */
-  var KARGO_UCRET_KURUS = 25000;
-  var KARGO_BEDAVA_ESIK_KURUS = 250000;
+  /* 22 Ara 2026 (işletme kararı): TÜM SİTEDE ÜCRETSİZ GÖNDERİM — ücret 0, eşik 0. Fonksiyonlar
+     ve imzaları AYNEN durur (sepet paneli, WhatsApp metni, shop Worker'ı bunları okur); ücret
+     yeniden açılırsa yalnız bu iki sabit değişir. */
+  var KARGO_UCRET_KURUS = 0;
+  var KARGO_BEDAVA_ESIK_KURUS = 0;
   function kargoKurus(urunToplamKurus) {
     if (!(urunToplamKurus > 0)) { return 0; }
     return urunToplamKurus >= KARGO_BEDAVA_ESIK_KURUS ? 0 : KARGO_UCRET_KURUS;

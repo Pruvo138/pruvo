@@ -1848,6 +1848,14 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 tools/varlik-test.py --kendini-test
 
+      # META ACIKLAMA DOKUM KAPISI (22 Ara 2026): arama sonucundaki tanitim satirina
+      # (description / og / twitter) aciklamanin "- Model dosyasi:" / "- Uyum:" dokum
+      # satirlari girmez. Olcum SAYFA CIKTISINDAN (render_product) + katalogun tamaminda
+      # sayim; 4 mutant bellekte. Offline, canli agaca YAZMAZ.
+      - name: "Meta aciklama dokum kapisi (tanitim satirinda dosya sayimi yok)"
+        if: ${{ !cancelled() }}
+        run: python3 tools/meta-aciklama-dokum-test.py --mutasyon
+
       # (KraL-KapiSupurmesi-29Agu: mutlak-yol kapisi SILINDI — rapor-only surec
       # kapisi, urun hatasi yakalamadi; BaBa 28 Agu filo karari.)
 
@@ -2981,6 +2989,13 @@ jobs:
       - name: "Varlik kapisi WhatsApp ikonu dar istisnasi (5 vaka + 3 mutant)"
         if: ${{ !cancelled() }}
         run: python3 tools/varlik-wa-ikon-test.py
+
+      # 🔴 22 Ara 2026: varlik kapisinin meta aciklama DOKUM beyani — yalniz aciklamasi dokum
+      # satiri tasiyan urunde, eski kural -> build.meta_desc ciftiyle TAM esitlik; dokumsuz urun,
+      # baska metin, baska meta adi, meta kaybi beyan edilemez kalir. 8 vaka + 4 mutant.
+      - name: "Varlik kapisi meta aciklama dokum beyani (8 vaka + 4 mutant)"
+        if: ${{ !cancelled() }}
+        run: python3 tools/varlik-meta-dokum-test.py
 
       # 🔴 WA HAZIR METIN KAPISI — SERIT B (nöbet/ALARM; yayını bloklamaz).
       # Okan 1 Ara 2026: WhatsApp ön-doldurmalarındaki hazır müşteri cümleleri
@@ -5110,12 +5125,25 @@ jobs:
       # sayfalarin muafiyeti sayfalar.YASAL_SAYFALAR'dan turer; kapida ikiz slug listesi
       # yoktur. Bloklayici serit-a3'tedir; iki kontrol mutanti kapinin duyarliligini ve
       # yasal metne yanlis-pozitif yakmadigini her push'ta yeniden olcer.
+      # 22 Ara 2026: TEK serbest ifade "Tüm ürünlerde ücretsiz kargo" — yalniz harfi harfine ve
+      # yalniz secenekler.js'te iki kargo sabiti de 0 iken; tutar/esik/baska ifade ve sabit 0
+      # degilken ayni metin KIRMIZI (bes mutant).
       - name: Kargo pazarlama beyani kapisi
         if: ${{ !cancelled() }}
         run: python3 tools/kargo-pazarlama-kapisi.py
       - name: Kargo pazarlama beyani kapisi mutant kabul testi
         if: ${{ !cancelled() }}
         run: python3 tools/kargo-pazarlama-kapisi.py --kendini-test
+
+      # UCRETSIZ KARGO KABUL TESTI (Okan karari, 22 Ara): kargo her tutarda 0; musteriye gorunen
+      # kaynaklarda 250/2.500 TL kargo ifadesi yok; "Tüm ürünlerde ücretsiz kargo" seridi baslik,
+      # sepet ve urun sayfasi kaynaginda var. Agsiz, mutantlar izole kopyada.
+      - name: Ucretsiz kargo kabul testi (agsiz, mutantli)
+        if: ${{ !cancelled() }}
+        run: python3 tools/ucretsiz-kargo-test.py
+      - name: Fiyat dilimi kabul testi (agsiz)
+        if: ${{ !cancelled() }}
+        run: python3 tools/fiyat-dilim-test.py
 
       # MALZEME DAYANAGI: DORT yayin yuzeyinde gecen her malzeme adinin filament envanterinde
       # karsiligi var mi — (A) huni/landing sayfalari, (B) EMEKLI 6 Eki 2026 (WhatsApp botunun
@@ -5626,9 +5654,18 @@ jobs:
       # yanmali; yanmazsa kol sirayi FIILEN olcmuyordur (K182).
       # OFFLINE: ag YOK, repo dosyasina YAZMAZ (mutant yalnizca bellekteki metinde),
       # yalnizca commit'li index.html okunur, ~0,1 s. node ZORUNLU (setup-node yukarida).
-      - name: "Ana sayfa <main> duzen sirasi (banner satiri panellerin USTUNDE)"
+      - name: "Ana sayfa <main> duzen sirasi (iki kart + foto bolumu SILINDI, ilk cocuk kategori paneli)"
         if: ${{ !cancelled() }}
         run: node tools/ana-sayfa-duzen-test.js
+
+      # IKI KATEGORI SILINDI (Okan, 22 Ara 2026): "Olcune ozel parca tasarla" + "Resimden figur
+      # uret" kartlari, foto uretim bolumu, 24 parametrik urun ve foto-uretim.js siteden SILINDI.
+      # Olcer: kaynakta kart/banner/script 0, katalogda parametrik 0, silinen urun adresleri icin
+      # urun/ altinda sayfa 0 (kalici 301 Cloudflare listesinin isi), sayfalar.py'de silinen adrese
+      # bag 0, Jeneratör 18 urun; 7 mutant. Offline; build ciktisi varsa onu, yoksa kaynagi olcer.
+      - name: "Iki kategori silindi (kart/banner/parametrik/foto-uretim.js 0, silinen adreslere sayfa ve bag 0)"
+        if: ${{ !cancelled() }}
+        run: python3 tools/iki-kategori-silindi-test.py
 
       # CIP SATIRLARI CAPRAZ DARALMA + MODEL EKSENI — tools/cip-indeks-test.py.
       # NEDEN AYRI BIR ADIM (ustteki kapi bu ekseni GORMEZ): altkategori-cip-test.py TEK

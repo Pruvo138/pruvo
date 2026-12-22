@@ -94,115 +94,61 @@ kontrol('D0 tarama CANLI: <main> ust duzey cocugu bulundu (bos liste = girinti e
         + 'kirilmis, D1 tautolojik yesil yanardi)', cocuk.length >= 2, cocuk);
 
 const d0b = mainCocuklari(D0B_FIKSTUR);
-const icBanner = cocuk.filter(function (k) { return k === 'jenBanner' || k === 'fotoBanner'; });
-bildir('D0b-r celisen fiksturde tarama', (d0b.join(' -> ') || '(BOS)')
-       + ' | gercek listede ic banner = ' + (icBanner.join(',') || 'YOK'));
-kontrol('D0b tarama DERINLIK ekseninde: (a) fiksturde nested `ic1` ust duzeyle AYNI '
-        + 'girintide olmasina ragmen listeye GIRMEDI, (b) gercek sayfada #bannerRow icindeki '
-        + 'jenBanner/fotoBanner <main>in cocugu SAYILMADI — girinti eksenine donulurse KIRMIZI',
-        d0b.length === 2 && d0b[0] === 'ust1' && d0b[1] === 'ust2' && icBanner.length === 0,
-        { fikstur: d0b, icBanner: icBanner });
+bildir('D0b-r celisen fiksturde tarama', (d0b.join(' -> ') || '(BOS)'));
+kontrol('D0b tarama DERINLIK ekseninde: fiksturde nested `ic1` ust duzeyle AYNI girintide '
+        + 'olmasina ragmen listeye GIRMEDI — girinti eksenine donulurse KIRMIZI',
+        d0b.length === 2 && d0b[0] === 'ust1' && d0b[1] === 'ust2', d0b);
 
-kontrol('D1 #bannerRow <main>in ILK cocugu (index 0)', cocuk[0] === 'bannerRow', cocuk[0]);
-// Okan 5 Eki 2026: "fotoğrafından özel üretim" bölümü iki banner'ın ALTINA, kategorilerin
-// ÜSTÜNE (#fotoUretim, varsayılan gizli). Sıra: bannerRow -> fotoUretim -> katPanels.
-kontrol('D2 #bannerRow ARDINDAN #fotoUretim, sonra #katPanels (index 1, 2)',
-        cocuk[1] === 'fotoUretim' && cocuk[2] === 'katPanels', cocuk.slice(1, 3).join(' -> '));
+/* 22 Ara 2026 (Okan): iki ana sayfa karti ("Olcune ozel parca tasarla" + "Resimden figur
+ * uret"), foto uretim bolumu ve resimden-uretim ara sayfasi SILINDI. <main>in ilk cocugu artik
+ * kategori vitrini (#katPanels). Eski banner/foto yuzeyleri HICBIR bicimde donmemeli. */
+kontrol('D1 <main>in ILK cocugu #katPanels (iki kart + foto bolumu silindi)', cocuk[0] === 'katPanels', cocuk[0]);
+kontrol('D2 <main> cocuklari arasinda bannerRow/fotoUretim YOK',
+        cocuk.indexOf('bannerRow') === -1 && cocuk.indexOf('fotoUretim') === -1, cocuk.join(' -> '));
 
-console.log('\n[E] BANNER GOVDESI — tasima SIRA degisikligiydi, ICERIK degil');
-const banBas = html.indexOf('<div id="bannerRow"');
-const banSon = html.indexOf('\n  </div>', banBas);
-const ban = html.slice(banBas, banSon);
-kontrol('E0 #bannerRow govdesi ayiklandi', banBas !== -1 && banSon !== -1 && ban.length > 200,
-        ban.length);
-kontrol('E1 iki banner da DURUYOR (#jenBanner "Olcuye Ozel Uretim" + foto banner)',
-        /id="jenBanner"/.test(ban) && /id="fotoBanner"/.test(ban) && /foto-banner/.test(ban),
-        [/id="jenBanner"/.test(ban), /id="fotoBanner"/.test(ban), /foto-banner/.test(ban)]);
+console.log('\n[E] SILINEN KART YUZEYLERI — kaynakta 0');
+['bannerRow', 'jenBanner', 'fotoBanner', 'id="fotoUretim"', 'resimdenSayfaBas', 'jen-banner',
+ 'foto-banner', 'foto-uretim.js', 'foto-uretim-veri.js', 'Ölçüne özel parça tasarla',
+ 'Resimden figür üret'].forEach(function (jeton, k) {
+  kontrol('E' + (k + 1) + ' index.html icinde "' + jeton + '" 0', html.indexOf(jeton) === -1,
+          html.split(jeton).length - 1);
+});
 
-const yuksek = (ban.match(/fetchpriority="high"/g) || []).length;
-bildir('E2-r #bannerRow icindeki fetchpriority="high" sayisi', yuksek);
-kontrol('E2 🔴 LCP: #bannerRow icinde fetchpriority="high" YOK (banner artik gorus '
-        + 'alaninin EN USTUNDE; yuksek oncelik LCP bandini yerdi)', yuksek === 0, yuksek);
+console.log('\n[F] renderGrid kategori paneli KOLU — yalniz ana sayfa gorunumunde');
+kontrol('F1 renderGrid #katPanels display kolunu tasiyor (panel yalniz ana sayfada)',
+        /getElementById\("katPanels"\)[\s\S]{0,200}?anaGorunum/.test(html), null);
 
-console.log('\n[F] renderGrid GOSTER/GIZLE KOLU — sira degisti, kol DEGISMEDI');
-kontrol('F1 renderGrid hala #bannerRow display kolunu tasiyor (banner yalniz ana sayfa '
-        + 'gorunumunde; kategori/arama/marka gorunumunde GIZLI)',
-        /bannerRow[\s\S]{0,200}?display/.test(html)
-        || /getElementById\("bannerRow"\)/.test(html), null);
-
-
-console.log('\n[R] RESIMDEN URETIM ARA SAYFASI (/?sayfa=resimden-uretim)');
-/* OZET: foto uretim bolumu ana sayfadan ayrildi; giris banner'i (#fotoBanner) bu ara
- * sayfaya baglanir. Bu bolum YAPISAL iddialari olcer; her biri icin bir MUTANT
- * (bellekteki metin kopyasi) vardir — mutant iddiayi KIRMIZIya dusurmezse olcum
- * tasidir, sessiz gecmez. */
-function resimdenIddialari(h){
+console.log('\n[R] SILINEN ADRESLER ANA SAYFAYA DUSER (?kategori=Ölçüye Özel Üretim, ?sayfa=resimden-uretim, #fotoUretim)');
+/* Her iddia icin bir MUTANT (bellekteki metin kopyasi) vardir — mutant iddiayi KIRMIZIya
+ * dusurmezse olcum tasidir. Repo dosyasi ACILMAZ. */
+function kaldirilanIddialari(h){
   var i = {};
-  var banner = /<a\b[^>]*\bid="fotoBanner"[^>]*>/.exec(h);
-  var blok = /<section\b[^>]*\bid="resimdenSayfaBas"[^>]*>[\s\S]*?<\/section>/.exec(h);
-  i.R1_araBlok = !!blok && /<h1\b[^>]*>Resimden figür üret<\/h1>/.test(blok[0]) &&
-                /id="fotoKapaliMesaj"/.test(blok[0]) && /WhatsApp'tan yazın/.test(blok[0]);
-  i.R2_bannerHref = !!banner && /href="\/\?sayfa=resimden-uretim"/.test(banner[0]) &&
-                    / hidden[\s>]/.test(banner[0]);
-  i.R3_araBlokGizli = !!blok && /style="display:none"/.test(blok[0]);
-  i.R4_adresParametresi = /params\.get\("sayfa"\)/.test(h) &&
-                        /sayfa\s*===\s*RESIMDEN_SAYFA/.test(h);
+  var f = jsFonksiyon(h, 'applyUrlParams') || '';
+  i.R1_kategori = /kat === "Ölçüye Özel Üretim"[\s\S]{0,120}params\.delete\("kategori"\)/.test(f);
+  i.R2_sayfa = /params\.get\("sayfa"\) === "resimden-uretim"[\s\S]{0,80}params\.delete\("sayfa"\)/.test(f);
+  i.R3_hash = /location\.hash === "#fotoUretim"/.test(f);
+  i.R4_adresTemizle = /history\.replaceState\(null, "", location\.pathname/.test(f);
+  i.R5_aliasBos = /var KATEGORI_ALIAS = \{\};/.test(h) && /var KATEGORI_GORUNUR = \{\};/.test(h);
   return i;
 }
-var temelIddia = resimdenIddialari(html);
+var temelIddia = kaldirilanIddialari(html);
 Object.keys(temelIddia).forEach(function(ad){
   kontrol('R ' + ad + ' (temel sayfada dogrulanir)', temelIddia[ad], temelIddia[ad]);
 });
-
-console.log('\n[R-MUTANT] her yeni iddia icin bir mutant kirmizi yakar');
-/* Mutantlar YALNIZ bellekteki metin kopyasinda uygulanir — repo dosyasi ACILMAZ. */
 var mutantlar = [
-  ['MR1 banner href degisti (sayfa parametresi bozuldu)',
-   html.replace('href="/?sayfa=resimden-uretim"', 'href="/?kategori=Skan%20Art"'), 'R2_bannerHref'],
-  ['MR2 bannerdan `hidden` kaldirildi (fail-closed kirildi)',
-   html.replace('href="/?sayfa=resimden-uretim" hidden', 'href="/?sayfa=resimden-uretim"'), 'R2_bannerHref'],
-  ['MR3 ara sayfa h1 metni degisti',
-   html.replace('Resimden figür üret</h1>', 'Hemen başlayın</h1>'), 'R1_araBlok'],
-  ['MR4 ara sayfa blogu varsayilan gorunur birakildi (display:none kaldirildi)',
-   html.replace('class="resimden-sayfa-bas" style="display:none"', 'class="resimden-sayfa-bas"'), 'R3_araBlokGizli'],
-  ['MR5 sayfa parametresi koddan silindi',
-   html.replace('var sayfa = params.get("sayfa");', 'var sayfa = null;'), 'R4_adresParametresi'],
+  ['MR1 kategori kolu silindi', html.replace('if(kat === "Ölçüye Özel Üretim"){', 'if(false){'), 'R1_kategori'],
+  ['MR2 sayfa kolu silindi', html.replace('if(params.get("sayfa") === "resimden-uretim"){', 'if(false){'), 'R2_sayfa'],
+  ['MR3 hash kolu silindi', html.replace('if(location.hash === "#fotoUretim"){', 'if(false){'), 'R3_hash'],
+  ['MR4 adres cubugu temizlenmiyor', html.replace('history.replaceState(null, "", location.pathname + (temizQ', 'history.noop(null, "", location.pathname + (temizQ'), 'R4_adresTemizle'],
+  ['MR5 alias eslemesi geri geldi', html.replace('var KATEGORI_ALIAS = {};', 'var KATEGORI_ALIAS = {"Ölçüye Özel Üretim":"Jeneratör"};'), 'R5_aliasBos'],
 ];
 mutantlar.forEach(function(m){
   var uygulandi = m[1] !== html;
   kontrol('R-MUTANT ' + m[0] + ' — KURULABILDI', uygulandi, null);
   if(!uygulandi){ return; }
-  var sonuc = resimdenIddialari(m[1]);
-  kontrol('R-MUTANT ' + m[0] + ' -> ' + m[2] + ' KIRMIZI yanar',
-          sonuc[m[2]] === false, sonuc[m[2]]);
+  var sonuc = kaldirilanIddialari(m[1]);
+  kontrol('R-MUTANT ' + m[0] + ' -> ' + m[2] + ' KIRMIZI yanar', sonuc[m[2]] === false, sonuc[m[2]]);
 });
-
-console.log('\n[M] MUTANT — olcum SIRAYA duyarli mi (K182: mutant HEDEF KOLU oldurmeli)');
-/* Banner blogunu panellerin ALTINA geri al (YALNIZ bellekte) ve D1'i yeniden olc. */
-function bannerAltaAl(metin) {
-  const satir = metin.split('\n');
-  const iKat = satir.findIndex(function (s) { return /^ {2}<div id="katPanels"/.test(s); });
-  const iBan = satir.findIndex(function (s) { return /^ {2}<div id="bannerRow"/.test(s); });
-  if (iKat === -1 || iBan === -1 || iBan > iKat) { return null; }
-  let iBanSon = -1;
-  for (let i = iBan + 1; i < satir.length; i++) {
-    if (satir[i] === '  </div>') { iBanSon = i; break; }
-  }
-  if (iBanSon === -1) { return null; }
-  const ban = satir.slice(iBan, iBanSon + 1);
-  const kat = satir.slice(iBanSon + 1, iKat + 1);
-  satir.splice(iBan, iKat - iBan + 1, ...kat, ...ban);
-  return satir.join('\n');
-}
-const mutant = bannerAltaAl(html);
-kontrol('M0 mutant KURULABILDI (kurulamazsa mutant hedefe ULASMAMISTIR, sessiz gecmez)',
-        mutant !== null && mutant !== html);
-if (mutant) {
-  const mc = mainCocuklari(mutant);
-  bildir('M1-r mutant sirasi', mc.slice(0, 3).join(' -> '));
-  kontrol('M1 mutantta D1 KIRMIZI: #bannerRow artik ILK cocuk DEGIL — D1 sirayi FIILEN olcuyor',
-          mc[0] !== 'bannerRow' && mc.indexOf('bannerRow') > mc.indexOf('katPanels'), mc.slice(0, 3).join(' -> '));
-}
 
 console.log('\n[S] ESKI "?kategori=Figür" / "?kategori=Skan Art" -> Dekorasyon › Heykel ve Figür (9 Ara 2026)');
 /* 9 Ara 2026 (Okan): "Figür" ana kategorisi SILINDI, urunleri Dekorasyon › "Heykel ve Figür"de.
@@ -251,8 +197,7 @@ function sahaAlan(h) {
     activeModel: 'Tümü', query: '', searchEl: { value: '' }, clearEl: { className: '' },
     aktifSayfa: '', markaKatla: function (x) { return x; }
   };
-  ['CATEGORIES', 'GIZLI_KATEGORILER', 'KATEGORI_ALIAS', 'ESKI_KATEGORI_YONU', 'KATEGORI_GORUNUR',
-   'RESIMDEN_SAYFA']
+  ['CATEGORIES', 'GIZLI_KATEGORILER', 'KATEGORI_ALIAS', 'ESKI_KATEGORI_YONU', 'KATEGORI_GORUNUR']
     .forEach(function (ad) {
       const ham = htmlSabit(h, ad);
       if (ham === null) { throw new Error('sabit bulunamadi: ' + ad); }
@@ -358,7 +303,7 @@ const sMutantlar = [
    ['S1_yonKoluTEK', 'S4_skanArtHedefte', 'S4b_figurHedefte', 'S6_syncUrlYeniAdres',
     'S4d_fidgetOyunHobiAltsiz', 'S6b_syncUrlFidgetOyunHobi']],
   ['MS2 KATEGORI_ALIAS haritasina "Figür" eklendi (sari seri bayragi yanlis)',
-   html.replace(/var KATEGORI_ALIAS = \{/, 'var KATEGORI_ALIAS = {"Figür":"Dekorasyon",'),
+   html.replace('var KATEGORI_ALIAS = {};', 'var KATEGORI_ALIAS = {"Figür":"Dekorasyon"};'),
    ['S3_haritadaYOK']],
   ['MS3 altkategori yedegi SILINDI (Dekorasyon acilir ama Heykel ve Figür secilmez)',
    html.replace('    if(!alt && eskiYon){ alt = eskiYon[1]; }\n', ''),

@@ -450,9 +450,36 @@ function olcumKapisiUygula(ekstraVar) {
   return { ...ekstraVar, ...kapi.degiskenler };
 }
 
+// 🔴 YEREL TEST YAPILANDIRMASI (22 Ara 2026, OLCULDU): 17 Eyl'de eklenen BASLAT_RATE_LIMIT
+// (IP basina 10 siparis baslatma / 60 sn) yerel `wrangler dev`de de UYGULANIR. Bu takim tek
+// IP'den dakikada 10'dan cok /baslat cagirir -> 11. cagridan sonrasi 429 alir ve takimin cogu
+// (kargo, havale, KDV, konfigur odemesi ...) sessizce OLCULEMEZ kaliyordu (12 gecti / 18 kaldi).
+// Cozum: YALNIZ bu takimin yerel sunucusu icin, wrangler.toml'un bayt kopyasinda o TEK blogun
+// tavani yukseltilir. Uretim yapilandirmasi (shop/wrangler.toml) DEGISMEZ; tavanin kendisini
+// shop/test/baslat-hiz-siniri.mjs olcer. Blok kaynakta TAM 1 kez bulunamazsa takim BASLAMAZ
+// (fail-closed: bayat varsayimla "olctum" denmez).
+const KABUL_TOML = path.join(SHOP, ".wrangler-kabul-test.toml");
+const BASLAT_TAVAN_BLOGU = 'name = "BASLAT_RATE_LIMIT"\ntype = "ratelimit"\nnamespace_id = "1003"\n' +
+  "simple = { limit = 10, period = 60 }";
+function kabulTomlYaz() {
+  const kaynak = fs.readFileSync(path.join(SHOP, "wrangler.toml"), "utf8");
+  if (kaynak.split(BASLAT_TAVAN_BLOGU).length !== 2) {
+    throw new Error("kabul: wrangler.toml'da BASLAT_RATE_LIMIT blogu (10/60) TAM 1 kez bulunamadi — " +
+      "yerel test yapilandirmasi uretilemedi; blok degistiyse bu sabiti de guncelle");
+  }
+  fs.writeFileSync(KABUL_TOML, kaynak.replace(BASLAT_TAVAN_BLOGU,
+    BASLAT_TAVAN_BLOGU.replace("limit = 10,", "limit = 100000,")));
+}
+function kabulTomlSil() {
+  try { fs.unlinkSync(KABUL_TOML); } catch (e) { /* yoksa is yok */ }
+}
+process.on("exit", kabulTomlSil);
+
 async function workerBaslat(ekstraVar) {
   const guvenliVar = olcumKapisiUygula(ekstraVar || {});
-  const args = ["--yes", "wrangler@4", "dev", "--local", "--port", String(WORKER_PORT)];
+  kabulTomlYaz();
+  const args = ["--yes", "wrangler@4", "dev", "--local", "--config", KABUL_TOML,
+                "--port", String(WORKER_PORT)];
   for (const [k, v] of Object.entries(guvenliVar)) { args.push("--var", k + ":" + v); }
   workerSurec = spawn("npx", args, { cwd: SHOP, stdio: ["ignore", "pipe", "pipe"] });
   workerSurec.stdout.on("data", (c) => { workerLog += c; });
@@ -486,6 +513,7 @@ async function workerBaslat(ekstraVar) {
 }
 function workerDurdur() {
   if (workerSurec && workerSurec.exitCode === null) { workerSurec.kill("SIGTERM"); }
+  kabulTomlSil();
 }
 
 // ---------------------------------------------------------------- ortak istekler
@@ -1101,8 +1129,8 @@ async function test25KonfigurOdeme() {
   const wh = (boy, mal, extra) => KM.konfigurHesapla(
     Object.assign({ malzeme: mal, parametreler: { boy_mm: boy } }, extra), SECENEK, kf);
 
-  // (a) BIREBIR fiyat: SPEC'ten SABIT (kaydirma yakalansin). 6cm zemin, 15cm kademe, malzeme carpani.
-  const bekle = { "60/PLA": 50000, "150/PLA": 73600, "150/PETG": 95700, "150/ASA": 117700 };
+  // (a) BIREBIR fiyat: SPEC'ten SABIT (kaydirma yakalansin). 22 Ara 2026: dogrusal, capalar 60 mm 900 TL .. 250 mm 2.500 TL (150 mm = 900 + 1.600 x 90/190 = 1.658), malzeme carpani.
+  const bekle = { "60/PLA": 90000, "150/PLA": 165800, "150/PETG": 215500, "150/ASA": 265300 };
   const olculen = {};
   for (const [k, v] of Object.entries(bekle)) {
     const [b, m] = k.split("/");
@@ -1113,12 +1141,12 @@ async function test25KonfigurOdeme() {
 
   // (b) GUVENLIK (birim): istemci sahte parametrik_fiyat_kurus=1 + hacim_mm3=1 -> YOK SAYILIR.
   const gr = wh(150, "PLA", { parametrik_fiyat_kurus: 1, hacim_mm3: 1 });
-  if (gr.birimKurus !== 73600 || gr.hacimMm3 === 1) {
+  if (gr.birimKurus !== 165800 || gr.hacimMm3 === 1) {
     hatalar.push("(b) sahte fiyat/hacim kullanildi: " + JSON.stringify(gr));
   }
 
   // (c) BOY manipulasyonu: boyDuzelt kirpar; ham boy fiyata girmez.
-  const boyVaka = [[100000, 300, 150000], [-5, 60, 50000], ["xyz", 150, 73600], [155, 160, 79000]];
+  const boyVaka = [[100000, 250, 250000], [-5, 60, 90000], ["xyz", 150, 165800], [155, 160, 174200]];
   for (const [ham, kirp, fiyat] of boyVaka) {
     const r = KM.konfigurHesapla({ malzeme: "PLA", parametreler: { boy_mm: ham } }, SECENEK, kf);
     if (r.hata || r.parametreler.boy_mm !== kirp || r.birimKurus !== fiyat) {
@@ -1131,7 +1159,7 @@ async function test25KonfigurOdeme() {
   if (mBilinmeyen.hata !== "gecersiz-malzeme") { hatalar.push("(d) bilinmeyen malzeme: " + JSON.stringify(mBilinmeyen)); }
   const mKatsayi = KM.konfigurHesapla(
     { malzeme: "ASA", katsayi: 0.01, parametreler: { boy_mm: 150, katsayi: 0.01 } }, SECENEK, kf);
-  if (mKatsayi.hata || mKatsayi.birimKurus !== 117700) {
+  if (mKatsayi.hata || mKatsayi.birimKurus !== 265300) {
     hatalar.push("(d) istemci katsayi=0,01 kullanildi (ASA 1,6 olmali): " + JSON.stringify(mKatsayi));
   }
 
@@ -1181,7 +1209,7 @@ async function test25KonfigurOdeme() {
 
   // ---- HTTP uctan uca (gercek Worker + yerel D1) ----
   const onceInit = (await mockOku()).initSayisi;
-  // (b-HTTP) sahte fiyat/hacim -> KABUL + D1 tutar SUNUCU hesabi (73600), sahte 1 DEGIL.
+  // (b-HTTP) sahte fiyat/hacim -> KABUL + D1 tutar SUNUCU hesabi (165800), sahte 1 DEGIL.
   const kalem = { id: KURT_ID, malzeme: "PLA", renk: "Siyah", adet: 1,
     parametreler: { boy_mm: 150 }, parametrik_fiyat_kurus: 1, hacim_mm3: 1 };
   const cPos = await baslatIstek([kalem]);
@@ -1189,17 +1217,17 @@ async function test25KonfigurOdeme() {
   if (cPos.kod !== 200) { hatalar.push("(b-HTTP) konfigur baslat: " + cPos.kod + " " + JSON.stringify(cPos.govde)); }
   else {
     d1Pos = d1Sorgu("SELECT tutar_kurus FROM siparisler WHERE siparis_no = '" + cPos.govde.no + "'")[0];
-    if (!d1Pos || d1Pos.tutar_kurus !== 73600) {
-      hatalar.push("(b-HTTP) D1 tutar " + (d1Pos && d1Pos.tutar_kurus) + " != 73600 (sahte 1 sizdi?)");
+    if (!d1Pos || d1Pos.tutar_kurus !== 165800) {
+      hatalar.push("(b-HTTP) D1 tutar " + (d1Pos && d1Pos.tutar_kurus) + " != 165800 (sahte 1 sizdi?)");
     }
   }
-  // (c-HTTP) boy 100000 -> clip 300 -> 150000 (istemcinin devasa boy'u fiyata GIRMEZ; 3× TAVAN).
+  // (c-HTTP) boy 100000 -> clip 250 -> 250000 (istemcinin devasa boyu fiyata GIRMEZ; dogrusal, en buyuk boy).
   const cBoy = await baslatIstek([{ id: KURT_ID, malzeme: "PLA", renk: "Siyah", adet: 1,
     parametreler: { boy_mm: 100000 } }]);
   if (cBoy.kod !== 200) { hatalar.push("(c-HTTP) boy-clip baslat: " + cBoy.kod); }
   else {
     const d = d1Sorgu("SELECT tutar_kurus FROM siparisler WHERE siparis_no = '" + cBoy.govde.no + "'")[0];
-    if (!d || d.tutar_kurus !== 150000) { hatalar.push("(c-HTTP) D1 tutar " + (d && d.tutar_kurus) + " != 150000"); }
+    if (!d || d.tutar_kurus !== 250000) { hatalar.push("(c-HTTP) D1 tutar " + (d && d.tutar_kurus) + " != 250000"); }
   }
   // (d-HTTP) malzeme TPU (konfigur listesinde yok) -> 400 gecersiz-malzeme, iyzico oturumu ACILMAZ.
   const araInit = (await mockOku()).initSayisi;
@@ -1214,21 +1242,20 @@ async function test25KonfigurOdeme() {
   rapor("25 konfigur kart odemesi (sunucu yeniden hesap; manipulasyon imkansiz)", hatalar.length === 0,
     "birim: " + Object.entries(olculen).map(([k, v]) => k + "=" + v).join(" ") +
     "; sahte-fiyat YOK SAYILDI (birim=" + gr.birimKurus + ", D1=" + (d1Pos ? d1Pos.tutar_kurus : "?") +
-    "); boy-clip 100000->300->150000 OK; malzeme bilinmeyen RED + istemci-katsayi YOK SAYILDI;" +
+    "); boy-clip 100000->250->250000 OK; malzeme bilinmeyen RED + istemci-katsayi YOK SAYILDI;" +
     " guard kapsam " + bundleAnahtar.size + "/" + beklenenKonf.size + " birebir; drift front==worker=" +
     (driftOk ? "OK" : "KIRIK") + "; (e) bayrak-kapisi " + (kapiVar ? "DURUYOR" : "YOK") +
     (hatalar.length ? " | HATA: " + hatalar.join(" ; ") : ""));
 }
 
-/** 10 — KARGO KURALI (Okan, 16 Tem — KESIN; tools/paket-shop-kargo.md).
- *  Beklenen degerler SPEC'ten SABIT (secenekler.js'ten TURETILMEZ — kural yanlis
- *  degistirilirse test yakalasin): urun toplami < 2.500,00 TL -> kargo 250,00 TL;
- *  >= 2.500,00 TL (tam 2.500 DAHIL) -> kargo 0. Kargo iyzico'ya AYRI kalem, D1'e
- *  kargo_kurus kolonu; istemcinin yolladigi kargo/tutar alanlari YOK SAYILIR. */
+/** 10 — KARGO KURALI (Okan karari, 22 Ara: tum urunlerde ucretsiz kargo).
+ *  Beklenen degerler SABIT (secenekler.js'ten TURETILMEZ — kural yanlis degistirilirse test
+ *  yakalasin): kargo HER tutarda 0; tahsilat = urun toplami; iyzico sepetine gonderim kalemi
+ *  GIRMEZ, D1'e kargo_kurus = 0; istemcinin yolladigi kargo/tutar alanlari YOK SAYILIR. */
 async function test10Kargo() {
   const hatalar = [];
 
-  // (a) 2.499,99 TL urun toplami -> kargo 250,00, tahsilat 2.749,99 (kurus birebir).
+  // (a) 2.499,99 TL urun toplami -> kargo 0, tahsilat 2.499,99 (kurus birebir).
   //     Istemci sahte kargo/tutar da yollar (spec d) -> yok sayilmali.
   //     2346 PLA (234600) + 103 PETG 'Diger' (15398,5 -> 15399) = 249999 kurus.
   const ca = await baslatIstek(
@@ -1238,24 +1265,24 @@ async function test10Kargo() {
   const ia = ca.kod === 200 ? (await mockOku()).sonInit : null;
   const aFiyat = ia ? ia.price : "HATA/" + ca.kod;
   const aPaid = ia ? ia.paidPrice : "?";
-  if (aFiyat !== "2749.99" || aPaid !== "2749.99") {
+  if (aFiyat !== "2499.99" || aPaid !== "2499.99") {
     hatalar.push("2.499,99'luk sepet tahsilati: " + aFiyat + "/" + aPaid +
-      " (olmasi gereken 2749.99 — kargo 250,00 eklenmiyor ya da istemcinin kargo:0'i kazandi)");
+      " (olmasi gereken 2499.99 — kargo eklenmemeli)");
   }
-  // Kargo iyzico'ya AYRI kalem gider; basketItems toplami = price kurali mock'ta da sinaniyor.
+  // Kargo ucretsiz: iyzico sepetine gonderim kalemi GIRMEZ.
   const aKargoKalem = ia ? (ia.basketItems || []).filter((b) => b.id === "gonderim") : [];
-  if (aKargoKalem.length !== 1 || (aKargoKalem[0] || {}).price !== "250.00") {
-    hatalar.push("kargo kalemi iyzico sepetinde yok/yanlis: " + JSON.stringify(aKargoKalem));
+  if (aKargoKalem.length !== 0) {
+    hatalar.push("iyzico sepetine gonderim kalemi girdi: " + JSON.stringify(aKargoKalem));
   }
   // (e) D1: urun toplami ve kargo AYRI kolonlarda, kurusuyla.
   const aSatir = d1Sorgu("SELECT tutar_kurus, kargo_kurus FROM siparisler WHERE siparis_no = '" +
     ((ca.govde || {}).no || "-") + "'")[0] || {};
-  if (aSatir.tutar_kurus !== 249999 || aSatir.kargo_kurus !== 25000) {
+  if (aSatir.tutar_kurus !== 249999 || aSatir.kargo_kurus !== 0) {
     hatalar.push("D1 (a): " + JSON.stringify(aSatir) +
-      " (olmasi gereken tutar_kurus=249999, kargo_kurus=25000)");
+      " (olmasi gereken tutar_kurus=249999, kargo_kurus=0)");
   }
 
-  // (b) TAM 2.500,00 TL -> kargo 0 (sinir DAHIL bedava).
+  // (b) TAM 2.500,00 TL -> kargo 0 (eski esik; artik her tutarda 0).
   const cb = await baslatIstek([{ id: "test-kargo-2500", malzeme: "PLA", renk: "Siyah", adet: 1 }]);
   const ib = cb.kod === 200 ? (await mockOku()).sonInit : null;
   const bFiyat = ib ? ib.price : "HATA/" + cb.kod;
@@ -1288,10 +1315,10 @@ async function test10Kargo() {
     { kargo: "bedava", kargo_kurus: 0, tutar: 999999 });
   const idd = cd.kod === 200 ? (await mockOku()).sonInit : null;
   const dFiyat = idd ? idd.price : "HATA/" + cd.kod;
-  // 333 x 1.30 = 432,90 + kargo 250,00 = 682,90
-  if (dFiyat !== "682.90") {
+  // 333 x 1.30 = 432,90; kargo 0 (istemcinin "tutar: 999999" alani yok sayilir)
+  if (dFiyat !== "432.90") {
     hatalar.push("kucuk sepette istemci kargo alanlari: " + dFiyat +
-      " (olmasi gereken 682.90 — sunucu degeri kazanmali)");
+      " (olmasi gereken 432.90 — sunucu degeri kazanmali)");
   }
 
   rapor("10 kargo kurali", hatalar.length === 0,
@@ -1401,7 +1428,7 @@ async function test13Havale() {
   const hatalar = [];
   const once = await mockOku();
 
-  // urun 100,00 TL -> kargo kurali havalede de AYNEN: +250,00 -> odenecek TAM tutar 350,00
+  // urun 100,00 TL -> kargo kurali havalede de AYNEN: kargo 0 -> odenecek TAM tutar 100,00
   const c = await baslatIstek([{ id: "test-urun-100", malzeme: "PLA", renk: "Siyah", adet: 1,
     tutar: 1 }], { odeme: "havale", tutar: 1, toplam: 1 });
   const g = c.govde || {};
@@ -1412,9 +1439,9 @@ async function test13Havale() {
   if (g.iban !== TEST_IBAN || g.unvan !== TEST_UNVAN) {
     hatalar.push("iban/unvan tek kaynaktan gelmedi: " + g.iban + " / " + g.unvan);
   }
-  if (g.tutar_kurus !== 35000 || g.tutar !== "350,00 TL") {
+  if (g.tutar_kurus !== 10000 || g.tutar !== "100,00 TL") {
     hatalar.push("musteri ekrani tutari: " + g.tutar_kurus + " / " + g.tutar +
-      " (olmasi gereken 35000 / 350,00 TL — kargo dahil TAM tutar)");
+      " (olmasi gereken 10000 / 100,00 TL — kargo 0, TAM tutar)");
   }
 
   const satir = g.no ? d1Sorgu("SELECT durum, tutar_kurus, kargo_kurus, odeme_yontemi, token " +
@@ -1423,8 +1450,8 @@ async function test13Havale() {
     hatalar.push("D1 durumu: " + JSON.stringify(satir || null) + " (havale-bekliyor olmali)");
   }
   // Konvansiyon (devir notu): tutar_kurus = URUN toplami, kargo ayri; tahsilat = toplam.
-  if (satir && (satir.tutar_kurus !== 10000 || satir.kargo_kurus !== 25000)) {
-    hatalar.push("D1 tutar/kargo: " + JSON.stringify(satir) + " (10000/25000 olmali)");
+  if (satir && (satir.tutar_kurus !== 10000 || satir.kargo_kurus !== 0)) {
+    hatalar.push("D1 tutar/kargo: " + JSON.stringify(satir) + " (10000/0 olmali)");
   }
   if (satir && g.tutar_kurus !== satir.tutar_kurus + satir.kargo_kurus) {
     hatalar.push("EKRAN != D1 tahsilati: " + g.tutar_kurus + " != " +
@@ -1438,7 +1465,7 @@ async function test13Havale() {
   }
   const tg = String((m.sonTelegram || {}).text || "");
   if (m.telegramSayisi === once.telegramSayisi || tg.indexOf("HAVALE BEKLENIYOR") === -1 ||
-      tg.indexOf(g.no || "YOK") === -1 || tg.indexOf("350,00 TL") === -1) {
+      tg.indexOf(g.no || "YOK") === -1 || tg.indexOf("100,00 TL") === -1) {
     hatalar.push("telegram HAVALE bildirimi eksik/yanlis: " + tg.slice(0, 140));
   }
   if (/odendi|YENI SIPARIS/i.test(tg)) {
@@ -1480,30 +1507,30 @@ async function test13Havale() {
 async function test14Kdv() {
   const hatalar = [];
 
-  // (a) SPEC ornegi: 75 PLA (7500) + kargo 25000 = brut 32500 -> net 27083 + KDV 5417.
-  const bek = specKdv(32500);
-  if (bek.net !== 27083 || bek.kdv !== 5417) {
-    hatalar.push("spec ornegi hesap: " + JSON.stringify(bek) + " (27083/5417 olmali)");
+  // (a) SPEC ornegi: 75 PLA (7500) + kargo 0 = brut 7500 -> net 6250 + KDV 1250.
+  const bek = specKdv(7500);
+  if (bek.net !== 6250 || bek.kdv !== 1250) {
+    hatalar.push("spec ornegi hesap: " + JSON.stringify(bek) + " (6250/1250 olmali)");
   }
   const ca = await baslatIstek([{ id: "test-kdv-75", malzeme: "PLA", renk: "Siyah", adet: 1 }]);
   const ia = ca.kod === 200 ? (await mockOku()).sonInit : null;
-  if (!ia || ia.price !== "325.00") {
+  if (!ia || ia.price !== "75.00") {
     hatalar.push("tahsilat degisti: " + (ia ? ia.price : "HATA/" + ca.kod) +
-      " (325.00 kalmali — KDV yalniz dokum)");
+      " (75.00 kalmali — KDV yalniz dokum)");
   }
   const da = (ca.govde || {}).no ? d1Sorgu("SELECT tutar_kurus, kargo_kurus, kdv_kurus " +
     "FROM siparisler WHERE siparis_no = '" + ca.govde.no + "'")[0] : null;
-  if (!da || da.kdv_kurus !== 5417) {
-    hatalar.push("D1 kdv_kurus: " + JSON.stringify(da || null) + " (5417 olmali)");
+  if (!da || da.kdv_kurus !== 1250) {
+    hatalar.push("D1 kdv_kurus: " + JSON.stringify(da || null) + " (1250 olmali)");
   }
-  if (da && da.tutar_kurus + da.kargo_kurus !== 32500) {
+  if (da && da.tutar_kurus + da.kargo_kurus !== 7500) {
     hatalar.push("D1 brut bozuldu: " + JSON.stringify(da));
   }
 
   // Donus sayfasi dokumu: yonlendirmede tutar+kdv paramlari (istemci dokumu bunlardan basar).
   const ta = (await mockOku()).sonToken;
   const dn = await donusIstek(ta);
-  if (dn.kod !== 303 || dn.yer.indexOf("t=32500") === -1 || dn.yer.indexOf("kdv=5417") === -1) {
+  if (dn.kod !== 303 || dn.yer.indexOf("t=7500") === -1 || dn.yer.indexOf("kdv=1250") === -1) {
     hatalar.push("donus dokum paramlari yok: " + dn.yer);
   }
 
@@ -1520,13 +1547,13 @@ async function test14Kdv() {
   const cc = await baslatIstek([{ id: "test-kdv-75", malzeme: "PLA", renk: "Siyah", adet: 1 }],
     { odeme: "havale" });
   const gc = cc.govde || {};
-  if (gc.kdv_kurus !== 5417 || gc.net_kurus !== 27083) {
+  if (gc.kdv_kurus !== 1250 || gc.net_kurus !== 6250) {
     hatalar.push("havale cevabi dokum: kdv=" + gc.kdv_kurus + " net=" + gc.net_kurus +
-      " (5417/27083 olmali)");
+      " (1250/6250 olmali)");
   }
 
   rapor("14 kdv ayristirmasi", hatalar.length === 0,
-    "325,00 brut -> D1 " + JSON.stringify(da || null) + " (net+kdv=brut birebir); " +
+    "75,00 brut -> D1 " + JSON.stringify(da || null) + " (net+kdv=brut birebir); " +
     "donus paramlari: " + (dn ? dn.yer.split("?")[1] : "?") + "; kargosuz kdv=" +
     ((db || {}).kdv_kurus) + "; havale dokumu net=" + gc.net_kurus + "/kdv=" + gc.kdv_kurus +
     (hatalar.length ? " | HATA: " + hatalar.join(" ; ") : ""));
@@ -2007,8 +2034,8 @@ async function test21EpostaTetigi() {
   }
   if (musteriE) {
     const h = musteriE.html || "";
-    // dokum: 75 PLA = 75,00 + kargo 250,00 = 325,00; KDV 54,17; adres; siparis no; WhatsApp
-    for (const bekleP of [no, "75,00 TL", "250,00 TL", "325,00 TL", "54,17 TL",
+    // dokum: 75 PLA = 75,00; kargo 0 ("Bedava" satiri) -> toplam 75,00; KDV 12,50; adres; siparis no; WhatsApp
+    for (const bekleP of [no, "75,00 TL", "Bedava", "12,50 TL",
                           MUSTERI.adres, "wa.me/905451386526"]) {
       if (!h.includes(bekleP)) { hatalar.push("onay e-postasinda eksik: " + bekleP); }
     }

@@ -170,8 +170,11 @@ def _seri_urunleri():
 # ------------------------------------------------------------------ (a) KANONIK KUME
 def bolum_a():
     print("\n(a) KANONIK KUME — yasak kume GIZLI_SERI_KARARI'ndan turuyor")
-    kontrol(bool(build.IC_SERI_ETIKET),
-            "ic seri etiketi kumesi BOS DEGIL (%s)" % sorted(build.IC_SERI_ETIKET))
+    # 22 Ara 2026 (Okan): parametrik seri SILINDI -> gizli seri etiketi kalmadi; "Jeneratör" artik
+    # yalniz 18 gercek parcanin kategori adi (publikte guvenli, GIZLI_SERI_KARARI None). Kume BOS
+    # olmali: biri geri eklenirse kapi gerisini (b/c/d) yeniden olcer.
+    kontrol(not build.IC_SERI_ETIKET,
+            "ic seri etiketi kumesi BOS (parametrik seri silindi) (%s)" % sorted(build.IC_SERI_ETIKET))
     eksik = [k for k in build.NAV_GIZLI if k not in build.GIZLI_SERI_KARARI]
     kontrol(not eksik, "NAV_GIZLI'nin TAMAMI karara baglanmis (eksik: %s)" % eksik)
     kontrol(set(build.IC_SERI_ETIKET) <= set(build.NAV_GIZLI),

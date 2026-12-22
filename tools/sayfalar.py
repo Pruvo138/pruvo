@@ -285,10 +285,9 @@ def _teslimat_iade():
         "<li>" + OZEL_OLCU_TESLIM_CUMLESI + "</li>"
         "<li>" + STOK_TESLIM_CUMLESI + "</li>"
         "<li>Kargo transit süresi adrese ve kargo firmasına göre ayrıdır.</li>"
-        # Kargo metni ACIK KURAL olarak yazilir (mimar karari, 16 Tem; Okan kurali —
-        # tutarlar secenekler.js kargoKurus ile birebir, degisirse burasi da guncellenir).
-        "<li>Gönderiler <strong>%s</strong> ile yapılır. 2.500 TL altındaki siparişlerde "
-        "kargo ücreti 250 TL'dir; 2.500 TL ve üzeri siparişlerde kargo ücretsizdir.</li>"
+        # Kargo metni ACIK KURAL olarak yazilir (Okan karari, 22 Ara: tum urunlerde ucretsiz
+        # kargo; secenekler.js kargoKurus her tutarda 0 doner, degisirse burasi da guncellenir).
+        "<li>Gönderiler <strong>%s</strong> ile yapılır. Tüm ürünlerde ücretsiz kargo.</li>"
         "<li>Teslimatta pakedi kontrol edin; hasarlıysa tutanak tutturup teslim almayın "
         "ve bizimle iletişime geçin.</li>"
         "</ul>"
@@ -25874,6 +25873,42 @@ CONTENT_PAGES = [
      "Tetik kolu, tutamak gövdesi ve mandal için yorulma dayanımına göre malzeme seçimi; cihazın elektronik tarafının kapsam dışı olduğu açıkça yazılıyor.", _barkod_okuyucu_tetik_ve_tutamak_plastik_oem_parca_uretimi),
 
 ]
+
+# SILINEN YUZEYLERE GIDEN BAGLANTILAR -> WHATSAPP (22 Ara 2026, Okan): "Ölçüye Özel Üretim"
+# kategorisi/ürünleri ve foto-üretim ara sayfası SİLİNDİ. Bu sayfalardaki /urun/<silinen-id>/,
+# /kategori/olcuye-ozel-uretim/ ve eski ?kategori=/?sayfa= bağlantıları, sayfada ZATEN kullanılan
+# WhatsApp yoluna çevrilir (TEK hat; yeni numara/vaat/fiyat YOK). TEK NOKTA: bağlantıları üreten
+# her sayfa gövdesi CONTENT_PAGES sarmalayıcısından geçer — 1500+ satır elle gezilmez.
+# DİKKAT: "/olcuye-ozel-<konu>-uretimi/" ARAMA sayfaları SİLİNMEDİ; bu desen onlara DOKUNMAZ
+# (yalnız /urun/<24 silinen id>/ ve /kategori/olcuye-ozel-uretim/ tam eşleşir).
+import re as _re
+import yonlendirmeler as _yon_silinen
+
+SILINEN_BAGLANTI_WHATSAPP = "https://wa.me/905451386526"
+_SILINEN_BAGLANTI_RE = _re.compile(
+    r'href="(?:https://pruvo3d\.com)?(?:'
+    r'/urun/(?:' + "|".join(_re.escape(i) for i in _yon_silinen.SILINEN_URUN_ADRESLERI) + r')/?(?:[?#][^"]*)?'
+    r'|/kategori/olcuye-ozel-uretim/?(?:[?#][^"]*)?'
+    r'|/\?kategori=(?:%C3%96l%C3%A7%C3%BCye%20%C3%96zel%20%C3%9Cretim|Ölçüye(?:%20| )Özel(?:%20| )Üretim)[^"]*'
+    r'|/\?sayfa=resimden-uretim[^"]*'
+    r')"')
+
+
+def silinen_baglantilari_whatsapp_yap(html):
+    """Silinen yüzeylere giden href'leri WhatsApp'a çevirir (başka hiçbir bağlantıya dokunmaz)."""
+    return _SILINEN_BAGLANTI_RE.sub(
+        'href="' + SILINEN_BAGLANTI_WHATSAPP + '" target="_blank" rel="noopener"', html)
+
+
+def _silinen_baglantisiz(fn):
+    def sarmal():
+        return silinen_baglantilari_whatsapp_yap(fn())
+    sarmal.__name__ = getattr(fn, "__name__", "sayfa")
+    return sarmal
+
+
+CONTENT_PAGES = [(_slug, _baslik, _meta, _silinen_baglantisiz(_fn))
+                 for _slug, _baslik, _meta, _fn in CONTENT_PAGES]
 
 # Pazarlama-beyani kapilarinin muaf tuttugu baglayici yasal yuzeylerin TEK KAYNAGI.
 # Bir yasal sayfa eklenir/yeniden adlandirilirsa muafiyet burada guncellenir; tarayicilar

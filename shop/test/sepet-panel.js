@@ -1094,28 +1094,29 @@ function test16MusteriNotuKablosu() {
     "oAdres sonrasi · odemeYontem oncesi · maxlength=500 · musteri_notu gonderiliyor");
 }
 
-/** 18 — UCRETSIZ GONDERIM NOTU + ESIGE KALAN (Okan 9 Eki, sepet ekran goruntusu):
- *  Gonderim satirinin altinda iki satir — sabit esik metni + dinamik kalan tutar. Esik ve
- *  kalan secenekler.js TEK kaynagindan (KARGO_BEDAVA_ESIK_KURUS / kargoBedavaKalanKurus).
- *  Beklenen metinler BILEREK ELLE yazili (kaynaktan turetilseydi mutant da yesil kalirdi).
- *  V1 690,00 -> kalan 1.810,00 · V2 2.499,99 -> 0,01 · V3 2.500,00 -> uygulandi + Gonderim 0 ·
- *  V4 3.000,00 -> uygulandi, kalan 0 · V5 bos sepet -> iki satir gizli.
- *  MUTANTLAR (secenekler.js bellek kopyasi): M1 esik >= -> > -> TAM OLARAK V3 KIRMIZI ·
- *  M2 max(0,..) kalkar (negatif kalan) -> TAM OLARAK V4 KIRMIZI · KONTROL -> hicbiri. */
+/** 18 — UCRETSIZ KARGO SERIDI (Okan karari, 22 Ara): kargo HER tutarda ucretsiz.
+ *  Sepette gonderim satiri "Ücretsiz" gosterir, toplam = urun toplami; toplamin ustunde sabit
+ *  "Tüm ürünlerde ücretsiz kargo" seridi (esik/kalan notu YOK). Beklenen metinler BILEREK ELLE
+ *  yazili (kaynaktan turetilseydi mutant da yesil kalirdi).
+ *  V1 690,00 · V2 2.499,99 · V3 2.500,00 · V4 3.000,00 -> serit + Ücretsiz + toplam = urun ·
+ *  V5 bos sepet -> serit gizli.
+ *  MUTANTLAR (secenekler.js bellek kopyasi): M1 ucret 250 TL + esik 2.500 TL geri -> TAM OLARAK
+ *  V1,V2,V4 KIRMIZI · M2 kargoKurus sabit 25000 -> TAM OLARAK V1..V4 KIRMIZI · KONTROL -> hicbiri. */
 const KARGO_KATALOG = [
   ["k690", "690 TL"], ["k2346", "2.346 TL"], ["k103", "103 TL"],
   ["k2500", "2.500 TL"], ["k3000", "3.000 TL"],
 ].map(([id, fiyat]) => ({ id, kategori: "Ev", marka: [], baslik: "Kargo " + fiyat,
   aciklama: "test", fiyat, gorseller: [] }));
 const pla = (id) => ({ id, malzeme: "PLA", renk: "Siyah", adet: 1 });
-const ESIK_METNI = "2.500 TL ve üzeri siparişlerde gönderim ücretsiz.";
-const UYGULANDI = "Ücretsiz gönderim uygulandı";
+const ESIK_METNI = "Tüm ürünlerde ücretsiz kargo";
+const SERIT_KAYNAKTA = new RegExp('id="cartKargoEsik">\\s*' + ESIK_METNI + '\\s*<').test(INDEX);
 
 async function kargoNotuSenaryolari(secenekKaynak) {
   const kur = (sepet) => sayfaKur({ sepet, katalog: KARGO_KATALOG, secenekKaynak });
   const goruntu = (s) => ({
-    esik: s.el("cartKargoEsikRow").style.display === "flex" ? s.el("cartKargoEsik").textContent : null,
-    kalan: s.el("cartKargoKalanRow").style.display === "flex" ? s.el("cartKargoKalan").textContent : null,
+    // Serit sabit HTML metnidir (sahte DOM statik metni ayristirmaz): gorunurluk DOM'dan, metin
+    // index.html kaynagindaki #cartKargoEsik govdesinden okunur.
+    esik: s.el("cartKargoEsikRow").style.display === "flex" && SERIT_KAYNAKTA ? ESIK_METNI : null,
     kargo: s.el("cartKargo").textContent, toplam: s.el("cartTotal").textContent,
   });
   const r = {}, iz = {};
@@ -1123,24 +1124,21 @@ async function kargoNotuSenaryolari(secenekKaynak) {
     const s = await kur(sepet);
     const g = goruntu(s);
     iz[ad] = g;
-    r[ad] = g.esik === ESIK_METNI && g.kalan === beklenen.kalan &&
-      g.kargo === beklenen.kargo && g.toplam === beklenen.toplam &&
+    r[ad] = g.esik === ESIK_METNI && g.kargo === "Ücretsiz" && g.toplam === beklenen.toplam &&
       (beklenen.ekKosul ? beklenen.ekKosul(s) : true);
   };
-  await tutar("V1", [pla("k690")],
-    { kalan: "Ücretsiz gönderime 1.810,00 TL kaldı", kargo: "250,00 TL", toplam: "940,00 TL" });
+  await tutar("V1", [pla("k690")], { toplam: "690,00 TL" });
   await tutar("V2", [pla("k2346"), { id: "k103", malzeme: "PETG", renk: "Diğer", renk_ozel: "mor", adet: 1 }],
-    { kalan: "Ücretsiz gönderime 0,01 TL kaldı", kargo: "250,00 TL", toplam: "2.749,99 TL" });
-  await tutar("V3", [pla("k2500")], { kalan: UYGULANDI, kargo: "0,00 TL", toplam: "2.500,00 TL" });
-  // V4: "kaldi" satiri YOK + kalan fonksiyonu sayfanin kendi PRUVO_SECENEK'inde 0 (negatif degil).
-  await tutar("V4", [pla("k3000")], { kalan: UYGULANDI, kargo: "0,00 TL", toplam: "3.000,00 TL",
+    { toplam: "2.499,99 TL" });
+  await tutar("V3", [pla("k2500")], { toplam: "2.500,00 TL" });
+  // V4: kalan fonksiyonu sayfanin kendi PRUVO_SECENEK'inde 0 ve kargo 1 kurusta bile 0.
+  await tutar("V4", [pla("k3000")], { toplam: "3.000,00 TL",
     ekKosul: (s) => s.ctx.PRUVO_SECENEK.kargoBedavaKalanKurus(300000) === 0 &&
-      s.metin("cartKargoKalanRow").indexOf("kaldı") === -1 });
+      s.ctx.PRUVO_SECENEK.kargoKurus(1) === 0 && s.metin("cartKargoEsikRow").indexOf("kaldı") === -1 });
   {
     const s = await kur([]);
     iz.V5 = goruntu(s);
-    r.V5 = s.el("cartKargoEsikRow").style.display === "none" &&
-      s.el("cartKargoKalanRow").style.display === "none";
+    r.V5 = s.el("cartKargoEsikRow").style.display === "none";
   }
   // V6 — ESIK_METNI (kargo notu metni) iddiasinin yaninda: index.html'deki
   // .cart-alt-row.kargo-not CSS kuralinin color degeri var(--red) (Okan 14 Eki,
@@ -1154,19 +1152,19 @@ async function kargoNotuSenaryolari(secenekKaynak) {
 async function test18KargoNotu() {
   const { r, iz } = await kargoNotuSenaryolari(null);
   for (const ad of ["V1", "V2", "V3", "V4", "V5"]) {
-    rapor("18 " + ad + " ucretsiz gonderim notu", r[ad] ? [] : [JSON.stringify(iz[ad])],
+    rapor("18 " + ad + " ucretsiz kargo seridi", r[ad] ? [] : [JSON.stringify(iz[ad])],
       JSON.stringify(iz[ad]));
   }
   rapor("18 V6 ucretsiz gonderim CSS rengi (color:var(--red))",
     r.V6 ? [] : ["CSS kural bulunamadi ya da color farkli: " + iz.V6],
     iz.V6);
   const MUTANTLAR = [
-    ["M1 esik >= -> > (2.500'de ucret alinir)",
+    ["M1 ucret 250 TL + esik 2.500 TL geri",
+     "var KARGO_UCRET_KURUS = 0;\n  var KARGO_BEDAVA_ESIK_KURUS = 0;",
+     "var KARGO_UCRET_KURUS = 25000;\n  var KARGO_BEDAVA_ESIK_KURUS = 250000;", ["V1", "V2", "V4"]],
+    ["M2 kargoKurus sabit 25000",
      "return urunToplamKurus >= KARGO_BEDAVA_ESIK_KURUS ? 0 : KARGO_UCRET_KURUS;",
-     "return urunToplamKurus > KARGO_BEDAVA_ESIK_KURUS ? 0 : KARGO_UCRET_KURUS;", ["V3"]],
-    ["M2 max(0,..) kalkar (negatif kalan)",
-     "return Math.max(0, KARGO_BEDAVA_ESIK_KURUS - (urunToplamKurus > 0 ? urunToplamKurus : 0));",
-     "return KARGO_BEDAVA_ESIK_KURUS - (urunToplamKurus > 0 ? urunToplamKurus : 0);", ["V4"]],
+     "return 25000;", ["V1", "V2", "V3", "V4"]],
     ["MK KONTROL (yalniz yorum)", "/* Ücretsiz gönderim eşiğine KALAN", "/* ücretsiz gönderim eşiğine KALAN", []],
   ];
   for (const [ad, capa, yerine, olmeli] of MUTANTLAR) {

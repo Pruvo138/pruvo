@@ -130,7 +130,7 @@ IZ_IDDIALARI = (
     "kartlar cizildi",
     "Jeneratör kategorisi cizildi",
     "edge /katalog?kategori=Jeneratör cizildi",
-    "ana sayfada 4 parametrik kart EN USTTE",
+    "ana sayfada kart cizildi ve olcuye ozel rozetli kart YOK",
 )
 
 
