@@ -5125,6 +5125,9 @@ jobs:
       # sayfalarin muafiyeti sayfalar.YASAL_SAYFALAR'dan turer; kapida ikiz slug listesi
       # yoktur. Bloklayici serit-a3'tedir; iki kontrol mutanti kapinin duyarliligini ve
       # yasal metne yanlis-pozitif yakmadigini her push'ta yeniden olcer.
+      # 22 Ara 2026: TEK serbest ifade "Tüm ürünlerde ücretsiz kargo" — yalniz harfi harfine ve
+      # yalniz secenekler.js'te iki kargo sabiti de 0 iken; tutar/esik/baska ifade ve sabit 0
+      # degilken ayni metin KIRMIZI (bes mutant).
       - name: Kargo pazarlama beyani kapisi
         if: ${{ !cancelled() }}
         run: python3 tools/kargo-pazarlama-kapisi.py
