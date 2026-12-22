@@ -2372,7 +2372,20 @@ def kapi_cagrilari(metin, capalar, serit_b_joblar=()):
 # senkronla", continue-on-error: true) hicbir KABUL TESTI kosmaz -> Bolum D onu GORMEZ
 # ve buraya girmesi GEREKMEZ. Mekanizmanin uc kuralı sentetik girislerle sinanir
 # (kendini_test D-IZIN iddialari).
-D_IZIN = {}
+#
+# 22 ARA 2026 — ILK GERCEK GIRIS (yukaridaki "BUGUN BOS" olcumu 30 Tem'e aittir):
+# deploy isindeki "Bos yayin olcumu" adimi bir KAPI gibi bloklamaz, BILEREK — gorevi canli govde
+# OLCULMUS bicimde bossa ayni artefakti BIR KEZ daha dagitmaktir; isi kirmiziya cevirirse onarim
+# adimi hic kosmaz. Ayni aracin BLOKLAYAN cagrisi (build isi, `--artefakt _site`) bu beyanin
+# KAPSAMINDA DEGILDIR ama anahtar (dosya, arac) cifti oldugu icin Bolum D o cagriyi ayirt edemez:
+# onun etkisizlestirilmesini tools/bos-yayin-kapisi-test.py K1-K4 iddialari olcer.
+D_IZIN = {
+    ("deploy.yml", "tools/bos-yayin-kapisi.py"): (
+        "dagitim sonrasi canli bos govde olcumu yalniz TEK SEFERLIK yeniden dagitimi tetikler; "
+        "kesin hukum yayin isindeki canli govde olcumundedir (200 + bos ya da eksik govde = "
+        "sayfa yayina alinmadi sayilir)",
+        "tools/yayin-kapisi.py"),
+}
 
 D_TANI_ONEK = (
     "KAPI ADIMI ETKISIZLESTIRILMIS (fail-open, BEYANSIZ): %s -> `%s`\n"

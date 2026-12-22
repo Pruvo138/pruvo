@@ -18,6 +18,8 @@ IDDIALAR
   C4 ornek urun sayfasi 200 + 0 bayt          -> BOS
   C5 ilk deneme bos, ikincide dolu            -> DOLU (gecici bosluk yeniden dagitim tetiklemez)
   C6 503 / ag hatasi                          -> OLCULEMEDI (BOS degil)
+  K1 deploy.yml'de bloklayan cagri (`--artefakt _site`) TEK ve ETKILI
+  K2-K4 ayni metnin bellekteki bozuk kopyalari (continue-on-error · `|| true` · satir silindi) -> ETKISIZ
   M1-M4 mutantlar (bellekte): boyut esigi 0 · harita esigi 0 · tam tarama kapali · 503'u BOS say
 """
 
@@ -123,6 +125,47 @@ def alt_surec_vakasi():
     return [("A8", rc(ana=b"") == 1 and rc() == 0)]
 
 
+ADIM_KOMUT = "run: python3 tools/bos-yayin-kapisi.py --artefakt _site"
+DEPLOY_YML = os.path.join(TOOLS, os.pardir, ".github", "workflows", "deploy.yml")
+
+
+def artefakt_adimi_bloklar(metin):
+    """deploy.yml metninde BLOKLAYAN cagri (`--artefakt _site`) TEK ve ETKILI mi?
+    Etkisiz sayilan: satir yok / birden cok · `|| true` eki · adimda `continue-on-error`
+    ya da `if: false`. (Is akisi kapisinin beyan tablosu bu araci dosya duzeyinde muaf
+    tuttugu icin bloklayan cagrinin sessizce oldurulmesini BU iddia yakalar.)"""
+    satirlar = metin.splitlines()
+    yer = [i for i, s in enumerate(satirlar) if s.strip() == ADIM_KOMUT]
+    if len(yer) != 1:
+        return False
+    i = yer[0]
+    girinti = len(satirlar[i]) - len(satirlar[i].lstrip())
+    bas = i
+    while bas > 0 and not satirlar[bas].lstrip().startswith("- "):
+        bas -= 1
+    son = i + 1
+    while son < len(satirlar):
+        s = satirlar[son]
+        if s.strip() and (s.lstrip().startswith("- ") or len(s) - len(s.lstrip()) < girinti):
+            break
+        son += 1
+    adim = [s.strip() for s in satirlar[bas:son] if not s.strip().startswith("#")]
+    return not any(s.startswith("continue-on-error") or s.startswith("if: false")
+                   or "|| true" in s for s in adim)
+
+
+def kablo_vakalari():
+    with open(DEPLOY_YML, encoding="utf-8") as f:
+        asil = f.read()
+    satir = "        " + ADIM_KOMUT
+    return [("K1", artefakt_adimi_bloklar(asil)),
+            ("K2", satir in asil and not artefakt_adimi_bloklar(
+                asil.replace(satir, "        continue-on-error: true\n" + satir, 1))),
+            ("K3", satir in asil and not artefakt_adimi_bloklar(
+                asil.replace(satir, satir + " || true", 1))),
+            ("K4", satir in asil and not artefakt_adimi_bloklar(asil.replace(satir, "", 1)))]
+
+
 def tum_vakalar():
     return artefakt_vakalari() + canli_vakalari()
 
@@ -157,7 +200,7 @@ def mutantlar():
 
 
 def main():
-    sonuc = tum_vakalar() + alt_surec_vakasi()
+    sonuc = tum_vakalar() + alt_surec_vakasi() + kablo_vakalari()
     dusen = [ad for ad, ok in sonuc if not ok]
     for ad, ok in sonuc:
         print("%s %s" % ("GECTI" if ok else "DUSTU", ad))
