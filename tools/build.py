@@ -5982,18 +5982,14 @@ def main():
     # (`cf-bulk-yonlendirme.py --kendini-test` A10): kirpilmis katalogla koşan kopya
     # nobetcileri hedef urunu bulamaz ve build'i yanlis yere durdururdu.
 
-    # SILINEN URUN ADRESLERI (22 Ara 2026): 24 urun katalogdan silindi; /urun/<id>/ 404 OLMAZ,
-    # ANA SAYFAYA giden yonlendirme sayfasi yazilir (tablo: yonlendirmeler.SILINEN_URUN_ADRESLERI).
-    # Sitemap/feed/yayin-icerik-dizinleri DISI: urun/ dizini manifestte zaten var.
+    # SILINEN URUN ADRESLERI (22 Ara 2026): 24 urun katalogdan silindi. Build bu adresler icin
+    # urun/ altina sayfa YAZMAZ (URUN_YONLENDIRMELERI ile ayni kural: urun/*/index.html'i tarayan
+    # butunluk/JSON-LD kapilari her dosyayi URUN sayar). Kalici 301 Cloudflare toplu yonlendirme
+    # listesinin isidir; burada yalniz tablo dogrulanir (silinen id katalogda geri gelmis OLAMAZ).
     sil_hatalar, sil_sayi = yonlendirmeler.dogrula_silinen([p["id"] for p in products])
     if sil_hatalar:
         raise SystemExit("SILINEN URUN TABLOSU BOZUK (fail-closed):\n  " + "\n  ".join(sil_hatalar))
-    for sil_id in yonlendirmeler.SILINEN_URUN_ADRESLERI:
-        sdir = os.path.join(URUN_DIR, sil_id)
-        os.makedirs(sdir, exist_ok=True)
-        with open(os.path.join(sdir, "index.html"), "w", encoding="utf-8") as f:
-            f.write(yonlendirmeler.silinen_urun_stub_html(SITE, GA_HEAD_SNIPPET))
-    print("SILINEN URUN ADRESI: %d yonlendirme sayfasi (ana sayfaya) uretildi." % sil_sayi)
+    print("SILINEN URUN ADRESI: %d kayit dogrulandi (urun/ altinda sayfa uretilmez)." % sil_sayi)
 
     # LANDING HUB — additive ek modül (tools/landing_hub_build.py). 166+ uzun-kuyruk landing'i
     # (CONTENT_PAGES) TEK crawlable dizin sayfasında listeler; landing'ler bugüne dek yalnız

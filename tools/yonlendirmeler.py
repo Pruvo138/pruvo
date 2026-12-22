@@ -69,11 +69,13 @@ URUN_YONLENDIRMELERI = [
 ]
 
 
-# SILINEN URUN ADRESLERI -> ANA SAYFA (22 Ara 2026, Okan): "Ölçüye Özel Üretim" serisinin 24
-# ürünü katalogdan TAMAMEN silindi. Adresleri 404 OLMAZ: build her biri için /urun/<id>/ altına
-# YÖNLENDİRME sayfası yazar (canonical + 0 sn meta-refresh + görünür link → ANA SAYFA; `noindex`
-# YOK — sinyal konsolidasyonu). Bu sayfalar ÜRÜN DEĞİLDİR: JSON-LD/sepet/sitemap/feed taşımaz.
-# Yeni bir ürün buraya YAZILMAZ; tablo yalnız "silindi, adres ana sayfaya gider" kayıtlarıdır.
+# SILINEN URUN ADRESLERI (22 Ara 2026, Okan): "Ölçüye Özel Üretim" serisinin 24 ürünü katalogdan
+# TAMAMEN silindi. Bu tablo iki işin TEK KAYNAĞIDIR: (1) tools/sayfalar.py içerik sayfalarında
+# bu adreslere giden bağları WhatsApp yoluna çevirir, (2) build silinen bir id'nin kataloğa geri
+# gelmediğini doğrular. Build bu adresler için urun/ altına sayfa YAZMAZ (URUN_YONLENDIRMELERI
+# ile aynı kural: urun/*/index.html'i tarayan bütünlük/JSON-LD kapıları her dosyayı ÜRÜN sayar).
+# Kalıcı 301 (hedef: ana sayfa) Cloudflare toplu yönlendirme listesinin işidir; liste girilene
+# dek bu adresler 404 döner. Yeni bir ürün buraya YAZILMAZ.
 SILINEN_URUN_ADRESLERI = [
     "olcuye-ozel-saksi-vazo", "olcuye-ozel-cerceve", "olcuye-ozel-toka",
     "olcuye-ozel-hortum-adaptoru", "olcuye-ozel-kutu-organizer",
@@ -85,36 +87,15 @@ SILINEN_URUN_ADRESLERI = [
     "olcuye-ozel-izgara-menfez-kapak", "olcuye-ozel-pervane-fan-cark", "olcuye-ozel-profil-beam",
     "olcuye-ozel-ramp-sim-takoz", "olcuye-ozel-oring-conta", "ozel-disli-kramayer-uretimi",
     # Katalogda HIC olmamis ama 9 icerik sayfasinin bag verdigi adres (olu bag, 22 Ara olcumu):
-    # ayni muamele — sayfalardaki baglar WhatsApp yoluna doner, adres ana sayfaya yonlenir.
+    # ayni muamele — sayfalardaki baglar WhatsApp yoluna doner.
     "olcuye-ozel-kulp-tutamak",
 ]
 
-URUN_ANA_SAYFA_STUB = u"""<!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-{ga_head}
-<title>PRUVO</title>
-<link rel="canonical" href="%(hedef_url)s">
-<meta http-equiv="refresh" content="0; url=%(hedef_url)s">
-</head>
-<body>
-<p><a href="%(hedef_url)s">PRUVO ana sayfa</a></p>
-</body>
-</html>
-"""
-
-
-def silinen_urun_stub_html(site, ga_head):
-    """Silinen ürün adresleri için ANA SAYFAYA giden yönlendirme sayfası (hepsi aynı gövde)."""
-    return (URUN_ANA_SAYFA_STUB % {"hedef_url": site + "/"}).replace("{ga_head}", ga_head, 1)
-
 
 def dogrula_silinen(urun_idleri):
-    """(hata_listesi, kayit_sayisi) — silinen id katalogda OLMAMALI (olursa stub gerçek ürünü ezer)."""
+    """(hata_listesi, kayit_sayisi) — silinen id katalogda OLMAMALI (silinen ürün geri gelemez)."""
     mevcut = set(urun_idleri)
-    hatalar = ["silinen urun HALA katalogda (stub urun sayfasini ezerdi): %s" % i
+    hatalar = ["silinen urun HALA katalogda: %s" % i
                for i in SILINEN_URUN_ADRESLERI if i in mevcut]
     if len(set(SILINEN_URUN_ADRESLERI)) != len(SILINEN_URUN_ADRESLERI):
         hatalar.append("SILINEN_URUN_ADRESLERI tekrar eden id iceriyor")

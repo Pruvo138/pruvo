@@ -2990,6 +2990,13 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 tools/varlik-wa-ikon-test.py
 
+      # 🔴 22 Ara 2026: varlik kapisinin meta aciklama DOKUM beyani — yalniz aciklamasi dokum
+      # satiri tasiyan urunde, eski kural -> build.meta_desc ciftiyle TAM esitlik; dokumsuz urun,
+      # baska metin, baska meta adi, meta kaybi beyan edilemez kalir. 8 vaka + 4 mutant.
+      - name: "Varlik kapisi meta aciklama dokum beyani (8 vaka + 4 mutant)"
+        if: ${{ !cancelled() }}
+        run: python3 tools/varlik-meta-dokum-test.py
+
       # 🔴 WA HAZIR METIN KAPISI — SERIT B (nöbet/ALARM; yayını bloklamaz).
       # Okan 1 Ara 2026: WhatsApp ön-doldurmalarındaki hazır müşteri cümleleri
       # silinir; geriye yalnız VERİ satırları (ürün/sayfa adı, sayfa URL'si,
@@ -5640,10 +5647,10 @@ jobs:
 
       # IKI KATEGORI SILINDI (Okan, 22 Ara 2026): "Olcune ozel parca tasarla" + "Resimden figur
       # uret" kartlari, foto uretim bolumu, 24 parametrik urun ve foto-uretim.js siteden SILINDI.
-      # Olcer: kaynakta kart/banner/script 0, katalogda parametrik 0, 24 urun adresi YALNIZ ana
-      # sayfaya yonlendirme, sayfalar.py'de silinen adrese bag 0, Jeneratör 18 urun; 7 mutant.
-      # Offline; build ciktisi varsa onu, yoksa kaynak duzlemini olcer.
-      - name: "Iki kategori silindi (kart/banner/parametrik/foto-uretim.js 0, silinen adresler ana sayfaya)"
+      # Olcer: kaynakta kart/banner/script 0, katalogda parametrik 0, silinen urun adresleri icin
+      # urun/ altinda sayfa 0 (kalici 301 Cloudflare listesinin isi), sayfalar.py'de silinen adrese
+      # bag 0, Jeneratör 18 urun; 7 mutant. Offline; build ciktisi varsa onu, yoksa kaynagi olcer.
+      - name: "Iki kategori silindi (kart/banner/parametrik/foto-uretim.js 0, silinen adreslere sayfa ve bag 0)"
         if: ${{ !cancelled() }}
         run: python3 tools/iki-kategori-silindi-test.py
 

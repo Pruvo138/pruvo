@@ -5,7 +5,8 @@
 Olcer (kaynak + `python3 tools/build.py` ciktisi — build ONCEDEN kosulmus olmali):
   K1 index.html kaynaginda iki kart basligi 0 · bannerRow/fotoBanner/jenBanner 0 · foto-uretim.js/veri 0
   K2 katalogda `parametrik` 0
-  K3 uretilen cikti: urun/<24 id>/ = YALNIZ yonlendirme sayfasi (ana sayfaya), gercek urun sayfasi 0
+  K3 uretilen cikti: silinen adresler icin urun/ altinda HICBIR sayfa yok (kalici 301 Cloudflare
+     toplu yonlendirme listesinin isi); build.py'de bu adreslere sayfa yazan kol yok
   K4 sitemap.xml'de ve urun akisinda (merchant-feed.xml) 24 id 0
   K5 kategori/olcuye-ozel-uretim/ = ana sayfaya yonlendirme · kategori/jenerator/ = 18 urun
   K6 sayfalar.py cikti: silinen adreslere (urun/<24 id>, kategori/olcuye-ozel-uretim, sayfa=resimden) BAG 0
@@ -42,25 +43,17 @@ def kart_olcum(html):
     }
 
 
-def urun_stub_mi(html, id_):
-    """Yonlendirme sayfasi: ana sayfaya canonical+refresh, urun JSON-LD/sepet YOK."""
-    return ('rel="canonical" href="https://pruvo3d.com/"' in html
-            and 'http-equiv="refresh" content="0; url=https://pruvo3d.com/"' in html
-            and "application/ld+json" not in html and "sepeteEkle" not in html)
-
-
 def silinen_urun_olcum(klasor_oku):
-    """{gercek_sayfa: n, stub: n, eksik: n} — klasor_oku(id) -> html | None."""
-    gercek = stub = eksik = 0
+    """{sayfa: n, yok: n} — klasor_oku(id) -> html | None. Silinen adres icin urun/ altinda
+    HICBIR sayfa uretilmemeli (urun sayfasi da, yonlendirme sayfasi da: urun/*/index.html'i
+    tarayan butunluk/JSON-LD kapilari her dosyayi URUN sayar)."""
+    sayfa = yok = 0
     for i in IDLER:
-        h = klasor_oku(i)
-        if h is None:
-            eksik += 1
-        elif urun_stub_mi(h, i):
-            stub += 1
+        if klasor_oku(i) is None:
+            yok += 1
         else:
-            gercek += 1
-    return {"gercek": gercek, "stub": stub, "eksik": eksik}
+            sayfa += 1
+    return {"sayfa": sayfa, "yok": yok}
 
 
 def bag_say(html):
@@ -93,19 +86,21 @@ def main():
     kontrol("K2b katalogda 24 silinen id 0", not [i for i in IDLER if i in ids], len(IDLER))
 
     print("\n[K3] cikti urun/<id>/")
-    # CIKTI yoksa (CI'de build kosmayan nobet isi) KAYNAK DUZLEMI olculur: stub, build'in
-    # kullandigi AYNI yardimcidan bellekte uretilir (olcum atlanmaz, kor da kalmaz).
+    # CIKTI yoksa (CI'de build kosmayan nobet isi) KAYNAK DUZLEMI olculur: build'in bu adreslere
+    # sayfa yazan bir kolu kaynakta OLMAMALI (K3b) ve id'ler katalogda yok (K2b).
     cikti_var = os.path.isdir(os.path.join(KOK, "urun"))
     print("  cikti dizini (urun/): %s" % ("VAR — uretilen cikti olculur" if cikti_var
-          else "YOK — kaynak duzlemi olculur (bellekte uretilen stub)"))
+          else "YOK — kaynak duzlemi olculur"))
     def urun_oku(i):
         if not cikti_var:
-            return yonlendirmeler.silinen_urun_stub_html("https://pruvo3d.com", "")
+            return None
         yol = os.path.join(KOK, "urun", i, "index.html")
         return open(yol, encoding="utf-8").read() if os.path.exists(yol) else None
     o = silinen_urun_olcum(urun_oku)
-    kontrol("K3a %d silinen adresin tamami YONLENDIRME sayfasi" % len(IDLER),
-            len(IDLER) >= 24 and o == {"gercek": 0, "stub": len(IDLER), "eksik": 0}, o)
+    kontrol("K3a %d silinen adresin HICBIRI icin urun/ altinda sayfa yok" % len(IDLER),
+            len(IDLER) >= 24 and o == {"sayfa": 0, "yok": len(IDLER)}, o)
+    kontrol("K3b build.py silinen adresler icin sayfa YAZMIYOR (kaynakta yazan kol yok)",
+            not re.search(r"for\s+\w+\s+in\s+yonlendirmeler\.SILINEN_URUN_ADRESLERI", oku("tools/build.py")))
 
     print("\n[K4] sitemap + urun akisi")
     for rel in ("sitemap.xml", "merchant-feed.xml"):
@@ -159,10 +154,11 @@ def main():
     mut("M2 bannerRow geri geldi", kart_olcum(index + '<div id="bannerRow">')["banner_idleri"] != 0)
     mut("M3 foto-uretim.js script'i geri geldi",
         kart_olcum(index + '<script src="/foto-uretim.js"></script>')["foto_script"] != 0)
-    mut("M4 bir silinen adres GERCEK urun sayfasi oldu",
-        silinen_urun_olcum(lambda i: ("<html>gercek</html>" if i == IDLER[0] else urun_oku(i)))["gercek"] == 1)
-    mut("M5 bir silinen adres 404 (stub yok)",
-        silinen_urun_olcum(lambda i: None if i == IDLER[1] else urun_oku(i))["eksik"] == 1)
+    mut("M4 bir silinen adres icin urun/ altinda sayfa uretildi (urun ya da yonlendirme)",
+        silinen_urun_olcum(lambda i: ("<html>sayfa</html>" if i == IDLER[0] else urun_oku(i)))["sayfa"] == 1)
+    mut("M5 build.py'ye silinen adreslere sayfa yazan kol geri geldi",
+        re.search(r"for\s+\w+\s+in\s+yonlendirmeler\.SILINEN_URUN_ADRESLERI",
+                  oku("tools/build.py") + "\n    for sil_id in yonlendirmeler.SILINEN_URUN_ADRESLERI:\n") is not None)
     mut("M6 sayfalar.py ciktisina silinen urun bagi sizdi",
         bag_say('<a href="/urun/%s/">x</a>' % IDLER[2]) == 1
         and bag_say('<a href="/kategori/olcuye-ozel-uretim/">x</a>') == 1)
