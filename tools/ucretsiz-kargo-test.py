@@ -9,6 +9,8 @@ Okan karari (22 Ara): kargo her tutarda ucretsiz. Bu test uc seyi olcer:
       (a) site basligi (index.html #hgKargoMetinYazi), (b) sepet paneli (#cartKargoEsik,
       toplamin ustunde), (c) urun sayfasi fiyat blogu (tools/build.py KARGO_SERIT_HTML,
       fiyat_satiri icinden basilir)
+  K4  ayni metin HER sayfanin en ustundeki yesil bantta (tools/build.py KARGO_BANT_HTML): dort
+      sayfa sablonu + ana sayfanin yayin kopyasi + statik sayfalar
 Mutant adimi (her kosuda): kaynak, IZOLE kopyada bozulur (en az 4 mutant); her mutant testi
 KIRMIZI yakmali. Gercek agac degismez; kopya is bitince silinir.
 """
@@ -20,7 +22,8 @@ import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOSYALAR = ("secenekler.js", "index.html", "tools/build.py", "tools/sayfalar.py")
+DOSYALAR = ("secenekler.js", "index.html", "tools/build.py", "tools/sayfalar.py",
+            "tools/landing_hub_build.py", "tools/marka_model_build.py")
 SERIT = "Tüm ürünlerde ücretsiz kargo"
 
 NODE_BETIK = r"""
@@ -97,8 +100,27 @@ def _k3(kok):
     if 'kargo > 0 ? PRUVO_SECENEK.kurusMetni(kargo) : "Ücretsiz"' not in idx:
         hatalar.append("K3b sepet gonderim satiri 'Ücretsiz' gostermiyor")
     b = _oku(kok, "tools/build.py")
-    if not re.search(r'KARGO_SERIT_HTML = \(?\'<div class="kargo-serit"[^>]*>' + re.escape(SERIT) + '</div>', b.replace("'\n                     '", "")):
-        hatalar.append("K3c urun sayfasi seridi tanimi yok (build.py KARGO_SERIT_HTML)")
+    for ad, sinif, kural in (("KARGO_SERIT_HTML", "kargo-serit", "K3c urun sayfasi seridi"),
+                             ("KARGO_BANT_HTML", "kargo-bant", "K4a her sayfanin ustundeki bant")):
+        tanim = re.search(r"^" + ad + r" = \((.*?)^\S", b, re.DOTALL | re.MULTILINE)
+        if not tanim or ('class="%s"' % sinif) not in tanim.group(1) \
+                or ("<span>" + SERIT + "</span></div>") not in tanim.group(1):
+            hatalar.append("%s tanimi yok (build.py %s)" % (kural, ad))
+    # K4 (22 Ara, Okan: "tum sayfalarda belirgin"): bant HER sayfa sablonunda `<header>`in hemen
+    # ustunde; sablondan uretilmeyen ana sayfa + 4 statik sayfa kargo_bant_ekle ile alir.
+    for rel, doldurma, adet in (("tools/build.py", "kargo_bant=KARGO_BANT_HTML,", 2),
+                                ("tools/landing_hub_build.py", 'kargo_bant=ctx["KARGO_BANT_HTML"],', 1),
+                                ("tools/marka_model_build.py", 'kargo_bant=ctx["KARGO_BANT_HTML"],', 1)):
+        s = _oku(kok, rel)
+        baslik = len(re.findall(r"^<header>$", s, re.MULTILINE))
+        bantli = len(re.findall(r"^<body>\n\{kargo_bant\}\n<header>$", s, re.MULTILINE))
+        if baslik != adet or bantli != baslik or s.count(doldurma) != baslik:
+            hatalar.append("K4b %s: %d basligin %d tanesi bantli (beklenen %d), doldurma %d"
+                           % (rel, baslik, bantli, adet, s.count(doldurma)))
+    if "surumle_scriptler(kargo_bant_ekle(" not in b:
+        hatalar.append("K4c ana sayfanin yayin kopyasi bandi almiyor (yayin_index)")
+    if "yenilenmis = kargo_bant_ekle(" not in b:
+        hatalar.append("K4d statik sayfalar bandi almiyor")
     fs = re.search(r"def fiyat_satiri\(.*?\n\n\n", b, re.DOTALL)
     if not fs or fs.group(0).count("KARGO_SERIT_HTML") < 2:
         hatalar.append("K3c fiyat_satiri iki dalda da seridi basmiyor")
@@ -150,7 +172,21 @@ MUTANTLAR = (
     ("sepet gonderim satiri eski tutar", "index.html",
      'kargo > 0 ? PRUVO_SECENEK.kurusMetni(kargo) : "Ücretsiz"', "PRUVO_SECENEK.kurusMetni(kargo)"),
     ("urun sayfasi seridi silindi", "tools/build.py",
-     SERIT + "</div>')", "</div>')"),
+     SERIT + "</span></div>')", "</span></div>')"),
+    ("ust bant metni silindi", "tools/build.py",
+     "font-weight:800;line-height:1.3;text-align:center\">'\n    + KARGO_KAMYON_SVG + '<span>" + SERIT,
+     "font-weight:800;line-height:1.3;text-align:center\">'\n    + KARGO_KAMYON_SVG + '<span>"),
+    ("urun/icerik sablonundan bant dustu", "tools/build.py", "{kargo_bant}\n<header>", "<header>"),
+    ("marka/kategori sablonundan bant dustu", "tools/marka_model_build.py",
+     "{kargo_bant}\n<header>", "<header>"),
+    ("liste sablonundan bant dustu", "tools/landing_hub_build.py",
+     "{kargo_bant}\n<header>", "<header>"),
+    ("ana sayfadan bant dustu", "tools/build.py",
+     "surumle_scriptler(kargo_bant_ekle(attribution_ekle(metin)))",
+     "surumle_scriptler(attribution_ekle(metin))"),
+    ("statik sayfalardan bant dustu", "tools/build.py",
+     "yenilenmis = kargo_bant_ekle(top_btn_ekle(meta_ekle(attribution_ekle(statik_html))))",
+     "yenilenmis = top_btn_ekle(meta_ekle(attribution_ekle(statik_html)))"),
     ("konfigur sayfasi seridi silindi", "tools/build.py",
      '      {kargo_serit}\n      <div class="konf-hacim">{boy_not}</div>',
      '      <div class="konf-hacim">{boy_not}</div>'),
