@@ -119,6 +119,7 @@
    ```
    `IHLAL: 0` görmeden **push ETME**. Kapı marka dilini (üretim süreci ifşası) + 200 TL fiyat
    tabanını **sınıf** olarak ölçer; ihlal varsa hangi cümlenin hangi kuralı tetiklediğini yazar.
+   (22 Ara 2026: yeni üründe PLA fiyatı en az 450 TL — bkz. 5e; kapının ölçtüğü taban 200'dür.)
    Düzeltip tekrar koş. Id yazmak istemezsen bayraksız kol da aynı işi görür (çalışma ağacı
    EKSİ HEAD = commit'lenmemiş parti): `python3 tools/denetim-kapisi.py`
    ⚠️ Bu adım atlanırsa ihlal **CI'da** yakalanır ve `deploy` KIRMIZI kalır — yani yalnız senin
@@ -245,19 +246,22 @@ kontrol et.
      commit + push et; parti başına `yedekle.py --sirlar`.
    - **Not:** id listesini bile `Write` tool'u ile bir dosyaya yaz; `printf > ` / `echo > ` KULLANMA.
 
-**e. FİYATLANDIRMA (Okan vermez — parça türüne göre sen ver). Yaklaşık aralıklar:**
+**e. FİYATLANDIRMA (Okan vermez — parça türüne göre sen ver). 22 Ara 2026 ölçeği; yaklaşık aralıklar:**
 
 | Parça türü | Fiyat |
 |---|---|
-| Küçük klips / pim / tapa / kör kapak / grommet / vida kapağı / conta | 250 TL |
-| Orta kapak / çerçeve / trim / dişli tek parça | 300–400 TL |
-| Düğme / buton / bezel / knob | 300 TL |
-| Kol (kapı/kaput/vites) / kolçak / mandal / handle | 400–500 TL |
-| Far / sis far kapağı, büyük panel/braket/tampon parçası | 400–500 TL |
-| Gösterge yuvası / vent pod (52mm) | 500 TL |
-| Atölye aleti (sökme/merkezleme/hizalama/ölçüm/test) | 500–650 TL |
-| Büyük/çok parçalı set (ör. alt gövde plaka seti) | 650–1500 TL (boyuta göre) |
+| Küçük klips / pim / tapa / kör kapak / grommet / vida kapağı / conta | 450 TL |
+| Orta kapak / çerçeve / trim / dişli tek parça | 450–600 TL |
+| Düğme / buton / bezel / knob | 450 TL |
+| Kol (kapı/kaput/vites) / kolçak / mandal / handle | 600–750 TL |
+| Far / sis far kapağı, büyük panel/braket/tampon parçası | 600–750 TL |
+| Gösterge yuvası / vent pod (52mm) | 750 TL |
+| Atölye aleti (sökme/merkezleme/hizalama/ölçüm/test) | 750–975 TL |
+| Büyük/çok parçalı set (ör. alt gövde plaka seti) | 975–1800 TL (boyuta göre) |
 
+PLA fiyatı en az 450 TL'dir. Tablo dışı tutarı eski ölçekte düşünüp çevir: 300 altı → 450 ·
+300–699 ×1,5 · 700–999 ×1,3 · 1.000–2.199 ×1,2 · 2.200+ aynı (tam TL; kuralın tek kaynağı
+`tools/fiyat-dilim-kuru.py`). Bu tablo zaten çevrilmiştir, ikinci kez çarpma.
 Emin değilsen benzer mevcut ürünlere bak, mantıklı bir değer seç; Okan'a fiyat SORMA. Sonda:
 "N ürün eklendi. ✅" + atlananları (NC/aksesuar/kopya) tek satır özetle.
 
@@ -395,9 +399,10 @@ shop/wrangler.toml`. İkisi de yapılmadan dekor ürünü "eklendi" sayılmaz.
 
 ### 9.3b Figür fiyatı: `"fiyatModu": "dogrusal"` (Okan, 18 Eki 2026)
 Varsayılan konfigür fiyatı hacme göre afin çözülür ve en küçük boy fiyatının 3 katında kesilir.
-Figür ürünlerinde fiyat boya doğrusaldır (100 TL/cm, PLA) ve bu kesinti yoktur. Bunun için şemaya
+Figür ürünlerinde fiyat iki çapa arasında boya doğrusaldır (PLA) ve bu kesinti yoktur. Bunun için şemaya
 `"fiyatModu": "dogrusal"` yazılır, `fiyatCapalari` iki boy noktası olarak kalır:
-`[[60, 600], [250, 2500]]` (6 cm 600 TL, 25 cm 2.500 TL; `"fiyat": "600 TL"`). PETG/ASA
+`[[60, 900], [250, 2500]]` (6 cm 900 TL, 25 cm 2.500 TL; `"fiyat": "900 TL"`). Çapa fiyatı =
+boy × 100 TL/cm tutarının 22 Ara 2026 dilim karşılığıdır (ör. 12 cm: 1.200 → 1.440). PETG/ASA
 katsayıları `malzemeler` ekseninden gelir. Alan yoksa ya da `"hacim"` ise eski davranış sürer.
 Başka bir değer build'i ve bundle'ı düşürür, Worker da o kalemi reddeder.
 Doğrusal modda `hacim` alanı **opsiyoneldir**: model dosyası yoksa (ücretli kaynak) alanı hiç
