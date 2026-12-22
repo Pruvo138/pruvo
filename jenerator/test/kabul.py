@@ -590,8 +590,16 @@ def main():
         d[:-5] for d in os.listdir(sema_dizin) if d.endswith(".json")
     ) - SEMA_FIXTURE
     test_edilen = set(u["id"] for u in urunler)
-    eksikler = ["KAPSAM DISI (sema var, test edilmiyor): " + uid
-                for uid in sorted(sema_tanimli - test_edilen)]
+    # 22 Ara 2026 — OLCUYE OZEL SERI KATALOGDAN SILINDI. Katalogda parametrik urun YOKKEN
+    # sema dizini kaynak arsividir: yayina CIKMAZ (build.py taban-fiyat haritasini katalogla
+    # suzer; jenerator/test/vitrin-kabul.js test 1 + 7 bunu olcer). O halde "sema var, test
+    # edilmiyor" bir kapsam acigi degil, silmenin kendisidir -> kume iddiasi ASKIYA alinir ve
+    # hal test adinda ACIKCA basilir (sessiz yesil degil). Katalogda TEK parametrik urun
+    # belirdigi anda (seri geri eklenirse) iddia AYNEN geri gelir.
+    seri_silindi = not urunler
+    eksikler = [] if seri_silindi else [
+        "KAPSAM DISI (sema var, test edilmiyor): " + uid
+        for uid in sorted(sema_tanimli - test_edilen)]
     for u in urunler:
         uid = u["id"]
         sema_yolu = os.path.join(JEN_DIR, "urunler", uid + ".json")
@@ -624,9 +632,13 @@ def main():
             eksikler.append(uid + ": parametre listesi bos")
         elif eslesen == 0:
             eksikler.append(uid + ": hicbir parametre 'Neyi ayarliyoruz?' metniyle eslesmiyor")
-    kayit(8, "kapsam %d/%d + sema-aciklama tutarliligi" %
-          (len(sema_tanimli & test_edilen), len(sema_tanimli | test_edilen)),
-          not eksikler, "\n".join(eksikler))
+    if seri_silindi:
+        kayit(8, "kapsam: seri SILINDI — katalogda 0 parametrik urun, %d sema arsivde "
+                 "(kume iddiasi askida)" % len(sema_tanimli), True)
+    else:
+        kayit(8, "kapsam %d/%d + sema-aciklama tutarliligi" %
+              (len(sema_tanimli & test_edilen), len(sema_tanimli | test_edilen)),
+              not eksikler, "\n".join(eksikler))
 
     # ---------- özet ----------
     kirmizi = [s for s in SONUC if not s[2]]

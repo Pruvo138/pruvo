@@ -46,9 +46,17 @@ def yukle(yol, ad=None):
 
 
 # ---------------------------------------------------------------- fikstur
-def taban_metin():
-    """Kapinin OKUDUGU canli index.html — taban budur, uydurma fikstur DEGIL."""
-    return io.open(os.path.join(KOK, "index.html"), encoding="utf-8").read()
+def taban_metin(mod):
+    """Kapinin OLCTUGU metin — kapiyla AYNI secim (ikinci bir kural yazilmaz).
+
+    Canli index.html duyarli gorsel tasiyorsa taban ODUR. 22 Ara 2026'da banner'lar
+    silindi: sayfa GORSELSIZ ve kapi beyanliysa (GORSELSIZ_BEYAN) kapi A/B kollarini
+    kendi FIKSTUR_TABAN'i uzerinde kosturur — bu test de o metni taban alir. Banner geri
+    gelip beyan False yapildiginda taban kendiliginden yeniden canli sayfa olur."""
+    canli = io.open(os.path.join(KOK, "index.html"), encoding="utf-8").read()
+    if getattr(mod, "GORSELSIZ_BEYAN", False) and mod.gorselsiz_mi(canli):
+        return mod.FIKSTUR_TABAN
+    return canli
 
 
 def icerigi_tamamla(ham):
@@ -74,7 +82,7 @@ def icerigi_tamamla(ham):
 def vakalar(mod):
     """(ad, gecti_mi, aciklama) uretir."""
     sonuc = []
-    ham = taban_metin()
+    ham = taban_metin(mod)
 
     # V1 — canli taban (9 Eyl 2026 GUNCELLENDI, K392): vitrin 5 Eyl'de METNE cevrildi
     # (`63a48f7a`), yani sayfada eager gorsel LCP adayi YOK. Preload/fetchpriority
@@ -205,7 +213,7 @@ def maskeleme_kalkti_mi(mod):
     """mut<esik yolunda capa-tutmayan mutantin ciktiya DUSTUGUNU olcer."""
     import contextlib
 
-    ham = taban_metin()
+    ham = taban_metin(mod)
     gercek = mod.mutantlar
 
     def sahte(metin):
@@ -215,10 +223,15 @@ def maskeleme_kalkti_mi(mod):
 
     gecici = tempfile.mkdtemp(prefix="lcp-mask-")
     eski_index, eski_mut = mod.INDEX, mod.mutantlar
+    # 22 Ara: gecici index GORSEL TASIR (fikstur ya da canli taban) -> kapinin esik-alti
+    # yolu olculecek; gorselsiz beyani bu izole kosumda KAPALI (yoksa "BEYAN BAYAT" erken
+    # doner ve olculen yol hic kosmaz). Canli modul degeri finally'de geri konur.
+    eski_beyan = getattr(mod, "GORSELSIZ_BEYAN", False)
     try:
         yol = os.path.join(gecici, "index.html")
         io.open(yol, "w", encoding="utf-8").write(ham)
         mod.INDEX, mod.mutantlar = yol, sahte
+        mod.GORSELSIZ_BEYAN = False
         tampon = io.StringIO()
         with contextlib.redirect_stdout(tampon):
             rc = mod.main()
@@ -229,6 +242,7 @@ def maskeleme_kalkti_mi(mod):
         return None, "OLCULEMEDI: %s" % type(exc).__name__
     finally:
         mod.INDEX, mod.mutantlar = eski_index, eski_mut
+        mod.GORSELSIZ_BEYAN = eski_beyan
         shutil.rmtree(gecici, ignore_errors=True)
 
 

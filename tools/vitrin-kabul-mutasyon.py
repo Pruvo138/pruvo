@@ -42,7 +42,7 @@ import tempfile
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TOOLS)
 KAPI = os.path.join("jenerator", "test", "vitrin-kabul.js")
-# Bunun altina dusen kosum "kirmizi" degil COKME'dir (saglam kosum 9 GECTI basar).
+# Bunun altina dusen kosum "kirmizi" degil COKME'dir (saglam kosum 7 GECTI basar).
 TABAN_GECTI = 5
 
 # (ad, eski, yeni, beklenen)  — hepsi index.html uzerinde
@@ -58,17 +58,17 @@ MUTANTLAR = [
     ("SINIR V1 SIRALAYICI CAGRISINI KALDIR — eksen sahibi vitrin-siralama-test.js (olculdu)",
      "        cizilecek = vitrinSirala(edgeListe, VITRIN_SEED).slice(0, edgeGoster);",
      "        cizilecek = edgeListe.slice(0, edgeGoster);", "YESIL"),
-    ("OLDURUCU V2 ON BLOGU TAMAMEN KALDIR (sari seri vitrinden duser)",
+    ("OLDURUCU V2 ON BLOGU TAMAMEN KALDIR (ikinci blok one gecer)",
      "  var VITRIN_BLOKLAR = [\n"
-     "    {\"kategori\":\"Jeneratör\",\"adet\":4,\"havuz\":0,\"kaynak\":\"parametrik\"},",
+     "    {\"kategori\":\"Marin\",\"adet\":80,\"havuz\":100,\"kaynak\":\"bloklar\"},",
      "  var VITRIN_BLOKLAR = [", "KIRMIZI"),
     ("OLDURUCU V3 ON BLOK SLOTUNU 0'A INDIR (iddiayi BOSA dusurme denemesi)",
-     "    {\"kategori\":\"Jeneratör\",\"adet\":4,\"havuz\":0,\"kaynak\":\"parametrik\"},",
-     "    {\"kategori\":\"Jeneratör\",\"adet\":0,\"havuz\":0,\"kaynak\":\"parametrik\"},",
+     "    {\"kategori\":\"Marin\",\"adet\":80,\"havuz\":100,\"kaynak\":\"bloklar\"},",
+     "    {\"kategori\":\"Marin\",\"adet\":0,\"havuz\":100,\"kaynak\":\"bloklar\"},",
      "KIRMIZI"),
-    ("OLDURUCU V4 ON BLOGU BASKA KATEGORIYE VER (sari seri on sloti kaybeder)",
-     "    {\"kategori\":\"Jeneratör\",\"adet\":4,\"havuz\":0,\"kaynak\":\"parametrik\"},",
-     "    {\"kategori\":\"Marin\",\"adet\":4,\"havuz\":0,\"kaynak\":\"parametrik\"},",
+    ("OLDURUCU V4 ON BLOGU BASKA KATEGORIYE VER (donmus capa disi)",
+     "    {\"kategori\":\"Marin\",\"adet\":80,\"havuz\":100,\"kaynak\":\"bloklar\"},",
+     "    {\"kategori\":\"Aksesuar\",\"adet\":80,\"havuz\":100,\"kaynak\":\"bloklar\"},",
      "KIRMIZI"),
     # TANI YUZEYI: kalkarsa test tohumu SABITLEYEMEZ; o zaman olcum yine rastgele olur ve
     # "deterministik" iddiasi SESSIZCE yalan olur. Kapi bunu YESIL gecmemeli.

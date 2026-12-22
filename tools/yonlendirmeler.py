@@ -69,6 +69,39 @@ URUN_YONLENDIRMELERI = [
 ]
 
 
+# SILINEN URUN ADRESLERI (22 Ara 2026, Okan): "Ölçüye Özel Üretim" serisinin 24 ürünü katalogdan
+# TAMAMEN silindi. Bu tablo iki işin TEK KAYNAĞIDIR: (1) tools/sayfalar.py içerik sayfalarında
+# bu adreslere giden bağları WhatsApp yoluna çevirir, (2) build silinen bir id'nin kataloğa geri
+# gelmediğini doğrular. Build bu adresler için urun/ altına sayfa YAZMAZ (URUN_YONLENDIRMELERI
+# ile aynı kural: urun/*/index.html'i tarayan bütünlük/JSON-LD kapıları her dosyayı ÜRÜN sayar).
+# Kalıcı 301 (hedef: ana sayfa) Cloudflare toplu yönlendirme listesinin işidir; liste girilene
+# dek bu adresler 404 döner. Yeni bir ürün buraya YAZILMAZ.
+SILINEN_URUN_ADRESLERI = [
+    "olcuye-ozel-saksi-vazo", "olcuye-ozel-cerceve", "olcuye-ozel-toka",
+    "olcuye-ozel-hortum-adaptoru", "olcuye-ozel-kutu-organizer",
+    "olcuye-ozel-vidali-kavanoz-tapa", "kisiye-ozel-jeton-cip-madalyon",
+    "olcuye-ozel-damga-kase", "olcuye-ozel-cetvel", "olcuye-ozel-vida-civata-somun-pul",
+    "olcuye-ozel-rulman", "olcuye-ozel-triger-kayisi", "olcuye-ozel-triger-kasnagi",
+    "olcuye-ozel-montaj-braketi", "olcuye-ozel-baglanti-konektor",
+    "olcuye-ozel-yay-dalga-flexure", "olcuye-ozel-petek-delikli-panel", "olcuye-ozel-huni",
+    "olcuye-ozel-izgara-menfez-kapak", "olcuye-ozel-pervane-fan-cark", "olcuye-ozel-profil-beam",
+    "olcuye-ozel-ramp-sim-takoz", "olcuye-ozel-oring-conta", "ozel-disli-kramayer-uretimi",
+    # Katalogda HIC olmamis ama 9 icerik sayfasinin bag verdigi adres (olu bag, 22 Ara olcumu):
+    # ayni muamele — sayfalardaki baglar WhatsApp yoluna doner.
+    "olcuye-ozel-kulp-tutamak",
+]
+
+
+def dogrula_silinen(urun_idleri):
+    """(hata_listesi, kayit_sayisi) — silinen id katalogda OLMAMALI (silinen ürün geri gelemez)."""
+    mevcut = set(urun_idleri)
+    hatalar = ["silinen urun HALA katalogda: %s" % i
+               for i in SILINEN_URUN_ADRESLERI if i in mevcut]
+    if len(set(SILINEN_URUN_ADRESLERI)) != len(SILINEN_URUN_ADRESLERI):
+        hatalar.append("SILINEN_URUN_ADRESLERI tekrar eden id iceriyor")
+    return hatalar, len(SILINEN_URUN_ADRESLERI)
+
+
 def urun_hedef_haritasi():
     """{eski_id: yeni_id} — urun adresi yonlendirmeleri."""
     return {eski: yeni for eski, yeni, _g in URUN_YONLENDIRMELERI}
