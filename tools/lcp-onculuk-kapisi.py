@@ -35,7 +35,10 @@ bayatlik pencereleri acti ([[kapi-birikimi-yayin-gecikmesi]]).
 
 FAIL-CLOSED: index.html okunamazsa ya da hic <picture> bulunamazsa "sapma yok" HUKMU
 VERILMEZ; kapi kirmizi yanar. "Olculdu" diyen hukum pozitif tanima izinden turemeli
-([[olculdu-diyen-hukum-kaniti]]).
+([[olculdu-diyen-hukum-kaniti]]). TEK ISTISNA beyanli GORSELSIZ SAYFA'dir (22 Ara 2026,
+banner'lar silindi): GORSELSIZ_BEYAN=True ∧ bes gorsel izinin hepsi 0 ise canli sayfa
+KAPSAM DISI'dir, A/B kollari FIKSTUR_TABAN uzerinde kosar ve G kolu beyani mutasyonla
+olcer; beyan sayfayla celisirse (iz belirir) kapi "BEYAN BAYAT" diye KIRMIZI yanar.
 
 IKI KOL, TEK KOMUT (bayrak YOK — bayrak eklemek ci-kapsam-test.py'ye ayri bir alt-kume
 kapsam borcu yazar):
@@ -82,6 +85,63 @@ _PRECONNECT_RE = re.compile(r'<link\b[^>]*\brel="preconnect"[^>]*\bhref="https:/
                             re.S)
 _SRCSET_OGE = re.compile(r"(\S+)\s+(\d+)w")
 
+# --- 22 Ara 2026: GORSELSIZ SAYFA (beyanli durum) ---------------------------------------
+# NEDEN: ana sayfadaki iki banner (sayfanin TEK <picture> bloklari) kategorileriyle
+# birlikte SILINDI (Okan penceresi, 22 Ara). Kapi "hic <picture> yok" halini OLCULEMEDI
+# sayiyordu — dogru davranisi kirmiziya yakan [[kaldirilan-ozelligi-olcen-kapi]] sinifi.
+# COZUM gevsetme DEGIL, ucuncu bir BEYANLI durum:
+#   * YOKLUK POZITIF OLCULUR: yalniz <picture> degil, duyarli gorsel yamasinin BES izi
+#     (picture · source · srcset/imagesrcset · fetchpriority=high · as=image preload)
+#     birlikte 0 olmali. Biri bile varsa secici bayatlamis ya da yama yarim sokulmustur
+#     -> eski fail-closed hukum (OLCULEMEDI / KIRMIZI) AYNEN gecerli.
+#   * BEYAN TEK YONLU DEGIL: GORSELSIZ_BEYAN=True iken sayfada iz BELIRIRSE kapi "BEYAN
+#     BAYAT" diye KIRMIZI yanar (banner geri geldi -> beyani False yap, canli sayfa
+#     yeniden 9 eksende olculur). False iken sayfa gorselsizse eski OLCULEMEDI yanar.
+#   * BATARYA BOSALMAZ: gorselsiz halde A/B kollari FIKSTUR_TABAN uzerinde kosar (kapi
+#     govdesi olculmeye devam eder) + G kolu beyanin KENDISINI mutasyonla olcer.
+GORSELSIZ_BEYAN = True
+_GORSEL_IZ = (
+    ("picture", re.compile(r"<picture\b", re.I)),
+    ("source", re.compile(r"<source\b", re.I)),
+    ("srcset", re.compile(r"\b(?:image)?srcset\s*=", re.I)),
+    ("fetchpriority-high", re.compile(r"fetchpriority\s*=\s*[\"']?high", re.I)),
+    ("preload-image", re.compile(
+        r"<link\b(?=[^>]*\brel=[\"']?preload)(?=[^>]*\bas=[\"']?image)[^>]*>", re.I | re.S)),
+)
+
+# Silinmeden ONCEKI banner yamasinin NOTR esdegeri (lazy iki <picture>; ilki AVIF+WebP).
+# Canli sayfa gorselsizken kapi govdesi ve tools/lcp-sebep-turetimi-test.py bunu taban alir.
+FIKSTUR_TABAN = """<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://media.pruvo3d.com">
+</head><body>
+<div class="ornek-banner-row">
+  <a class="ornek-banner" href="/">
+    <picture>
+      <source type="image/avif" sizes="(max-width:560px) calc(100vw - 40px), (max-width:1140px) calc((100vw - 56px)/2), 522px"
+              srcset="https://media.pruvo3d.com/banner/ornek-banner-v2-560.avif 560w, https://media.pruvo3d.com/banner/ornek-banner-v2-840.avif 840w, https://media.pruvo3d.com/banner/ornek-banner-v2-1120.avif 1120w">
+      <source type="image/webp" sizes="(max-width:560px) calc(100vw - 40px), (max-width:1140px) calc((100vw - 56px)/2), 522px"
+              srcset="https://media.pruvo3d.com/banner/ornek-banner-v2-560.webp 560w, https://media.pruvo3d.com/banner/ornek-banner-v2-840.webp 840w, https://media.pruvo3d.com/banner/ornek-banner-v2-1120.webp 1120w">
+      <img class="ornek-banner-img" alt="" width="840" height="420"
+           loading="lazy" decoding="async" fetchpriority="low"
+           src="https://media.pruvo3d.com/banner/ornek-banner-v2-840.jpg">
+    </picture>
+    <span class="ornek-banner-btn">Keşfet &rarr;</span>
+  </a>
+  <a class="ornek-banner ikinci" href="/">
+    <picture>
+      <source type="image/webp" sizes="(max-width:560px) calc(100vw - 40px), (max-width:1140px) calc((100vw - 56px)/2), 522px"
+              srcset="https://media.pruvo3d.com/banner/ikinci-banner-v2-480.webp 480w">
+      <img class="ornek-banner-img" alt="" width="480" height="480"
+           loading="lazy" decoding="async" fetchpriority="low"
+           src="https://media.pruvo3d.com/banner/ikinci-banner-v2-480.jpg">
+    </picture>
+  </a>
+</div>
+</body></html>
+"""
+
 
 def oznitelik(etiket, ad):
     m = re.search(r'\b%s="([^"]*)"' % re.escape(ad), etiket)
@@ -93,6 +153,42 @@ def yorumsuz(metin):
     kendi aciklamasi olcume karismasin ([[nobetci-kendi-dosyasinda-sizinti]])."""
     metin = re.sub(r"<!--.*?-->", "", metin, flags=re.S)
     return re.sub(r"/\*.*?\*/", "", metin, flags=re.S)
+
+
+def gorsel_izleri(ham):
+    """Duyarli gorsel yamasinin BES izinin sayimi (yorumlar soyulmus metinde)."""
+    g = yorumsuz(ham)
+    return dict((ad, len(rx.findall(g))) for ad, rx in _GORSEL_IZ)
+
+
+def gorselsiz_mi(ham):
+    """Sayfa GORSELSIZ mi — bes izin HEPSI 0 ise (tek secicinin bayatlamasi YETMEZ)."""
+    return not any(gorsel_izleri(ham).values())
+
+
+def gorselsiz_bataryasi(ham):
+    """G KOLU — beyanli gorselsiz durumun KENDI mutantlari: (ad, beklenen, olculen).
+    beklenen=True -> mutant sayfayi 'gorselsiz' olmaktan CIKARMALI (kapi BEYAN BAYAT yanar)."""
+    blok = _PICTURE_BLOK.search(FIKSTUR_TABAN).group(0)
+    govde = "<body" if "<body" in ham else ham[:1]
+    adaylar = [
+        ("G1 sayfaya <picture> blogu geri konur", ham.replace(govde, blok + govde, 1), True),
+        ("G2 picture'siz <img srcset> sokulur",
+         ham.replace(govde, '<img srcset="https://media.pruvo3d.com/banner/x-v2-560.webp 560w" '
+                            'src="https://media.pruvo3d.com/banner/x-v2-560.jpg">' + govde, 1),
+         True),
+        ("G3 as=image preload sokulur",
+         ham.replace(govde, '<link rel="preload" as="image" href="https://media.pruvo3d.com/'
+                            'banner/x-v2-560.jpg">' + govde, 1), True),
+        ("G4 bir <img> fetchpriority=high yapilir",
+         ham.replace(govde, '<img fetchpriority="high" src="https://media.pruvo3d.com/'
+                            'banner/x-v2-560.jpg">' + govde, 1), True),
+        ("GK KONTROL — <picture> yalniz YORUM icinde gecer (gorselsiz KALMALI)",
+         ham.replace(govde, "<!-- eski <picture> blogu buradaydi -->" + govde, 1), False),
+    ]
+    # (ad, beklenen, uygulandi, olculen) — uygulanmayan mutant (capa tutmadi) KACAN sayilir.
+    return [(ad, beklenen, bozuk != ham, not gorselsiz_mi(bozuk))
+            for ad, bozuk, beklenen in adaylar]
 
 
 def _blok_kaynaklari(g):
@@ -553,9 +649,36 @@ def main():
     print("LCP ONCULUK KAPISI — %s" % os.path.relpath(INDEX, KOK))
     print("=" * 74)
 
+    # --- 22 Ara 2026: GORSELSIZ SAYFA (beyanli durum) — tanim dosya basinda -----------
+    izler = gorsel_izleri(ham)
+    iz_ozet = " · ".join("%s=%d" % (ad, izler[ad]) for ad, _rx in _GORSEL_IZ)
+    gorselsiz = not any(izler.values())
+    g_kacan = []
+    if GORSELSIZ_BEYAN and not gorselsiz:
+        print("A) GERCEK TARAMA")
+        print("   KIRMIZI BEYAN BAYAT: GORSELSIZ_BEYAN=True ama sayfada duyarli gorsel izi "
+              "VAR (%s). Banner geri geldiyse beyani False yap — canli sayfa yeniden 9 "
+              "eksende olculur; gelmediyse iz bir yama kalintisidir, temizle." % iz_ozet)
+        print("-" * 74)
+        print("SONUC: KIRMIZI ❌ — gorselsiz beyani sayfayla CELISIYOR")
+        return KOD_KIRMIZI
+    if GORSELSIZ_BEYAN and gorselsiz:
+        print("A0) CANLI SAYFA — GORSELSIZ (beyanli): %s" % iz_ozet)
+        print("   KAPSAM DISI — sayfada duyarli gorsel yamasi YOK; bes izin hepsi 0. "
+              "A/B kollari FIKSTUR_TABAN uzerinde kosar (kapi govdesi olculmeye devam eder).")
+        print("G) GORSELSIZ BEYAN BATARYASI (canli metnin bellekteki kopyalari)")
+        for ad, beklenen, uygulandi, olculen in gorselsiz_bataryasi(ham):
+            tamam = uygulandi and (olculen == beklenen)
+            if not tamam:
+                g_kacan.append("%s (%s)" % (ad, "MUTASYON UYGULANMADI" if not uygulandi
+                                            else "beklenen=%s olculen=%s" % (beklenen, olculen)))
+            print("   %-66s %s" % (ad, "ok" if tamam else "SAPTI"))
+        # Bundan sonrasi DEGISMEDEN kosar; olculen metin fiksturdur.
+        ham = FIKSTUR_TABAN
+
     hata, sayim = tara(ham)
     olculemedi = [h for h in hata if h.startswith("OLCULEMEDI")]
-    print("A) GERCEK TARAMA")
+    print("A) GERCEK TARAMA%s" % (" (FIKSTUR_TABAN)" if gorselsiz and GORSELSIZ_BEYAN else ""))
     for k in ("picture", "avif_source", "webp_source", "img", "fetchpriority_high",
               "preload_image", "gorsel_host", "srcset_oge", "lcp_kok",
               "lcp_ilk_modern"):
@@ -620,6 +743,7 @@ def main():
             kacan.append("%s (beklenen=%s, olculen=%s)" % (ad, beklenen, olculen))
         print("   %-56s beklenen=%-7s olculen=%-7s %s"
               % (ad, beklenen, olculen, "ok" if yakalandi == kirmizi_bekleniyor else "SAPTI"))
+    kacan.extend(g_kacan)
     print("   mutant: %d · kacan: %d" % (len(mut), len(kacan)))
     for k in kacan:
         print("   KIRMIZI %s" % k)
@@ -631,6 +755,11 @@ def main():
     if hata or kacan:
         print("SONUC: KIRMIZI ❌ — %d sapma + %d kacan mutant" % (len(hata), len(kacan)))
         return KOD_KIRMIZI
+    if gorselsiz and GORSELSIZ_BEYAN:
+        print("SONUC: YESIL ✅ — canli sayfa GORSELSIZ (beyanli, bes iz 0) · G bataryasi 4 "
+              "mutant + 1 kontrol · fiksturde %d picture · %d mutantin hepsi yakalandi"
+              % (sayim["picture"], len(mut) - 1))
+        return 0
     print("SONUC: YESIL ✅ — %d picture · %d srcset ogesi · ikiz tanim birebir · "
           "%d mutantin hepsi yakalandi" % (sayim["picture"], sayim["srcset_oge"], len(mut) - 1))
     return 0

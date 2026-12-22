@@ -1299,6 +1299,38 @@ def _help_cta_beyani(p):
     return tuple(ciftler)
 
 
+# --------------------------------------------------------------- meta aciklama dokum beyani
+# META ACIKLAMA DOKUM ONARIMI (22 Ara 2026, build.meta_kaynak): aciklamasinda DOKUM satiri
+# ("- Model dosyasi: ..." / "- Uyum: ...") tasiyan urunde meta aciklama artik bu satirlar
+# CIKARILMIS metinden uretilir. Kiyas referansindaki ESKI uretici dokumu DAHIL ediyordu ->
+# o urunlerde `description` / `twitter:description` degeri BILEREK degisti. Onarim main'e
+# girdiginde ornek kumesinde dokumlu urun YOKTU; katalog degisip ornek kayinca (22 Ara: 24
+# urun silindi) kapi bu degisimi "beyan edilemez" diye kirmiziya cevirdi.
+# 🔴 DAR: cift YALNIZ dokum satiri tasiyan urunde uretilir; ESKI deger eski kuralin, YENI deger
+# build.meta_desc'in KENDI ciktisidir (elle yazilmaz). Kiyasta yalniz TAM esit (eski, yeni)
+# cifti eslenir -> dokumsuz urunde ya da baska bir metne donen aciklamada kapi YINE kirmizi.
+# Kabul + mutant: tools/varlik-meta-dokum-test.py
+def _meta_dokum_eski(aciklama):
+    """Onarim ONCESI meta aciklama kurali (dokum satirlari DAHIL, 158 + "…")."""
+    txt = re.sub(r"\s+", " ", (aciklama or "")).strip()
+    if len(txt) > 158:
+        txt = txt[:158].rsplit(" ", 1)[0] + "…"
+    return txt
+
+
+def _meta_dokum_beyani(p):
+    """Doner: deger_ciftleri — ((eski_meta, yeni_meta, gerekce),) ya da ()."""
+    p = p or {}
+    acik = p.get("aciklama") or ""
+    if not any(build._META_DOKUM_SATIRI_RE.match(ln) for ln in acik.split("\n")):
+        return ()
+    eski, yeni = build.esc(_meta_dokum_eski(acik)), build.esc(build.meta_desc(p))
+    if eski == yeni:
+        return ()
+    return ((eski, yeni, "meta aciklama dokum satirlari olmadan uretiliyor (22 Ara 2026); "
+                         "nobetci: tools/meta-aciklama-dokum-test.py"),)
+
+
 def cikarim_kaybi(eski_html, yeni_html, beyan_tablosu=None, eslesen_kovasi=None,
                   deger_beyani=(), dalga1_beyani=None):
     """🔴 EKSEN 1'IN IDDIASI (3 Agu'da DARALTILDI, gevsetilmedi):
@@ -1355,7 +1387,15 @@ def cikarim_kaybi(eski_html, yeni_html, beyan_tablosu=None, eslesen_kovasi=None,
         eski_html = _baslik_meta_yaz(eski_html, _d1_title, _d1_meta, adet=0)
     if _TITLE_RE.findall(eski_html) != _TITLE_RE.findall(yeni_html):
         bulgu.append("<title> degisti")
-    if sorted(_META_RE.findall(eski_html)) != sorted(_META_RE.findall(yeni_html)):
+    e_meta, y_meta = sorted(_META_RE.findall(eski_html)), sorted(_META_RE.findall(yeni_html))
+    if e_meta != y_meta:
+        # DEGER BEYANI meta degerine de uygulanir (22 Ara 2026, bkz. _meta_dokum_beyani): AYNI ad
+        # altinda TAM beyanli (eski -> yeni) ciftiyle eslesen deger yeniye cevrilir; ardindan TAM
+        # esitlik YINE aranir -> beyan ikinci bir (beyansiz) meta degisikligini MASKELEYEMEZ.
+        e_meta = sorted(
+            (ad, next((yd for (ya, yd) in y_meta if ya == ad and _esdeger(d, yd)), d))
+            for ad, d in e_meta)
+    if e_meta != y_meta:
         bulgu.append("<meta name=...> kumesi degisti")
     if _CANON_RE.findall(eski_html) != _CANON_RE.findall(yeni_html):
         bulgu.append("canonical degisti")
@@ -3403,7 +3443,8 @@ def olc(eski, yeni, secim, urunler, ref):
                  + _onsecim_tutar_beyani(p_urun) + aralik_metin)
         kayip = cikarim_kaybi(iskelet(eski[pid]), iskelet(yeni[pid]),
                               beyan_tablosu=tablo,
-                              deger_beyani=seri_deger + aralik_deger + _help_cta_beyani(p_urun),
+                              deger_beyani=(seri_deger + aralik_deger + _help_cta_beyani(p_urun)
+                                            + _meta_dokum_beyani(p_urun)),
                               eslesen_kovasi=eslesen_beyan,
                               dalga1_beyani=dalga1_beyani(p_urun))
         # BEYANLA GECEN BULGULAR baskiya girer; kapsam disi + beyan edilemez HATA olur.

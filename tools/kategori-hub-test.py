@@ -170,7 +170,7 @@ def main():
                "marka alanı boş ürün hub kartlarında yok")
 
         # ---- T5 SLUG: güvenli ASCII, eğik çizgi yok, çakışma yok
-        slug_ciftleri = [("Oyun/Hobi", "oyun-hobi"), ("Jeneratör", "olcuye-ozel-uretim"),
+        slug_ciftleri = [("Oyun/Hobi", "oyun-hobi"), ("Jeneratör", "jenerator"),
                          ("Skan Art", "skan-art"), ("Bahçe", "bahce")]
         guvenli = all(re.fullmatch(r"[a-z0-9-]+", build.kategori_slug(ad)) is not None
                       and "/" not in build.kategori_slug(ad)
@@ -216,7 +216,7 @@ def main():
         t8_tmp, t8_sonuc = kos(kb, t8_urunler, ["Jeneratör", "Skan Art"])
         tmp_listesi.append(t8_tmp)
         kaydet("T8", (
-            os.path.exists(sayfa_yolu(t8_tmp, "olcuye-ozel-uretim", 1))
+            os.path.exists(sayfa_yolu(t8_tmp, "jenerator", 1))
             and os.path.exists(sayfa_yolu(t8_tmp, "skan-art", 1))
             and t8_sonuc["kategori_sayfasi_sayisi"] == 2),
             "gizli kategori hub'ı üretilmedi")
@@ -370,7 +370,8 @@ def main():
         finally:
             kb.KALDIRILAN_KATEGORI_YONU.update(_yedek16)
         _asil_url = kb.kaldirilan_hedef_url
-        kb.kaldirilan_hedef_url = (lambda S, slug: S + "/?kategori=" + kb.quote(
+        kb.kaldirilan_hedef_url = (lambda S, slug: S + "/" if kb.KALDIRILAN_KATEGORI_YONU[slug][0] is None
+                                   else S + "/?kategori=" + kb.quote(
             kb.KALDIRILAN_KATEGORI_YONU[slug][0]) + "&altkategori=" + kb.quote(
             kb.KALDIRILAN_KATEGORI_YONU[slug][1] or ""))
         try:

@@ -7,23 +7,24 @@ Style/comment govdeleri gorunur metin sayilmaz. Sepet gibi JavaScript'in kullani
 yazdigi metin dizgeleri de taranir. Ana sayfa, kurumsal statik sayfalar ve CONTENT_PAGES
 ortak render yoluyla taranir.
 
-🔴 TEK DAR MUAFIYET — ANA SAYFA HEADER KARGO ROZETI (2 Eyl 2026, Okan pencereden onayladi,
-BaBa hukmu; 9 Agu `6f8e0fe8` "kargo pazarlama rozetini kaldir" karari YALNIZ BU SATIR icin
-gecersizdir, kural baska her yuzeyde AYNEN yururluktedir):
-  Header guven blogu V5'te "2.500 TL uzeri ucretsiz kargo" metni KALIR; ama kapi GEVSETILMEZ,
-  muafiyet DARALIR ve id + KAYNAK ekseniyle olculur (`kargo_rozet_muafiyeti`):
-    M1 index.html'de `getElementById("hgKargoMetinYazi")` cagiran script blogu TAM 1 adet
-    M2 o blok esigi `PRUVO_SECENEK` . `KARGO_BEDAVA_ESIK_KURUS`'tan OKUR (tek kaynak:
-       secenekler.js — Worker'in tahsil ettigi sabit; elle sayi YOK)
-    M3 blokta 4+ haneli sayi literali YOK (`|| 250000` gibi elle yedek de yasak)
-    M4 blogun HICBIR dizgesinde rakam yok (metin "<eşik> TL uzeri ucretsiz kargo" seklinde
-       CALISMA ANINDA birlesir; "2.500" kaynakta YAZILMAZ)
-    M5 `<span id="hgKargoMetinYazi">` kaynakta BOS ve TAM 1 kez (gorunur metin ekseni
-       zaten dolu span'i yakalar; ikinci kopya da burada duser)
-  Bes kosuldan biri tutmazsa muafiyet YOKTUR ve blok herkes gibi taranir (fail-closed).
-  Muaf olan YALNIZ o bloktaki dizgelerdir: ayni dizge baska bir blokta/sepette gecerse
-  KIRMIZI. `--kendini-test` dort mutantla (elle rakam / baska id / ikinci kopya / kaynak
-  kopuk) muafiyetin daralmadigini her push'ta yeniden olcer; onceki uc mutant da durur.
+🔴 TEK SERBEST IFADE — "Tüm ürünlerde ücretsiz kargo" (22 Ara 2026 isletme karari: tum sitede
+gonderim ucretsiz; baslik rozeti, sepet seridi ve urun sayfasi seridi bu SABIT metni tasir).
+Kapi GEVSETILMEDI, serbestlik DAR ve KAYNAGA BAGLI olculur (`kargo_sifir_mi`):
+    S1 secenekler.js'te `var KARGO_UCRET_KURUS = 0;` TAM 1 kez ve degeri 0
+    S2 secenekler.js'te `var KARGO_BEDAVA_ESIK_KURUS = 0;` TAM 1 kez ve degeri 0
+       (Worker'in tahsil ettigi sabitler; ikisi de 0 iken vaat DOGRUDUR)
+    S3 ifade HARFI HARFINE budur; baska her kargo vaadi (tutar, esik, "kargo bedava",
+       "ucretsiz kargo firsati" ...) eskisi gibi KIRMIZI
+  S1/S2'den biri tutmazsa serbestlik YOKTUR: ayni metin YANLIS VAAT olur ve kirmizi yanar
+  (fail-closed; ucret yeniden acilirsa metni silmeden yayin gecmez).
+  Serbest ifade taramada "kargo" sozcugune INDIRGENIR, silinmez: yanina eklenen kosul
+  ("Tüm ürünlerde ücretsiz kargo, 2.500 TL üzeri") yine kirmizi yanar.
+  `--kendini-test` bes mutantla (elle esik / ekli kosul / baska ifade / ucret geri / esik geri)
+  serbestligin genislemedigini her push'ta yeniden olcer; onceki uc mutant da durur.
+
+GECMIS: 2 Eyl 2026 baslik rozeti muafiyeti ("<esik> TL uzeri ucretsiz kargo", esigi calisma
+aninda secenekler.js'ten okuyan script blogu) 22 Ara'da KALKTI — rozet artik sabit metin, o
+script blogu sayfada yok. Esikli kural geri gelirse o muafiyet git gecmisinden alinir.
 """
 
 import argparse
@@ -93,7 +94,7 @@ _SCRIPT_GOVDE_RE = re.compile(r"<script(?:\s[^>]*)?>(.*?)</script\s*>",
 
 
 def script_govdeleri(html):
-    """Sayfadaki <script> govdeleri, kaynak sirasiyla (blok indeksi muafiyet anahtaridir)."""
+    """Sayfadaki <script> govdeleri, kaynak sirasiyla."""
     return _SCRIPT_GOVDE_RE.findall(html)
 
 
@@ -139,47 +140,46 @@ def javascript_dizgeleri(html):
     return bulunan
 
 
-# --- Header kargo rozeti DAR muafiyeti (2 Eyl 2026 hukmu; gerekce dosya basliginda) ---
-KARGO_ROZET_ID = "hgKargoMetinYazi"
-KARGO_ESIK_SABITI = "KARGO_BEDAVA_ESIK_KURUS"
-KARGO_ESIK_KAYNAGI = "PRUVO_SECENEK"
-_ROZET_ID_CAGRISI = re.compile(r'getElementById\(\s*["\']' + KARGO_ROZET_ID + r'["\']\s*\)')
-_ROZET_BOS_SPAN = re.compile(r'<span\s+id="' + KARGO_ROZET_ID + r'"\s*>\s*</span>')
-_ROZET_ID_GECIS = re.compile(r'id="' + KARGO_ROZET_ID + r'"')
-_UZUN_SAYI = re.compile(r"\d{4,}")
-_RAKAM = re.compile(r"\d")
+# --- "Tüm ürünlerde ücretsiz kargo" SERBEST IFADESI (22 Ara 2026; gerekce dosya basliginda) ---
+SERBEST_IFADE = "Tüm ürünlerde ücretsiz kargo"
+_SERBEST_KATLANMIS = SERBEST_IFADE.casefold()
+KARGO_SABITLERI = ("KARGO_UCRET_KURUS", "KARGO_BEDAVA_ESIK_KURUS")
+SECENEK_YOLU = os.path.join(ROOT, "secenekler.js")
 
 
-def kargo_rozet_muafiyeti(html):
-    """(muaf_blok_indeksi | None, gerekce). M1-M5 kosullari (dosya basligi); biri tutmazsa
-    None doner ve HICBIR blok muaf sayilmaz — yon fail-closed."""
-    govdeler = script_govdeleri(html)
-    adaylar = [i for i, g in enumerate(govdeler) if _ROZET_ID_CAGRISI.search(g)]
-    if len(adaylar) != 1:
-        return None, "M1 rozet script blogu sayisi %d (tam 1 olmali)" % len(adaylar)
-    i = adaylar[0]
-    g = govdeler[i]
-    if KARGO_ESIK_SABITI not in g or KARGO_ESIK_KAYNAGI not in g:
-        return None, "M2 blok esigi %s.%s'tan okumuyor" % (KARGO_ESIK_KAYNAGI, KARGO_ESIK_SABITI)
-    if _UZUN_SAYI.search(g):
-        return None, "M3 blokta 4+ haneli sayi literali var (elle esik/yedek)"
-    for dizge in dizgeleri_ayir(g):
-        if _RAKAM.search(dizge):
-            return None, "M4 blok dizgesinde rakam var: %r" % dizge
-    if len(_ROZET_BOS_SPAN.findall(html)) != 1 or len(_ROZET_ID_GECIS.findall(html)) != 1:
-        return None, "M5 <span id=%s> kaynakta BOS ve tam 1 kez olmali" % KARGO_ROZET_ID
-    return i, "muaf: yalniz script blogu #%d" % i
+def kargo_sifir_mi(secenek_kaynak=None):
+    """(serbest_mi, gerekce). S1+S2: iki kargo sabiti de kaynakta TAM 1 kez tanimli ve 0.
+    Dosya okunamazsa / tanim bulunamazsa / deger 0 degilse serbestlik YOK (fail-closed)."""
+    if secenek_kaynak is None:
+        try:
+            secenek_kaynak = dosya_oku(SECENEK_YOLU)
+        except OSError as hata:
+            return False, "secenekler.js okunamadi: %s" % hata
+    for ad in KARGO_SABITLERI:
+        bulunan = re.findall(r"^[ \t]*var[ \t]+%s[ \t]*=[ \t]*([^;\n]+);" % ad,
+                             secenek_kaynak, re.MULTILINE)
+        if len(bulunan) != 1:
+            return False, "%s tanimi %d kez (tam 1 olmali)" % (ad, len(bulunan))
+        deger = bulunan[0].strip()
+        if deger != "0":
+            return False, "%s = %s (0 degil: 'ucretsiz kargo' YANLIS VAAT olur)" % (ad, deger)
+    return True, "serbest: iki kargo sabiti de 0"
 
 
-def ihlaller(html):
+def serbest_ifadeyi_indir(metin):
+    """Serbest ifadeyi 'kargo' sozcugune indirger (casefold metin bekler). Silmez: ifadenin
+    yanina eklenen tutar/esik kosulu ayni cumlede 'kargo' ile yan yana kalir ve yakalanir."""
+    return metin.replace(_SERBEST_KATLANMIS, " kargo ")
+
+
+def ihlaller(html, serbest=False):
     bulunan = []
-    muaf_blok, _gerekce = kargo_rozet_muafiyeti(html)
     metinler = [gorunur_metin(html)]
-    for i, govde in enumerate(script_govdeleri(html)):
-        if i == muaf_blok:
-            continue
+    for govde in script_govdeleri(html):
         metinler.extend(dizgeleri_ayir(govde))
     for metin in metinler:
+        if serbest:
+            metin = serbest_ifadeyi_indir(metin)
         for desen in VAAT_DESENLERI:
             for eslesme in desen.finditer(metin):
                 ifade = re.sub(r"\s+", " ", eslesme.group(0)).strip()
@@ -213,12 +213,13 @@ def yuzeyleri_bul(index_override=None, content_override=None):
     return yuzeyler
 
 
-def olc(index_override=None, content_override=None, ayrintili=True):
+def olc(index_override=None, content_override=None, ayrintili=True, secenek_override=None):
     yuzeyler = yuzeyleri_bul(index_override, content_override)
+    serbest, gerekce = kargo_sifir_mi(secenek_override)
     pazarlama = []
     yasal_isabet = []
     for ad, html, yasal_mi in yuzeyler:
-        bulunan = ihlaller(html)
+        bulunan = ihlaller(html, serbest=serbest)
         if not bulunan:
             continue
         if yasal_mi:
@@ -227,9 +228,7 @@ def olc(index_override=None, content_override=None, ayrintili=True):
             pazarlama.append((ad, bulunan))
 
     if ayrintili:
-        muaf_blok, gerekce = kargo_rozet_muafiyeti(yuzeyler[0][1])
-        print("KARGO_ROZET_MUAFIYET=%s (%s)" % (
-            "YOK" if muaf_blok is None else "BLOK_%d" % muaf_blok, gerekce))
+        print("KARGO_SERBEST_IFADE=%s (%s)" % ("VAR" if serbest else "YOK", gerekce))
         print("YASAL_MUAF_KANONIK=%d (%s)" % (
             len(sayfalar.YASAL_SAYFALAR), ",".join(sayfalar.YASAL_SAYFALAR)))
         print("PAZARLAMA_YUZEYI=%d" % sum(not yasal for _ad, _html, yasal in yuzeyler))
@@ -248,10 +247,13 @@ def sha256(yol):
 
 
 def kendini_test():
-    """Sepet geri-mutanti kirmizi; yasal/tahsilat metni yanlis-pozitif uretmez."""
-    izlenen = [os.path.join(ROOT, "index.html"), os.path.join(ROOT, "tools", "sayfalar.py")]
+    """Sepet geri-mutanti kirmizi; yasal/tahsilat metni yanlis-pozitif uretmez; serbest ifade
+    yalniz harfi harfine ve yalniz iki kargo sabiti 0 iken gecer."""
+    izlenen = [os.path.join(ROOT, "index.html"), os.path.join(ROOT, "tools", "sayfalar.py"),
+               SECENEK_YOLU]
     once = {yol: sha256(yol) for yol in izlenen}
     index_html = dosya_oku(izlenen[0])
+    secenek = dosya_oku(SECENEK_YOLU)
     # Capa: sepet ozetinin ARA TOPLAM satiri (cartToplamTazele). Eski capa WhatsApp mesaj
     # kurucusundaydi; 433eb4ac (sepet WA butonu kaldirildi) onu sildi ve mutant sessizce
     # YAKMADI'ya dustu. Capa tam 1 kez gecmezse CAPA_YOK (ayri jeton) + KIRMIZI.
@@ -277,32 +279,37 @@ def kendini_test():
         '<div><span>Gönderim</span><span>250,00 TL</span></div>'
         '<script>lines.push("Gönderim: " + kurusMetni(kargo));</script>')
 
-    # --- Header kargo rozeti DAR muafiyeti (2 Eyl): kontrol YESIL, dort mutant KIRMIZI ---
-    # Kontrol: dokunulmamis kaynak muafiyetle YESIL olmali; yoksa mutantlarin kirmizisi
-    # "her sey kirmizi" totolojisidir ([[fikstur-degeri-mutasyon-koru]]).
+    # --- SERBEST IFADE (22 Ara): kontrol YESIL, bes mutant KIRMIZI ---
+    # Kontrol: dokunulmamis kaynak serbestlikle YESIL olmali ve ifade kaynakta GERCEKTEN
+    # gecmeli; yoksa mutantlarin kirmizisi "her sey kirmizi" totolojisidir
+    # ([[fikstur-degeri-mutasyon-koru]]), yesili de "ifade zaten yok" vakumudur.
+    serbest_var, _g = kargo_sifir_mi(secenek)
     kontrol_kirmizi, _k = olc(index_override=index_html, ayrintili=False)
-    rozet_kontrol = (kargo_rozet_muafiyeti(index_html)[0] is not None
-                     and not kontrol_kirmizi)
-    rozet_capa = '" TL üzeri ücretsiz kargo"'
-    rozet_id_capa = 'getElementById("%s")' % KARGO_ROZET_ID
-    rozet_blok = next(("<script>%s</script>" % g for g in script_govdeleri(index_html)
-                       if _ROZET_ID_CAGRISI.search(g)), None)
-    capalar_var = (rozet_capa in index_html and rozet_id_capa in index_html
-                   and rozet_blok is not None and rozet_blok in index_html
-                   and "S." + KARGO_ESIK_SABITI in index_html)
+    ifade_sayisi = gorunur_metin(index_html).count(_SERBEST_KATLANMIS)
+    capalar_var = (ifade_sayisi >= 1 and SERBEST_IFADE in index_html
+                   and all(("var %s = 0;" % ad) in secenek for ad in KARGO_SABITLERI))
+    serbest_kontrol = serbest_var and not kontrol_kirmizi and capalar_var
+    # Serbestlik olmadan ayni kaynak KIRMIZI yanmali (serbestlik gercekten bir sey tasiyor).
+    serbestsiz_kirmizi = bool(ihlaller(index_html, serbest=False))
 
-    def _mutant_kirmizi(metin):
-        kirmizi_m, _y = olc(index_override=metin, ayrintili=False)
-        return metin != index_html and bool(kirmizi_m)
+    def _mutant_kirmizi(metin=None, secenek_kaynak=None):
+        kirmizi_m, _y = olc(index_override=metin if metin is not None else index_html,
+                            ayrintili=False, secenek_override=secenek_kaynak)
+        degisti = (metin is not None and metin != index_html) or (
+            secenek_kaynak is not None and secenek_kaynak != secenek)
+        return degisti and bool(kirmizi_m)
 
-    m_rakam = _mutant_kirmizi(index_html.replace(
-        rozet_capa, '"2.500 TL üzeri ücretsiz kargo"', 1)) if capalar_var else False
-    m_id = _mutant_kirmizi(index_html.replace(
-        rozet_id_capa, 'getElementById("%sX")' % KARGO_ROZET_ID, 1)) if capalar_var else False
-    m_kopya = _mutant_kirmizi(index_html.replace(
-        rozet_blok, rozet_blok + "\n" + rozet_blok, 1)) if capalar_var else False
-    m_kaynak = _mutant_kirmizi(index_html.replace(
-        "S." + KARGO_ESIK_SABITI, "250000")) if capalar_var else False
+    m_esik = _mutant_kirmizi(index_html.replace(
+        SERBEST_IFADE, "2.500 TL üzeri ücretsiz kargo", 1)) if capalar_var else False
+    m_kosul = _mutant_kirmizi(index_html.replace(
+        SERBEST_IFADE, SERBEST_IFADE + ", 2.500 TL üzeri", 1)) if capalar_var else False
+    m_baska = _mutant_kirmizi(index_html.replace(
+        SERBEST_IFADE, "Kargo bedava", 1)) if capalar_var else False
+    m_ucret = _mutant_kirmizi(secenek_kaynak=secenek.replace(
+        "var KARGO_UCRET_KURUS = 0;", "var KARGO_UCRET_KURUS = 25000;", 1)) if capalar_var else False
+    m_esik_geri = _mutant_kirmizi(secenek_kaynak=secenek.replace(
+        "var KARGO_BEDAVA_ESIK_KURUS = 0;", "var KARGO_BEDAVA_ESIK_KURUS = 250000;", 1)) \
+        if capalar_var else False
 
     sonra = {yol: sha256(yol) for yol in izlenen}
     sha_esit = once == sonra
@@ -313,16 +320,20 @@ def kendini_test():
         "YAKMADI" if mutant_yasal else "YAKTI"))
     print("MUTANT_YANLIS_POZITIF_TAHSILAT=%s" % (
         "YAKMADI" if mutant_tahsilat else "YAKTI"))
-    print("ROZET_CAPALAR=%s" % ("VAR" if capalar_var else "YOK"))
-    print("ROZET_KONTROL_YESIL=%s" % ("EVET" if rozet_kontrol else "HAYIR"))
-    print("MUTANT_ROZET_ELLE_RAKAM=%s" % ("KIRMIZI_YAKTI" if m_rakam else "YAKMADI"))
-    print("MUTANT_ROZET_BASKA_ID=%s" % ("KIRMIZI_YAKTI" if m_id else "YAKMADI"))
-    print("MUTANT_ROZET_IKINCI_KOPYA=%s" % ("KIRMIZI_YAKTI" if m_kopya else "YAKMADI"))
-    print("MUTANT_ROZET_KAYNAK_KOPUK=%s" % ("KIRMIZI_YAKTI" if m_kaynak else "YAKMADI"))
+    print("SERBEST_CAPALAR=%s (ifade gorunur metinde %d kez)" % (
+        "VAR" if capalar_var else "YOK", ifade_sayisi))
+    print("SERBEST_KONTROL_YESIL=%s" % ("EVET" if serbest_kontrol else "HAYIR"))
+    print("SERBESTSIZ_AYNI_KAYNAK=%s" % ("KIRMIZI_YAKTI" if serbestsiz_kirmizi else "YAKMADI"))
+    print("MUTANT_SERBEST_ELLE_ESIK=%s" % ("KIRMIZI_YAKTI" if m_esik else "YAKMADI"))
+    print("MUTANT_SERBEST_EKLI_KOSUL=%s" % ("KIRMIZI_YAKTI" if m_kosul else "YAKMADI"))
+    print("MUTANT_SERBEST_BASKA_IFADE=%s" % ("KIRMIZI_YAKTI" if m_baska else "YAKMADI"))
+    print("MUTANT_SERBEST_UCRET_GERI=%s" % ("KIRMIZI_YAKTI" if m_ucret else "YAKMADI"))
+    print("MUTANT_SERBEST_ESIK_GERI=%s" % ("KIRMIZI_YAKTI" if m_esik_geri else "YAKMADI"))
     print("SHA256_GERI_ALIM=%s" % ("ESIT" if sha_esit else "FARKLI"))
     if (mutant_kargo and mutant_yasal and mutant_tahsilat and sha_esit
-            and capalar_var and rozet_kontrol and m_rakam and m_id and m_kopya and m_kaynak):
-        print("SONUC: YESIL — uc eski + dort rozet mutanti ve kontrol olculdu")
+            and capalar_var and serbest_kontrol and serbestsiz_kirmizi
+            and m_esik and m_kosul and m_baska and m_ucret and m_esik_geri):
+        print("SONUC: YESIL — uc eski + bes serbest-ifade mutanti ve iki kontrol olculdu")
         return 0
     print("SONUC: KIRMIZI — mutant kabulunde eksik var")
     return 1

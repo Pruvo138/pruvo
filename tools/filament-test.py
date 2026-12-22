@@ -788,15 +788,28 @@ def main():
                 urunler, lambda u: u.get("kategori") in FONK and not u.get("parametrik")
                 and not u.get("konfigur"),
                 "fonksiyonel kart-secim sayfasi")
-            par_u = fikstur_sec(urunler, lambda u: bool(u.get("parametrik")),
-                                "parametrik (sari) sayfa")
+            # 22 Ara 2026: parametrik (sari) seri katalogdan SILINDI (Okan penceresi). Katalogda
+            # `parametrik` alanli kayit HIC yoksa bu sinifin sayfasi da yoktur -> fikstur ASKIDA
+            # (par_u=None, TEST 21/26 parametrik kollari kosmaz ve bunu ACIKCA yazar). Kayit
+            # VARSA ama hicbiri EHIL degilse bu kayma'dir ve eskisi gibi PATLAR: askiya alma
+            # yalniz "sinif katalogda yok" durumunu kapsar, "sinif var, fikstur kaydi" durumunu degil.
+            par_katalogda = sum(1 for u in urunler if isinstance(u, dict) and u.get("parametrik"))
+            if par_katalogda:
+                par_u = fikstur_sec(urunler, lambda u: bool(u.get("parametrik")),
+                                    "parametrik (sari) sayfa")
+            else:
+                par_u = None
         except FiksturKaymasi as e:
             # Fikstursuz kosum RAPOR URETMEZ: sessizce anlamsiz kirmizi yakmaktansa DUR.
             print("  ❌ TEST 26 — FIKSTUR NOBETI | %s" % e, flush=True)
             sys.exit(1)
         ornek_sayfa = sayfa(ornek_urun["id"])
         fs = sayfa(fonk_urun["id"])
-        ps21 = sayfa(par_u["id"])
+        ps21 = sayfa(par_u["id"]) if par_u is not None else None
+        if par_u is None:
+            print("  ℹ️  PARAMETRIK FIKSTUR ASKIDA: katalogda `parametrik` alanli kayit 0 "
+                  "(sinif silindi) — TEST 21/26 parametrik kollari kosmaz; kayit geri gelirse "
+                  "fikstur yeniden secilir.", flush=True)
 
         # ---- 1) urunler.json bu kosumda DEGISMEMIS — sha256 once/sonra esit
         # Eski eksen "git diff --name-only -- urunler.json" BOS olsun idi; paylasilan checkout'ta
@@ -1214,12 +1227,14 @@ def main():
         # (16 Tem 15:44'te yazilan "parametrik duzene dokunulmadi" iddiasi Okan'in SONRAKI
         #  karariyla gecersiz kaldi; test o gun bayatladi.) Buyuk buton yolunun NOBETCISI -> TEST 24.
         # par_u / ps21 yukarida (FIKSTUR SECIMI blogu) secildi — EHLIYET suzgecinden gecti.
-        if "ikon-btn ikon-sepet" not in ps21:
-            h21.append("parametrik sayfada ikon sepet yok (kart-secim duzeni bekleniyor)")
-        if "ikon-btn ikon-wa" in ps21:
-            h21.append("parametrik sayfada WhatsApp ikonu hala var (Okan 16 Eki kaldirdi)")
-        if 'class="cart-btn" id="cartBtn"' in ps21 or 'class="order-wa" id="orderAlt"' in ps21:
-            h21.append("parametrik sayfada eski BUYUK butonlar geri gelmis (F kalemi geri alinmis)")
+        # 22 Ara: ps21 None = katalogda parametrik sinif YOK (fikstur askida) -> bu uc iddianin konusu yok.
+        if ps21 is not None:
+            if "ikon-btn ikon-sepet" not in ps21:
+                h21.append("parametrik sayfada ikon sepet yok (kart-secim duzeni bekleniyor)")
+            if "ikon-btn ikon-wa" in ps21:
+                h21.append("parametrik sayfada WhatsApp ikonu hala var (Okan 16 Eki kaldirdi)")
+            if 'class="cart-btn" id="cartBtn"' in ps21 or 'class="order-wa" id="orderAlt"' in ps21:
+                h21.append("parametrik sayfada eski BUYUK butonlar geri gelmis (F kalemi geri alinmis)")
         kayit(21, "(l) buyuk butonlar kalkti, Adet satirinda 2 ikon (aria+title+44px); "
               "semali parametrik sayfa da AYNI kart-secim duzeninde",
               not h21, "; ".join(h21[:4]) or "temiz")
@@ -1306,6 +1321,8 @@ def main():
         for ad, u in [("ornek urun sayfasi", ornek_urun),
                       ("fonksiyonel kart-secim", fonk_urun),
                       ("parametrik (sari)", par_u)]:
+            if u is None:      # 22 Ara: parametrik fikstur askida (katalogda sinif yok)
+                continue
             if not baski_urunu_mu(u):
                 h26.append("YANLIS VAKA — %s fiksturu '%s' EHIL DEGIL (tur=%r); bu paketin "
                            "iddialari YALNIZ ozel uretim sayfasi icin anlamlidir"
@@ -1320,6 +1337,8 @@ def main():
         # (c) URETILEN SAYFA ekseni (veri ile uretim ayrismasi): fikstur sayfasi hazir ticari mal
         #     isaretini TASIMAMALI (build.py yalniz fiziksel uruntte `"tur":"fiziksel"` basar).
         for ad, s in [("ornek", ornek_sayfa), ("fonksiyonel", fs), ("parametrik", ps21)]:
+            if s is None:      # 22 Ara: parametrik fikstur askida
+                continue
             if '"tur":"fiziksel"' in s:
                 h26.append("%s fikstur SAYFASI hazir ticari mal isareti tasiyor "
                            "(urunler.json ile uretim ayrismis olabilir)" % ad)

@@ -1515,9 +1515,10 @@ if u_sitemap:
 # gider (/?sayfa=resimden-uretim) — banner id'si de skanBanner -> fotoBanner oldu.
 print("(B8) ana sayfa banner ELEMANI + href'in YAPISAL hedefi (HTMLParser + urllib.parse)")
 _ban = eleman_bul(index_html, "a", "fotoBanner")
-kontrol(_ban is not None,
-        'index.html icinde id="fotoBanner" olan bir <a> ELEMANI var '
-        "(oznitelik SIRASINDAN ve bicimlendirmeden BAGIMSIZ okuma)")
+# 22 Ara 2026 (Okan): iki ana sayfa karti SILINDI -> #fotoBanner elemani ARTIK OLMAMALI.
+kontrol(_ban is None,
+        'index.html icinde id="fotoBanner" olan <a> ELEMANI YOK (kart silindi; '
+        "oznitelik SIRASINDAN ve bicimlendirmeden BAGIMSIZ okuma)")
 ban_bas, ban_son, BANNER_OZ_HAM = _ban if _ban else (0, 0, {})
 banner_html = index_html[ban_bas:ban_son]
 BANNER_OZ = {a: ("" if d is None else d) for a, d in BANNER_OZ_HAM.items()}
@@ -1556,12 +1557,11 @@ def href_sayfa(href):
 
 ARA_SAYFA = "resimden-uretim"
 banner_sayfa = href_sayfa(banner_href)
-kontrol(banner_sayfa == ARA_SAYFA,
-        'banner href\'inin (%r) "sayfa" parametresi "%s" degerine cozuluyor '
-        "(bulunan: %r)" % (banner_href, ARA_SAYFA, banner_sayfa))
-kontrol("hidden" in BANNER_OZ,
-        'banner (%r) VARSAYILAN `hidden` — program kapaliyken gorunmez (fail-closed)'
-        % banner_href)
+kontrol(banner_sayfa is None,
+        'banner href\'i yok -> "sayfa=%s" parametresi de yok (bulunan: %r)' % (ARA_SAYFA, banner_sayfa))
+kontrol(not BANNER_OZ and 'href="/?sayfa=resimden-uretim"' not in index_html,
+        "banner ozniteligi yok ve index.html'de sayfa=resimden-uretim baglantisi yok "
+        "(yalniz eski-adres yonlendirme yorumu kalabilir)")
 
 # ---- node harness kaynaklari — ARTIK YALNIZ UYARI KATMANI KULLANIR
 # CATEGORIES/GIZLI_KATEGORILER bildirimleri KAYNAKTAN KOPYALANMAZ, ayristirilmis listeden

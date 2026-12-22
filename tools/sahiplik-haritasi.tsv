@@ -124,7 +124,6 @@ kalem-senkron-kapisi	tools/kalem-senkron-kapisi.py	KraL	nobet	YOK
 kanca-kablolama-nobeti	tools/kanca-kablolama-nobeti.py	KraL	nobet	YOK
 kanca-kur	tools/kanca-kur.py	KraL	hijyen	YOK
 kanca-nobeti	tools/kanca-nobeti.py	KraL	nobet	python3 tools/kanca-nobeti-test.py
-kapali-aile-fiyat-kapisi	tools/kapali-aile-fiyat-kapisi.py	TeKiN	yayin	YOK
 kapi-envanteri	tools/kapi-envanteri.py	KraL	arac	python3 tools/kapi-envanteri-test.py
 kargo-pazarlama-kapisi	tools/kargo-pazarlama-kapisi.py	ArTisT	yayin	python3 tools/kargo-pazarlama-kapisi --kendini-test
 kasa-izolasyon-kapisi	tools/kasa-izolasyon-kapisi.py	MaCiT	yayin	YOK
