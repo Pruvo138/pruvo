@@ -55,13 +55,13 @@ sys.path.insert(0, TOOLS)
 import build          # noqa: E402
 import yayin_yuzey    # noqa: E402
 
-# Fikstur urunleri — UC KOL DA olculur (tekil yama sinifi kapatmaz):
-#   kart     : malzeme filament KARTLARINDAN secilir (#filCipler) — duz katalog + sari seri
+# Fikstur urunleri — IKI KOL DA olculur (tekil yama sinifi kapatmaz):
+#   kart     : malzeme filament KARTLARINDAN secilir (#filCipler) — duz katalog
 #   konfigur : dekor konfiguratoru, malzeme #malzemeButonlar kartlarindan secilir
+# 22 Ara 2026: ucuncu fikstur (olcuye ozel seri, `olcuye-ozel-cerceve`) CIKARILDI — seri
+# katalogdan silindi, o sayfa turu artik uretilmiyor (kart kolu duz katalog urunuyle olculur).
 FIKSTURLER = [
     {"id": "bmw-kaput-a-ma-kolu", "ad": "duz katalog (kart-secim)", "kol": "kart",
-     "malzeme_kok": "filCipler", "malzeme_sinif": "fil-cip", "kart_secim": True},
-    {"id": "olcuye-ozel-cerceve", "ad": "parametrik/sari (kart-secim)", "kol": "kart",
      "malzeme_kok": "filCipler", "malzeme_sinif": "fil-cip", "kart_secim": True},
     {"id": "capa-serit-dekoratif-figur", "ad": "konfigur (dekor)", "kol": "konfigur",
      "malzeme_kok": "malzemeButonlar", "malzeme_sinif": "malzeme-btn", "kart_secim": False},

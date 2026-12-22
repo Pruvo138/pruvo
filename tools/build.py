@@ -5789,6 +5789,10 @@ def uret_taban_fiyatlar():
     Karar aile_satis_kapali_mi()'den gelir — ikinci kural kopyası YOK."""
     harita = {}
     kapali = {}
+    # 22 Ara 2026: şeması duran ama ürünü katalogdan SİLİNMİŞ id haritaya GİRMEZ —
+    # silinen ürünün tutarı (ve "satışa kapalı" işareti) yayına çıkmaz. Şema dizini
+    # kaynak arşividir; yayına çıkan küme katalogdaki parametrik ürünlerdir.
+    katalogda = {p.get("id") for p in load_products() if p.get("parametrik")}
     if os.path.isdir(JEN_URUN_DIR):
         for ad in sorted(os.listdir(JEN_URUN_DIR)):
             if not ad.endswith(".json"):
@@ -5796,6 +5800,8 @@ def uret_taban_fiyatlar():
             with open(os.path.join(JEN_URUN_DIR, ad), encoding="utf-8") as f:
                 sema = json.load(f)
             pid = sema.get("id") or ad[:-5]
+            if pid not in katalogda:
+                continue
             if aile_satis_kapali_mi(sema):
                 kapali[pid] = 1
                 continue
