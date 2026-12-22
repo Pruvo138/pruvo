@@ -712,10 +712,11 @@ if (!sozluk || !jenerik) {
   const D1_KARGO = [kargoUrun("k690", "690 TL"), kargoUrun("k2346", "2.346 TL"),
                     kargoUrun("k103", "103 TL"), kargoUrun("k2500", "2.500 TL")];
   const pla = (id) => ({ id, malzeme: "PLA", renk: "Siyah", adet: 1 });
+  // Okan karari (22 Ara): kargo her tutarda 0 -> ekran toplami = urun toplami.
   const VAKALAR = [
-    ["ara 690,00", [pla("k690")], 94000],
+    ["ara 690,00", [pla("k690")], 69000],
     ["ara 2.499,99", [pla("k2346"), { id: "k103", malzeme: "PETG", renk: "Diğer",
-                                      renk_ozel: "mor", adet: 1 }], 274999],
+                                      renk_ozel: "mor", adet: 1 }], 249999],
     ["ara 2.500,00", [pla("k2500")], 250000],
   ];
   async function siparisToplami(mod, sepet) {

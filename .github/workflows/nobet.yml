@@ -5132,6 +5132,16 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 tools/kargo-pazarlama-kapisi.py --kendini-test
 
+      # UCRETSIZ KARGO KABUL TESTI (Okan karari, 22 Ara): kargo her tutarda 0; musteriye gorunen
+      # kaynaklarda 250/2.500 TL kargo ifadesi yok; "Tüm ürünlerde ücretsiz kargo" seridi baslik,
+      # sepet ve urun sayfasi kaynaginda var. Agsiz, mutantlar izole kopyada.
+      - name: Ucretsiz kargo kabul testi (agsiz, mutantli)
+        if: ${{ !cancelled() }}
+        run: python3 tools/ucretsiz-kargo-test.py
+      - name: Fiyat dilimi kabul testi (agsiz)
+        if: ${{ !cancelled() }}
+        run: python3 tools/fiyat-dilim-test.py
+
       # MALZEME DAYANAGI: DORT yayin yuzeyinde gecen her malzeme adinin filament envanterinde
       # karsiligi var mi — (A) huni/landing sayfalari, (B) EMEKLI 6 Eki 2026 (WhatsApp botunun
       # bilgi dosyasi botla kalkti), (C) sss/gizlilik/hakkimizda/iletisim GORUNUR metni, (D) ayni 4 sayfanin
