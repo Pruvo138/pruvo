@@ -963,6 +963,12 @@ setTimeout(L,5000);})();
   .odeme-form input:focus,.odeme-form textarea:focus{outline:none;border-color:var(--navy-2)}
   .odeme-hata{color:var(--red);font-size:13px;font-weight:600;margin-bottom:8px}
   .odeme-hata:empty{margin:0}
+  /* Ödeme dönüşü hata kutusu (sepet panelinin üstünde; #cartItems'tan önce) */
+  .odeme-donus-hata{position:relative;flex:none;margin:12px 14px 0;padding:12px 38px 12px 14px;border:1px solid var(--red);border-radius:10px;background:#fff5f5}
+  .odeme-donus-baslik{color:var(--red);font-size:14.5px;font-weight:800;margin-bottom:4px}
+  .odeme-donus-alt{color:var(--gray-text);font-size:13px;line-height:1.45;margin-bottom:10px}
+  .odeme-donus-kapat{position:absolute;top:6px;right:8px;width:28px;height:28px;border:none;background:none;font-size:20px;line-height:1;color:var(--gray-text);cursor:pointer}
+  .odeme-donus-wa{display:block;text-align:center;font-size:14px;font-weight:700;color:var(--navy);text-decoration:underline;padding:6px 0 0}
   .odeme-yasal{font-size:11px;color:var(--gray-text);line-height:1.5;margin-bottom:10px}
   .odeme-yasal a{color:var(--navy-2)}
   /* Sınıf beyanı (cayma hakkı) — BOŞKEN hiç yer kaplamaz (:empty), yani hepsi özel
@@ -2514,6 +2520,7 @@ setTimeout(L,5000);})();
       if(typeof console !== "undefined" && console.error){ console.error("Sepet görüntülenemedi:", e); }
       sepetKurtarmaGoster();
     }
+    try{ odemeDonusHataTazele(); }catch(e3){}
   }
   function sepetKurtarmaGoster(){
     var wrap = document.getElementById("cartItems");
@@ -2705,7 +2712,7 @@ setTimeout(L,5000);})();
   }
 
   function odemeFormuGoster(ac){
-    if(ac){ turnstileYukle(); }
+    if(ac){ turnstileYukle(); odemeDonusHataKaldir(); }
     document.getElementById("odemeForm").style.display = ac ? "block" : "none";
     document.getElementById("havaleEkran").style.display = "none";
     document.getElementById("cartItems").style.display = ac ? "none" : "block";
@@ -3030,11 +3037,76 @@ setTimeout(L,5000);})();
       alert("Ödemeniz alındı ✅\nSipariş no: " + no + dokum +
             "\n\nÜretim başlıyor. Kargoya verildiğinde takip numarasını e-posta adresinize göndereceğiz.");
     }else{
-      alert("Ödeme tamamlanmadı.\nSepetiniz duruyor — tekrar deneyebilir veya WhatsApp'tan " +
-            "sipariş verebilirsiniz.");
+      /* Ödeme tamamlanmadı: alert yerine sepet paneli + "yeniden dene" / WhatsApp kutusu.
+         Sepet bu noktada HENÜZ yüklenmedi (loadCart betiğin sonunda) — kutu, betik sonu
+         bitince (setTimeout 0) kurulur. Hata kutuyu kurarken patlarsa dönüş akışı kırılmaz. */
+      setTimeout(function(){ try{ odemeDonusHataGoster(no); }catch(e){} }, 0);
     }
     history.replaceState(null, "", location.pathname);
   }
+
+  /* ===== ÖDEME DÖNÜŞ HATA KUTUSU ===== BEGIN odemeDonusHata
+     `?siparis=hata` dönüşünde sepet panelinin ÜSTÜNDE (#cartItems'tan önce) gösterilir.
+     `no` yalnız textContent/URL'ye yazılır. Ödeme/fiyat mantığına DOKUNMAZ: "yeniden dene"
+     mevcut odemeFormuGoster(true) yoludur; düğme #cartPay'in disabled halini izler. */
+  var odemeDonusHataNo = "";
+  function odemeDonusHataKaldir(){
+    var k = document.getElementById("odemeDonusHata");
+    if(k && k.parentNode){ k.parentNode.removeChild(k); }
+  }
+  function odemeDonusHataTazele(){
+    var k = document.getElementById("odemeDonusHata");
+    if(!k){ return; }
+    var pay = document.getElementById("cartPay");
+    var dugme = document.getElementById("odemeDonusYeniden");
+    if(dugme){ dugme.style.display = (pay && !pay.disabled) ? "block" : "none"; }
+    var satirlar = ["Ödeme tamamlanmadı"];
+    if(odemeDonusHataNo){ satirlar.push("Sipariş no: " + odemeDonusHataNo); }
+    cartLines().forEach(function(L){
+      satirlar.push(L.urun ? L.urun.baslik : String(L.satir.baslik || L.satir.id || ""));
+    });
+    var wa = document.getElementById("odemeDonusWa");
+    if(wa){ wa.href = "https://wa.me/" + WHATSAPP + "?text=" + waKodla(waRefliMetin(satirlar.join("\n"))); }
+  }
+  function odemeDonusHataGoster(no){
+    odemeDonusHataNo = no || "";
+    openCart();
+    odemeDonusHataKaldir();
+    var panel = document.getElementById("cartPanel");
+    var kutu = document.createElement("div");
+    kutu.id = "odemeDonusHata";
+    kutu.className = "odeme-donus-hata";
+    kutu.setAttribute("role", "alert");
+    var x = document.createElement("button");
+    x.type = "button"; x.className = "odeme-donus-kapat"; x.id = "odemeDonusKapat";
+    x.setAttribute("aria-label", "Kapat"); x.textContent = "×";
+    x.onclick = odemeDonusHataKaldir;
+    var baslik = document.createElement("div");
+    baslik.className = "odeme-donus-baslik"; baslik.textContent = "Ödeme tamamlanmadı";
+    var alt = document.createElement("div");
+    alt.className = "odeme-donus-alt";
+    alt.textContent = "Sepetiniz duruyor. Kartla yeniden deneyebilir, Havale / EFT seçebilir ya da WhatsApp'tan yazabilirsiniz.";
+    var noSatir = null;
+    if(odemeDonusHataNo){
+      noSatir = document.createElement("div");
+      noSatir.className = "odeme-donus-alt"; noSatir.id = "odemeDonusNo";
+      noSatir.textContent = "Sipariş no: " + odemeDonusHataNo;
+    }
+    var yeniden = document.createElement("button");
+    yeniden.type = "button"; yeniden.id = "odemeDonusYeniden"; yeniden.className = "cart-pay-btn";
+    yeniden.textContent = "Ödemeyi yeniden dene";
+    yeniden.onclick = function(){ odemeFormuGoster(true); };
+    var wa = document.createElement("a");
+    wa.id = "odemeDonusWa"; wa.className = "odeme-donus-wa";
+    wa.target = "_blank"; wa.rel = "noopener";
+    wa.textContent = "WhatsApp'tan yaz";
+    kutu.appendChild(x); kutu.appendChild(baslik); kutu.appendChild(alt);
+    if(noSatir){ kutu.appendChild(noSatir); }
+    kutu.appendChild(yeniden); kutu.appendChild(wa);
+    panel.insertBefore(kutu, document.getElementById("cartItems"));
+    odemeDonusHataTazele();
+  }
+  /* END odemeDonusHata ===== */
 
   var katalogTazelendi = false;   // sayfa başına BİR deneme — istek/döngü seli olmasın
   var katalogYuklendi = false;    // ANA katalog fetch'i çözüldü mü (success kolu set eder)
@@ -3086,6 +3158,7 @@ setTimeout(L,5000);})();
   function closeCart(){
     document.getElementById("cartOverlay").classList.remove("open");
     document.getElementById("cartPanel").classList.remove("open");
+    odemeDonusHataKaldir();
   }
 
   function imagesOf(p){

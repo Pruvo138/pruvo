@@ -1592,6 +1592,12 @@ jobs:
       - name: "Boy urunleri uctan uca (sayfa -> sepet -> /baslat -> Worker)"
         run: python3 tools/boy-sepet-odeme-test.py
 
+      # ODEME DONUSU HATA KUTUSU: `?siparis=hata` donusunde alert yerine sepet paneli + "Odemeyi
+      # yeniden dene" + WhatsApp baglantisi. index.html'in KENDI fonksiyon govdeleri node'da sahte
+      # DOM'da kosar (kopya degil); 8 mutant adli iddiayi dusurur. BLOKLAYICI: odeme donus yolu.
+      - name: "Odeme donusu hata kutusu (yeniden dene + WhatsApp, 8 mutant)"
+        run: python3 tools/odeme-donus-hata-test.py
+
       # ABS: FIYAT TUREMESI + KATEGORI SUZGECI (shop/test/abs-kapisi.mjs). Okan 14 Agu:
       # ABS satisa geri acildi, fiyati ASA ile BIREBIR; Ev/Ofis/Dekorasyon/Skan Art/
       # Oyun-Hobi'de SECILEMEZ. Iki sessiz-hata sinifi olculur:
