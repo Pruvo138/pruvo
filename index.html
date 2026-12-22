@@ -2261,7 +2261,7 @@ setTimeout(L,5000);})();
        toplam satırları gizli, düğme pasif + "Sepet yükleniyor…". Yükleme biterse bu dal
        DEVRE DIŞI kalır ve aşağıdaki bugünkü akış (gerçek kayıp metni dahil) AYNEN çalışır. */
     if(sepetYukleniyorMu(lines)){
-      ["cartTotalRow","cartAraRow","cartKargoRow","cartKargoEsikRow","cartKargoKalanRow",
+      ["cartTotalRow","cartAraRow","cartKargoRow","cartKargoEsikRow",
        "cartKdvRow","cartKdvHaricRow","cartTotalNot","cartKayipNot","cartKonfigurNot"
       ].forEach(function(id){ var e = document.getElementById(id); if(e){ e.style.display = "none"; } });
       pay.style.display = PRUVO_SECENEK.ODEME_ACIK ? "block" : "none";
@@ -2664,7 +2664,7 @@ setTimeout(L,5000);})();
     kalem.textContent = lines.length + " kalem";
     kutu.appendChild(kalem);
     satir("oz-ara", "Ara toplam", PRUVO_SECENEK.kurusMetni(h.ara));
-    satir("oz-kargo", "Gönderim", PRUVO_SECENEK.kurusMetni(h.kargo));
+    satir("oz-kargo", "Gönderim", h.kargo > 0 ? PRUVO_SECENEK.kurusMetni(h.kargo) : "Ücretsiz");
     satir("oz-toplam", "Toplam", PRUVO_SECENEK.kurusMetni(h.toplam));
   }
   // Seçili ödeme yöntemi ("kart" | "havale") — form radyosundan.
