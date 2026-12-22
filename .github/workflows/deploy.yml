@@ -551,6 +551,12 @@ jobs:
       - name: Baslat IP tavani kabul testi (shop siparis-baslatma kotu kullanim kapisi)
         run: node shop/test/baslat-hiz-siniri.mjs
 
+      # BASLAT RET IZI (22 Ara 2026): /baslat 4xx/5xx donunce HTTP durumu + kapali-kume hata
+      # kodu sunucu loguna tek satir (16 Ara: 2 kullanici formu 34 kez gonderdi, ret kodu hicbir
+      # yerde kalmamisti). Kisisel veri yazilmaz; bicim disi deger "bicim-disi". OFFLINE, <1 s.
+      - name: Baslat ret izi kabul testi (shop odeme-baslatma ret kodu kaydi)
+        run: node shop/test/baslat-ret-izi.mjs
+
       # TURNSTILE BOT KAPISI (17 Eyl 2026: bot 188 CALINTI KART denedi; TEK siparis token'inda
       # ~50 kart denenebildigi icin istek hizi kolu tek basina yetmedi). shop/src/index.js GERCEK
       # kodu sahte D1 + sahte iyzico + sahte siteverify ile: jetonsuz/gecersiz/yabanci-hostname

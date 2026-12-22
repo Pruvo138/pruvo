@@ -45,6 +45,7 @@ import { yeniSiparisNo } from "./siparis-no.js";
 import { boySecenekleriCoz, boyEtiketiCoz } from "./boy-secenek.js";
 import { epostaAkisi, onayEpostasiHtml, okanaBildir } from "./eposta.js";
 import { olcumGonder, olcumLog } from "./olcum.js";
+import { retIzi } from "./ret-izi.js";
 import { biletUret, biletDogrula } from "./olcum-bilet.js";
 import { refKaydet, REF_KALIBI } from "./ref.js";
 import { inisKaydet } from "./inis.js";
@@ -1488,7 +1489,7 @@ export default {
       if (onizlemeOdemeKapali(env, yol)) { return json({ hata: "onizleme-odeme-kapali" }, 503, env); }
       // NOT: /ayarlar ucu KALDIRILDI — front katsayi/renk listesini /secenekler.js'ten alir
       // (tek kaynak). Worker'in ayni listeyi ikinci bir ucdan yayinlamasi drift kapisi acardi.
-      if (yol === "/baslat" && request.method === "POST") return await baslat(request, env, url, ctx);
+      if (yol === "/baslat" && request.method === "POST") return await retIzi(await baslat(request, env, url, ctx));
       // PROVA (yan etkisiz fiyat sorgusu): /baslat ile AYNI dogrulama + AYNI hesap, TUTAR doner;
       // D1'e yazmaz, iyzico/Telegram/e-posta yok. Yalniz POST (govde sepet tasir).
       if (yol === "/fiyat" && request.method === "POST") return await fiyatProva(request, env);
