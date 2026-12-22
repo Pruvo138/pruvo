@@ -1848,6 +1848,14 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 tools/varlik-test.py --kendini-test
 
+      # META ACIKLAMA DOKUM KAPISI (22 Ara 2026): arama sonucundaki tanitim satirina
+      # (description / og / twitter) aciklamanin "- Model dosyasi:" / "- Uyum:" dokum
+      # satirlari girmez. Olcum SAYFA CIKTISINDAN (render_product) + katalogun tamaminda
+      # sayim; 4 mutant bellekte. Offline, canli agaca YAZMAZ.
+      - name: "Meta aciklama dokum kapisi (tanitim satirinda dosya sayimi yok)"
+        if: ${{ !cancelled() }}
+        run: python3 tools/meta-aciklama-dokum-test.py --mutasyon
+
       # (KraL-KapiSupurmesi-29Agu: mutlak-yol kapisi SILINDI — rapor-only surec
       # kapisi, urun hatasi yakalamadi; BaBa 28 Agu filo karari.)
 
