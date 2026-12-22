@@ -743,8 +743,8 @@ let siparisNo;
     sepet: [{ foto_is: isNo, olcu_mm: 100, adet: 1, fiyat_kurus: 1, renkli: true, renkler: ["Beyaz", "Siyah"] }] } });
   siparisNo = b.v && b.v.no;
   const iy = P.iyzico[P.iyzico.length - 1] || {};
-  ol("H2 kart -> 200, iyzico tutari SUNUCU FORMULUNDEN (100 mm x 10 TL = 1.000 × Renkli 1,15 = 1.150,00 + 250,00 kargo); istemci fiyat_kurus OKUNMAZ",
-     b.kod === 200 && P.iyzico.length === once + 1 && iy.price === "1400.00", JSON.stringify(b.v) + " price=" + iy.price);
+  ol("H2 kart -> 200, iyzico tutari SUNUCU FORMULUNDEN (100 mm x 10 TL = 1.000 × Renkli 1,15 = 1.150,00; kargo 0 — 22 Ara 2026); istemci fiyat_kurus OKUNMAZ",
+     b.kod === 200 && P.iyzico.length === once + 1 && iy.price === "1150.00", JSON.stringify(b.v) + " price=" + iy.price);
   const s = await d1.prepare("SELECT durum, urunler, tutar_kurus FROM siparisler WHERE siparis_no = ?").bind(siparisNo).first();
   const kalem = s && JSON.parse(s.urunler)[0];
   ol("H3 siparis 'bekliyor', kalem foto_is/tur(plaket)/olcu + foto_ayak 1 + foto_renkler [Beyaz,Siyah] tasir", s && s.durum === "bekliyor" &&
@@ -4205,7 +4205,7 @@ async function spSenaryolar(m) {
   const fs1 = await siparis(f.v && f.v.no);
   const fk = fs1 ? JSON.parse(fs1.urunler)[0] : null;
   s.F = f.kod === 200 && P.iyzico.length === iyF + 1 && !!fs1 && fs1.tutar_kurus === 115000 && fk.birim_kurus === 115000 &&
-        (P.iyzico[P.iyzico.length - 1] || {}).price === "1400.00";
+        (P.iyzico[P.iyzico.length - 1] || {}).price === "1150.00";
   const t = await cag("/baslat", sip([kalem({ tur: "figur" })]));
   s.T = t.kod === 400 && !!t.v && t.v.hata === "foto-tur-uyusmaz";
   const r = await cag("/baslat", sip([kalem({ renk_sayisi: 1 })]));
@@ -4230,7 +4230,7 @@ async function spSenaryolar(m) {
 console.log("SP) NORMAL SEPET FOTO KALEMI (sayfa-3adim K1)");
 {
   const s = await spSenaryolar({ modul, foto });
-  ol("SP1 istemci fiyat alanlari (1 kurus) YOK SAYILIR -> tutar 1.150,00 (100 mm × Renkli 1,15), iyzico 1400.00", s.F, JSON.stringify(s));
+  ol("SP1 istemci fiyat alanlari (1 kurus) YOK SAYILIR -> tutar 1.150,00 (100 mm × Renkli 1,15), iyzico 1150.00 (kargo 0)", s.F, JSON.stringify(s));
   ol("SP2 kalem turu onizleme kaydiyla uyusmaz -> 400 foto-tur-uyusmaz", s.T, JSON.stringify(s));
   ol("SP3 renk_sayisi sunucu sayimiyla uyusmaz -> 400 renk-sayisi-uyusmaz", s.R, JSON.stringify(s));
   ol("SP4 karma sepet (katalog + foto) TEK odeme, foto adet 1, toplam = kalemler", s.K, JSON.stringify(s));
