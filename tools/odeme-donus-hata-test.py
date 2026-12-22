@@ -137,6 +137,8 @@ function odemeDonusKos(sorgu, sepet, odenebilir, noSessionStorage) {
     function waRefliMetin(s){ return s; }
     function turnstileYukle(){ o.cagrilar.push("turnstile"); }
     function odemeYontemTazele(){ o.cagrilar.push("yontemTazele"); }
+    function odemeOzetTazele(){ o.cagrilar.push("ozetTazele"); }
+    function odemeFormuAcildiOlayi(){ o.cagrilar.push("formAcildiOlayi"); }
     function openCart(){ o.cagrilar.push("openCart"); o.acik = true; o.pay.disabled = !o.odenebilir; }
     ${govdeIsle}
     ${blok()}
@@ -322,7 +324,7 @@ MUTANTLAR = [
      'dugme.style.display = (pay && !pay.disabled) ? "block" : "none";', 'dugme.style.display = "block";',
      ["V6k", "V6l"]),
     ("M8 form acilinca kutu kalkmaz",
-     "if(ac){ turnstileYukle(); odemeDonusHataKaldir(); }", "if(ac){ turnstileYukle(); }",
+     "if(ac){ turnstileYukle(); odemeDonusHataKaldir(); odemeFormuAcildiOlayi(); }", "if(ac){ turnstileYukle(); odemeFormuAcildiOlayi(); }",
      ["V6j", "V7a", "V7c"]),
 ]
 KONTROL_MUTANTI = ("K0 davranissiz yorum", "var odemeDonusHataNo = \"\";", "var odemeDonusHataNo = \"\"; /* yorum */")

@@ -1230,7 +1230,7 @@ def main():
             h22.append("cartBtn id'si tek degil (%d)" % fs.count('id="cartBtn"'))
         for parca in ["var eksikM = !seciliMalzeme;",          # kapi ayni kodla duruyor
                       "if(eksikM){ titret(cipler); }",
-                      '"Sepette ✓ — çıkarmak için tıklayın"']:  # ikonda durum title/aria ile
+                      '"Sepette ✓ — Sepete git"']:  # ikonda durum title/aria ile (22 Ara: ikinci dokunus sepeti acar, cikarmaz)
             if parca not in fs:
                 h22.append("eksik: %s" % parca)
         kayit(22, "(m) ikon sepet butonu = ayni kapi (secimsiz eklemez + titrer) + durum aria/title",

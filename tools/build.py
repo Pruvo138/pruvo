@@ -536,7 +536,7 @@ GA_HEAD_SNIPPET = """<!-- Google Analytics 4 (gtag.js) + Consent Mode v2 — KVK
      price/quantity/currency/value) ile KATEGORIK temas noktasi etiketi `method`
      (help_cta | cart_order | satir_soru — sabit kume, kullanicidan TURETILMEZ) girer;
      kisisel veri (ad/telefon/e-posta/adres) GIRMEZ. */
-  window.PRUVO_GA4_OLAYLARI = ['view_item','add_to_cart','begin_checkout','generate_lead'];
+  window.PRUVO_GA4_OLAYLARI = ['view_item','add_to_cart','begin_checkout','generate_lead','odeme_formu_acildi'];
   window.pruvoGA4Track = function(olay, veri){
     try { if(localStorage.getItem('pruvo_onay_analitik') !== 'kabul'){ return; } } catch(e){ return; }
     var a = window.PRUVO_GA4_OLAYLARI, i;
@@ -2882,9 +2882,11 @@ PAGE_CSS = """
       background:var(--gray-card);border-top:1px solid var(--gray-line);
       box-shadow:0 -2px 12px rgba(18,41,77,.14)}
     .satin-serit[hidden]{display:none}
+    /* DALGA 1 / K2 (22 Ara): secili fiyat 375 px'te "320,00 TL'den başlay…" diye KESILIYORDU
+       (ellipsis + nowrap). Artik satir kirilir (nowrap/ellipsis YOK), dar ekranda yazi bir kademe
+       kuculur ve buton daralir; fiyat metni ve "'den baslayan" mantigi DEGISMEZ. */
     .serit-fiyat{flex:1 1 auto;min-width:0;font-size:17px;font-weight:800;
-      color:var(--navy);line-height:1.25;overflow:hidden;text-overflow:ellipsis;
-      white-space:nowrap}
+      color:var(--navy);line-height:1.2;overflow-wrap:anywhere}
     .serit-sepet{flex:none;display:inline-flex;align-items:center;justify-content:center;
       gap:8px;min-height:44px;padding:10px 16px;border:none;border-radius:9px;
       background:var(--navy);color:#fff;font-size:15px;font-weight:700;
@@ -2903,6 +2905,14 @@ PAGE_CSS = """
     body.serit-var .cart-fab{bottom:80px}
     body.serit-var .top-btn{bottom:80px}
     body.serit-var.fab-var .top-btn{bottom:142px}
+  }
+  /* DALGA 1 / K2 (22 Ara): dar ekranda alt serit fiyati bir kademe kuculur, buton daralir, etiket
+     (or. "Sepette ✓ — Sepete git") kirilir. Ic ice @media YOK (cta-denge-kapisi ayristiricisi tek
+     seviye bekler): 760 px blogunun HEMEN ARDINDA, kendi basina. */
+  @media(max-width:420px){
+    .serit-fiyat{font-size:15px}
+    .serit-sepet{padding:10px 12px;gap:6px;font-size:14px;max-width:60%}
+    .serit-label{white-space:normal;text-align:center;line-height:1.2}
   }
 """
 PAGE_CSS += CONTENT_CSS
@@ -3640,11 +3650,11 @@ function pv(el,src){{
     /* 🔴 ETIKETLI KALIPTA DA ARIA SENKRON (11 Agu): sepet butonu artik yazili; gorunur
        metin "Sepette ✓" olurken aria-label "Sepete Ekle"de kalsaydi ekran okuyucu
        kullanicisi butonun ne yaptigini YANLIS duyardi. Tek satir, ayirt edici. */
-    if(label){{ var eD = has ? "Sepette ✓ — çıkarmak için tıklayın" : "Sepete Ekle"; btn.setAttribute("aria-label", eD); btn.setAttribute("title", eD); }}
-    if(label){{ label.textContent = has ? "Sepette ✓" : "Sepete Ekle"; }}
+    if(label){{ var eD = has ? "Sepette ✓ — Sepete git" : "Sepete Ekle"; btn.setAttribute("aria-label", eD); btn.setAttribute("title", eD); }}
+    if(label){{ label.textContent = has ? "Sepette ✓ — Sepete git" : "Sepete Ekle"; }}
     else {{
       /* İkon buton (yazısız, madde 7): durum bildirimi title + aria-label ile. */
-      var bm = has ? "Sepette ✓ — çıkarmak için tıklayın" : "Sepete Ekle";
+      var bm = has ? "Sepette ✓ — Sepete git" : "Sepete Ekle";
       btn.setAttribute("aria-label", bm); btn.setAttribute("title", bm);
     }}
     if(count){{ count.textContent = c.length; }}
@@ -3693,10 +3703,10 @@ function pv(el,src){{
        HESAPLAMAZ. Fiyat metni bos gelirse serit fiyati da bos kalir (uydurma tutar
        basmaz), buton durumu/kilidi #cartBtn'den birebir kopyalanir. */
     if(seritFiyat && fiyatKaynak){{ seritFiyat.textContent = fiyatKaynak.textContent; }}
-    if(seritSepet){{ var sD = has ? "Sepette ✓ — çıkarmak için tıklayın" : "Sepete Ekle";
+    if(seritSepet){{ var sD = has ? "Sepette ✓ — Sepete git" : "Sepete Ekle";
       seritSepet.classList.toggle("added", has); seritSepet.classList.toggle("kilitli", !!btn.disabled); seritSepet.disabled = !!btn.disabled;
       seritSepet.setAttribute("aria-label", sD); seritSepet.setAttribute("title", sD);
-      if(seritLabel){{ seritLabel.textContent = has ? "Sepette ✓" : "Sepete Ekle"; }} }}
+      if(seritLabel){{ seritLabel.textContent = has ? "Sepette ✓ — Sepete git" : "Sepete Ekle"; }} }}
   }}
   btn.addEventListener("click", function(){{{konf_klik_guard}
     /* Malzeme + renk seçilmeden sepete eklenemez (istemci 1. savunma; Worker 2. savunma).
@@ -3757,7 +3767,7 @@ function pv(el,src){{
           if(gAtcAdet > 0){{ gAtcKalem.price = mAtcVeri.value / gAtcAdet; }} }}
         if(typeof window.pruvoGA4Track === "function"){{ window.pruvoGA4Track("add_to_cart", gAtcVeri); }}
       }} catch(e) {{}}
-    }} else {{ c.splice(i,1); }}
+    }} else {{ location.href = "/?sepet=1"; return; /* DALGA 1 / K7: sepetteki urune ikinci dokunus CIKARMAZ, sepeti acar (FAB ile ayni yol); cikarma yalniz sepet panelindeki x ile */ }}
     /* Uyari ayrica sokulmez: asagidaki render() secim tamamlandiginda kutuyu kapatir. */
     PRUVO_SECENEK.sepetKaydet(c); render();
   }});

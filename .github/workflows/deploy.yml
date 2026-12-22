@@ -1598,6 +1598,13 @@ jobs:
       - name: "Odeme donusu hata kutusu (yeniden dene + WhatsApp, 8 mutant)"
         run: python3 tools/odeme-donus-hata-test.py
 
+      # SEPET DALGA 1 (22 Ara, ArTisT mobil sepet denetimi): K4 iskelet (katalog gelmeden hata/0,00 TL
+      # YOK) · K7 "Sepette ✓" ikinci dokunus sepeti acar (urunu cikarmaz) · K1 form ozeti + dugmede
+      # tutar · K3 gri dugme nedeni · K5 sepet alti yardim · K2 alt serit fiyati kesilmez · GA4
+      # odeme_formu_acildi (oturum basina 1). index.html + GERCEK urun sayfasi node'da kosar; 20 mutant.
+      - name: "Sepet dalga 1 (iskelet, Sepette ikinci dokunus, form ozeti, neden satiri, yardim, olay; 20 mutant)"
+        run: python3 tools/sepet-dalga1-test.py
+
       # ABS: FIYAT TUREMESI + KATEGORI SUZGECI (shop/test/abs-kapisi.mjs). Okan 14 Agu:
       # ABS satisa geri acildi, fiyati ASA ile BIREBIR; Ev/Ofis/Dekorasyon/Skan Art/
       # Oyun-Hobi'de SECILEMEZ. Iki sessiz-hata sinifi olculur:
