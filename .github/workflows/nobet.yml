@@ -1433,6 +1433,12 @@ jobs:
       - name: "Siparis kampanya okuyucu — kabul + mutant (ArTisT gunluk, agsiz)"
         if: ${{ !cancelled() }}
         run: python3 tools/siparis-kampanya-oku-test.py
+      # SIPARIS HUNISI OLCUMU (22 Ara 2026): D1 siparis satirlarindan durum/kova/kargo payi
+      # dagilimi (yalniz sayi; musteri kolonu secilmez, siparis numarasi basilmaz). Test
+      # ortak gercek zarf fiksturuyle, agsiz, <5 s. SERIT B: yayini DURDURMAZ.
+      - name: "Siparis hunisi olcumu — kabul (D1 zarfi, agsiz)"
+        if: ${{ !cancelled() }}
+        run: python3 tools/siparis-huni-olc-test.py
       # INDEXNOW GONDERIM (17 Eki 2026, deploy sonrasi sitemap farkini IndexNow'a
       # tek POST ile bildiren aracin kabul testi). tools/indexnow-gonder.py
       # stdlib only: tempdir dosya fiksturu (eski+yeni sitemap, xmlns dahil), yerel
