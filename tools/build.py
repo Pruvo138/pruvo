@@ -235,13 +235,32 @@ def _ad_kelime_kisalt(ad, maks):
     return cut
 
 
+# META ACIKLAMA KAYNAGI (22 Ara 2026 olcumu): aciklamaya sonradan eklenen DOKUM satirlari
+# ("- Model dosyasi: 1 dosya, 1 parca (...)" / "- Uyum: ...") sayfa govdesinde liste maddesidir;
+# arama sonucundaki tanitim satirina girdiklerinde 3.565 urunde cumle yerine dosya sayimi
+# gorunuyordu (aciklamasi 158 karakterden kisa olan urunlerde dokum metnin ICINE dusuyor).
+# Meta aciklama (description / og / twitter) bu satirlar CIKARILMIS metinden uretilir; sayfa
+# govdesi, JSON-LD `description` ve feed AYNEN kalir. Cikarma sonrasi metin bos kalirsa
+# (aciklamanin tamami dokumse) eski davranisa dusulur — bos meta uretilmez.
+# Kabul: tools/meta-aciklama-dokum-test.py
+_META_DOKUM_SATIRI_RE = re.compile(r"^\s*-\s+(?:Model dosyası|Uyum)\s*:")
+
+
+def meta_kaynak(aciklama):
+    """Aciklama -> meta aciklamanin uretilecegi TEK satirlik metin (dokum satirlari haric)."""
+    ham = aciklama or ""
+    satirlar = [ln for ln in ham.split("\n") if not _META_DOKUM_SATIRI_RE.match(ln)]
+    temiz = re.sub(r"\s+", " ", " ".join(satirlar)).strip()
+    return temiz or re.sub(r"\s+", " ", ham).strip()
+
+
 def _meta_dalga1(metin, oneki=""):
     """≤160, önce cümle sınırı, yoksa kelime sınırı, "…" YOK. oneki metnin BAŞINA eklenir.
 
     oneki parantez ayrıntısıdını (başlıktan düşen). Toplam ≤160 olmalı.
     Önce oneki eklenmiş metin hazırlanır, sonra 160'a indirilir.
     """
-    temiz = re.sub(r"\s+", " ", (metin or "")).strip()
+    temiz = meta_kaynak(metin)
     if oneki:
         temiz = (oneki + temiz).strip()
     if len(temiz) <= 160:
@@ -3068,7 +3087,7 @@ def kategori_hub_url(kat, gorunur_kat):
 
 def meta_desc(p):
     """Ürün açıklamasından ~160 karakterlik temiz meta açıklama üret."""
-    txt = re.sub(r"\s+", " ", (p.get("aciklama") or "")).strip()
+    txt = meta_kaynak(p.get("aciklama"))
     if len(txt) > 158:
         txt = txt[:158].rsplit(" ", 1)[0] + "…"
     return txt
