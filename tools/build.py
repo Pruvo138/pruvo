@@ -4282,9 +4282,11 @@ def render_product(p, all_products, chip_map=None):
       {adet}
       {hata}
       <div class="opsiyon-fiyat" id="opsiyonFiyat">{fiyat_metni}</div>
+      {kargo_serit}
       <div class="konf-hacim" id="konfHacim"></div>
     </div>
     """).format(fiyat_metni=konf_fiyat_metni,
+                kargo_serit=KARGO_SERIT_HTML,
                 onizleme=onizleme_html,
                 malzeme=panel_malzeme_html(p),
                 renk=_renk_butonlari_html(secili=None),
@@ -4335,9 +4337,11 @@ def render_product(p, all_products, chip_map=None):
       {adet}
       {hata}
       <div class="opsiyon-fiyat" id="opsiyonFiyat">{fiyat_metni}</div>
+      {kargo_serit}
       <div class="konf-hacim">{boy_not}</div>
     </div>
     """).format(konf_baslik=esc(_konf_baslik),
+                kargo_serit=KARGO_SERIT_HTML,
                 malzeme=_malzeme_html,
                 hata=SECIM_HATA_HTML,
                 renk=_renk_butonlari_html(konfigur["renkler"], _renk_gorselleri,
@@ -4397,8 +4401,10 @@ def render_product(p, all_products, chip_map=None):
       {boy}
       {adet}
       <div class="opsiyon-fiyat" id="opsiyonFiyat">{fiyat_metni}</div>
+      {kargo_serit}
     </div>
     """).format(malzeme_renk=_malzeme_renk_html(p, url), boy=boy_html,
+                kargo_serit=KARGO_SERIT_HTML,
                 adet=ADET_HTML % (ADET_EN_AZ, ADET_EN_COK),
                 fiyat_metni=esc(price_text))
         price_html = ""
