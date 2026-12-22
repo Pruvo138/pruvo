@@ -5634,9 +5634,18 @@ jobs:
       # yanmali; yanmazsa kol sirayi FIILEN olcmuyordur (K182).
       # OFFLINE: ag YOK, repo dosyasina YAZMAZ (mutant yalnizca bellekteki metinde),
       # yalnizca commit'li index.html okunur, ~0,1 s. node ZORUNLU (setup-node yukarida).
-      - name: "Ana sayfa <main> duzen sirasi (banner satiri panellerin USTUNDE)"
+      - name: "Ana sayfa <main> duzen sirasi (iki kart + foto bolumu SILINDI, ilk cocuk kategori paneli)"
         if: ${{ !cancelled() }}
         run: node tools/ana-sayfa-duzen-test.js
+
+      # IKI KATEGORI SILINDI (Okan, 22 Ara 2026): "Olcune ozel parca tasarla" + "Resimden figur
+      # uret" kartlari, foto uretim bolumu, 24 parametrik urun ve foto-uretim.js siteden SILINDI.
+      # Olcer: kaynakta kart/banner/script 0, katalogda parametrik 0, 24 urun adresi YALNIZ ana
+      # sayfaya yonlendirme, sayfalar.py'de silinen adrese bag 0, Jeneratör 18 urun; 7 mutant.
+      # Offline; build ciktisi varsa onu, yoksa kaynak duzlemini olcer.
+      - name: "Iki kategori silindi (kart/banner/parametrik/foto-uretim.js 0, silinen adresler ana sayfaya)"
+        if: ${{ !cancelled() }}
+        run: python3 tools/iki-kategori-silindi-test.py
 
       # CIP SATIRLARI CAPRAZ DARALMA + MODEL EKSENI — tools/cip-indeks-test.py.
       # NEDEN AYRI BIR ADIM (ustteki kapi bu ekseni GORMEZ): altkategori-cip-test.py TEK

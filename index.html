@@ -312,130 +312,6 @@ setTimeout(L,5000);})();
   /* ---------- MAIN ---------- */
   main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
 
-  /* ---------- JENERATÖR BANNER (sadece ana sayfa görünümü) ----------
-     Tasarım dili: lacivert/gri; sarı SADECE arka plan ürün görselinde (CLAUDE.md).
-     Metin, görselin üstünde HTML overlay — soldan sağa lacivert degrade okunurluk verir. */
-  /* İki gizli-seri banner'ı yan yana: yarı-boy 2'li grid (mobilde tek kolona düşer). */
-  .banner-row{
-    display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 22px;
-  }
-  .jen-banner{
-    display:flex;align-items:center;
-    margin:0;border-radius:14px;overflow:hidden;
-    min-height:96px;text-decoration:none;position:relative;
-    background:var(--navy-dark);
-    box-shadow:0 6px 18px rgba(18,41,77,.22);
-  }
-  /* Görsel <img> olarak (CSS background değil): kart görselleriyle aynı yükleme yolu,
-     object-fit ile responsive kırpma; metin overlay'i üstünde (z-index). */
-  .jen-banner-img{
-    position:absolute;top:0;left:0;width:100%;height:100%;
-    object-fit:cover;object-position:right center;
-  }
-  /* picture SARMALAYICISI LAYOUT'TA GÖRÜNMEZ OLMALI. .jen-banner bir flex kabıdır; picture
-     varsayılan `display:inline` ile oraya BİR FLEX ÖGESİ olarak girer, içindeki img ise
-     absolute (akış dışı) olduğu için sarmalayıcı BOŞ ama satır-yüksekliği olan bir kutu
-     bırakır -> banner yüksekliği kayar (CLS şu an 0, bozulamaz).
-     `display:contents` kutuyu tamamen kaldırır; img'in absolute konum referansı yine
-     .jen-banner'dır (en yakın konumlanmış ata), yani görsel yerleşimi DEĞİŞMEZ. */
-  .jen-banner picture{display:contents}
-  .jen-banner-text{
-    position:relative;z-index:1;
-    max-width:62%;
-    padding:16px 24px;
-    /* degrade overlay: sol koyu lacivert -> sağda görsel açık kalır */
-    background:linear-gradient(90deg, rgba(13,30,58,.94) 0%, rgba(13,30,58,.86) 55%, rgba(13,30,58,0) 100%);
-    align-self:stretch;display:flex;flex-direction:column;justify-content:center;
-  }
-  .jen-banner-title{
-    margin:0 0 10px;color:#fff;
-    font-size:18px;font-weight:800;line-height:1.2;letter-spacing:.2px;
-  }
-  .jen-banner-sub{
-    margin:0 0 14px;color:#c9d4e8;
-    font-size:14.5px;line-height:1.5;
-  }
-  .jen-banner-btn{
-    align-self:flex-start;
-    color:#fff;font-size:14px;font-weight:700;
-    border:1.5px solid rgba(255,255,255,.65);border-radius:9px;
-    padding:7px 15px;transition:.15s;
-  }
-  .jen-banner:hover .jen-banner-btn{background:#fff;color:var(--navy);border-color:#fff}
-  @media(max-width:640px){
-    .jen-banner{min-height:84px}
-    .jen-banner-text{
-      max-width:100%;padding:14px 18px;
-      /* dar ekranda görselin tamamı metnin altında kalır -> degrade tümünü kaplasın */
-      background:linear-gradient(90deg, rgba(13,30,58,.94) 0%, rgba(13,30,58,.80) 100%);
-    }
-    .jen-banner-title{font-size:16px}
-    .jen-banner-sub{font-size:13px}
-  }
-  /* Dar ekran: yan yana grid tek kolona düşer (banner'lar alt alta). */
-  @media(max-width:560px){
-    .banner-row{grid-template-columns:1fr}
-  }
-
-  /* ---------- RESİMDEN FİGÜR ÜRET BANNER'ı (sadece ana sayfa görünümü) ----------
-     Jeneratör banner'ıyla AYNI iskelet (.jen-banner* sınıfları yeniden kullanılır), tek fark
-     görselin KENDİSİ olması: insan figürü baskı örneği (beyaz zeminli ürün fotoğrafı).
-     Palet marka paleti — koyu lacivert zemin + gri metin + İNCE kırmızı aksan.
-     SARI KESİNLİKLE YOK (sarı yalnız parametrik seride; CLAUDE.md).
-     Bu blok .jen-banner media query'sinden SONRA gelir ki override'lar kazansın. */
-  .foto-banner{
-    min-height:96px;
-    /* görsel yüklenmezse taban lacivert degrade fallback kalır */
-    background:linear-gradient(135deg, var(--navy-dark) 0%, #14294a 55%, var(--navy) 100%);
-    border:1px solid rgba(255,255,255,.08);
-  }
-  /* 🔴 FAIL-CLOSED: banner varsayılan `hidden` — üretim programı kapalıyken GÖRÜNMEZ.
-     .jen-banner display:flex YAZAR STİLİ olduğu için tarayıcının [hidden] kuralını YENER
-     (yazar stili her zaman UA stilini yener) — bu yüzden [hidden] burada AÇIKÇA EZİLİR. */
-  .foto-banner[hidden]{display:none!important;}
-  /* İnsan figürü görseli TAM görünsün (contain) — cover büstten/baştan kırpar ve ürünü
-     yanlış gösterir; görsel beyaz zeminli olduğu için beyaz karo gibi durur. */
-  .foto-banner-img{object-fit:contain;object-position:right center}
-  /* kırmızı aksan şeridi metin degradesinin ÜSTÜNDE kalsın (z-index) ki görselle yıkanmasın */
-  .foto-banner::before{
-    content:"";position:absolute;top:0;left:0;width:4px;height:100%;
-    background:var(--red);z-index:2;
-  }
-  /* metin katı .jen-banner-text degradesini miras alır (okunurluk); yalnız padding override */
-  .foto-banner-text{
-    padding:16px 24px 16px 28px;
-  }
-  .foto-banner-ust{
-    display:block;color:#9fb0c9;
-    font-size:12px;font-weight:700;letter-spacing:2.4px;
-    text-transform:uppercase;margin:0 0 8px;
-  }
-  @media(max-width:640px){
-    .foto-banner{min-height:84px}
-    .foto-banner-text{padding:14px 18px 14px 22px}
-  }
-  /* Foto banner'ı gizliyken (program kapalı) 2'li grid'de boş yarı kalmasın: Jeneratör
-     banner'ı TEK başına tam genişlik olur. */
-  .banner-row:has(> .foto-banner[hidden]){grid-template-columns:1fr}
-
-  /* ---------- RESİMDEN FİGÜR ÜRET ARA SAYFASI (/?sayfa=resimden-uretim) ----------
-     Foto üretim bölümü ana sayfadan ayrıldı; burada tek işli bir görünüm var:
-     kısa başlık + bölüm. Vitrin yüzeyleri (kategori paneli / banner / ürün ızgarası /
-     marka-alt-model çipleri) bu görünümde JS ile gizlenir.
-     Blok ana sayfanın `main` kapsayıcısının DIŞINDA durur ki ana sayfa sırası
-     (banner → foto → kategoriler) BOZULMASIN; h1 bu yüzden main'den ÖNCE yer alır. */
-  .resimden-sayfa-bas{
-    max-width:1100px;margin:0 auto;padding:22px 20px 0;
-  }
-  .resimden-sayfa-baslik{
-    margin:0 0 14px;color:var(--navy);font-size:26px;font-weight:800;line-height:1.2;
-  }
-  .foto-kapali-mesaj{
-    margin:0;padding:12px 14px;border:1px solid #dfe3e9;border-radius:10px;background:#fff;
-    color:var(--navy);font-size:15px;line-height:1.55;
-  }
-  .foto-kapali-mesaj a{color:#d1332e;font-weight:700}
-
   /* ---------- ANA SAYFA KATEGORİ PANELLERİ (#katPanels) ----------
      Foto-slider'ın (.marin-slider) YERİNE geçer — vitrin tasarımı 5 Eyl'de onaylandı.
      Her kategori için: ortalı + harf aralıklı BÜYÜK BAŞLIK
@@ -1229,14 +1105,6 @@ setTimeout(L,5000);})();
   </div>
 </header>
 
-<!-- "RESİMDEN FİGÜR ÜRET" ARA SAYFASI (/?sayfa=resimden-uretim) — foto üretim bölümü ana
-     sayfadan ayrıldı; burada YALNIZ kısa başlık + bölüm var. Varsayılan GİZLİ: adres
-     çubuğunda 'sayfa=resimden-uretim' yokken görünmez (satır içi display:none; JS açar). -->
-<section id="resimdenSayfaBas" class="resimden-sayfa-bas" style="display:none" aria-label="Resimden figür üret">
-  <h1 class="resimden-sayfa-baslik">Resimden figür üret</h1>
-  <p id="fotoKapaliMesaj" class="foto-kapali-mesaj" hidden>Resimden üretim şu an kapalı — <a href="https://wa.me/905451386526" target="_blank" rel="noopener">WhatsApp'tan yazın</a></p>
-</section>
-
 <!-- Tek değer cümlesi + tek WhatsApp CTA (eski help-cta + info-strip 3× tekrar birleştirildi). -->
 <section class="help-cta" id="helpCta">
   <div class="help-cta-inner">
@@ -1252,53 +1120,6 @@ setTimeout(L,5000);})();
 </section>
 
 <main>
-  <!-- PRUVO gizli-seri banner'ları (Jeneratör + Resimden figür üret) — SADECE ana sayfa görünümünde
-       (renderGrid #bannerRow'u gösterir/gizler; kategori/arama/marka görünümünde YOK).
-       Yarı-boy 2'li grid (yan yana; mobilde tek kolon). Metin HTML overlay'dir, görsele
-       yazı BASILMAZ (CLAUDE.md kuralı); arka plan görselleri R2'de (logosuz). -->
-  <div id="bannerRow" class="banner-row">
-  <!-- Banner hedefi MÜŞTERİYE GÖRÜNEN etiketi taşır (iç seri adı "Jeneratör" adres
-       çubuğunda GÖRÜNMEZ); applyUrlParams KATEGORI_ALIAS ile iç ada çevirir. -->
-  <a id="jenBanner" class="jen-banner" href="/?kategori=%C3%96l%C3%A7%C3%BCye%20%C3%96zel%20%C3%9Cretim" rel="nofollow">
-    <picture>
-      <source type="image/avif" sizes="(max-width:560px) calc(100vw - 40px), (max-width:1140px) calc((100vw - 56px)/2), 522px"
-              srcset="https://media.pruvo3d.com/banner/jenerator-banner-cx1-v2-560.avif 560w, https://media.pruvo3d.com/banner/jenerator-banner-cx1-v2-840.avif 840w, https://media.pruvo3d.com/banner/jenerator-banner-cx1-v2-1120.avif 1120w">
-      <source type="image/webp" sizes="(max-width:560px) calc(100vw - 40px), (max-width:1140px) calc((100vw - 56px)/2), 522px"
-              srcset="https://media.pruvo3d.com/banner/jenerator-banner-cx1-v2-560.webp 560w, https://media.pruvo3d.com/banner/jenerator-banner-cx1-v2-840.webp 840w, https://media.pruvo3d.com/banner/jenerator-banner-cx1-v2-1120.webp 1120w">
-      <img class="jen-banner-img" alt="" width="840" height="420"
-           loading="lazy" decoding="async" fetchpriority="low"
-           src="https://media.pruvo3d.com/banner/jenerator-banner-cx1-v2-840.jpg">
-    </picture>
-    <div class="jen-banner-text">
-      <h2 class="jen-banner-title">Ölçüne özel parça tasarla</h2>
-      <span class="jen-banner-btn">Keşfet &rarr;</span>
-    </div>
-  </a>
-  <!-- FOTO BANNER — "Resimden figür üret": foto üretim bölümüne giden ARA SAYFA
-       (/?sayfa=resimden-uretim). Varsayılan `hidden` (fail-closed): üretim programı
-       kapalıyken/hatada görünmez; foto-uretim.js /acik AÇIK dediğinde kaldırır.
-       Görsel: insan figürü baskı örneği (beyaz zeminli ürün fotoğrafı) — metin overlay,
-       görsele yazı BASILMAZ. -->
-  <a id="fotoBanner" class="jen-banner foto-banner" href="/?sayfa=resimden-uretim" hidden>
-    <picture>
-      <source type="image/webp" sizes="(max-width:560px) calc(100vw - 40px), (max-width:1140px) calc((100vw - 56px)/2), 522px"
-              srcset="https://media.pruvo3d.com/foto/ornek/kart-insan-2.webp 480w">
-      <img class="jen-banner-img foto-banner-img" alt="" width="480" height="480"
-           loading="lazy" decoding="async" fetchpriority="low"
-           src="https://media.pruvo3d.com/foto/ornek/kart-insan-2.jpg">
-    </picture>
-    <div class="jen-banner-text foto-banner-text">
-      <span class="foto-banner-ust">Fotoğrafından</span>
-      <h2 class="jen-banner-title">Resimden figür üret</h2>
-      <span class="jen-banner-btn">Hemen dene &rarr;</span>
-    </div>
-  </a>
-  </div>
-  <!-- FOTOĞRAFINDAN ÖZEL ÜRETİM — iki banner'ın ALTI, kategori vitrininin ÜSTÜ. İçeriği
-       /foto-uretim.js çizer (veri: /foto-uretim-veri.js). Varsayılan GİZLİ (fail-closed):
-       gerçek baskı örneği olan tür yoksa bölüm hiç görünmez; renderGrid ana sayfa dışındaki
-       görünümlerde ayrıca gizler. -->
-  <section id="fotoUretim" class="foto-uretim" hidden aria-label="Fotoğrafından özel üretim"></section>
   <!-- ANA SAYFA VİTRİNİ (#katPanels) — foto-slider'ın YERİNE (onaylı tasarım, 5 Eyl).
        İçeriği renderKatPanelleri() ÜRETİR: kategori listesi CATEGORIES + GIZLI_KATEGORILER,
        markalar çip indeksinden, gruplar ALTKATEGORILER'den gelir. HTML'e hiçbir kategori/
@@ -1506,9 +1327,6 @@ setTimeout(L,5000);})();
 </footer>
 
 <script src="/secenekler.js"></script>
-<!-- Fotoğrafından özel üretim bölümü: önce tek kaynak veri, sonra bölüm (defer: ilk boyamayı bekletmez). -->
-<script src="/foto-uretim-veri.js" defer></script>
-<script src="/foto-uretim.js" defer></script>
 <!-- Sarı kart "X TL'den başlayan" haritası — sayfa üreteci üretir (kaynak: jenerator/urunler
      şemalarındaki tabanFiyatTL). Lokalde/build'siz 404 olursa kart "Ölçüye özel fiyat"
      fallback'ine düşer (aşağıdaki inline script window.PRUVO_TABAN_FIYATLAR'ı opsiyonel okur).
@@ -1582,12 +1400,12 @@ setTimeout(L,5000);})();
   // etiketi geri iç ada çevirir ki ?kategori=<görünen> derin linki bugünkü görünümü AYNEN
   // versin. Değerler üretecin kararıyla BİREBİR aynı olmalıdır — ayrışma yayın öncesi
   // denetimde fail-closed KIRMIZI yanar (ikiz tanım nöbeti).
-  var KATEGORI_ALIAS = {"Ölçüye Özel Üretim":"Jeneratör"};
+  var KATEGORI_ALIAS = {};
   // Kaldırılmış kategori → [yeni kategori, altkategori|null] (applyUrlParams; 9 Ara 2026).
   // null = hedef ALTKATEGORİSİZ (13 Ara 2026: Fidget → Oyun/Hobi) — alt eklenmez.
   var ESKI_KATEGORI_YONU = {"Figür":["Dekorasyon","Heykel ve Figür"],"Skan Art":["Dekorasyon","Heykel ve Figür"],"Fidget":["Oyun/Hobi",null]};
   // Yazma yönü: URL'ye/derin linke İÇ ad değil GÖRÜNEN etiket yazılır.
-  var KATEGORI_GORUNUR = {"Jeneratör":"Ölçüye Özel Üretim"};
+  var KATEGORI_GORUNUR = {};
   function gorunurKategori(c){
     return Object.prototype.hasOwnProperty.call(KATEGORI_GORUNUR, c) ? KATEGORI_GORUNUR[c] : c;
   }
@@ -1788,8 +1606,8 @@ setTimeout(L,5000);})();
   renderKatPanelleri();
 
   // ANA SAYFA VİTRİN HİYERARŞİSİ (işletme kararı, 31 Tem): filtresiz ana vitrin
-  // SLOT DÜZENİYLE çizilir → slot 0-3 Jeneratör (sarı/parametrik) · 4-83 Marin ·
-  // 84-163 Otomobil · 164+ KARIŞIK tek havuz. Her blok KENDİ İÇİNDE rastgele sıralanır.
+  // SLOT DÜZENİYLE çizilir → slot 0-79 Marin ·
+  // 80-159 Otomobil · 160+ KARIŞIK tek havuz. (22 Ara 2026: baştaki 4 slotluk sarı blok KALDIRILDI.) Her blok KENDİ İÇİNDE rastgele sıralanır.
   // Ürün ELENMEZ (toplam kart/katalog sayısı DEĞİŞMEZ), yalnız yeniden dizilir.
   //
   // Bu kural ESKİ "Ev/Dekorasyon/Ofis ilk 20 slotta görünmez" kuralının YERİNE geçer ve onu
@@ -1825,7 +1643,6 @@ setTimeout(L,5000);})();
   //              (sarı seri havuzu; İKİNCİ KOPYA AÇILMADI, havuz:0 = "tamamı").
   //              "bloklar" = ozet.bloklar[<kategori>].
   var VITRIN_BLOKLAR = [
-    {"kategori":"Jeneratör","adet":4,"havuz":0,"kaynak":"parametrik"},
     {"kategori":"Marin","adet":80,"havuz":100,"kaynak":"bloklar"},
     {"kategori":"Otomobil","adet":80,"havuz":100,"kaynak":"bloklar"}
   ];
@@ -2083,8 +1900,8 @@ setTimeout(L,5000);})();
     return a;
   }
 
-  // Ana sayfa varsayılan sırası: 1) sarı (ölçüye özel) sıra, 2) her kategoriden birer sıra
-  // (Marin, Otomobil, ... Oyun/Hobi), 3) kalan tüm ürünler karışık. Her sıra kendi içinde
+  // Ana sayfa varsayılan sırası: 1) her kategoriden birer sıra
+  // (Marin, Otomobil, ... Oyun/Hobi), 2) kalan tüm ürünler karışık. Her sıra kendi içinde
   // karışık; yükleme başına BİR KEZ hesaplanır (böylece "daha fazla göster" sırayı bozmaz).
   function buildHomeOrder(){
     var ROW = 4;                 // her kategoriden bir "sıra" = 4 ürün
@@ -2094,13 +1911,11 @@ setTimeout(L,5000);})();
         if(!used[p.id]){ head.push(p); used[p.id] = true; }
       });
     }
-    // 1) sarı (ölçüye özel / parametrik) ürünler — hepsi gizli "Jeneratör" kategorisinde
-    take(PRODUCTS.filter(function(p){ return p.parametrik; }));
-    // 2) her kategoriden birer sıra
+    // 1) her kategoriden birer sıra
     CATEGORIES.forEach(function(c){
       take(PRODUCTS.filter(function(p){ return p.kategori === c && !used[p.id]; }));
     });
-    // 3) kalan tüm ürünler karışık
+    // 2) kalan tüm ürünler karışık
     var rest = shuffle(PRODUCTS.filter(function(p){ return !used[p.id]; }));
     HOME_ORDER = head.concat(rest);
   }
@@ -3207,11 +3022,6 @@ setTimeout(L,5000);})();
   // "Tümü" = filtre YOK. Model bir markaya AİTTİR: marka değişince düşer.
   var activeModel = "Tümü";
   var query = "";
-  // "RESİMDEN FİGÜR ÜRET" ARA SAYFASI (/?sayfa=resimden-uretim): foto üretim bölümü ana
-  // sayfadan ayrıldı, kendi görünümü var. Boş değer = ana sayfa (vitrin).
-  // 🔴 TEK kapı: applyUrlParams bu değeri OKUR, syncUrl YAZAR; renderGrid görünümü kurar.
-  var RESIMDEN_SAYFA = "resimden-uretim";
-  var aktifSayfa = "";
 
   var PAGE_SIZE = 24;        // ana sayfada ilk gösterilen ürün sayısı
   var shown = PAGE_SIZE;     // şu an gösterilen ürün sayısı
@@ -3852,9 +3662,6 @@ setTimeout(L,5000);})();
     if(activeBrand !== "Tümü"){ params.set("marka", activeBrand); }
     if(activeModel !== "Tümü"){ params.set("model", activeModel); }
     if(query.trim()){ params.set("ara", query.trim()); }
-    // Ara sayfa görünümü URL'de KORUNUR (yenileme/deep-link aynı sayfayı açar).
-    // Görünümden çıkıldığında (kategori/arama tıkı) aktifSayfa temizlenir → parametre düşer.
-    if(aktifSayfa === RESIMDEN_SAYFA){ params.set("sayfa", RESIMDEN_SAYFA); }
     /* REKLAM PARAMETRELERİ KORUNUR (ölçüldü, 8 Ağu): sorgu dizesi sıfırdan kurulduğu için
        ?gclid=… ziyaretçi bir filtreye/aramaya dokunduğu anda URL'den siliniyordu; gtag.js
        `async` yüklendiğinden bu bir YARIŞ — silinme ölçümden önce olabiliyor. Değerler
@@ -4314,9 +4121,6 @@ setTimeout(L,5000);})();
         // Nav çubuğunda SERİ girişi YOK (gizli seri yalnız banner/derin linkle gelir) →
         // nav'dan gelen her seçim kategori görünümüdür; bayrak burada DÜŞER.
         activeSeri = false;
-        // Ara sayfadan (/?sayfa=resimden-uretim) kategori tıkı: görünümden ÇIKILIR —
-        // parametre URL'den düşer, vitrin açılır.
-        aktifSayfa = "";
         if(c === "Tümü"){
           // TAM SIFIRLAMA (işletme kararı, 17 Tem): "Tümü" her yerden ana sayfa görünümüne tek
           // tıkla döner — marka + arama + URL paramları temizlenir, sayfa başına çıkılır.
@@ -4731,56 +4535,23 @@ setTimeout(L,5000);})();
       dahaVar = list.length > shown;
     }
 
-    // "Resimden figür üret" ARA SAYFASI (/?sayfa=resimden-uretim): foto üretim bölümü ana
-    // sayfadan ayrıldı, kendi görünümü var — vitrin yüzeyleri (panel/banner/ızgara/çipler)
-    // bu görünümde KAPALI, yalnız başlık + #fotoUretim açık.
-    var resimdenSayfasi = (aktifSayfa === RESIMDEN_SAYFA);
-
-    // Kategori panelleri (#katPanels) + gizli seri banner'ları (Jeneratör + foto)
-    // SADECE ana sayfa görünümünde: panel bir VİTRİNDİR, kategori/arama/marka görünümünde
-    // ekranın tepesini kaplayıp sonucu aşağı itmemeli (o görünümlerde daraltmayı zaten
-    // #brandRow/#altRow/#modelRow yapar — aynı işi iki kez gösteren yüzey açılmaz).
-    // (kabul: kategori/arama/marka görünümünde YOK). Artık tek grid sarmalayıcı
-    // (#bannerRow) toggle'lanır; ayrıca banner'lar da güvenlik için toggle'lanır
-    // (sarmalayıcı id kayarsa banner'lar yine gizlenir).
-    // NULL-GUARD: id yazım hatası ya da HTML bloğunun kayması renderGrid'i TypeError ile
-    // düşürmesin — o durumda TÜM grid çizilmezdi (banner kaybı grid kaybından ucuzdur).
-    ["katPanels", "bannerRow", "jenBanner", "fotoBanner"].forEach(function(bannerId){
-      var bEl = document.getElementById(bannerId);
-      if(bEl){ bEl.style.display = (!resimdenSayfasi && anaGorunum) ? "" : "none"; }
-    });
-
-    // #fotoUretim artık YALNIZ ara sayfada görünür (ana sayfadan kalktı). Bölümün kendi
-    // fail-closed `hidden` mantığı foto-uretim.js'de AYNEN kalır (program kapalıysa gizli);
-    // burada yalnız GÖRÜNÜRLÜK yüzeyi (display) yönetilir.
-    var fotoEl = document.getElementById("fotoUretim");
-    if(fotoEl){ fotoEl.style.display = resimdenSayfasi ? "" : "none"; }
-
-    // Ara sayfada ürün ızgarası + başlık/sayı satırı gizlenir (bölüm tek başına kalsın).
-    ["grid", "sectionTitle", "resultCount", "emptyState"].forEach(function(satirId){
-      var sEl = document.getElementById(satirId);
-      if(sEl){ sEl.style.display = resimdenSayfasi ? "none" : ""; }
-    });
-
-    // Ara sayfa başlığı + "program kapalı" satırı YALNIZ bu görünümde görünür.
-    var araBasEl = document.getElementById("resimdenSayfaBas");
-    if(araBasEl){ araBasEl.style.display = resimdenSayfasi ? "" : "none"; }
-
-    // Ana sayfa WhatsApp bandı ara sayfada gizli (görünüm tek işli olsun).
-    var helpCtaEl = document.getElementById("helpCta");
-    if(helpCtaEl){ helpCtaEl.style.display = resimdenSayfasi ? "none" : ""; }
+    // Kategori paneli (#katPanels) SADECE ana sayfa görünümünde: panel bir VİTRİNDİR,
+    // kategori/arama/marka görünümünde ekranın tepesini kaplayıp sonucu aşağı itmemeli.
+    // NULL-GUARD: id kayarsa renderGrid TypeError ile düşmesin.
+    var katPanelEl = document.getElementById("katPanels");
+    if(katPanelEl){ katPanelEl.style.display = anaGorunum ? "" : "none"; }
 
     // Marka çipleri (#brandRow) SADECE bir kategori seçiliyken görünür (işletme kararı, 30 Tem):
     // ana sayfada (Tümü) ve salt aramada/marka filtresinde GİZLİ, kategoriye girilince görünür.
     var brandRowEl = document.getElementById("brandRow");
-    if(brandRowEl){ brandRowEl.style.display = (activeCat !== "Tümü" && !resimdenSayfasi) ? "" : "none"; }
+    if(brandRowEl){ brandRowEl.style.display = activeCat !== "Tümü" ? "" : "none"; }
 
     // Alt kategori (grup) çip satırı: SADECE alt kategorisi TANIMLI bir kategori seçiliyken.
     // Tanımı olmayan kategoride satır HİÇ görünmez (boş kutu bırakmaz). Tek istisna:
     // küme-dışı bir grup deep-link'le seçiliyse satır görünür ki kullanıcı temizleyebilsin.
     var altRowEl = document.getElementById("altRow");
     if(altRowEl){
-      var altVar = !resimdenSayfasi && activeCat !== "Tümü" &&
+      var altVar = activeCat !== "Tümü" &&
                    (altListesi(activeCat).length > 0 || activeAlt !== "Tümü");
       altRowEl.style.display = altVar ? "" : "none";
     }
@@ -4791,16 +4562,8 @@ setTimeout(L,5000);})();
     var modelRowEl = document.getElementById("modelRow");
     if(modelRowEl){
       modelRowEl.style.display =
-        (!resimdenSayfasi && activeCat !== "Tümü" && activeBrand !== "Tümü" && modelSatiriVar()) ? "" : "none";
+        (activeCat !== "Tümü" && activeBrand !== "Tümü" && modelSatiriVar()) ? "" : "none";
     }
-
-    // Sayfa başlığı (document.title) görünüme uyar: ara sayfada "Resimden Figür Üret | PRUVO",
-    // ana sayfada (ve diğer görünümlerde) sitenin varsayılan başlığı.
-    try{
-      document.title = resimdenSayfasi
-        ? "Resimden Figür Üret | PRUVO"
-        : "PRUVO — Özel Tasarım Endüstriyel & Oto Yedek Parça Üretimi";
-    }catch(e){}
 
     if(query.trim() !== ""){
       title.textContent = '"' + query.trim() + '" araması';
@@ -5051,7 +4814,7 @@ setTimeout(L,5000);})();
            activeAlt === "Tümü" && query.trim() === "";
   }
   // ANA VİTRİN BESLEME HAVUZU: ozet.json'daki blok havuzları + karışık kuyruk (yeni).
-  // Sıra BURADA kurulmaz — vitrinSirala blok düzenini (4 Jeneratör · 80 Marin · 80 Otomobil ·
+  // Sıra BURADA kurulmaz — vitrinSirala blok düzenini (80 Marin · 80 Otomobil ·
   // gerisi karışık) ve seed'li rastgeleliği tek yerde uygular. Eski edgeVitrin() (havuzdan
   // rastgele 4 parametrik kartı listenin başına koyan ayrı mekanizma) KALDIRILDI: iki ayrı
   // rastgelelik mekanizması sıra kararlılığını bozuyordu. Dışarıdan görünen sonuç AYNI —
@@ -5356,8 +5119,6 @@ setTimeout(L,5000);})();
   var araUrlZaman = null;
   searchEl.addEventListener("input", function(){
     query = searchEl.value;
-    // Ara sayfadan arama yapılırsa görünümden ÇIKILIR (parametre URL'den düşer).
-    aktifSayfa = "";
     clearEl.className = "search-clear" + (query ? " show" : "");
     resetPaging();
     renderBrands();
@@ -5369,7 +5130,6 @@ setTimeout(L,5000);})();
   });
   clearEl.onclick = function(){
     query = ""; searchEl.value = ""; clearEl.className = "search-clear";
-    aktifSayfa = "";
     resetPaging();
     clearTimeout(araUrlZaman); syncUrl();
     searchEl.focus(); renderBrands();
@@ -5452,6 +5212,20 @@ setTimeout(L,5000);})();
 
     var params = new URLSearchParams(location.search);
     var kat = params.get("kategori");
+    // KALDIRILAN YÜZEYLER (22 Ara 2026, Okan): "Ölçüye Özel Üretim" kategorisi, resimden-üretim
+    // ara sayfası (?sayfa=resimden-uretim) ve #fotoUretim bölümü SİLİNDİ. Eski adresle gelen
+    // ziyaretçi ANA SAYFA görünümüne düşer; adres çubuğu replaceState ile temizlenir
+    // (reklam/atıf parametreleri korunur).
+    var kaldirilanYuzey = false;
+    if(kat === "Ölçüye Özel Üretim"){ params.delete("kategori"); kat = null; kaldirilanYuzey = true; }
+    if(params.get("sayfa") === "resimden-uretim"){ params.delete("sayfa"); kaldirilanYuzey = true; }
+    if(location.hash === "#fotoUretim"){ kaldirilanYuzey = true; }
+    if(kaldirilanYuzey){
+      try{
+        var temizQ = params.toString();
+        history.replaceState(null, "", location.pathname + (temizQ ? "?" + temizQ : ""));
+      }catch(e){}
+    }
     // ESKİ KATEGORİ YÖNÜ (9 Ara 2026): "Figür" ana kategorisi kaldırıldı, ürünleri
     // Dekorasyon › "Heykel ve Figür"de. "Skan Art" 31 Eki'den beri Figür'ü açıyordu → aynı yere.
     // Eski derin link kırılmaz: kategori çevrilir, altkategori URL'de YOKSA hedef alt eklenir.
@@ -5493,10 +5267,6 @@ setTimeout(L,5000);})();
     if(mdl){ activeModel = mdl; }
     var ara = params.get("ara");
     if(ara){ query = ara; searchEl.value = ara; clearEl.className = "search-clear show"; }
-    // ARA SAYFA: "sayfa=resimden-uretim" → foto üretim görünümü (vitrin yüzeyleri gizli,
-    // yalnız başlık + bölüm). BİLİNMEYEN "sayfa" değeri DÜŞER (fail-closed → ana sayfa).
-    var sayfa = params.get("sayfa");
-    if(sayfa === RESIMDEN_SAYFA){ aktifSayfa = RESIMDEN_SAYFA; }
     return false;
   }
 
@@ -5511,7 +5281,6 @@ setTimeout(L,5000);})();
     activeCat = "Tümü"; activeSeri = false;
     activeBrand = "Tümü"; activeAlt = "Tümü"; activeModel = "Tümü";
     query = ""; searchEl.value = ""; clearEl.className = "search-clear";
-    aktifSayfa = "";
     if(applyUrlParams()){ return; }
     resetPaging();
     renderCats(); renderBrands(); renderAlts(); renderModels();

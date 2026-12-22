@@ -1124,8 +1124,10 @@ console.log("K) MARKASIZ (calisma agacinda)");
   }
   // Bu genel kelime katalog arama araclarinda URUN anahtar sozcugu olarak gecer (saglayiciyla
   // ilgisiz); yalniz fotograftan uretim dosyalarinda 0 olmali.
+  // 22 Ara 2026: tools/foto-uretim-bolum-test.py SILINDI (bolum siteden kalkti). foto-uretim.js yayindan
+  // cikti ama DEPODA duruyor (bu dosyanin istemci vakalari onu okuyor) -> taramada kalir.
   const fotoDosyalari = ["shop/src/foto.js", "foto-uretim.js", "foto-uretim-veri.js", "shop/wrangler.toml",
-    "shop/src/yonet.js", "shop/src/index.js", "tools/d1-sema.sql", "tools/foto-uretim-bolum-test.py"];
+    "shop/src/yonet.js", "shop/src/index.js", "tools/d1-sema.sql"];
   const eskiTur = fotoDosyalari.filter((rel) => {
     const m = fs.readFileSync(path.join(KOK, rel), "utf8").toLowerCase();
     return m.includes(rot("xrlpunva")) || m.includes(rot("sevqtr"));
