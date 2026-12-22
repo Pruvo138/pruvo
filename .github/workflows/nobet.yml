@@ -1433,6 +1433,11 @@ jobs:
       - name: "Siparis kampanya okuyucu — kabul + mutant (ArTisT gunluk, agsiz)"
         if: ${{ !cancelled() }}
         run: python3 tools/siparis-kampanya-oku-test.py
+      # BOS YAYIN KAPISI KABULU (22 Ara 2026): sahte yayin klasoru + sahte canli ile kapinin iki
+      # kolu (yukleme oncesi / dagitim sonrasi) ve 4 mutant. Agsiz, canliya yazmaz, <10 s.
+      - name: "Bos yayin kapisi — kabul + mutant (sahte klasor, agsiz)"
+        if: ${{ !cancelled() }}
+        run: python3 tools/bos-yayin-kapisi-test.py
       # INDEXNOW GONDERIM (17 Eki 2026, deploy sonrasi sitemap farkini IndexNow'a
       # tek POST ile bildiren aracin kabul testi). tools/indexnow-gonder.py
       # stdlib only: tempdir dosya fiksturu (eski+yeni sitemap, xmlns dahil), yerel

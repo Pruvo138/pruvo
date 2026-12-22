@@ -102,6 +102,21 @@ def _k3(kok):
     fs = re.search(r"def fiyat_satiri\(.*?\n\n\n", b, re.DOTALL)
     if not fs or fs.group(0).count("KARGO_SERIT_HTML") < 2:
         hatalar.append("K3c fiyat_satiri iki dalda da seridi basmiyor")
+    # K3e (22 Ara, canli olcum): 144 konfigurlu urun sayfasinda serit YOKTU — konfigur kolu fiyati
+    # fiyat_satiri yardimcisiyla degil sablonun icinde basiyordu. Iddia: build.py'de fiyat blogunu
+    # (`id="opsiyonFiyat"`) basan HER yer seridi de basar: ya fiyat_satiri(...) cagrisinin icindedir
+    # ya da sablonda hemen ardindan `{kargo_serit}` gelir. Yeni bir fiyat sablonu seritsiz eklenirse yanar.
+    fiyat_yerleri = [m.start() for m in re.finditer(r'<div class="opsiyon-fiyat" id="opsiyonFiyat">', b)]
+    seritsiz = [y for y in fiyat_yerleri
+                if "fiyat_satiri(" not in b[max(0, y - 160):y]
+                and not re.match(r'[^\n]*\n\s*\{kargo_serit\}', b[y:y + 200])]
+    if not fiyat_yerleri:
+        hatalar.append("K3e build.py'de fiyat blogu (opsiyonFiyat) bulunamadi — olcum capasi bayat")
+    elif seritsiz:
+        hatalar.append("K3e %d/%d fiyat blogu seritsiz basiliyor (konfigur/parametrik sablon)"
+                       % (len(seritsiz), len(fiyat_yerleri)))
+    if b.count("kargo_serit=KARGO_SERIT_HTML") < b.count("{kargo_serit}"):
+        hatalar.append("K3e sablondaki {kargo_serit} yer tutucusu KARGO_SERIT_HTML ile doldurulmuyor")
     sp = _oku(kok, "tools/sayfalar.py")
     if "Gönderiler <strong>%s</strong> ile yapılır. " + SERIT not in sp:
         hatalar.append("K3d teslimat-iade kaynaginda ucretsiz kargo cumlesi yok")
@@ -136,6 +151,9 @@ MUTANTLAR = (
      'kargo > 0 ? PRUVO_SECENEK.kurusMetni(kargo) : "Ücretsiz"', "PRUVO_SECENEK.kurusMetni(kargo)"),
     ("urun sayfasi seridi silindi", "tools/build.py",
      SERIT + "</div>')", "</div>')"),
+    ("konfigur sayfasi seridi silindi", "tools/build.py",
+     '      {kargo_serit}\n      <div class="konf-hacim">{boy_not}</div>',
+     '      <div class="konf-hacim">{boy_not}</div>'),
     ("teslimat-iade eski cumle", "tools/sayfalar.py",
      "Tüm ürünlerde ücretsiz kargo.</li>",
      "2.500 TL altındaki siparişlerde kargo ücreti 250 TL'dir.</li>"),

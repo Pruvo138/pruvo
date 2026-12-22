@@ -284,6 +284,14 @@ jobs:
       - name: Yayin klasorunu topla (beyaz liste)
         run: python3 tools/yayin-topla.py
 
+      # BOS YAYIN KAPISI (22 Ara 2026; olculen olay 13 Ara, Pages 49141804332: canli ana sayfa,
+      # site haritasi ve bir kisim urun sayfasi 17 dk boyunca 200 + 0 bayt verdi). Yuklenecek
+      # klasorde ana sayfa / sitemap.xml / herhangi bir urun sayfasi bos ya da eksik govdeliyse
+      # build isi KIRMIZI yanar -> dagitim baslamaz -> canli eski surumde kalir. Tum urun
+      # sayfalari boyutla taranir (ornekleme degil). Kabul: tools/bos-yayin-kapisi-test.py.
+      - name: Bos yayin kapisi (bos govdeli ana sayfa / site haritasi / urun sayfasi yuklenmez)
+        run: python3 tools/bos-yayin-kapisi.py --artefakt _site
+
       # INDEXNOW HAZIRLIK (BLOKLAMAZ): canli onceki sitemap'i indirip + build.py'nin
       # urettigi yeni sitemap.xml'i `_indexnow/` altinda toplar. `indexnow-gonder.py
       # --hazirla` HATA DURUMUNDA bile rc=0 ile cikar; hata olursa `ESKI-YOK`/`YENI-YOK`
@@ -1937,6 +1945,26 @@ jobs:
             -H "Authorization: Bearer $CF_TOKEN" \
             -H "Content-Type: application/json" \
             --data '{"purge_everything":true}'
+
+      # BOS YAYIN OLCUMU + TEK SEFERLIK YENIDEN DAGITIM (22 Ara 2026). 13 Ara'da artefakt
+      # saglamdi; bosluk dagitim katmanindaydi ve ayni artefakt elle yeniden dagitilinca duzeldi
+      # (17 dk sonra). Bu uc adim o onarimi otomatik yapar: canli govde OLCULMUS bicimde bossa
+      # (200 + bos, uc denemede de) ayni artefakt BIR KEZ daha dagitilir. 200 disi cevap / ag
+      # hatasi yeniden dagitim TETIKLEMEZ. Adimlar isi KIRMIZIYA CEVIRMEZ (continue-on-error):
+      # kesin hukum `yayin` isindeki canli olcumdedir; burasi yalniz onarim dener.
+      - name: Bos yayin olcumu icin arac (tek dosya)
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/bos-yayin-kapisi.py
+          sparse-checkout-cone-mode: false
+      - name: Bos yayin olcumu (dagitim sonrasi canli govde dolu mu)
+        id: bos_olcum
+        continue-on-error: true
+        run: python3 tools/bos-yayin-kapisi.py --canli --olculemedi-gecer
+      - name: GitHub Pages'e yeniden yayinla (canli bos govde verdiyse, bir kez)
+        if: steps.bos_olcum.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
 
   # ═════════════════════════════════════════════════════════════════════════════
   # ATOMIK YAYIN — "karti gorunen urun asla 404 vermez" (31 Tem)
