@@ -74,7 +74,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -166,7 +166,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -218,7 +218,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -270,7 +270,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -322,7 +322,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -416,7 +416,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -464,7 +464,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -516,7 +516,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -564,7 +564,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -610,7 +610,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -656,7 +656,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -708,7 +708,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -754,7 +754,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -800,7 +800,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -846,7 +846,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -898,7 +898,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -944,7 +944,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -992,7 +992,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1038,7 +1038,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1086,7 +1086,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1134,7 +1134,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1180,7 +1180,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1226,7 +1226,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1272,7 +1272,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1320,7 +1320,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1368,7 +1368,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1416,7 +1416,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1464,7 +1464,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1512,7 +1512,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1560,7 +1560,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1608,7 +1608,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1656,7 +1656,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1704,7 +1704,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1752,7 +1752,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1800,7 +1800,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1848,7 +1848,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1896,7 +1896,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1944,7 +1944,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -1992,7 +1992,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -2040,7 +2040,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -2088,7 +2088,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -2136,7 +2136,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -2184,7 +2184,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -2232,7 +2232,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -2280,7 +2280,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -2328,7 +2328,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -2376,7 +2376,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -2424,7 +2424,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -2472,7 +2472,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -2520,7 +2520,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -2568,7 +2568,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -2616,7 +2616,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -2664,7 +2664,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -2712,7 +2712,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -2760,7 +2760,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -2808,7 +2808,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -2856,7 +2856,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -2904,7 +2904,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -2952,7 +2952,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -3000,7 +3000,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -3046,11 +3046,11 @@ const VERI = {
     "fiyatCapalari": [
       [
         104,
-        1040
+        1248
       ],
       [
         104,
-        1040
+        1248
       ]
     ],
     "fiyatModu": "dogrusal",
@@ -3092,7 +3092,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -3138,11 +3138,11 @@ const VERI = {
     "fiyatCapalari": [
       [
         192,
-        1920
+        2304
       ],
       [
         192,
-        1920
+        2304
       ]
     ],
     "fiyatModu": "dogrusal",
@@ -3186,7 +3186,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -3238,7 +3238,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -3284,7 +3284,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -3330,7 +3330,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         120,
-        1200
+        1440
       ],
       [
         250,
@@ -3376,7 +3376,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -3424,7 +3424,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -3476,7 +3476,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -3524,7 +3524,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -3570,7 +3570,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -3616,7 +3616,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -3662,7 +3662,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -3710,7 +3710,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -3758,7 +3758,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -3806,7 +3806,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -3854,7 +3854,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -3900,7 +3900,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -3946,7 +3946,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -3994,7 +3994,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -4042,11 +4042,11 @@ const VERI = {
     "fiyatCapalari": [
       [
         113,
-        1130
+        1356
       ],
       [
         113,
-        1130
+        1356
       ]
     ],
     "fiyatModu": "dogrusal",
@@ -4134,7 +4134,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -4180,7 +4180,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -4226,7 +4226,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -4272,7 +4272,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -4320,7 +4320,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -4366,7 +4366,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -4412,7 +4412,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -4506,7 +4506,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -4554,7 +4554,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -4602,7 +4602,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -4654,7 +4654,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -4700,7 +4700,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -4746,7 +4746,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -4794,7 +4794,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -4840,7 +4840,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -4888,7 +4888,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -4936,7 +4936,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -4984,7 +4984,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -5032,11 +5032,11 @@ const VERI = {
     "fiyatCapalari": [
       [
         76,
-        760
+        988
       ],
       [
         76,
-        760
+        988
       ]
     ],
     "fiyatModu": "dogrusal",
@@ -5078,7 +5078,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -5126,7 +5126,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -5172,7 +5172,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -5218,7 +5218,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -5266,7 +5266,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -5314,7 +5314,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -5362,7 +5362,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -5410,11 +5410,11 @@ const VERI = {
     "fiyatCapalari": [
       [
         89,
-        890
+        1157
       ],
       [
         89,
-        890
+        1157
       ]
     ],
     "fiyatModu": "dogrusal",
@@ -5456,7 +5456,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -5502,7 +5502,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -5596,7 +5596,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -5644,7 +5644,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -5692,7 +5692,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -5738,7 +5738,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -5786,7 +5786,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -5838,7 +5838,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -5890,7 +5890,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -5942,7 +5942,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -5988,7 +5988,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -6034,7 +6034,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -6082,11 +6082,11 @@ const VERI = {
     "fiyatCapalari": [
       [
         68,
-        680
+        1020
       ],
       [
         68,
-        680
+        1020
       ]
     ],
     "fiyatModu": "dogrusal",
@@ -6128,7 +6128,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -6176,7 +6176,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -6224,7 +6224,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -6272,7 +6272,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -6320,7 +6320,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         120,
-        1200
+        1440
       ],
       [
         250,
@@ -6412,7 +6412,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -6458,7 +6458,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -6510,7 +6510,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -6562,7 +6562,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -6610,7 +6610,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -6656,11 +6656,11 @@ const VERI = {
     "fiyatCapalari": [
       [
         46,
-        600
+        900
       ],
       [
         46,
-        600
+        900
       ]
     ],
     "fiyatModu": "dogrusal",
@@ -6702,7 +6702,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -6754,7 +6754,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -6806,7 +6806,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
@@ -6852,7 +6852,7 @@ const VERI = {
     "fiyatCapalari": [
       [
         60,
-        600
+        900
       ],
       [
         250,
