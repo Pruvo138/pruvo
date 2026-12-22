@@ -118,12 +118,13 @@ const SYNC_SRC = capa("syncUrl", () => {
   return src;
 });
 
-/* 31 Eki: syncUrl ara sayfa gorunumune (aktifSayfa === RESIMDEN_SAYFA) uzandi. Sabit
-   index.html'den AYNEN ayiklanir (ikinci kopya yok); bulunamazsa FAIL-CLOSED kirmizi. */
-const RESIMDEN_SRC = capa("RESIMDEN_SAYFA", () => {
-  const mm = /  var RESIMDEN_SAYFA = "[^"]+";/.exec(INDEX);
-  assert(mm !== null, "index.html'de `var RESIMDEN_SAYFA = \"...\";` satiri YOK");
-  return mm[0].trim();
+/* 22 Ara 2026: "resimden uretim" ara sayfa gorunumu KALDIRILDI — syncUrl artik aktifSayfa /
+   RESIMDEN_SAYFA okumaz. Yoklugu FAIL-CLOSED olculur: sabit geri gelirse (gorunum geri
+   eklenirse) capa COKER; o gun sandbox'a bu degiskenler yeniden verilmelidir. */
+const ARA_SAYFA_YOK = capa("ara sayfa yok", () => {
+  assert(!/\bRESIMDEN_SAYFA\b/.test(INDEX) && !/\baktifSayfa\b/.test(INDEX),
+         "index.html'de RESIMDEN_SAYFA / aktifSayfa GERI GELMIS — syncUrl sandbox'i eksik kalir");
+  return "";
 });
 
 /* 🔴 syncUrl 11 Agu'da GORUNEN kategori etiketine uzandi (ic seri adi adres cubuginda
@@ -179,8 +180,8 @@ function kosum(baslangicUrl, durum) {
     "var activeBrand = " + JSON.stringify(durum.marka || "Tümü") + ";" +
     "var activeModel = " + JSON.stringify(durum.model || "Tümü") + ";" +
     "var query = " + JSON.stringify(durum.ara || "") + ";" +
-    // 31 Eki: syncUrl ara sayfa görünümüne uzandı; sabit index.html'den (RESIMDEN_SRC)
-    "var aktifSayfa = " + JSON.stringify(durum.sayfa || "") + ";" + RESIMDEN_SRC() + "\n" +
+    // 22 Ara 2026: ara sayfa gorunumu kaldirildi; yoklugu capayla olculur (deger bos dizgedir).
+    ARA_SAYFA_YOK() +
     GOR_ONEK + ATIF_SRC() + "\n" + SYNC_SRC() + "\nsyncUrl();", kutu);
   assert(basilan !== null, "syncUrl replaceState CAGIRMADI");
   return basilan;

@@ -536,6 +536,8 @@ baslik("== 2) 3x TAVAN (shop/src/konfigur.js:59 — 3 x fiyatCapalari[0][1]) hal
   const hatalar = [];
   let tavanVuran = 0;
   let dogrusalTavansiz = 0;
+  let dogrusalTavanAlti = 0;   // beklenen fiyati 3 x ilk capayi ASMAYAN (tavan baglayamaz) urun
+  let dogrusalCokBoy = 0;
   let tekBoy = 0;
   let hacimModlu = 0;
   // 31 Eki (Okan: Skan serisi de 100 TL/cm dogrusal): katalogda hacim modlu urun KALMADI. Hacim
@@ -581,10 +583,17 @@ baslik("== 2) 3x TAVAN (shop/src/konfigur.js:59 — 3 x fiyatCapalari[0][1]) hal
       const r = await baslat(YENI, [d1Satiri(u)],
         [{ id: u.id, malzeme: "ASA", renk: "Siyah", adet: 1, parametreler: { boy_mm: 300 } }]);
       const bek = FRONT.fiyatKurus(kf, FRONT.boyDuzelt(kf, 300), kat);
-      if (r.birimKurus !== bek || !(r.birimKurus > tavan)) {
+      // 22 Ara 2026 (dilimli fiyat): ilk capa yukseldi (ornek 120mm 1.200 -> 1.440 TL), bazi
+      // urunlerde 3 x ilk capa artik en buyuk boyun dogrusal fiyatinin USTUNDE kaliyor. O urunde
+      // tavan zaten baglayamaz -> "tavanin USTUNDE" iddiasi AYIRT EDEMEZ; yalniz Worker = site
+      // esitligi olculur ve urun ayri sayilir. Iddianin kendisi, beklenen fiyati tavani ASAN
+      // urunlerde aynen olculur; o kume bosalirsa set KIRMIZI yanar (asagida, vakum korumasi).
+      if (r.birimKurus !== bek || (bek > tavan && !(r.birimKurus > tavan))) {
         hatalar.push(u.id + ": dogrusal 300mm/ASA = " + r.birimKurus + " (beklenen " + bek +
                      ", tavan " + tavan + " USTUNDE olmali)");
-      } else { dogrusalTavansiz += 1; }
+      } else if (bek > tavan) { dogrusalTavansiz += 1; }
+      else { dogrusalTavanAlti += 1; }
+      dogrusalCokBoy += 1;
       continue;
     }
     hacimModlu += 1;
@@ -601,8 +610,12 @@ baslik("== 2) 3x TAVAN (shop/src/konfigur.js:59 — 3 x fiyatCapalari[0][1]) hal
   }
   not("300mm/ASA'da tavana kirpilan urun: " + tavanVuran + "/" + hacimModlu + " hacim modlu" +
       " (tavan = 3 x 500 TL = 150000 kurus) · dogrusal tavansiz: " + dogrusalTavansiz +
+      " · dogrusal, tavan baglayamaz (yalniz esitlik): " + dogrusalTavanAlti +
       " · tek boy (donmus, capa fiyati): " + tekBoy);
   if (hacimModlu === 0) { hatalar.push("hacim modlu konfigur urunu YOK — tavan kolu vakum"); }
+  if (dogrusalCokBoy > 0 && dogrusalTavansiz === 0) {
+    hatalar.push("dogrusal urunlerin HICBIRINDE beklenen fiyat tavani asmiyor — 'tavan YOK' iddiasi vakum");
+  }
   if (hatalar.length) {
     kirmizi += 1;
     hatalar.slice(0, 5).forEach((h) => ham.push("    ❌ " + h));

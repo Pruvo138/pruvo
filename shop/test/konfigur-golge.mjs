@@ -331,10 +331,12 @@ async function ikiYol(urun, kalem) {
 }
 
 // 31 Eki (Okan: "skan art ürünlerinide sadece 6-25cm arası üretüm, 100tl per cm yap"): seri
-// dogrusal -> 150 mm = 1.500 TL · 300 mm istegi 250'ye kirpilir, ASA 1,6 -> 4.000 TL.
+// dogrusal -> 300 mm istegi 250'ye kirpilir, ASA 1,6 -> 4.000 TL.
+// 22 Ara 2026 (dilimli fiyat): ilk capa 60 mm 600 -> 900 TL, son capa 250 mm 2.500 TL ayni ->
+// 150 mm = 900 + 1.600 x 90/190 = 1.657,89 -> 1.658 TL (165800 kurus). Kargo her tutarda 0.
 const k1 = await ikiYol(CAPA, { id: CAPA.id, malzeme: "PLA", renk: "Siyah", adet: 1,
                                 parametreler: { boy_mm: 150 } });
-iddia("capa 150mm/PLA birim = 150000 kurus (kolon VAR)", k1.a.birimKurus === 150000,
+iddia("capa 150mm/PLA birim = 165800 kurus (kolon VAR)", k1.a.birimKurus === 165800,
       "olculen=" + k1.a.birimKurus);
 // FAZ 4: fiyat kaynagi D1 kolonu -> kolon YOKSA konfigur kalemi FAIL-CLOSED 400 alir
 // (bundle'a ya da sabit katalog fiyatina DUSULMEZ). Bedeli o kalemin WhatsApp'a dusmesidir;
@@ -358,11 +360,11 @@ const ankaKalem = { id: ANKA.id, malzeme: "PLA", renk: "Siyah", adet: 1,
                     parametreler: { boy_mm: 150 } };
 const p3 = await prova(MOD, [d1Satiri(ANKA)], ankaKalem);
 const p3b = await prova(MOD, [d1Satiri(ANKA)], ankaKalem, { konfigurKolonu: false });
-iddia("anka-kusu 150mm/PLA /fiyat tutar = '1.750,00 TL' (kargo dahil)",
-      ["1.750,00 TL", "1750,00 TL"].includes(p3.govde.tutar), "olculen=" + p3.govde.tutar);
-iddia("anka-kusu tahsilat_kurus = 175000 (150000 urun + 25000 kargo)",
-      p3.govde.tahsilat_kurus === 175000 && p3.govde.urun_kurus === 150000 &&
-      p3.govde.kargo_kurus === 25000, JSON.stringify(p3.govde));
+iddia("anka-kusu 150mm/PLA /fiyat tutar = '1.658,00 TL' (kargo 0)",
+      ["1.658,00 TL", "1658,00 TL"].includes(p3.govde.tutar), "olculen=" + p3.govde.tutar);
+iddia("anka-kusu tahsilat_kurus = 165800 (165800 urun + 0 kargo)",
+      p3.govde.tahsilat_kurus === 165800 && p3.govde.urun_kurus === 165800 &&
+      p3.govde.kargo_kurus === 0, JSON.stringify(p3.govde));
 iddia("anka-kusu kolon YOKKEN provada da FAIL-CLOSED 400 (prova ile tahsilat AYRISMAZ)",
       p3b.kod === 400 && p3b.govde.hata === "konfigur-urun" && !p3b.govde.tutar,
       p3b.kod + "/" + p3b.govde.hata + " tutar=" + p3b.govde.tutar);
@@ -373,8 +375,8 @@ const pCapa1 = await prova(MOD, [d1Satiri(CAPA)],
   { id: CAPA.id, malzeme: "PLA", renk: "Siyah", adet: 1, parametreler: { boy_mm: 150 } });
 const pCapa2 = await prova(MOD, [d1Satiri(CAPA)],
   { id: CAPA.id, malzeme: "ASA", renk: "Siyah", adet: 1, parametreler: { boy_mm: 300 } });
-iddia("/fiyat: capa 150mm/PLA birim_kurus = 150000",
-      pCapa1.govde.satirlar && pCapa1.govde.satirlar[0].birim_kurus === 150000,
+iddia("/fiyat: capa 150mm/PLA birim_kurus = 165800",
+      pCapa1.govde.satirlar && pCapa1.govde.satirlar[0].birim_kurus === 165800,
       JSON.stringify(pCapa1.govde.satirlar));
 iddia("/fiyat: capa 300mm/ASA birim_kurus = 400000",
       pCapa2.govde.satirlar && pCapa2.govde.satirlar[0].birim_kurus === 400000,
@@ -450,8 +452,8 @@ const D1_BEKLENEN = FRONT.fiyatKurus(bozukKonf, FRONT.boyDuzelt(bozukKonf, 150),
 const rf = await baslat(MOD, [farkliSatir],
                         { id: CAPA.id, malzeme: "PLA", renk: "Siyah", adet: 1,
                           parametreler: { boy_mm: 150 } });
-iddia("TAHSILAT D1 SEMASINI IZLIYOR (" + D1_BEKLENEN + " kurus, bundle capasi 150000 DEGIL)",
-      rf.birimKurus === D1_BEKLENEN && rf.birimKurus !== 150000, "olculen=" + rf.birimKurus);
+iddia("TAHSILAT D1 SEMASINI IZLIYOR (" + D1_BEKLENEN + " kurus, bundle capasi 165800 DEGIL)",
+      rf.birimKurus === D1_BEKLENEN && rf.birimKurus !== 165800, "olculen=" + rf.birimKurus);
 iddia("artefakt driftu GORUNUR: tam 1 log yazildi", rf.loglar.length === 1,
       JSON.stringify(rf.loglar));
 const kayit = rf.loglar.length ? JSON.parse(rf.loglar[0].replace("konfigur-golge ", "")) : {};
@@ -494,11 +496,11 @@ iddia("D1'de VAR / bundle'da YOK -> durum 'bundle-eksik' KAYDEDILDI (pencere say
       kBE.durum === "bundle-eksik", JSON.stringify(kBE));
 // 🔴 FAZ 4 KAZANIMI: bu pencere KAPANDI. Eskiden bu kalem 400 aliyordu (satis kaybi);
 // artik sema D1'den okundugu icin DOGRU kurusla 200 doner — deploy beklemeden.
-iddia("... ve PENCERE KAPANDI: 200 + D1 semasindan DOGRU kurus (150000)",
-      rBundleEksik.kod === 200 && rBundleEksik.birimKurus === 150000,
+iddia("... ve PENCERE KAPANDI: 200 + D1 semasindan DOGRU kurus (165800)",
+      rBundleEksik.kod === 200 && rBundleEksik.birimKurus === 165800,
       rBundleEksik.kod + " birim=" + rBundleEksik.birimKurus);
 iddia("... ve artefaktin bayat oldugu YINE DE kayda gecti (deploy hatirlaticisi)",
-      kBE.d1_kurus === 150000, String(kBE.d1_kurus));
+      kBE.d1_kurus === 165800, String(kBE.d1_kurus));
 
 const rBozuk = await baslat(MOD, [d1Satiri(CAPA, "{bozuk-json")],
                             { id: CAPA.id, malzeme: "PLA", renk: "Siyah", adet: 1,
