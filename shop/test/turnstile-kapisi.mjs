@@ -211,10 +211,20 @@ iddia("V9b api.js ILK YUKTE DEGIL: <script src=...challenges...> etiketi YOK",
 // gecer ve o fonksiyon yalniz odeme formu acilinca cagrilir.
 const apiGecis = html.split(API_URL).length - 1;
 iddia("V9c api.js adresi TEK yerde (sabit) gecer", apiGecis === 1, "adet=" + apiGecis);
-iddia("V9d turnstileYukle() YALNIZ odeme formu acilinca cagrilir",
-  (html.split(/turnstileYukle\(\)/).length - 1) === 2 &&      // tanim disi 1 cagri + 1 ic cagri yok
-  /function odemeFormuGoster\(ac\)\{\s*\n\s*if\(ac\)\{ turnstileYukle\(\); \}/.test(html),
+// 23 Ara 2026: blok artik baska cagrilar da tasiyor (odeme donus kutusu, form olayi). Olculen sey
+// blogun TEK satirlik olmasi degil, cagrinin `if(ac)` ICINDE ve TEK olmasidir; asagidaki iki mutant
+// desenin gevsemedigini her kosumda gosterir.
+const v9dTutar = (h) =>
+  (h.split(/turnstileYukle\(\)/).length - 1) === 2 &&      // tanim + TEK cagri
+  /function odemeFormuGoster\(ac\)\{\s*\n\s*if\(ac\)\{ turnstileYukle\(\);[^{}\n]*\}/.test(h);
+iddia("V9d turnstileYukle() YALNIZ odeme formu acilinca cagrilir", v9dTutar(html),
   "cagri sayisi=" + (html.split(/turnstileYukle\(\)/).length - 1));
+const v9dKosulsuz = html.replace("if(ac){ turnstileYukle();", "turnstileYukle(); if(ac){");
+iddia("M2 mutant (cagri if(ac) disina cikti) V9d'yi KIRMIZI yakar",
+  v9dKosulsuz !== html && !v9dTutar(v9dKosulsuz), "mutant sag kaldi ya da capa yok");
+const v9dIlkYuk = html.replace("function turnstileYukle(){", "turnstileYukle();\n  function turnstileYukle(){");
+iddia("M3 mutant (ilk yukte de cagrilir) V9d'yi KIRMIZI yakar",
+  v9dIlkYuk !== html && !v9dTutar(v9dIlkYuk), "mutant sag kaldi ya da capa yok");
 iddia("V9e cevaptan sonra turnstile.reset() cagrilir (jeton tek kullanimlik)",
   /turnstile\.reset\(turnstileWidget\)/.test(html) &&
   (html.split(/turnstileSifirla\(\);/).length - 1) >= 2, "reset kablolamasi eksik");
