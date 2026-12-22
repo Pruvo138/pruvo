@@ -68,21 +68,21 @@ MUTANTLAR = [
     # yeni bir olay eklendiginde de yerinde kalir.
     ("M5 satin alma beyaz listeye eklenir (cift sayim yolu acilir)",
      "tools/build.py",
-     "'generate_lead'];",
-     "'generate_lead','purchase'];",
+     "'odeme_formu_acildi'];",
+     "'odeme_formu_acildi','purchase'];",
      True),
 
     # --- K388 yeni guard: beyaz liste == huni ayagi ∪ BEYAN EDILEN GA4-only kume ---
     ("M11 BEYAN EDILMEMIS bir olay beyaz listeye eklenir (kapsam genislemesi)",
      "tools/build.py",
-     "'generate_lead'];",
-     "'generate_lead','beyan_edilmemis_olay'];",
+     "'odeme_formu_acildi'];",
+     "'odeme_formu_acildi','beyan_edilmemis_olay'];",
      True),
 
     ("M12 beyan edilen GA4-only olay beyaz listeden DUSER (beyan <-> liste ayrisir)",
      "tools/build.py",
-     "'begin_checkout','generate_lead'];",
-     "'begin_checkout'];",
+     "'begin_checkout','generate_lead','odeme_formu_acildi'];",
+     "'begin_checkout','odeme_formu_acildi'];",
      True),
 
     ("M13 beyan VAR ama cagri yeri YOK (olu beyan) — UC uretecin UCUNDE de sokulur",
@@ -131,6 +131,27 @@ MUTANTLAR = [
      '      if(typeof window.pruvoMetaTrack === "function"){ window.pruvoMetaTrack("InitiateCheckout", icVeri); }\n'
      '      if(typeof window.pruvoMetaTrack === "function"){ window.pruvoMetaTrack("AddPaymentInfo", icVeri); }',
      True),
+
+    # --- 22 Ara 2026 (sepet dalga 1): odeme_formu_acildi olayinin kendi vakalari ---
+    ("M14 yeni olay beyaz listeden DUSER ama cagri yeri kalir (beyan <-> liste ayrisir)",
+     "tools/build.py",
+     "'generate_lead','odeme_formu_acildi'];",
+     "'generate_lead'];", True),
+
+    ("M15 odeme_formu_acildi beyan VAR ama cagri yeri YOK (olu beyan)",
+     "index.html",
+     'window.pruvoGA4Track("odeme_formu_acildi", oVeri);',
+     "/* sokuldu */", True),
+
+    ("M16 form acilisi her cagrida atesler (sepet oturumu basina 1 kurali kalkar)",
+     "index.html",
+     "    if(odemeFormuAcildiGitti){ return; }\n",
+     "", True),
+
+    ("M17 form acilis olayina musteri alani sizar",
+     "index.html",
+     '      var oVeri = { currency: "TRY", items: oKalemler };',
+     '      var oVeri = { currency: "TRY", items: oKalemler, musteri_adi: "Ahmet Yilmaz" };', True),
 
     ("K1 KONTROL yalniz yorum metni degisir (davranis AYNI)",
      "index.html",
