@@ -235,13 +235,32 @@ def _ad_kelime_kisalt(ad, maks):
     return cut
 
 
+# META ACIKLAMA KAYNAGI (22 Ara 2026 olcumu): aciklamaya sonradan eklenen DOKUM satirlari
+# ("- Model dosyasi: 1 dosya, 1 parca (...)" / "- Uyum: ...") sayfa govdesinde liste maddesidir;
+# arama sonucundaki tanitim satirina girdiklerinde 3.565 urunde cumle yerine dosya sayimi
+# gorunuyordu (aciklamasi 158 karakterden kisa olan urunlerde dokum metnin ICINE dusuyor).
+# Meta aciklama (description / og / twitter) bu satirlar CIKARILMIS metinden uretilir; sayfa
+# govdesi, JSON-LD `description` ve feed AYNEN kalir. Cikarma sonrasi metin bos kalirsa
+# (aciklamanin tamami dokumse) eski davranisa dusulur — bos meta uretilmez.
+# Kabul: tools/meta-aciklama-dokum-test.py
+_META_DOKUM_SATIRI_RE = re.compile(r"^\s*-\s+(?:Model dosyası|Uyum)\s*:")
+
+
+def meta_kaynak(aciklama):
+    """Aciklama -> meta aciklamanin uretilecegi TEK satirlik metin (dokum satirlari haric)."""
+    ham = aciklama or ""
+    satirlar = [ln for ln in ham.split("\n") if not _META_DOKUM_SATIRI_RE.match(ln)]
+    temiz = re.sub(r"\s+", " ", " ".join(satirlar)).strip()
+    return temiz or re.sub(r"\s+", " ", ham).strip()
+
+
 def _meta_dalga1(metin, oneki=""):
     """≤160, önce cümle sınırı, yoksa kelime sınırı, "…" YOK. oneki metnin BAŞINA eklenir.
 
     oneki parantez ayrıntısıdını (başlıktan düşen). Toplam ≤160 olmalı.
     Önce oneki eklenmiş metin hazırlanır, sonra 160'a indirilir.
     """
-    temiz = re.sub(r"\s+", " ", (metin or "")).strip()
+    temiz = meta_kaynak(metin)
     if oneki:
         temiz = (oneki + temiz).strip()
     if len(temiz) <= 160:
@@ -337,7 +356,10 @@ def load_products(path=JSON_PATH):
 # kelimenin kendisi degil, kelimenin PARAMETRIK SERININ etiketi olarak gorunmesidir.
 GIZLI_SERI_KARARI = {
     # ic ad -> musteriye gorunen etiket (None = ad publikte guvenli, oldugu gibi kalir)
-    "Jeneratör": "Ölçüye Özel Üretim",   # sari/parametrik seri; banner dili "Ölçüne özel"
+    # 22 Ara 2026 (Okan): "Ölçüye Özel Üretim" gorunur adi KALKTI (parametrik urunler ve iki ana
+    # sayfa karti silindi). "Jeneratör" artik yalniz 18 GERCEK jenerator yedek parcasinin kategori
+    # adidir: kelime musterinin ARADIGI kelimedir -> ad publikte guvenli (None).
+    "Jeneratör": None,
     "Skan Art": None,                    # seri adi ana sayfa banner'inda ZATEN yaziyor
 }
 _karar_eksik = [k for k in NAV_GIZLI if k not in GIZLI_SERI_KARARI]
@@ -865,7 +887,6 @@ YAYIN_DIR = "_yayin"
 # build tarafından yazdığı _yayin/site-varliklari.txt manifestinden okur.
 SOYULACAK_JS = ("secenekler.js", "konfigur.js",
                 "jenerator/hacim.js", "jenerator/konfigurator.js", "jenerator/viewer.js",
-                "foto-uretim-veri.js", "foto-uretim.js",
                 "filament-veri.js", "taban-fiyatlar.js")
 
 
@@ -2518,7 +2539,8 @@ BUYUK_BUTONLAR_HTML = (
 #      panelden "14 gun cayma hakkiniz vardir" ibaresini BILEREK kaldirmisti.
 #      `cayma-beyani-kapisi.py` CAYMA_RE deseni "iade" kelimesini YAKALAMIYOR —
 #      kapinin korlugu izin DEGILDIR. Onun yerine yasal sayfaya LINK verilir.
-#   2. KARGO UCRETI / bedava esigi YAZILMAZ (marka kurali; `kargo-pazarlama-kapisi.py`).
+#   2. KARGO UCRETI / bedava esigi YAZILMAZ (tutar/esik; fiyat blogundaki sabit
+#      "Tüm ürünlerde ücretsiz kargo" seridi Okan kararidir, 22 Ara — KARGO_SERIT_HTML).
 #   3. TESLIM SURESI BURAYA KOPYALANMAZ. Sure zaten SINIF BEYANI blogunda
 #      (`.sinif-beyan`, tek kaynak `secenekler.js` BEYAN) yazilidir ve serit o blogun
 #      HEMEN ALTINA konumlanir. Ikinci kopya B4'un "blok bayt-birebir" iddiasini ve
@@ -3078,7 +3100,7 @@ def kategori_hub_url(kat, gorunur_kat):
 
 def meta_desc(p):
     """Ürün açıklamasından ~160 karakterlik temiz meta açıklama üret."""
-    txt = re.sub(r"\s+", " ", (p.get("aciklama") or "")).strip()
+    txt = meta_kaynak(p.get("aciklama"))
     if len(txt) > 158:
         txt = txt[:158].rsplit(" ", 1)[0] + "…"
     return txt
@@ -3212,12 +3234,19 @@ def eski_fiyat_html(p):
             % (kurus, esc(metin)))
 
 
+# Ucretsiz kargo seridi (Okan karari, 22 Ara): tum urunlerde gonderim ucretsiz; fiyatin hemen
+# altinda sabit metin (tutar/esik YOK). Stil SATIR-ICI: ortak CSS'e kural eklenmez (varlik-test CSS
+# bayt-esitligi beyan tablosuna satir eklemeyi gerektirirdi). Her urun sayfasinda fiyat blogu bu yardimciyla kurulur.
+KARGO_SERIT_HTML = ('<div class="kargo-serit" style="margin:6px 0 14px;font-size:13px;font-weight:700;'
+                     'line-height:1.4;color:#178a44">Tüm ürünlerde ücretsiz kargo</div>')
+
+
 def fiyat_satiri(eski_html, ic_html):
     """Eski fiyat VARSA guncel fiyatla yan yana tek satir; YOKSA fiyat blogu bugunku gibi
-    TEK BASINA basilir (eski_fiyat tasimayan sayfalar bayt-esit kalir)."""
+    TEK BASINA basilir. Her iki durumda fiyatin altina ucretsiz kargo seridi eklenir."""
     if not eski_html:
-        return ic_html
-    return '<div class="fiyat-satiri">%s%s</div>' % (eski_html, ic_html)
+        return ic_html + KARGO_SERIT_HTML
+    return '<div class="fiyat-satiri">%s%s</div>' % (eski_html, ic_html) + KARGO_SERIT_HTML
 
 
 def feed_id(pid):
@@ -5770,6 +5799,10 @@ def uret_taban_fiyatlar():
     Karar aile_satis_kapali_mi()'den gelir — ikinci kural kopyası YOK."""
     harita = {}
     kapali = {}
+    # 22 Ara 2026: şeması duran ama ürünü katalogdan SİLİNMİŞ id haritaya GİRMEZ —
+    # silinen ürünün tutarı (ve "satışa kapalı" işareti) yayına çıkmaz. Şema dizini
+    # kaynak arşividir; yayına çıkan küme katalogdaki parametrik ürünlerdir.
+    katalogda = {p.get("id") for p in load_products() if p.get("parametrik")}
     if os.path.isdir(JEN_URUN_DIR):
         for ad in sorted(os.listdir(JEN_URUN_DIR)):
             if not ad.endswith(".json"):
@@ -5777,6 +5810,8 @@ def uret_taban_fiyatlar():
             with open(os.path.join(JEN_URUN_DIR, ad), encoding="utf-8") as f:
                 sema = json.load(f)
             pid = sema.get("id") or ad[:-5]
+            if pid not in katalogda:
+                continue
             if aile_satis_kapali_mi(sema):
                 kapali[pid] = 1
                 continue
@@ -5970,6 +6005,15 @@ def main():
     # Tablo-katalog tutarliligi build'de DEGIL nobette olculur
     # (`cf-bulk-yonlendirme.py --kendini-test` A10): kirpilmis katalogla koşan kopya
     # nobetcileri hedef urunu bulamaz ve build'i yanlis yere durdururdu.
+
+    # SILINEN URUN ADRESLERI (22 Ara 2026): 24 urun katalogdan silindi. Build bu adresler icin
+    # urun/ altina sayfa YAZMAZ (URUN_YONLENDIRMELERI ile ayni kural: urun/*/index.html'i tarayan
+    # butunluk/JSON-LD kapilari her dosyayi URUN sayar). Kalici 301 Cloudflare toplu yonlendirme
+    # listesinin isidir; burada yalniz tablo dogrulanir (silinen id katalogda geri gelmis OLAMAZ).
+    sil_hatalar, sil_sayi = yonlendirmeler.dogrula_silinen([p["id"] for p in products])
+    if sil_hatalar:
+        raise SystemExit("SILINEN URUN TABLOSU BOZUK (fail-closed):\n  " + "\n  ".join(sil_hatalar))
+    print("SILINEN URUN ADRESI: %d kayit dogrulandi (urun/ altinda sayfa uretilmez)." % sil_sayi)
 
     # LANDING HUB — additive ek modül (tools/landing_hub_build.py). 166+ uzun-kuyruk landing'i
     # (CONTENT_PAGES) TEK crawlable dizin sayfasında listeler; landing'ler bugüne dek yalnız

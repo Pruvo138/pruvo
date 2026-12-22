@@ -889,6 +889,7 @@ urun-gorsel-koken/
 # shop/ (pruvo-shop worker) — sirlar ve yerel durum ASLA repoya girmez (repo PUBLIC):
 shop/.dev.vars
 shop/.wrangler/
+shop/.wrangler-kabul-test.toml
 shop/node_modules/
 # siparis dosyasi yoklama/indirme ciktilari (musteri fotografindan tureyebilir; repo PUBLIC — BaBa 20 Eki 13:4x)
 shop/cikti/

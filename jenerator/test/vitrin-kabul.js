@@ -1,29 +1,25 @@
 #!/usr/bin/env node
 /**
- * PRUVO "Jeneratör" GIZLI KATEGORI + SARI KART FIYATI + BANNER kabul testleri
+ * PRUVO ana sayfa vitrin kabul testleri (Jeneratör gizli kategorisi + vitrin on blogu + uc sozlesmesi)
  * (mimar paketi, 17 Tem gece — Okan kararı: 4 kalem).
  *
  *   node jenerator/test/vitrin-kabul.js
  *
  * NE SINANIR (kabul kriterleri birebir):
- *  1 VERI: urunler.json'daki TUM parametrik urunlerin kategorisi "Jeneratör".
- *  2 NAV: ana sayfa kategori menusunde "Jeneratör" YOK (gizli kategori) ama 12 gorunur
- *    kategori + "Tümü" tam.
- *  3 LINK: ?kategori=Jeneratör calisir — baslik "Jeneratör Ürünleri", gridde SADECE
- *    parametrik urunler, banner bu gorunumde YOK. Kaynak, ozet.json'daki ayrik
- *    `parametrik` havuzudur; ayni kategori etiketli genel parcalar sizamaz.
- *  4 KART FIYATI: sari kartta "X TL'den başlayan" — X, jenerator/urunler/<id>.json
- *    tabanFiyatTL'sinden (TEK KAYNAK, elle kopya yok; bicim secenekler.js kurusMetni).
- *    Harita yuklenmemisse (build calismamis) eski "Ölçüye özel fiyat" fallback'i.
- *    SATISA KAPALI ailede (hacim dogrulamasindan gecmemis — secenekler.js
- *    hacimDogrulanmisMi) kart SAYISAL TUTAR BASMAZ: urun sayfasiyla AYNI cumleyi
- *    gosterir (2026-08-04'te olculen canli kusur; tutar hic hesaplanmiyor, sepet
- *    sunucuda 400 ile reddediliyordu).
- *  5 BANNER: ana sayfa gorunumunde VAR (?kategori=Jeneratör'e link verir), arama
- *    gorunumunde YOK.
- *  6 VITRIN: ana sayfanin ilk 4 karti sari (parametrik) — mevcut davranis KALIR.
- *  7 URETIM: `python3 tools/build.py --sadece-taban` taban-fiyatlar.js uretir ve icerigi
- *    semalardaki tabanFiyatTL ile BIREBIR ayni (deploy'un yayina koydugu artefakt).
+ *  22 Ara 2026 — OLCUYE OZEL SERI KATALOGDAN SILINDI. Seriye ait iddialar (sari kart
+ *  fiyati, seri banner'i, seri gorunumu) kaldirildi ya da TERS cevrildi; asagidaki liste
+ *  bugun olculendir.
+ *  1 VERI: urunler.json'da 0 parametrik urun · ozet.json parametrik havuzu bos · index.html'de
+ *    seri banner'i markup'i yok. Seri geri eklenirse KIRMIZI yanar.
+ *  2 NAV: ana sayfa kategori menusunde "Jeneratör" YOK (gizli kategori), gorunur liste tam.
+ *  3 LINK: ?kategori=Jeneratör GERCEK jenerator parcalarini gosterir (sayac + kartlar),
+ *    olcuye ozel rozetli kart YOK.
+ *  6 VITRIN: ana sayfanin ilk slotlari ON BLOK'tan (donmus kategori capasi, 32 sabit tohum);
+ *    hicbir blok seri havuzundan beslenmez.
+ *  7 URETIM: `python3 tools/build.py --sadece-taban` taban-fiyatlar.js uretir ve id kumesi
+ *    katalogdaki parametrik urunlerle BIREBIR aynidir (bugun: bos).
+ *  8 KART SEKLI: testin edge kart projeksiyonu build.py kart_ozeti ile birebir.
+ *  9 UC SOZLESMESI: ana sayfa aga cikmaz; kategori /katalog, arama /ara parametreleri.
  *
  * NASIL: index.html'in inline scripti + secenekler.js node:vm icinde minimal DOM
  * taklitiyle GERCEKTEN calistirilir (shop/test/sepet-panel.js deseni) — kod kopyalanmaz,
@@ -142,10 +138,6 @@ for (const u of PARAMETRIK) {
    GERCEKTEN cagrilarak alinir (elle ikinci kopya yazilmaz; urun sayfasi da ayni cumleyi basar). */
 const FIYATSIZ_METIN = SECENEK.satirOzeti(
   null, { parametreler: {}, parametrik_fiyat_kurus: null, adet: 1 }).fiyatMetni;
-function beklenenKartMetni(id) {
-  if (id in TABAN) { return SECENEK.kurusMetni(Math.round(TABAN[id] * 100)) + "'den başlayan"; }
-  return (id in KAPALI) ? FIYATSIZ_METIN : "Ölçüye özel fiyat";
-}
 
 // ------------------------------------------------------------- minimal DOM takliti
 // (shop/test/sepet-panel.js deseninin vitrine uyarlanmis hali)
@@ -483,15 +475,29 @@ function rapor(ad, hatalar, detay) {
 
 /** 1 — VERI: tum parametrik urunler "Jeneratör" kategorisinde */
 function test1Veri() {
+  /* 22 Ara 2026 — OLCUYE OZEL SERI KATALOGDAN SILINDI. Iddia TERS CEVRILDI: eski hali
+     "en az bir parametrik urun var ve hepsi Jeneratör" idi. Yeni hali silmenin UC yuzeyde
+     de tam oldugunu olcer; seri geri eklenirse burasi KIRMIZI yanar ve eski kabul
+     testleri (kart fiyati, banner, seri gorunumu) geri getirilmeden yayin inmez. */
   const hatalar = [];
-  if (PARAMETRIK.length === 0) { hatalar.push("urunler.json'da hic parametrik urun yok"); }
-  for (const u of PARAMETRIK) {
-    if (u.kategori !== "Jeneratör") {
-      hatalar.push(u.id + " kategorisi '" + u.kategori + "' (Jeneratör olmali)");
-    }
+  if (PARAMETRIK.length !== 0) {
+    hatalar.push("urunler.json'da " + PARAMETRIK.length + " parametrik urun var (0 olmali): " +
+      PARAMETRIK.slice(0, 3).map((u) => u.id).join(", "));
   }
-  rapor("1 veri: " + PARAMETRIK.length + " parametrik urun kategori=Jeneratör", hatalar,
-    PARAMETRIK.length + " urun");
+  if (!Array.isArray(OZET.parametrik)) {
+    hatalar.push("ozet.json 'parametrik' alani dizi degil (sema kaymis) — OLCULEMEDI");
+  } else if (OZET.parametrik.length !== 0) {
+    hatalar.push("ozet.json parametrik havuzunda " + OZET.parametrik.length + " kart (0 olmali)");
+  }
+  if (/id\s*=\s*["']jenBanner["']/.test(INDEX)) {
+    hatalar.push("index.html'de seri banner'i (jenBanner) markup'i hala duruyor");
+  }
+  if (URUNLER.length < 1000) {
+    hatalar.push("fikstur: urunler.json " + URUNLER.length + " urun — katalog okunamadi, " +
+      "'0 parametrik' iddiasi BOS kosuyor");
+  }
+  rapor("1 veri: olcuye ozel seri SILINDI (0 parametrik urun · ozet havuzu bos · banner yok)",
+    hatalar, URUNLER.length + " urunde 0 parametrik");
 }
 
 /** 2 — NAV: kategori menusunde Jeneratör YOK, gorunur liste tam */
@@ -547,178 +553,56 @@ async function test2Nav() {
     hatalar, a.length + "/" + b.length + "/" + c.length + "/" + d.length + " nav ogesi, Jeneratör+Figür+Fidget yok");
 }
 
-/** 3 — LINK: ?kategori=Jeneratör gorunumu calisir; banner bu gorunumde YOK */
+/** 3 — LINK: ?kategori=Jeneratör gorunumu GERCEK jenerator parcalarini gosterir.
+ *
+ * 22 Ara 2026 — olcuye ozel seri silindi. Bu adres artik SIRADAN bir kategori gorunumudur:
+ * eski iddia ("gridde YALNIZ parametrik urunler, banner gizli") ters cevrildi. Eski test 4
+ * (sari kart fiyati) ve test 5 (seri banner'i) seriyle birlikte KALDIRILDI; yokluklari
+ * test 1'de olculur (0 parametrik urun · banner markup'i yok). */
 async function test3JeneratorGorunumu() {
   const hatalar = [];
-  const s = await sayfaKur({ search: SERI_ARAMASI, tabanHarita: TABAN });
-  /* CEVIRI TABLOSU OKUNDU MU — sessiz yastik nobeti. Tablo cozulemezse yukaridaki iki
-     yardimci KIMLIGE duser ve bu testin (3/5/6) tamami "ic ad = gorunen ad" varsayimina
-     geri doner; o hal SESSIZCE yesil yanardi. Tablonun VARLIGI ayri iddiadir; ICERIGI
-     (hangi seri cevriliyor) bilerek iddia EDILMEZ — seri adi publike acilirsa esleme
-     mesru olarak bosalir ve burasi yalanci kirmizi vermemeli. */
   if (KATEGORI_ALIAS === null) { hatalar.push("index.html'de KATEGORI_ALIAS cozulemedi"); }
   if (KATEGORI_GORUNUR === null) { hatalar.push("index.html'de KATEGORI_GORUNUR cozulemedi"); }
-  /* BASLIK musteriye gorunen etiketi tasir — beklenti VERIDEN turetilir, elle yazilmaz. */
-  const beklenenBaslik = gorunurKategori("Jeneratör") + " Ürünleri";
-  if (s.el("sectionTitle").textContent !== beklenenBaslik) {
-    hatalar.push("baslik '" + s.el("sectionTitle").textContent +
-      "' (beklenen '" + beklenenBaslik + "')");
-  }
-  const kartlar = s.kartlar();
-  // Ilk sayfa IKI modda da PAGE_SIZE ile sinirli (edge: /katalog boy=PAGE_SIZE; yerel:
-  // slice(0, shown) ve shown=PAGE_SIZE). Sari seri PAGE_SIZE'i asarsa bu sayi kirpilir —
-  // o yuzden beklenti min() ile yazilir, TOPLAM ise resultCount'tan ayrica dogrulanir.
-  const beklenenKart = Math.min(PARAMETRIK.length, PAGE_SIZE);
-  if (kartlar.length !== beklenenKart) {
-    hatalar.push("gridde " + kartlar.length + " kart (beklenen " + beklenenKart + ")");
-  }
-  if (s.el("resultCount").textContent !== PARAMETRIK.length + " ürün") {
-    hatalar.push("toplam sayaci '" + s.el("resultCount").textContent +
-      "' (beklenen '" + PARAMETRIK.length + " ürün')");
-  }
-  for (const c of kartlar) {
-    const k = kartBilgi(c);
-    if (!k.parametrik) { hatalar.push("parametrik olmayan kart sizdi: " + k.baslik); }
-  }
-  if (s.el("jenBanner").style.display !== "none") {
-    hatalar.push("banner kategori gorunumunde gizlenmedi (display='" +
-      s.el("jenBanner").style.display + "')");
-  }
-  /* 🔴 YENI EKSEN (12 Agu): IC AD adresi AYRI bir gorunumdur ve o kategorinin GERCEK
-     (parametrik olmayan) parcalarini GOSTERMEK ZORUNDADIR. Once bu adres seri
-     gorunumune dusuyordu; sonuc: 17 gercek jenerator yedek parcasinin breadcrumb'i
-     kendi urununu gostermeyen bir sayfaya gidiyordu (sessiz kusur — sayfa 200,
-     gorunum aciliyor, urun YOK). */
-  const gercekler = URUNLER.filter(
-    (u) => (u.kategori || "") === "Jeneratör" && !u.parametrik);
+  const gercekler = URUNLER.filter((u) => (u.kategori || "") === "Jeneratör");
   if (!gercekler.length) {
-    hatalar.push("fikstur: kategoriyi paylasan parametrik OLMAYAN urun yok — " +
-      "ic-ad gorunumu iddiasi BOS kosuyor");
-  } else {
-    const g = await sayfaKur({ search: IC_AD_ARAMASI, tabanHarita: TABAN });
-    const gorunen = new Set(g.kartlar().map((c) => kartBilgi(c).baslik));
-    const toplam = g.el("resultCount").textContent;
-    if (toplam !== (PARAMETRIK.length + gercekler.length) + " ürün") {
-      hatalar.push("ic-ad gorunumu toplam sayaci '" + toplam + "' (beklenen '" +
-        (PARAMETRIK.length + gercekler.length) + " ürün')");
+    hatalar.push("fikstur: katalogda Jeneratör kategorili urun yok — gorunum iddiasi BOS kosuyor");
+  }
+  /* Musteriye gorunen etiketle ve ic adla acilan iki adres de olculur (ceviri tablosu bugun
+     bos oldugu icin ayni adrese cozulurler; tablo dolarsa ikisi de ayni parcalari gostermeli). */
+  const adresler = Array.from(new Set([SERI_ARAMASI, IC_AD_ARAMASI]));
+  let cizilen = 0;
+  for (const adres of adresler) {
+    const s = await sayfaKur({ search: adres, tabanHarita: TABAN });
+    const beklenenBaslik = gorunurKategori("Jeneratör") + " Ürünleri";
+    if (s.el("sectionTitle").textContent !== beklenenBaslik) {
+      hatalar.push(adres + ": baslik '" + s.el("sectionTitle").textContent +
+        "' (beklenen '" + beklenenBaslik + "')");
+    }
+    const kartlar = s.kartlar();
+    cizilen = kartlar.length;
+    // Ilk sayfa PAGE_SIZE ile sinirli; TOPLAM ayrica resultCount'tan dogrulanir.
+    const beklenenKart = Math.min(gercekler.length, PAGE_SIZE);
+    if (kartlar.length !== beklenenKart) {
+      hatalar.push(adres + ": gridde " + kartlar.length + " kart (beklenen " + beklenenKart + ")");
+    }
+    if (s.el("resultCount").textContent !== gercekler.length + " ürün") {
+      hatalar.push(adres + ": toplam sayaci '" + s.el("resultCount").textContent +
+        "' (beklenen '" + gercekler.length + " ürün')");
+    }
+    const gorunen = new Set();
+    for (const c of kartlar) {
+      const k = kartBilgi(c);
+      gorunen.add(k.baslik);
+      if (k.parametrik) { hatalar.push(adres + ": olcuye ozel rozetli kart cizildi: " + k.baslik); }
     }
     const eksik = gercekler.filter((u) => !gorunen.has(u.baslik));
-    /* Ilk sayfa PAGE_SIZE ile kirpilir; kirpma yuzunden yanlis kirmizi yakmamak icin
-       KART iddiasi yalniz sayaca sigan halde olculur, sayac iddiasi HER halde kosar. */
-    if (PARAMETRIK.length + gercekler.length <= PAGE_SIZE && eksik.length) {
-      hatalar.push("ic-ad gorunumunde gercek parca gorunmuyor: " +
+    if (gercekler.length <= PAGE_SIZE && eksik.length) {
+      hatalar.push(adres + ": gercek parca gorunmuyor: " +
         eksik.slice(0, 3).map((u) => u.baslik).join(" ; "));
     }
   }
-  rapor("3 seri gorunumu + banner gizli + IC AD gorunumu gercek parcalari gosteriyor",
-    hatalar, kartlar.length + " sari kart, baslik dogru, banner yok, ic-ad gorunumu dolu");
-}
-
-/** 4 — KART FIYATI: sema tabaniyla birebir; harita yokken fallback */
-async function test4KartFiyati() {
-  const hatalar = [];
-  const s = await sayfaKur({
-    search: SERI_ARAMASI, tabanHarita: TABAN, kapaliHarita: KAPALI });
-  const idyeBaslik = {};
-  for (const u of PARAMETRIK) { idyeBaslik[u.baslik] = u.id; }
-  let dogru = 0;
-  for (const c of s.kartlar()) {
-    const k = kartBilgi(c);
-    const id = idyeBaslik[k.baslik];
-    if (!id) { hatalar.push("kart basligi katalogda yok: " + k.baslik); continue; }
-    const beklenen = beklenenKartMetni(id);
-    if (k.fiyat !== beklenen) {
-      hatalar.push(id + " karti '" + k.fiyat + "' (beklenen '" + beklenen + "')");
-    } else { dogru++; }
-  }
-  // Spec ornekleri sabitle: o-ring 100 TL, adaptor 150 TL
-  if (TABAN["olcuye-ozel-oring-conta"] === 100 &&
-      beklenenKartMetni("olcuye-ozel-oring-conta") !== "100,00 TL'den başlayan") {
-    hatalar.push("o-ring beklenen metin bicimi bozuk");
-  }
-  /* SATIS KAPISI — POZITIF + NEGATIF eksen ayni gorunumde olculur: kapali ailenin
-     kartinda SAYISAL TL olmamali ve aciklayici cumle olmali; kapi bosa kosmasin diye
-     en az 1 kapali kart gorulmus olmali. */
-  let kapaliGorulen = 0;
-  for (const c of s.kartlar()) {
-    const k = kartBilgi(c);
-    const id = idyeBaslik[k.baslik];
-    if (!id || !(id in KAPALI)) { continue; }
-    kapaliGorulen++;
-    if (/\d[\d.]*,\d\d\s*TL/.test(k.fiyat)) {
-      hatalar.push("SATISA KAPALI " + id + " kartinda sayisal tutar var: '" + k.fiyat + "'");
-    }
-    if (k.fiyat !== FIYATSIZ_METIN) {
-      hatalar.push("SATISA KAPALI " + id + " kartinda aciklayici cumle yok: '" + k.fiyat + "'");
-    }
-  }
-  if (Object.keys(KAPALI).length > 0 && kapaliGorulen === 0) {
-    hatalar.push("kapali aile ekseni BOS kostu (hic kapali kart olculmedi)");
-  }
-  // Fallback: harita yuklenmemis sayfada (build calismamis / 404) eski metin
-  const f = await sayfaKur({ search: SERI_ARAMASI });
-  for (const c of f.kartlar()) {
-    const k = kartBilgi(c);
-    if (k.fiyat !== "Ölçüye özel fiyat") {
-      hatalar.push("harita yokken fallback bozuk: '" + k.fiyat + "'"); break;
-    }
-  }
-  rapor("4 kart fiyati semayla birebir + fallback", hatalar,
-    dogru + " kart dogru ('" + beklenenKartMetni("olcuye-ozel-oring-conta") + "' vb.)");
-}
-
-/** 5 — BANNER: ana sayfada VAR + dogru link; arama gorunumunde YOK */
-async function test5Banner() {
-  const hatalar = [];
-  // Banner MARKUP'i gercek HTML'de olmali (sahte DOM getElementById'i oto-uretir,
-  // o yuzden markup'i kaynaktan dogruluyoruz).
-  if (!/id="jenBanner"/.test(INDEX)) { hatalar.push("index.html'de jenBanner markup'i yok"); }
-  const href = INDEX.match(/id="jenBanner"[^>]*href="([^"]*)"/);
-  /* YAZMA YONU (11 Agu): derin linke IC ad degil GORUNEN etiket yazilir — ic seri adi
-     adres cubuguna da dusmesin. Beklenti bu yuzden ceviri tablosundan TURETILIR; boylece
-     etiket degisirse kapi kendiliginden yeni etikete bakar, ama link BASKA bir kategoriye
-     kayarsa (ya da hic yoksa) KIRMIZI yanar. */
-  const beklenenKat = gorunurKategori("Jeneratör");
-  if (!href || decodeURIComponent(href[1]).indexOf("kategori=" + beklenenKat) === -1) {
-    hatalar.push("banner linki ?kategori=" + beklenenKat + "'e gitmiyor: " +
-      (href ? href[1] : "yok"));
-  }
-  // OVERLAY METNI: iddia YAPISAL, pazarlama CUMLESI DEGIL.
-  // 30 Tem olcumu: eskiden buraya sabit cumle ("PRUVO Jeneratör ile sana özel parça
-  // tasarla") gomulmustu. Metin o zamandan beri "Ölçüne özel parça tasarla"ya donmus
-  // (pazarlama kopyasi + gizli seri dili degisti) -> iddia BAYAT. Kopyayi test etmek iki
-  // yonden yanlis: (1) her kopya guncellemesi yalanci kirmizi uretir, (2) kopya ArTisT'in
-  // duzlemi, bu testin degil. Korunan gercek degismez: banner ANCHOR'unun ICINDE gorunur
-  // bir metin overlay'i var — BOS OLMAYAN baslik + tiklama cagrisi. Overlay blogu silinir
-  // ya da baslik bosalirsa test KIRMIZI yanar.
-  const anchorBas = INDEX.indexOf('id="jenBanner"');
-  const anchorSon = anchorBas === -1 ? -1 : INDEX.indexOf("</a>", anchorBas);
-  const anchor = anchorBas === -1 ? "" : INDEX.slice(anchorBas, anchorSon);
-  if (anchor.indexOf("jen-banner-text") === -1) {
-    hatalar.push("banner overlay blogu (jen-banner-text) anchor icinde yok");
-  }
-  const bTitle = anchor.match(/class="jen-banner-title"[^>]*>([^<]*)</);
-  if (!bTitle || bTitle[1].trim() === "") {
-    hatalar.push("banner overlay basligi (jen-banner-title) yok/bos: " +
-      (bTitle ? JSON.stringify(bTitle[1]) : "hic yok"));
-  }
-  if (anchor.indexOf("jen-banner-btn") === -1) {
-    hatalar.push("banner tiklama cagrisi (jen-banner-btn) yok");
-  }
-  const ana = await sayfaKur({});
-  if (ana.el("jenBanner").style.display === "none") {
-    hatalar.push("banner ana sayfada gizli");
-  }
-  const arama = await sayfaKur({ search: "?ara=vida" });
-  if (arama.el("jenBanner").style.display !== "none") {
-    hatalar.push("banner arama gorunumunde duruyor");
-  }
-  const kat = await sayfaKur({ search: "?kategori=Tamirat" });
-  if (kat.el("jenBanner").style.display !== "none") {
-    hatalar.push("banner kategori gorunumunde duruyor");
-  }
-  rapor("5 banner: ana sayfada var, arama/kategori gorunumunde yok", hatalar,
-    "markup + link + gorunum kurali dogru");
+  rapor("3 Jeneratör gorunumu gercek parcalari gosteriyor (rozetli kart yok)",
+    hatalar, adresler.length + " adres, " + cizilen + " kart / toplam " + gercekler.length);
 }
 
 /* SABIT TOHUM LISTESI — tek "sansli tohum" secmek kiraz-toplama olurdu; iddia bu listenin
@@ -727,38 +611,33 @@ async function test5Banner() {
 const VITRIN_SEEDLER = [];
 for (let i = 0; i < 32; i++) { VITRIN_SEEDLER.push(((i + 1) * 0x9E3779B1) >>> 0); }
 
-/* ON BLOK KIRLILIK TAVANI — DONMUS, otomatik gevsemez.
-   On blok KATEGORI ile tanimli ("Jeneratör"), sari seri ise `parametrik` bayragiyla.
-   Ikisi ayrisabilir: bugun ozet.json havuzlarindaki Jeneratör kartlarinin 1'i
-   (honda-gx390-egzoz-flansi — gercek bir jenerator yedek parcasi, parametrik DEGIL)
-   sari degil. Tavan bu olculen halden dogar; ikinci bir kirletici gelirse kapi KIRMIZI
-   yanar ve karar MIMARINDIR (veri mi duzelir, blok uyeligi mi `parametrik`e baglanir).
-   Havuzdan dogan bir esik yazilsaydi kapi kendini SESSIZCE gevsetirdi. */
-const ON_BLOK_KIRLILIK_TAVANI = 1;
+/* ON BLOK SOZLESMESI — DONMUS CAPA, sayfadan OKUNMAZ.
+   22 Ara 2026: olcuye ozel seri silindi; vitrinin ilk blogu artik bir KATEGORI blogudur.
+   Blok tanimi (adet/havuz) sayfanin kendi `PRUVO_VITRIN.bloklar`indan okunur, ama ILK
+   BLOGUN HANGI KATEGORI oldugu burada sabittir: beklenti kaynakla birlikte kaysaydi "on
+   blogu kaldir" ve "on blogu baska kategoriye ver" mutantlari YESIL gecerdi
+   ([[anahat-referans-tautolojisi]]). Vitrin sirasi bilerek degistirilirse bu sabit AYNI
+   commit'te guncellenir. */
+const ON_BLOK_KATEGORI = "Marin";
 
 /** 6 — VITRIN: ana sayfanin ilk `adet` slotu ON BLOK'tan gelir (deterministik tohum suprumu).
  *
  * 🔴 ESKI HALI KARARSIZDI — OLCULDU (5 Agu 2026, degismemis main, 25 ardisik kosum:
- * 21 YESIL / 4 KIRMIZI). Iddia "ana sayfanin ilk 4 karti PARAMETRIK" idi; vitrin sirasi
- * sayfa yuklemesi basina uretilen `VITRIN_SEED = Math.random()` ile her kosumda degisiyor
- * ve parametrik OLMAYAN tek Jeneratör karti 4 slottan birine 4/24 = %16,7 ihtimalle
- * dusuyordu. Kapi `continue-on-error`suz oldugu icin TUM EKIBIN yayini rastgele duruyordu.
- * "Ilk 4 kart sari" HICBIR ZAMAN invaryant DEGILDI; yesil yandigi kosumlarda kapi
- * gercek bir sey degil, YAZI-TURA olcuyordu.
+ * 21 YESIL / 4 KIRMIZI): vitrin sirasi sayfa yuklemesi basina uretilen
+ * `VITRIN_SEED = Math.random()` ile her kosumda degisiyordu ve iddia yazi-tura olcuyordu.
  *
- * ONARIM (mimar hukmu: iddiayi zayiflatma, OLCUMU determinist yap):
- *  (a) TOHUM ENJEKTE EDILIR (sayfaKur ayar.seed) — URETIM DAVRANISI DEGISMEZ, index.html'e
- *      tek satir eklenmedi; canlida rastgelelik AYNEN durur.
- *  (b) Enjeksiyonun TUTTUGU once dogrulanir: tutmasaydi olcum yine rastgele olur ve
- *      "deterministik" iddiasi SESSIZCE yalan olurdu.
- *  (c) Iddia gercek invaryanta baglanir: ilk `adet` slot ON BLOGUN uyesidir. Blok tanimi
- *      (kategori + adet) sayfanin KENDI `window.PRUVO_VITRIN.bloklar`indan okunur — bu
- *      dosyaya kopyalanmaz ([[ikiz-tanim-sessiz-ayrisma]]).
- *  (d) Sari serinin on bloktan dusme riski SESSIZ GECMEZ: havuz kirliligi sayiyla basilir,
- *      donmus tavan asilirsa kirmizi yanar.
- * KORELME KONTROLU: onarim gercek alarmi da susturmus olabilirdi
- * ([[duzeltme-fail-open-cevirebilir]]) — tools/vitrin-kabul-mutasyon.js sari seriyi on
- * bloktan dusuren gercek gerilemeleri uygular ve bu testin HALA kirmizi yandigini olcer.
+ * OLCUM DUZENI (degismedi):
+ *  (a) TOHUM ENJEKTE EDILIR (sayfaKur ayar.seed) — URETIM DAVRANISI DEGISMEZ; canlida
+ *      rastgelelik AYNEN durur.
+ *  (b) Enjeksiyonun TUTTUGU once dogrulanir: tutmasaydi olcum yine rastgele olurdu.
+ *  (c) Iddia: ilk `adet` slot ON BLOGUN uyesidir (32 sabit tohumun HEPSINDE). Blok adedi
+ *      sayfanin KENDI `window.PRUVO_VITRIN.bloklar`indan okunur ([[ikiz-tanim-sessiz-ayrisma]]).
+ *  (d) On blok havuzu slot adedini doldurmaya yetmeli; yetmezse blok kisalir ve ilk
+ *      slotlar baska bloktan dolar.
+ *  (e) 22 Ara 2026: hicbir vitrin blogu olcuye ozel seri havuzundan (`kaynak:"parametrik"`)
+ *      beslenmez ve on bloktan cizilen hicbir kart olcuye ozel rozeti tasimaz.
+ * KORELME KONTROLU: tools/vitrin-kabul-mutasyon.py on blogu kaldiran / bosaltan / baska
+ * kategoriye veren gerilemeleri uygular ve bu testin HALA kirmizi yandigini olcer.
  */
 async function test6Vitrin() {
   const hatalar = [];
@@ -781,17 +660,20 @@ async function test6Vitrin() {
   }
   const onBlok = vitrin.bloklar[0];
   const adet = onBlok.adet;
-  /* 🔴 CAPA — blok tanimini sayfadan OKUMANIN BEDELI: beklenti kaynakla birlikte kayarsa
-     "on blogu tamamen kaldir" mutanti da YESIL gecerdi (anchor-coupling,
-     [[anahat-referans-tautolojisi]]). Bu iki satir kaymayan sozlesmedir: ilk blok SARI
-     SERININ blogudur (`kaynak:"parametrik"`) ve EN AZ BIR slotu vardir. */
-  if (onBlok.kaynak !== "parametrik") {
-    hatalar.push("ON BLOK sari seriye ait DEGIL: kaynak='" + onBlok.kaynak +
-      "' (beklenen 'parametrik') — vitrinin ilk slotlari sari seriden alinmis");
+  // CAPA: ilk blok DONMUS kategoridir ve EN AZ BIR slotu vardir.
+  if (onBlok.kategori !== ON_BLOK_KATEGORI) {
+    hatalar.push("ON BLOK '" + onBlok.kategori + "' (beklenen '" + ON_BLOK_KATEGORI +
+      "') — vitrinin ilk blogu degismis ya da kaldirilmis");
   }
   if (!(adet >= 1)) {
-    hatalar.push("ON BLOK slot adedi " + adet + " — sari seri vitrinden fiilen kalkmis " +
+    hatalar.push("ON BLOK slot adedi " + adet + " — on blok vitrinden fiilen kalkmis " +
       "(0 slot iddiayi da BOSA dusururdu)");
+  }
+  // (e) seri blogu geri gelmis mi
+  const seriBloklari = vitrin.bloklar.filter((b) => b && b.kaynak === "parametrik");
+  if (seriBloklari.length) {
+    hatalar.push("vitrinde " + seriBloklari.length + " blok olcuye ozel seri havuzundan " +
+      "besleniyor (kaynak='parametrik') — seri silindi, blok olmamali");
   }
   // (b) ENJEKSIYON FIILEN TUTTU MU
   if (vitrin.seedAl() !== VITRIN_SEEDLER[0]) {
@@ -800,8 +682,8 @@ async function test6Vitrin() {
   }
 
   // (d) ON BLOK HAVUZU — ana sayfanin yukledigi liste ozet.json havuzlarindan gelir.
-  // Ham ozet.json v2 kartlari sıralı dizidir. Alan sözleşmesini burada ikinci kez
-  // yorumlamak yerine canli sayfanin ozetAc() tüketicisinden geçmiş kartlar okunur.
+  // Ham ozet.json kartlari sirali dizidir. Alan sozlesmesini burada ikinci kez
+  // yorumlamak yerine canli sayfanin ozetAc() tuketicisinden gecmis kartlar okunur.
   const canliOzet = vitrin.ozetAl();
   const gorulen = new Set();
   const onHavuz = [];
@@ -818,28 +700,25 @@ async function test6Vitrin() {
       }
     }
   }
-  const kirli = onHavuz.filter((c) => !c.parametrik);
   if (onHavuz.length < adet) {
     hatalar.push("on blok havuzu " + onHavuz.length + " kart, slot " + adet +
       " — blok KISALIR, ilk slotlar baska bloktan dolar");
   }
-  if (kirli.length > ON_BLOK_KIRLILIK_TAVANI) {
-    hatalar.push("on blok havuzunda " + kirli.length + " parametrik OLMAYAN kart (donmus " +
-      "tavan " + ON_BLOK_KIRLILIK_TAVANI + "): " +
-      kirli.slice(0, 5).map((c) => c.id).join(", ") + " — sari seri on bloktan dusebilir");
-  }
 
   // (c) TOHUM SUPRUMU: her sabit tohumda ilk `adet` slot ON BLOGUN uyesi mi?
-  let enAzSari = adet, enKotuTohum = null;
+  let rozetli = 0;
+  const bakilan = Math.min(adet, PAGE_SIZE);
+  if (!(bakilan >= 1)) { hatalar.push("olculecek slot yok (adet=" + adet + ", PAGE_SIZE=" + PAGE_SIZE + ")"); }
   for (const s of VITRIN_SEEDLER) {
     const sayfa = await sayfaKur({ tabanHarita: TABAN, seed: s });
     const kartlar = sayfa.kartlar();
-    if (kartlar.length < adet) {
-      hatalar.push("tohum " + s + ": ana sayfada " + kartlar.length + " kart (< " + adet + ")");
+    /* Ilk boyama PAGE_SIZE kartla sinirli; on blok bundan GENIS olabilir (kalan slotlar "Daha
+       fazla" ile gelir). Olculen: ilk boyamada GORUNEN on blok slotlarinin TAMAMI. */
+    if (kartlar.length < bakilan) {
+      hatalar.push("tohum " + s + ": ana sayfada " + kartlar.length + " kart (< " + bakilan + ")");
       continue;
     }
-    let sari = 0;
-    for (let i = 0; i < adet; i++) {
+    for (let i = 0; i < bakilan; i++) {
       const k = kartBilgi(kartlar[i]);
       /* Kart rozeti GORUNEN etiketi tasir, blok tanimi (PRUVO_VITRIN.bloklar) VERI adini —
          kiyas TEK dile indirilir. Ceviri yalnizca ADI degistirir: baska bir kategoriden
@@ -848,16 +727,17 @@ async function test6Vitrin() {
         hatalar.push("tohum " + s + ": " + (i + 1) + ". slot ON BLOK DISI ('" + k.kategori +
           "' != '" + onBlok.kategori + "'): " + k.baslik);
       }
-      if (k.parametrik) { sari++; }
+      if (k.parametrik) { rozetli++; }
     }
-    if (sari < enAzSari) { enAzSari = sari; enKotuTohum = s; }
   }
-  rapor("6 vitrin: ilk " + adet + " slot ON BLOK '" + onBlok.kategori + "' (" +
+  if (rozetli) {
+    hatalar.push("on blokta " + rozetli + " olcuye ozel rozetli kart cizildi (0 olmali)");
+  }
+  rapor("6 vitrin: ilk " + bakilan + " gorunen slot ON BLOK '" + onBlok.kategori + "' (" +
     VITRIN_SEEDLER.length + " sabit tohum)", hatalar,
-    VITRIN_SEEDLER.length + " tohum x " + adet + " slot; havuz " + onHavuz.length +
-    " kart / " + kirli.length + " parametrik degil (tavan " + ON_BLOK_KIRLILIK_TAVANI +
-    "); index cizilen " + ilkKartlar.length + " / undefined id " + undefinedId +
-    "; en kotu tohumda (" + enKotuTohum + ") " + enAzSari + "/" + adet + " sari");
+    VITRIN_SEEDLER.length + " tohum x " + bakilan + " gorunen slot (blok " + adet + "); havuz " + onHavuz.length +
+    " kart; index cizilen " + ilkKartlar.length + " / undefined id " + undefinedId +
+    "; rozetli " + rozetli);
 }
 
 /** 7 — URETIM: build.py --sadece-taban ciktisi semalarla birebir */
@@ -970,14 +850,19 @@ async function test9EdgeSozlesmesi() {
   if (anaIstek.length !== 1 || anaIstek[0].indexOf("ozet.json") !== 0) {
     hatalar.push("ana sayfa istekleri beklenen ['ozet.json'] degil: " + JSON.stringify(anaIstek));
   }
-  // (b) GIZLI SARI SERI: ozet.json'daki ayrik parametrik havuz yeter; kategori adini
-  // paylasan parametrik olmayan urunleri /katalog'dan istemek sessizce sizdirirdi.
-  const kat = await sayfaKur({ search: SERI_ARAMASI, tabanHarita: TABAN });
+  // (b) KATEGORI GORUNUMU (22 Ara 2026: olcuye ozel seri silindi, Jeneratör SIRADAN bir
+  // kategori): ozet.json + TEK /katalog istegi; istek kategori + sayfa + boy tasir.
+  const kat = await sayfaKur({ search: IC_AD_ARAMASI, tabanHarita: TABAN });
   const katalogIstek = kat.istekler().filter((u) => u.indexOf(EDGE_UC + "/katalog") === 0);
-  if (katalogIstek.length !== 0 || kat.istekler().length !== 1 ||
+  if (katalogIstek.length !== 1 || kat.istekler().length !== 2 ||
       kat.istekler()[0].indexOf("ozet.json") !== 0) {
-    hatalar.push("Jeneratör gorunumu yalniz ozet.json kullanmadi: " +
+    hatalar.push("Jeneratör gorunumu istekleri beklenen [ozet.json, /katalog] degil: " +
       JSON.stringify(kat.istekler()));
+  } else {
+    const kp = new URL(katalogIstek[0]).searchParams;
+    if (kp.get("kategori") !== "Jeneratör") { hatalar.push("kategori param '" + kp.get("kategori") + "'"); }
+    if (kp.get("sayfa") !== "1") { hatalar.push("sayfa param '" + kp.get("sayfa") + "'"); }
+    if (kp.get("boy") !== String(PAGE_SIZE)) { hatalar.push("boy param '" + kp.get("boy") + "'"); }
   }
   // (c) ARAMA GORUNUMU: /ara + q + limit (sayfa DEGIL — parite ucunun imzasi)
   const ara = await sayfaKur({ search: "?ara=vida", tabanHarita: TABAN });
@@ -990,7 +875,7 @@ async function test9EdgeSozlesmesi() {
     if (p.get("limit") !== String(PAGE_SIZE)) { hatalar.push("limit param '" + p.get("limit") + "'"); }
   }
   rapor("9 edge uc/parametre sozlesmesi + ana sayfa aga CIKMIYOR", hatalar,
-    "ana sayfa + sari seri ozet.json, arama /ara");
+    "ana sayfa ozet.json, kategori /katalog, arama /ara");
 }
 
 // -------------------------------------------------------------------------- akis
@@ -1000,8 +885,6 @@ async function main() {
   test1Veri();
   await test2Nav();
   await test3JeneratorGorunumu();
-  await test4KartFiyati();
-  await test5Banner();
   await test6Vitrin();
   test7Uretim();
   await test8KartSekli();

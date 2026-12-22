@@ -346,36 +346,22 @@ const rozetliMi = (kart) => !!kart.bul("card-badge");
 /** Kartta buton var mi? (Sepete Ekle geri gelirse burasi kirmizi yanar.) */
 const kartButonu = (kart) => { for (const e of kart.hepsi()) if (e.tagName === "button") return e; return null; };
 const fiyatMetni = (kart) => { const e = kart.bul("card-price"); return e ? e.textContent : null; };
-/** Beklenen sari kart fiyati — secenekler.js'in kurusMetni'ni CAGIRMADAN, bagimsiz kurulur. */
-const TABAN = tabanHaritasi();
-function beklenenTaban(id) {
-  const t = TABAN[id];
-  if (t == null) return null;
-  return (Math.round(t * 100) / 100).toLocaleString("tr-TR",
-    { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL'den başlayan";
-}
 /**
- * KAPSAMA BOSLUGU KAPATMASI (denetci bulgusu, 20 Tem): kartCiz artik IKI MODUN ortak
- * cizicisi; sari seri "X TL'den baslayan" kolu bilerek kirildiginda test YESIL kaliyordu.
- * Burasi o kolu id bazinda dogrular: taban haritasinda olan HER parametrik kart, taban
- * fiyatindan TURETILMIS metni gostermeli (fallback "Ölçüye özel fiyat" ile karistirilamaz).
+ * 22 Ara 2026 — OLCUYE OZEL SERI KATALOGDAN SILINDI. Eski `tabanKontrolu` (sari kartin
+ * "X TL'den baslayan" kolu) seriyle birlikte kalkti; yerine silmenin KART yuzeyindeki
+ * karsiligi olculur: cizilen hicbir kart olcuye ozel rozeti / "TL'den baslayan" fiyati
+ * tasimaz ve yayina cikan taban-fiyat haritasi BOSTUR. Seri geri eklenirse burasi
+ * KIRMIZI yanar (o gun eski kol testi geri getirilir).
  */
-function tabanKontrolu(etiket, kartlarListesi) {
-  let bakilan = 0;
-  const sapan = [];
-  kartlarListesi.forEach((kart) => {
-    // Kartin id'si linkinden okunur: kartCiz main.href = productUrl(p) = "/urun/<id>/"
-    const id = kartId(kart);
-    const bek = id ? beklenenTaban(id) : null;
-    if (bek === null) return;          // taban fiyati olmayan sari urun — bu kontrolun disinda
-    bakilan++;
-    const goruntu = fiyatMetni(kart);
-    if (goruntu !== bek) sapan.push(id + ": bekl=" + JSON.stringify(bek) + " goruldu=" + JSON.stringify(goruntu));
-  });
-  kontrol(etiket + " — taban-fiyat kolu kosuyor (" + bakilan + " kart)", bakilan > 0,
-    "HIC kart bakilmadi -> kontrol BOS kosuyor, kapsama yok");
-  kontrol(etiket + " — her sari kart PRUVO_TABAN_FIYATLAR'dan turetilmis fiyat gosteriyor",
-    bakilan > 0 && sapan.length === 0, sapan.slice(0, 5).join(" | "));
+const TABAN = tabanHaritasi();
+function seriYokKontrolu(etiket, kartlarListesi) {
+  const rozetli = kartlarListesi.filter(rozetliMi);
+  const baslayan = kartlarListesi.filter((kart) => /den başlayan/.test(fiyatMetni(kart) || ""));
+  kontrol(etiket + " — olcuye ozel rozetli / \"den başlayan\" fiyatli kart YOK (" +
+    kartlarListesi.length + " kart)",
+    kartlarListesi.length > 0 && rozetli.length === 0 && baslayan.length === 0,
+    "kart=" + kartlarListesi.length + " rozetli=" + rozetli.length + " baslayan=" + baslayan.length +
+    (kartlarListesi.length === 0 ? " (HIC kart yok -> kontrol BOS kosuyor)" : ""));
 }
 
 /**
@@ -506,9 +492,11 @@ function havuzunUyelikKolunuEnCokGerektirenMarkasi(api, havuz) {
     kontrol("arama sirasinda da ag istegi yok", ag.length === 1, JSON.stringify(ag));
   }
 
-  // ── TEST 2b: sari seri taban-fiyat kolu, bayrak KAPALI (YEREL urun objesi) ─
-  // ?kategori=Jeneratör -> deterministik: TUM parametrik urunler cizilir (rastgele vitrin degil).
-  console.log("\nTEST 2b — bayrak KAPALI: sari kart \"X TL'den başlayan\" (yerel urun objesi)");
+  // ── TEST 2b: kategori gorunumu, bayrak KAPALI (YEREL urun objesi) ──────────
+  // ?kategori=Jeneratör -> deterministik: o kategorinin TUM urunleri cizilir (rastgele vitrin degil).
+  console.log("\nTEST 2b — bayrak KAPALI: kategori gorunumu, olcuye ozel kart YOK (yerel urun objesi)");
+  kontrol("taban-fiyat haritasi BOS (seri silindi; yayina tutar cikmaz)",
+    Object.keys(TABAN).length === 0, "haritada " + Object.keys(TABAN).length + " id");
   {
     const { ag, kayit, hatalar } = sayfaKos({
       bayrak: false,
@@ -520,22 +508,26 @@ function havuzunUyelikKolunuEnCokGerektirenMarkasi(api, havuz) {
     kontrol("Jeneratör kategorisi cizildi", kartlar(kayit).length > 0, "kart: " + kartlar(kayit).length);
     kontrol("konsol hatasi yok", hatalar.length === 0, hatalar.join(" | "));
     kontrol("hala tek ag istegi (urunler.json)", ag.length === 1, JSON.stringify(ag));
-    tabanKontrolu("bayrak KAPALI", kartlar(kayit));
+    seriYokKontrolu("bayrak KAPALI", kartlar(kayit));
   }
 
-  // ── TEST 6c: AYNI kol, bayrak ACIK (EDGE karti) ───────────────────────────
-  // Asil risk burasi: kartCiz artik edge kartini da ciziyor ve edge kartinda `fiyat` BOS
-  // string geliyor -> taban kolu calismazsa sari kart "Ölçüye özel fiyat"a sessizce duser.
-  console.log("\nTEST 6c — bayrak ACIK: AYNI taban-fiyat kolu EDGE kartinda da kosuyor");
+  // ── TEST 6c: AYNI gorunum, bayrak ACIK (EDGE karti) ───────────────────────
+  // Kategori gorunumu edge'de /katalog'dan beslenir; taklit, ozet.json'un GERCEK kartlarini
+  // (ayni kart sekli) dondurur. 22 Ara 2026'ya kadar burada ozet.json'un ayrik seri havuzu
+  // donuyordu — havuz seriyle birlikte bosaldi.
+  console.log("\nTEST 6c — bayrak ACIK: kategori gorunumu EDGE kartiyla, olcuye ozel kart YOK");
   {
-    const { kayit, hatalar } = sayfaKos({
+    // Sayfa, uctan donen listeyi istenen kategoriyle SUZGEC kontrolunden gecirir (uymayan
+    // liste reddedilir) -> taklit kartlarin kategorisi istenen kategoriye cevrilir.
+    const edgeKartlari = ozetVeri.yeni.slice(0, 24).map((c) => Object.assign({}, c, { kategori: "Jeneratör" }));
+    const { ag, kayit, hatalar } = sayfaKos({
       bayrak: true,
       arama: "?kategori=Jeneratör",
       fetchStub: (url) => {
         if (url.indexOf("ozet.json") !== -1) return ozetYaniti();
         if (url.indexOf("/katalog") !== -1) {
-          return yanit({ toplam: ozetVeri.parametrik.length, sayfa: 1, sayfaBoyu: 24,
-            sonSayfa: 1, urunler: ozetVeri.parametrik });
+          return yanit({ toplam: edgeKartlari.length, sayfa: 1, sayfaBoyu: 24,
+            sonSayfa: 1, urunler: edgeKartlari });
         }
         return yanit({ hata: "beklenmedik: " + url }, false);
       },
@@ -544,14 +536,16 @@ function havuzunUyelikKolunuEnCokGerektirenMarkasi(api, havuz) {
     await bekleKosul(() => kartlar(kayit).length > 0);       // KOSUL: render yarisi kalkar
     kontrol("edge /katalog?kategori=Jeneratör cizildi", kartlar(kayit).length > 0, "kart: " + kartlar(kayit).length);
     kontrol("konsol hatasi yok", hatalar.length === 0, hatalar.join(" | "));
-    kontrol("edge kartinda fiyat alani BOS geliyor (kolun sartini kanitlar)",
-      ozetVeri.parametrik.every((p) => !p.fiyat || p.fiyat.trim() === ""),
-      "bos olmayan: " + ozetVeri.parametrik.filter((p) => p.fiyat && p.fiyat.trim()).length);
-    tabanKontrolu("bayrak ACIK (edge kart)", kartlar(kayit));
+    kontrol("kategori gorunumu /katalog'u TAM 1 kez cagirdi",
+      ag.filter((u) => u.indexOf("/katalog") !== -1).length === 1, JSON.stringify(ag));
+    kontrol("ozet.json'un ayrik seri havuzu BOS (seri silindi)",
+      Array.isArray(ozetVeri.parametrik) && ozetVeri.parametrik.length === 0,
+      "havuz: " + (Array.isArray(ozetVeri.parametrik) ? ozetVeri.parametrik.length : "dizi degil"));
+    seriYokKontrolu("bayrak ACIK (edge kart)", kartlar(kayit));
   }
 
   // ── TEST 6 + ilk boyama: bayrak ACIK, saglikli ────────────────────────────
-  console.log("\nTEST 6 — bayrak ACIK: ilk boyama ozet.json ile + parametrik vitrin");
+  console.log("\nTEST 6 — bayrak ACIK: ilk boyama ozet.json ile, olcuye ozel vitrin YOK");
   {
     const { ag, kayit, hatalar } = sayfaKos({
       bayrak: true,
@@ -561,19 +555,12 @@ function havuzunUyelikKolunuEnCokGerektirenMarkasi(api, havuz) {
         return yanit({ hata: "beklenmedik: " + url }, false);
       },
     });
-    // 🔴 DUSEN UC IDDIA TAM BURADAYDI (12 Eyl, run 34703418703 oncesi): sabit 80 ms
-    // parametrik vitrinin 4 kartini boyamaya yetmiyordu. SABIT taban negatif eksen
-    // ("ilk yukte tek istek", "urunler.json INMEDI") icin DURUYOR; kosul 4 kartI bekler.
+    // 🔴 12 Eyl (run 34703418703 oncesi): sabit 80 ms CI yukunde ilk boyamaya yetmiyordu.
+    // SABIT taban negatif eksen ("ilk yukte tek istek", "urunler.json INMEDI") icin
+    // DURUYOR; kosul ilk sayfanin boyanmasini bekler. Tavan dolarsa iddialar YINE olculur
+    // ve kirmizi yanar (fail-open DEGIL).
     await bekle(80);
-    // 🔴 "kart sayisi >= 4" YETMEDI (olculdu: 8 yerel kosumun 1'i yine KIRMIZI, ayni uc
-    // iddia). Sebep: sayfa ONCE normal kartlari boyuyor, parametrik vitrini SONRA one
-    // aliyor — yani 4 kart VARDI ama ilk 4'u henuz ROZETSIZDI. Kosul, iddianin KENDI
-    // son-hal sartidir: ilk 4 kart rozetli olana dek bekle. Tavan dolarsa iddia YINE
-    // olculur ve kirmizi yanar (fail-open DEGIL) — o zaman gercek bir gerileme olur.
-    await bekleKosul(() => {
-      const k = kartlar(kayit);
-      return k.length >= 4 && k.slice(0, 4).every(rozetliMi);
-    });
+    await bekleKosul(() => kartlar(kayit).length > 4);
     kontrol("ozet.json cekildi", ag.some((u) => u.indexOf("ozet.json") !== -1), JSON.stringify(ag));
     kontrol("urunler.json INMEDI (paketin asil amaci)", !ag.some((u) => u.indexOf("urunler.json") !== -1), JSON.stringify(ag));
     kontrol("ilk boyamada /katalog cagrilmadi (ozet.json yetti)", !ag.some((u) => u.indexOf("/katalog") !== -1), JSON.stringify(ag));
@@ -581,11 +568,11 @@ function havuzunUyelikKolunuEnCokGerektirenMarkasi(api, havuz) {
     kontrol("konsol hatasi yok", hatalar.length === 0, hatalar.join(" | "));
 
     const k = kartlar(kayit);
-    const ilk4 = k.slice(0, 4);
-    kontrol("ana sayfada 4 parametrik kart EN USTTE", ilk4.length === 4 && ilk4.every(rozetliMi),
-      "ilk 4 rozet durumu: " + ilk4.map(rozetliMi).join(","));
-    kontrol('rozet metni "Ölçüye Özel"', ilk4.every((c) => (c.bul("card-badge") || {}).textContent === "Ölçüye Özel"));
-    kontrol("vitrin ozet.json parametrik havuzundan", ilk4.every((c) => ozetVeri.parametrik.some((p) => c.textContent.indexOf(p.baslik) !== -1)));
+    // 22 Ara 2026: ana sayfanin tepesindeki 4 kartlik olcuye ozel vitrin seriyle birlikte
+    // kalkti. RENDER iddiasi (bos DOM'da kirmizi yanar): kart VAR ve hicbiri rozetli degil.
+    kontrol("ana sayfada kart cizildi ve olcuye ozel rozetli kart YOK",
+      k.length > 0 && !k.some(rozetliMi),
+      "kart=" + k.length + " rozetli=" + k.filter(rozetliMi).length);
     kontrol("toplam urun sayisi ozet.json'dan (" + ozetVeri.toplam + ")",
       kayit.resultCount.textContent === ozetVeri.toplam + " ürün", kayit.resultCount.textContent);
     kontrol("vitrin + ilk sayfa kart cizildi", k.length > 4, "kart sayisi: " + k.length);

@@ -100,11 +100,10 @@ function icKategori(etiket) {
 
 // 🔴 BAGIMSIZ CAPA — index.html'den okunmaz (yukaridaki gerekce).
 const SLOT_DUZEN = [
-  { kategori: "Jeneratör", adet: 4 },
   { kategori: "Marin", adet: 80 },
   { kategori: "Otomobil", adet: 80 },
 ];
-const ON_TOPLAM = SLOT_DUZEN.reduce((t, b) => t + b.adet, 0);   // 164
+const ON_TOPLAM = SLOT_DUZEN.reduce((t, b) => t + b.adet, 0);   // 160 (22 Ara 2026: 4 slotluk seri blogu kalkti)
 // Eski kuralin (31 Tem sabahi) korudugu deger: bu uc kategori vitrinin BASINDA olmaz.
 // Yeni kural onu YUTUYOR (ilk 164 slot zaten Jenerator/Marin/Otomobil) — ama deger
 // KAYBOLMASIN diye AYRI iddiayla olculur.
@@ -651,7 +650,7 @@ async function main() {
   // ---- 1: ozet.json yolu (ziyaretcinin GORDUGU ana yol)
   const s1 = await sayfaKur({ urunler: A, ozet: ozetA, seed: 20260731 });
   const g1 = await genislet(s1, ON_TOPLAM);
-  rapor("1a ozet.json yolu: BLOK UYELIGI (slot 0-3 Jeneratör · 4-83 Marin · 84-163 Otomobil)",
+  rapor("1a ozet.json yolu: BLOK UYELIGI (slot 0-79 Marin · 80-159 Otomobil)",
     denetA(g1.kartlar), g1.kartlar.length + " kart / " + g1.tik + " tiklama");
   rapor("1b ozet.json yolu: ilk " + ON_TOPLAM + " slotta Ev/Dekorasyon/Ofis YOK",
     denetH(g1.kartlar), "eski kuralin korudugu deger");
@@ -850,7 +849,7 @@ async function main() {
     const g = await genislet(s, ON_TOPLAM);
     const h = denetA(g.kartlar);
     h.push.apply(h, denetH(g.kartlar));
-    rapor("9a bayrak-kapali (HOME_ORDER) yolu: blok duzeni + ilk 164'te Ev/Dek/Ofis yok", h,
+    rapor("9a bayrak-kapali (HOME_ORDER) yolu: blok duzeni + ilk " + ON_TOPLAM + "'te Ev/Dek/Ofis yok", h,
       g.kartlar.length + " kart / " + g.tik + " tiklama");
 
     const kuralsiz = await sayfaKur({ urunler: C, bayrak: "kapali", kuralsiz: true, seed: 909 });
@@ -906,10 +905,14 @@ async function main() {
     const g = await genislet(s, ON_TOPLAM);
     const bosluk = g.kartlar.filter((k) => !k.id).length;
     if (bosluk) { h.push(bosluk + " bos/placeholder kart cizilmis"); }
-    const ilk4 = g.kartlar.slice(0, 4).every((k) => k.kategori === "Jeneratör");
-    const sonraki = g.kartlar.slice(4, 24).every((k) => k.kategori === "Marin");
-    if (!ilk4 || !sonraki) {
-      h.push("kisalan blokta duzen bozuldu (ilk4 Jeneratör=" + ilk4 + ", 4-23 Marin=" + sonraki + ")");
+    // 22 Ara 2026: seri blogu kalkti -> kisalan blok ILK bloktur (Marin, stok 20): slot 0-19
+    // Marin, hemen ardindan (slot 20+) SONRAKI blok Otomobil gelir.
+    const kisalan = g.kartlar.slice(0, 20);
+    const marinBlok = kisalan.length === 20 && kisalan.every((k) => k.kategori === "Marin");
+    const devam = g.kartlar.slice(20, 24);
+    const sonraki = devam.length === 4 && devam.every((k) => k.kategori === "Otomobil");
+    if (!marinBlok || !sonraki) {
+      h.push("kisalan blokta duzen bozuldu (0-19 Marin=" + marinBlok + ", 20-23 Otomobil=" + sonraki + ")");
     }
     rapor("12a yetersiz stok: blok KISALDI, bosluk YOK, sapma OLCULDU ve BASILDI", h,
       s.sapma ? (s.sapma.bloklar || []).map((b) => b.kategori + " " + b.uygun + "/" + b.adet).join(", ") : "-");
