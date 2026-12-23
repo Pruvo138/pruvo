@@ -438,9 +438,31 @@ BILEREK_DEGISEN_TAM = (
     ('function hataGizle(){ if(hataEl){ hataEl.hidden = true; '
      'hataEl.setAttribute("hidden", "hidden"); hataEl.textContent = ""; } }',
      "YENI: eksik giderilince uyari kapanir"),
-    ('if(!KART_SECIM || (seciliMalzeme && seciliRenk && !(seciliRenk === "Diğer" '
-     '&& renkOzel && !renkOzel.value.trim()))){ hataGizle(); }',
-     "YENI: render() secim tamamlaninca uyariyi kaldirir"),
+    # 2026-12-23 — SEPET DALGA 2 (ArTisT mobil denetim kusur 6 + 10). K10: acik uyari her secimde
+    # TAZELENIR (onceden "renk ve boy secin" yazisi boy hala eksikken kayboluyordu). K6: acik
+    # malzeme balonu kadar yer acilir, balon renk dugmelerini ortmez. HEPSI YENI, kayip yok.
+    # 🔴 IDDIA TASINDI: tools/sepet-dalga2-test.py (V-K10*, V-K6*) + mutantlari.
+    ('function eksikMetni(){ var _ek = [];', "YENI (K10): uyari metni ureteci"),
+    ('if(KART_SECIM && !seciliMalzeme){ _ek.push("malzeme"); }', "YENI (K10): eksik malzeme"),
+    ('if(KART_SECIM && !seciliRenk){ _ek.push("renk"); }', "YENI (K10): eksik renk"),
+    ('if(boySec && !boySec.value){ _ek.push(boySec.getAttribute("data-ad") || "boy"); }',
+     "YENI (K10): eksik boy/taraf"),
+    ('if(_ek.length){ return "Sepete eklemek için " + _ek.join(" ve ") + " seçin."; }',
+     "YENI (K10): kalan eksikler metni"),
+    ('return (KART_SECIM && seciliRenk === "Diğer" && renkOzel && !renkOzel.value.trim()) ? '
+     '"Sepete eklemek için istediğiniz rengi yazın." : ""; }', "YENI (K10): serbest renk bos"),
+    ('if(hataEl && !hataEl.hidden){ var _em = eksikMetni(); if(!_em){ hataGizle(); } '
+     'else if(hataEl.textContent !== _em){ hataEl.textContent = _em; } }',
+     "YENI (K10): render() acik uyariyi tazeler, eksik kalmayinca kapatir"),
+    ('function yerAc(acikCip){ var acikBalon=(acikCip && acikCip.classList.contains("acik"))'
+     '?acikCip.querySelector(".fil-balon"):null;', "YENI (K6): acik balonun yeri"),
+    ('for(var y=0;y<cips.length;y++){ if(cips[y].parentNode){ '
+     'cips[y].parentNode.style.marginBottom=""; } }', "YENI (K6): yer sifirlanir"),
+    ('if(acikBalon && acikCip.parentNode){ acikCip.parentNode.style.marginBottom='
+     '(acikBalon.offsetHeight+17)+"px"; } }', "YENI (K6): balon boyu kadar yer"),
+    ("yerAc(haric);", "YENI (K6): ac/kapa ile yer senkron"),
+    ('window.addEventListener("resize",function(){ yerAc(document.querySelector(".fil-cip.acik")); });',
+     "YENI (K6): ekran donunce yer yeniden olculur"),
     ("var eksikAd = [];", "YENI: eksik secim grubu adlari"),
     ('if(eksikM){ eksikAd.push("malzeme"); }', "YENI: eksik malzeme adi"),
     ('if(eksikR){ eksikAd.push("renk"); }', "YENI: eksik renk adi"),
@@ -571,6 +593,15 @@ BILEREK_DEGISEN_TAM = (
 #   5. IDDIA TASINIR: beyan edilen gorsel kural bir BASKA kapida fail-closed olculmelidir;
 #      gerekce satirinda o kapi YAZILIR.
 BILEREK_DEGISEN_CSS = (
+    # 2026-12-23 — SEPET DALGA 2 / K6: hover balonu yalniz FAREDE acilir. Dokunmatikte :hover
+    # yapisik kaldigi icin kapatilan balon renk dugmelerinin ustunde kaliyordu. Iddia
+    # tools/sepet-dalga2-test.py V-K6d + mutanti.
+    ("  .fil-cip:hover .fil-balon,.fil-cip:focus-visible .fil-balon,\n"
+     "  .fil-cip.acik .fil-balon{display:block}\n",
+     "  .fil-cip:focus-visible .fil-balon,\n"
+     "  .fil-cip.acik .fil-balon{display:block}\n"
+     "  @media(hover:hover) and (pointer:fine){.fil-cip:hover .fil-balon{display:block}}\n",
+     "hover balonu yalniz farede (nobetci: sepet-dalga2-test.py V-K6d)"),
     # 2026-08-11 — CTA DENGESI (Okan talebi). Iddia tools/cta-denge-kapisi.py'de fail-closed
     # olculur: CTA-A1-ORAN (Sepete Ekle alani >= WhatsApp), CTA-A2-BANT-PAYI (<%10),
     # CTA-A4-DOKUNMA-44. Mutasyon kaniti: tools/cta-denge-mutasyon.py (9 oldurucu).

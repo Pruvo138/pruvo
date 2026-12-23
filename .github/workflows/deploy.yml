@@ -1588,6 +1588,12 @@ jobs:
       - name: "Sepet dalga 1 (iskelet, Sepette ikinci dokunus, form ozeti, neden satiri, yardim, olay; 20 mutant)"
         run: python3 tools/sepet-dalga1-test.py
 
+      # SEPET DALGA 2 (23 Ara, ArTisT mobil sepet denetimi): K8 dokunma alani en az 44 px · K9 form
+      # yazisi 16 px (iOS yakinlastirmasin) · K6 malzeme balonu renk dugmelerini ortmez · K10 secim
+      # uyarisi kalan eksigi yazar, tamamlaninca kapanir. index.html CSS'i + GERCEK urun sayfasi node'da.
+      - name: "Sepet dalga 2 (dokunma alani, form yazisi, malzeme balonu, secim uyarisi; 22 mutant)"
+        run: python3 tools/sepet-dalga2-test.py
+
       # ABS: FIYAT TUREMESI + KATEGORI SUZGECI (shop/test/abs-kapisi.mjs). Okan 14 Agu:
       # ABS satisa geri acildi, fiyati ASA ile BIREBIR; Ev/Ofis/Dekorasyon/Skan Art/
       # Oyun-Hobi'de SECILEMEZ. Iki sessiz-hata sinifi olculur:
