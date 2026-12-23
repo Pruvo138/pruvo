@@ -5,7 +5,7 @@
     python3 tools/siparis-huni-olc-test.py
 
 IDDIALAR (aracin CIKTISI olculur — alt surec, --d1-json kolu):
-  V1 siniflar: odenmis / terk (gecmiste s=terk) / elle iptal / kart reddi / havale bekliyor ayrisir
+  V1 siniflar: her siparis durumu kendi sinifinda sayilir, siniflar birbirine karismaz
   V2 ODENMIS / ODENMEYEN sayisi ve oran
   V3 kova: <500 TL ve 500-999 TL satir/odenmis sayilari
   V4 kargo payi ODENMEYEN kumesinde dogru (kargo / (urun+kargo))
