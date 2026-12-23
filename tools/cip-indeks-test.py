@@ -742,7 +742,7 @@ MUTANTLAR = [
      '        if(false){', "KIRMIZI",
      "GUARD'IN MODEL EKSENINI KALDIR: yalniz marka dogrulanir, model fail-open kalir"),
     ("index.html",
-     '      modelRowEl.style.display =\n        (!resimdenSayfasi && activeCat !== "Tümü" && activeBrand !== "Tümü" && modelSatiriVar()) ? "" : "none";',
+     '      modelRowEl.style.display =\n        (activeCat !== "Tümü" && activeBrand !== "Tümü" && modelSatiriVar()) ? "" : "none";',
      '      modelRowEl.style.display = (activeCat !== "Tümü") ? "" : "none";', "KIRMIZI",
      "MODEL SATIRINI HER KATEGORIDE GOSTER: marka secili degilken BOS KUTU"),
     ("index.html", '      overflow-x:auto;', '      overflow-x:visible;', "KIRMIZI",
