@@ -165,9 +165,9 @@ def main():
                 break
             time.sleep(0.1)
         satirlar = cagri_kaydi.read_text().splitlines() if cagri_kaydi.is_file() else []
-        beklenen = "minimax-m3 %s %s tamir" % (m.REPO, spec)
+        beklenen = "sonnet %s %s tamir" % (m.REPO, spec)
         pgid = satirlar[1].strip() if len(satirlar) > 1 else ""
-        dogrula("M11 gercek baslatici: argv `minimax-m3 <ev> <spec> tamir` + AYRIK surec grubu",
+        dogrula("M11 gercek baslatici: argv `sonnet <ev> <spec> tamir` + AYRIK surec grubu",
                 s.startswith("MEKANIK_KOL=BASLADI") and satirlar[:1] == [beklenen]
                 and pgid and pgid != str(os.getpgid(0)),
                 "satir=%s kayit=%s kendi_pgid=%s" % (s, satirlar, os.getpgid(0)))
@@ -238,6 +238,21 @@ def main():
                 yazilan == [None, None, None] and kayit.read_text() == once, kayit.read_text())
         hata = m.mekanik_kaydi_yaz(td / "yok-dizin" / "spec.md", yerel_bugun, s)
         dogrula("M17 yazilamayan kayit hata DONER (sessiz gecmez)", bool(hata), str(hata))
+
+        # M18-M20 KOL TALIMATI (BaBa 23 Ara): 23 Ara 07:22'de kol iscisi, acik dalda zaten
+        # onarilmis satiri ikinci kez onarip yerel main'e aldi. Uretilen spec iki kurali tasir.
+        m._motor_raporu_bolumu = lambda _t: "## MOTOR"
+        metin = m.build_spec(bugun, [], blok, "", "", "", 1, 0, 0,
+                             dict.fromkeys(("kutu", "kalemler", "devam", "gh", "git"), True))
+        disiplin = metin.split("## DİSİPLİN", 1)[-1].split("\n## ", 1)[0]
+        dogrula("M18 talimat: onarimdan ONCE acik dallara bakilir, onarilmissa DUR",
+                "--branches --remotes --not origin/main -- <dosya>" in disiplin
+                and "HUKUM=DALDA_ONARILMIS" in disiplin, disiplin)
+        dogrula("M19 talimat: main'e alma yok, onarim-commit.py kosulmaz",
+                "main'e merge/push YOK" in disiplin
+                and "`tools/onarim-commit.py` KOŞULMAZ" in disiplin, disiplin)
+        dogrula("M20 kol emekli motorla acilmaz", m.MEKANIK_MOTOR in ("sonnet", "haiku"),
+                m.MEKANIK_MOTOR)
     finally:
         for p in sorted(td.rglob("*"), reverse=True):
             p.unlink() if p.is_file() else p.rmdir()

@@ -1492,6 +1492,14 @@ def build_spec(tarih: dt.date, kalemler: list[dict], kirmizi_blok: str, dal_blok
         "- Rapor, işçi→mimar rapor protokol adıyla yazılır ve DALDA tutulur; İZLENEN bırakılamaz.\n"
         "- İşçi etiketi `kabul-` içerir; `kabul:` alanı doluysa kalem kapatılabilir.\n"
         "- Bu rutin İŞÇİ DAĞITMAZ / TUR AÇMAZ — yalnız spec üretir; çipi teslim kolu düşürür.\n"
+        # 23 Ara 2026: işçi, açık dalda zaten onarılmış satırı ikinci kez onarıp yerel main'e aldı.
+        "- 🔴 ÖNCE AÇIK DALLARA BAK: bir dosyayı onarmadan önce `git fetch origin` ve "
+        "`git log --oneline --branches --remotes --not origin/main -- <dosya>` koş; çıkan commit'leri "
+        "`git show` ile oku. Aynı satır/kusur bir dalda onarılmışsa DUR: onarım YAZMA, rapora "
+        "`HUKUM=DALDA_ONARILMIS dal=<ad> sha=<sha>` yaz.\n"
+        "- 🔴 MAIN'E ALMA: onarımı `fix/tamirci-<konu>` dalında, kendi worktree'nde commit'le, dalı it, "
+        "rapora dal + SHA yaz ve orada BIRAK. main'e merge/push YOK; `tools/onarim-commit.py` KOŞULMAZ "
+        "(main'e alıp iter; ortak talimattaki o yordam bu kolda GEÇMEZ). Merge hükmü KraL'ındır.\n"
         "- Ölçülemeyen alana `OLCULEMEDI` yazılır; SESSİZCE sıfır yazılmaz.\n"
         "- 🔴 Ölçülemeyen CI alanı BOŞ LİSTE DEĞİL, AÇIK KALEMDİR (`{ci_kalem}`): kapanmadan "
         "'bugün kırmızı yok' hükmü verilemez.\n"
@@ -1790,7 +1798,7 @@ def drive_tahliye(kuru=False, argv=None, zaman_asimi=DRIVE_TAHLIYE_ZAMAN_ASIMI):
 # ============================================================================
 # 🔧 MEKANİK KOL KENDİ BAŞLAR (13 Ara 2026, BaBa 06:4x hükmü · KraL)
 # ----------------------------------------------------------------------------
-# ÖLÇÜLEN BOŞLUK: spec 06:20'de doğuyor, mekanik kol (`isci.sh minimax-m3 <ev>
+# ÖLÇÜLEN BOŞLUK: spec 06:20'de doğuyor, mekanik kol (`isci.sh sonnet <ev>
 # <spec> tamir`) ise BaBa'nın 09:00 teslim bloğu KraL'a ulaşıp bir oturum onu
 # okuyunca koşuyordu — canlı kırmızı en az ~3 saat (makine kapalıysa günlerce)
 # tamirsiz bekliyordu. Artık spec yazıldığı AN, BİLİNEN süzgecinden sonra CANLI
@@ -1807,7 +1815,7 @@ def drive_tahliye(kuru=False, argv=None, zaman_asimi=DRIVE_TAHLIYE_ZAMAN_ASIMI):
 # Aynı gün İKİNCİ kez başlamaz (işaret dosyası `<spec>.mekanik`).
 # Satır: MEKANIK_KOL=BASLADI|ATLANDI|ENGEL … — ENGEL rc'yi 1'e yükseltir.
 # ============================================================================
-MEKANIK_MOTOR = "minimax-m3"
+MEKANIK_MOTOR = "sonnet"
 MEKANIK_ETIKET = "tamir"
 ISCI_SH = Path(os.environ.get("_KRAL_SABAH_ISCI_SH")
                or (Path.home() / ".claude/cron/isci.sh"))
