@@ -36,6 +36,7 @@ import importlib.util
 import io
 import json
 import os
+import subprocess
 import sys
 import threading
 import time
@@ -363,9 +364,29 @@ def calistir(s3, bucket, public_base, kapaklar, var_mi):
     return _sayac, istek
 
 
+def katalog_oku(commit=None):
+    """Urun listesi. commit verilirse O COMMIT'in katalogu (kanca itilen sha'yi verir),
+    verilmezse veri kokunun calisma agaci.
+
+    23 Ara 2026: worktree'den main'e itiste ana kopya gerideydi; kanca eski katalogu okudu
+    -> THUMB_URETILEN=0, 759 yeni kapak kucuk gorselsiz kaldi. Okunamayan commit HATA'dir,
+    calisma agacina sessizce DUSULMEZ."""
+    if not commit:
+        with open(os.path.join(REPO, "urunler.json"), encoding="utf-8") as f:
+            return json.load(f)
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    p = subprocess.run(["git", "-C", _KOD_KOK, "show", "%s:urunler.json" % commit],
+                       capture_output=True, text=True, encoding="utf-8", env=env)
+    if p.returncode != 0:
+        raise SystemExit("!! KATALOG OKUNAMADI (%s): %s" % (commit, p.stderr.strip()[:200]))
+    return json.loads(p.stdout)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--commit", default=None,
+                    help="katalogu calisma agaci yerine bu commit'ten oku (pre-push)")
     args = ap.parse_args()
     if args.limit is not None and args.limit < 0:
         ap.error("--limit negatif olamaz")
@@ -392,8 +413,7 @@ def main():
     var_mi = r2_upload.s3_var_mi(s3, cfg["bucket"])
 
     t0 = time.perf_counter()
-    with open(os.path.join(REPO, "urunler.json"), encoding="utf-8") as f:
-        urunler = json.load(f)
+    urunler = katalog_oku(args.commit)
     print("SURE_JSON=%.2f" % (time.perf_counter() - t0), flush=True)
 
     kapaklar = kapaklari_topla(urunler, args.limit)

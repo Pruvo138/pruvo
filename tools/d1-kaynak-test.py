@@ -201,6 +201,51 @@ try:
             wt_sha[:12] in beyan_w, beyan_w)
     if gecici_w:
         d1.gecici_kaynaklari_sil()
+    # ── 23 Ara 2026: BAYATLIK EKSENI VERININ COMMIT'INI olcer ────────────────────────
+    # Olculen vaka: worktree'den itiste ana kopya uctan GERIDEYDI -> kapi ana kopyanin
+    # HEAD'ine bakip BAYAT dedi, D1'e hicbir sey yazilmadi, rc 0, push yesil (759 bayat).
+    # Fikstur: uzak uc, ana kopyanin HEAD'inden ILERIDE; worktree onun da ustunde.
+    uzak = os.path.join(tmp, "uzak.git")
+    _git(tmp, "init", "-q", "--bare", uzak)
+    _git(kok_f, "remote", "add", "origin", uzak)
+    _git(kok_f, "push", "-q", "origin", "wt:refs/heads/main")
+    with open(os.path.join(wt, "urunler.json"), "w", encoding="utf-8") as f:
+        json.dump([_urun("yeni-wt-5", "E"), _urun("yeni-wt-4", "D")], f, ensure_ascii=False)
+    _git(wt, "add", "urunler.json")
+    _git(wt, "commit", "-q", "-m", "itilecek")
+    ust_sha = _git(wt, "rev-parse", "HEAD").stdout.strip()
+    d1.kaynak_coz(None, True)
+    b4 = d1.bayatlik_olc()
+    d1.gecici_kaynaklari_sil()
+    dogrula("W4 🔴 worktree'den --head: ana kopya uctan GERIDE olsa da itilen commit "
+            "olculur -> UC (senkron YAZAR)",
+            b4["durum"] == "UC" and b4["head"] == ust_sha, str(b4))
+    d1.KAYNAK_SHA = None
+    b5 = d1.bayatlik_olc()
+    dogrula("W5 KONTROL: bayraksiz kosumda ana kopya olculur -> BAYAT (kapi GEVSEMEDI)",
+            b5["durum"] == "BAYAT", str(b5))
+    kop = os.path.join(tmp, "kaynak.json")
+    _once6 = os.environ.get("PRUVO_D1_PUSH_SHA")
+    os.environ["PRUVO_D1_PUSH_SHA"] = ust_sha
+    try:
+        with open(kop, "w", encoding="utf-8") as f:
+            f.write(_git(kok_f, "show", ust_sha + ":urunler.json").stdout)
+        d1.kaynak_coz(kop, False)
+        b6 = d1.bayatlik_olc()
+        dogrula("W6 🔴 --kaynak + itilen sha (HEAD baska yerde): icerik commit'le BIREBIR "
+                "-> UC", b6["durum"] == "UC" and b6["head"] == ust_sha, str(b6))
+        with open(kop, "a", encoding="utf-8") as f:
+            f.write("\n")
+        d1.kaynak_coz(kop, False)
+        b7 = d1.bayatlik_olc()
+        dogrula("W7 🔴 --kaynak icerigi beyan edilen commit'ten FARKLI -> sha'ya GUVENILMEZ "
+                "(ana kopya olculur, BAYAT)", b7["durum"] == "BAYAT", str(b7))
+    finally:
+        d1.KAYNAK_SHA = None
+        if _once6 is None:
+            os.environ.pop("PRUVO_D1_PUSH_SHA", None)
+        else:
+            os.environ["PRUVO_D1_PUSH_SHA"] = _once6
     _onceki = os.environ.get("PRUVO_D1_PUSH_SHA")
     os.environ["PRUVO_D1_PUSH_SHA"] = "0" * 40
     try:
@@ -224,8 +269,10 @@ print("\n[C] BAYRAKSIZ DAVRANIS — kancalar buna bagli, DEGISMEMELI")
 yol0, beyan0, gecici0 = d1.kaynak_coz(None, False)
 dogrula("C1 bayraksiz -> yol None (modul sabitine DOKUNULMAZ)",
         yol0 is None and gecici0 is False, "%s / %s" % (yol0, gecici0))
-dogrula("C2 modul sabiti hala calisma agacini gosteriyor",
-        d1.URUNLER == os.path.join(KOK, "urunler.json"), d1.URUNLER)
+# Worktree'den kosulunca veri koku ANA KOPYADIR (veri_kok.py) — beklenen yol oradan turer.
+_beklenen_kok = d1._vk.cozumle(os.path.join(TOOLS, "d1-sync.py"))[1]
+dogrula("C2 modul sabiti hala veri kokunun calisma agacini gosteriyor",
+        d1.URUNLER == os.path.join(_beklenen_kok, "urunler.json"), d1.URUNLER)
 kaynak = open(os.path.join(TOOLS, "d1-sync.py"), encoding="utf-8").read()
 dogrula("C3 main'de kaynak blogu KOSULLU (`if _kaynak_yolu:`) — bayraksiz kosumda hic "
         "calismaz, dolayisiyla YENI SATIR da basmaz", "if _kaynak_yolu:" in kaynak)

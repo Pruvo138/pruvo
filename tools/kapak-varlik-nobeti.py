@@ -9,13 +9,16 @@ MIMAR TASARIMI (kopyalanmaz, buraya civilenir):
      (`media.pruvo3d.com/` sonrasi) -> head_object. Asla CDN'e HTTP gitmez; 404'un
      1 yillik negatif onbellegi ile zehirlenmesi yapilari ONLENIR (bkz. r2-upload.py
      docstring SESSIZ SESSIZ 404 notu).
-  b. Cikis: `KAPAK_VARLIK YENI_URUN=<n> URL=<n> VAR=<n> YOK=<n> HATA=<n> GELENEK_DISI=<n>`
+     23 Ara 2026: VAR OLAN urunun tabanda OLMAYAN gorsel adresleri de olculur (759 urun /
+     238 yeni adres kapsam disiydi, YENI_URUN=0 ile yesil yaniyordu).
+  b. Cikis: `KAPAK_VARLIK YENI_URUN=<n> URL=<n> VAR=<n> YOK=<n> HATA=<n> GELENEK_DISI=<n>
+     DEGISEN_URUN=<n>`
      + her YOK/HATA/GELENEK_DISI icin ayri satir:
        YOK            <urun_id> <r2_anahtari>
        HATA           <ur_id> <r2_anahtari> <sebep>
        GELENEK_DISI   <ur_id> <r2_anahtari>
      rc mantigi (fail-closed):
-       YENI_URUN=0                      => rc=0 (yine CDN'e istek yok)
+       yeni urun 0 VE yeni adres 0      => rc=0 (yine CDN'e istek yok)
        hepsi VAR                         => rc=0
        YOK>0 veya GELENEK_DISI>0         => rc=1 (15 Eyl 2026'nin 528 urunluk dersi)
        HATA>0                            => rc=3 (yetki/ag vs. — olcemedim, sessiz degilim)
@@ -41,18 +44,23 @@ MIMAR TASARIMI (kopyalanmaz, buraya civilenir):
      V6 --kimlik-dosyasi bayrak (gercek sema: access_key/secret/endpoint/bucket)
                                           => rc=0
      V7 dosyada `bucket` alani yok         => rc=3 KIMLIK_YOK
+     V9 var olan urunun YENI adresi YOK    => rc=1 (tabandaki adresler OLCULMEZ)
+     V10 R2 HATA'si                        => rc=3 (yesil DEGIL)
      V8 env R2_BUCKET yok + dosya yok      => rc=3 KIMLIK_YOK (capraz-kol kapsama
                                                        olcusu — nobet.yml bu
                                                        satiri unutursa FAIL-CLOSED)
      MUTANTLAR (FAIL-CLOSED):
      M1 YOK sayaci karara baglanmaz (YOK>=1 dahi `rc=0` yazilir) => V2 KIRMIZI
      M2 kimlik yok iken `rc=0` yazilir                              => V4 KIRMIZI
+     M4 degisen adres evreni bosaltilir => V9 KIRMIZI
+     M5 HATA sayaci karara baglanmaz    => V10 KIRMIZI
      M3 env dortlu AND -> OR (bir alan dolu ise dict doner)         => V8 KIRMIZI
 """
 import argparse
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -94,7 +102,8 @@ def url_anahtar_coz(url):
     else:
         return _kanonik_yorunge(url)
     # anahtar_coz kalibi: '/urunler/(.+?)-(\d+)\.jpg$'; tam yol URI'de de gecerli.
-    cozulmus = _r2k.anahtar_coz(tam_yol)
+    # `-v<n>` eki = yenilenen gorselin adi (mevcut nesne EZILMEZ, yeni ad alir) — gecerli ad.
+    cozulmus = _r2k.anahtar_coz(re.sub(r"-v\d+\.jpg$", ".jpg", tam_yol))
     if cozulmus == (None, None):
         return tam_yol, True   # 'urunler/...' kokune uyuyor ama kalip disi
     return tam_yol, False
@@ -211,15 +220,15 @@ def head_var_mi(s3, bucket, anahtar):
 # Katalog farki
 # ---------------------------------------------------------------------------
 def kataloglari_oku(taban_sha):
-    """(tabandaki_id_seti, head_kayitlari_listesi, hata_soz). Hata varsa hata_soz != None."""
+    """(tabandaki_id_seti, tabandaki_adres_seti, head_kayitlari, hata_soz)."""
     try:
         sha_kontrol = subprocess.run(
             ["git", "-C", ROOT, "cat-file", "-t", taban_sha],
             capture_output=True, text=True, check=False)
     except Exception as exc:
-        return None, None, "TABAN_YOK: git cat-file -t %s calismadi: %s" % (taban_sha, exc)
+        return None, None, None, "TABAN_YOK: git cat-file -t %s calismadi: %s" % (taban_sha, exc)
     if sha_kontrol.returncode != 0 or sha_kontrol.stdout.strip() != "commit":
-        return None, None, "TABAN_YOK: %s depoda commit degil (rc=%d, out=%r)" % (
+        return None, None, None, "TABAN_YOK: %s depoda commit degil (rc=%d, out=%r)" % (
             taban_sha, sha_kontrol.returncode, sha_kontrol.stdout.strip())
 
     try:
@@ -227,32 +236,40 @@ def kataloglari_oku(taban_sha):
             ["git", "-C", ROOT, "show", "%s:urunler.json" % taban_sha],
             capture_output=True, text=True, check=True).stdout
     except Exception as exc:
-        return None, None, "TABAN_YOK: %s:urunler.json okunamadi: %s" % (taban_sha, exc)
+        return None, None, None, "TABAN_YOK: %s:urunler.json okunamadi: %s" % (taban_sha, exc)
 
     try:
         head_raw = open(URUNLER).read()
     except Exception as exc:
-        return None, None, "HEAD_OKUNAMADI: urunler.json acilamadi: %s" % exc
+        return None, None, None, "HEAD_OKUNAMADI: urunler.json acilamadi: %s" % exc
 
     try:
         taban = json.loads(taban_raw)
         head = json.loads(head_raw)
     except Exception as exc:
-        return None, None, "KATALOG_JSON_BOZUK: %s" % exc
+        return None, None, None, "KATALOG_JSON_BOZUK: %s" % exc
 
     taban_id = {r.get("id") for r in taban if isinstance(r, dict) and r.get("id")}
-    return taban_id, head, None
+    return taban_id, adres_kumesi(taban), head, None
+
+
+def adres_kumesi(kayitlar):
+    """Kayitlardaki TUM gorsel adresleri (bicimsiz alan atlanir)."""
+    return {u for r in kayitlar if isinstance(r, dict)
+            and isinstance(r.get("gorseller"), list) for u in r["gorseller"]}
 
 
 # ---------------------------------------------------------------------------
 # Asil nobet kosumu
 # ---------------------------------------------------------------------------
 def nobet_calistir(taban_sha, s3=None, bucket=None, head_kayitlari=None,
-                   taban_id=None, env=None, kimlik_dosyasi=None):
+                   taban_id=None, env=None, kimlik_dosyasi=None, taban_url=None):
     """Taban/HEAD farki -> URL -> head_object -> sayac. s3 ENJEKTE edilebilir (kendini-test).
 
     Donus: (sayac, hata_soz). hata_soz None ise sayac gecerli; degilse nobet calismadi.
-    sayac alanlari: yeni_urun, url, var, yok, hata, gelenek_disi.
+    sayac alanlari: yeni_urun, degisen_urun, url, var, yok, hata, gelenek_disi.
+    taban_url None ise (yalniz eski fiksturler) var olan urunler olculmez; gercek kosumda
+    kataloglari_oku DAIMA doldurur.
     """
     env = env or os.environ
     if s3 is None or bucket is None:
@@ -276,24 +293,32 @@ def nobet_calistir(taban_sha, s3=None, bucket=None, head_kayitlari=None,
             bucket = kimlik["bucket"]
 
     if taban_id is None or head_kayitlari is None:
-        taban_id2, head2, hata = kataloglari_oku(taban_sha)
+        taban_id2, taban_url, head2, hata = kataloglari_oku(taban_sha)
         if hata:
             return None, hata
         taban_id = taban_id2
         head_kayitlari = head2
 
-    sayac = {"yeni_urun": 0, "url": 0, "var": 0, "yok": 0,
+    sayac = {"yeni_urun": 0, "degisen_urun": 0, "url": 0, "var": 0, "yok": 0,
              "hata": 0, "gelenek_disi": 0}
     yeni_kayitlar = [r for r in head_kayitlari
                      if isinstance(r, dict) and r.get("id")
                      and r["id"] not in taban_id]
     sayac["yeni_urun"] = len(yeni_kayitlar)
 
-    for kayit in yeni_kayitlar:
-        rid = kayit["id"]
-        urls = kayit.get("gorseller") or []
-        if not isinstance(urls, list):
-            urls = []
+    # (id, adresler): yeni urunun TUM adresleri + var olan urunun tabanda OLMAYAN adresleri.
+    olculecek = [(r["id"], r["gorseller"] if isinstance(r.get("gorseller"), list) else [])
+                 for r in yeni_kayitlar]
+    if taban_url is not None:
+        degisen = [(r["id"], [u for u in r["gorseller"] if u not in taban_url])
+                   for r in head_kayitlari
+                   if isinstance(r, dict) and r.get("id") in taban_id
+                   and isinstance(r.get("gorseller"), list)]
+        degisen = [(i, u) for i, u in degisen if u]
+        sayac["degisen_urun"] = len(degisen)
+        olculecek += degisen
+
+    for rid, urls in olculecek:
         for url in urls:
             sayac["url"] += 1
             anahtar, gelenek_disi = url_anahtar_coz(url)
@@ -585,6 +610,46 @@ def vaka_8_env_r2_bucket_yok():
     return gecti, "HATA=%s" % (hata or "")
 
 
+def _v9_kos(mod):
+    """Var olan urune iki yeni adres: biri R2'de VAR, biri YOK. Tabandaki adresler olculmez."""
+    taban = [{"id": "eski1", "gorseller": ["https://media.pruvo3d.com/urunler/th1-1.jpg"]},
+             {"id": "eski2", "gorseller": ["https://media.pruvo3d.com/urunler/th2-1.jpg"]}]
+    head = [{"id": "eski1", "gorseller": ["https://media.pruvo3d.com/urunler/th1-1-v2.jpg",
+                                          "https://media.pruvo3d.com/urunler/th1-9.jpg",
+                                          "https://media.pruvo3d.com/urunler/th1-1.jpg"]},
+            taban[1]]
+    s3 = mod.SahteS3({"urunler/th1-1-v2.jpg"})
+    sayac, hata = mod.nobet_calistir("x", s3=s3, bucket="b", head_kayitlari=head, env={},
+                                     taban_id={"eski1", "eski2"},
+                                     taban_url=mod.adres_kumesi(taban))
+    return sayac, hata, mod._cikis_kodu(sayac), s3.sayac["head"]
+
+
+def vaka_9_degisen_adres():
+    sayac, hata, rc, cagri = _v9_kos(sys.modules[__name__])
+    gecti = (hata is None and rc == RC_YOK_VAR and cagri == 2
+             and (sayac["yeni_urun"], sayac["degisen_urun"], sayac["url"], sayac["var"],
+                  sayac["yok"]) == (0, 1, 2, 1, 1))
+    return gecti, "rc=%d cagri=%d %s" % (rc, cagri, sayac)
+
+
+class _PatlakS3:
+    def head_object(self, Bucket=None, Key=None):
+        raise RuntimeError("ag koptu")
+
+
+def _v10_kos(mod):
+    taban_id, head = mod.fiktur_katalog()
+    sayac, _ = mod.nobet_calistir("x", s3=_PatlakS3(), bucket="b", head_kayitlari=head,
+                                  taban_id=taban_id, env={})
+    return mod._cikis_kodu(sayac)
+
+
+def vaka_10_hata_yesil_degil():
+    rc = _v10_kos(sys.modules[__name__])
+    return rc == RC_OLCULEMEDI, "rc=%d" % rc
+
+
 def mutant_calistir(capa):
     """Mutantli nobet_calistir: kaynagi gecici dizine kopyala, capa ile yama,
     gercek kopyayi IMPORT ET, nobet_calistir'i cagir. M1/M2 icin.
@@ -645,6 +710,14 @@ M2_CAPA = (
 # bile (diger ucunden biri dolu oldugu muddetce) kimlik_coz dict doner ve
 # nobet_calistir yola devam eder; V8 mutant altinda KIMLIK_YOK yerine TABAN_YOK
 # / BOTO3_YOK'a kayar -> V8 KIRMIZI olur.
+M4_CAPA = (
+    '        degisen = [(i, u) for i, u in degisen if u]\n',
+    '        degisen = []\n',
+)
+M5_CAPA = (
+    '    if sayac["hata"] > 0:\n        return RC_OLCULEMEDI\n',
+    '    if False:\n        return RC_OLCULEMEDI\n',
+)
 M3_CAPA = (
     'if rid and rsec and acc and rbucket:',
     'if rid or rsec or acc or rbucket:',
@@ -765,7 +838,7 @@ def _m3_ozet(arg):
 
 
 def kendini_test():
-    """8 vaka + 3 mutant. rc=0 = HEPSI gecti. Hata: hangi vakanin neyinden dolayi
+    """10 vaka + 5 mutant. rc=0 = HEPSI gecti. Hata: hangi vakanin neyinden dolayi
     kactigi AYKRI AYRI basilir; tek sayi OZETI vakalardan once gelmez."""
     vakalar = [
         ("V1 hepsi VAR (rc=0)", vaka_1_hepsi_var),
@@ -776,6 +849,8 @@ def kendini_test():
         ("V6 --kimlik-dosyasi bayrak (rc=0)", vaka_6_kimlik_dosyasi_bayrak),
         ("V7 dosyada bucket alani yok (rc=3)", vaka_7_bucket_alanlari_eksik),
         ("V8 env R2_BUCKET yok + dosya yok (rc=3)", vaka_8_env_r2_bucket_yok),
+        ("V9 var olan urunun yeni adresi YOK (rc=1)", vaka_9_degisen_adres),
+        ("V10 R2 HATA (rc=3)", vaka_10_hata_yesil_degil),
     ]
     gecmedi = []
     print("=== VAKALAR ===")
@@ -800,6 +875,8 @@ def kendini_test():
         ("M1", M1_CAPA, _m1_fikstur_rc, _m1_hukum, _m1_ozet_rc),
         ("M2", M2_CAPA, _m2_fikstur, _m2_hukum, _m2_ozet),
         ("M3", M3_CAPA, _m3_fikstur, _m3_hukum, _m3_ozet),
+        ("M4", M4_CAPA, lambda mod: _v9_kos(mod)[2], _m1_hukum, _m1_ozet_rc),
+        ("M5", M5_CAPA, _v10_kos, _m1_hukum, _m1_ozet_rc),
     ]
     for ad, capa, fikstur_fn, hukum_fn, ozet_fn in _mutant_blok:
         try:
@@ -872,6 +949,8 @@ def _cikis_kodu(sayac):
     (boylece mutant etkisi tek satir izole edilebilir)."""
     if sayac["yok"] > 0 or sayac["gelenek_disi"] > 0:
         return RC_YOK_VAR
+    if sayac["hata"] > 0:
+        return RC_OLCULEMEDI
     return RC_HEPSI_VAR
 
 
@@ -909,9 +988,9 @@ def main():  # noqa: F811 — main'i yeniden tanimla
         else:
             print("HAL=OLCULEMEDI SEBEP=%s" % hata.split(":", 1)[0])
         sys.exit(RC_OLCULEMEDI)
-    print("KAPAK_VARLIK YENI_URUN=%d URL=%d VAR=%d YOK=%d HATA=%d GELENEK_DISI=%d" % (
+    print("KAPAK_VARLIK YENI_URUN=%d URL=%d VAR=%d YOK=%d HATA=%d GELENEK_DISI=%d DEGISEN_URUN=%d" % (
         sayac["yeni_urun"], sayac["url"], sayac["var"],
-        sayac["yok"], sayac["hata"], sayac["gelenek_disi"]))
+        sayac["yok"], sayac["hata"], sayac["gelenek_disi"], sayac["degisen_urun"]))
     sys.exit(_cikis_kodu(sayac))
 
 

@@ -3883,11 +3883,11 @@ jobs:
       # AGSIZ kabul testi — gercek push olcumunden ONCE. KIRMIZI ise push kolunun
       # ciktisi da anlamsiz sayilir (`conclusion` en kotu job'a bakar; bu job'un
       # kendi kirmiziligi yeter). Kapi KENDI mutantlari (M1/M2) dahil 8/8.
-      - name: "Kapak varlik nobeti kabul testi (6 vaka + 2 mutant, agsiz)"
+      - name: "Kapak varlik nobeti kabul testi (10 vaka + 5 mutant, agsiz)"
         run: python3 tools/kapak-varlik-nobeti.py --kendini-test
 
       # GERCEK OLcum — push oncesi HEAD ile HEAD arasindaki yeni kayitlarin
-      # `gorseller` URL'leri R2'de head_object ile Varlik testine. eksik
+      # ve var olan urunlerin DEGISEN `gorseller` URL'leri R2'de head_object ile Varlik testine. eksik
       # secret/taban sha/katalog JSON bozuk = rc=3 OLCULEMEDI (sessiz YESIL yok).
       # `--taban` degeri: push olayinda onceki HEAD; sifir sha (yeni dal ilk push)
       # veya bos ise HEAD~1'e dus. push disinda tetiklenmeyecek zaten (`if:`).

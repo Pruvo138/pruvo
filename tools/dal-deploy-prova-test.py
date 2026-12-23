@@ -9,6 +9,8 @@ Vakalar:
   (H) --haric -> KOSULMADI
   (D) agac kosum oncesi kirli -> OLCULEMEDI sebep=agac-kirli
   (A) adim agaci kirletir -> AGAC_KIRLETILDI + rc 1
+  (A2) serit-a2 adimi kirmizi -> KIRMIZI (23 Ara vakasi) · kurulum adimi KOSULMAZ ·
+      serit-a2 job'i yok -> OLCULEMEDI
   (P) PyYAML ve satir ayristiricisi AYNI adim listesini verir (fikstur + GERCEK deploy.yml)
   (G) GERCEK deploy.yml'den turetilen liste "Fotograftan ozel uretim kabul testi" ile baslar, >=10 adim
 MUTANTLAR (izole kopyada; canli araca ASLA yazilmaz): turetme bos liste -> (Y)/(G) · ilk kirmizida
@@ -76,6 +78,17 @@ jobs:
       - name: "%(SONCAPA)s (kalan kirmizi)"
         if: failure()
         run: exit 1
+  %(A2JOB)s:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kurulum
+        run: pip install pruvo-olmayan-paket
+      - name: "Yalniz Pages adimi (a2)"
+        run: %(A2)s
+      - name: "Serit derinlik olcumu (a2)"
+        if: failure()
+        run: exit 1
   deploy:
     needs: [serit-a3]
     runs-on: ubuntu-latest
@@ -85,8 +98,8 @@ jobs:
 
 
 def fikstur(KOMUT="true", ENV="ANAHTAR: ${{ secrets.GIZLI }}", SON="echo son", BAS=CAPA_BAS,
-            SONCAPA="Serit derinlik olcumu"):
-    return FIKSTUR % dict(KOMUT=KOMUT, ENV=ENV, SON=SON, BAS=BAS, SONCAPA=SONCAPA)
+            SONCAPA="Serit derinlik olcumu", A2="echo a2", A2JOB="serit-a2"):
+    return FIKSTUR % dict(A2=A2, A2JOB=A2JOB, KOMUT=KOMUT, ENV=ENV, SON=SON, BAS=BAS, SONCAPA=SONCAPA)
 
 
 def temiz_ortam():
@@ -138,7 +151,7 @@ def kos(arac, agac, *ek):
 # ----------------------------------------------------------------------------- vakalar
 def v_Y(arac):
     rc, _, son = kos(arac, depo(fikstur()))
-    return rc == 0 and son == "DAL_PROVA=YESIL kosulan=4 kirmizi=0 olculemedi=1 kosulmadi=0", "rc=%d %s" % (rc, son)
+    return rc == 0 and son == "DAL_PROVA=YESIL kosulan=5 kirmizi=0 olculemedi=1 kosulmadi=2", "rc=%d %s" % (rc, son)
 
 
 def v_K(arac):
@@ -165,7 +178,7 @@ def v_S(arac):
         rc, out, son = kos(arac, depo(fikstur(ENV=env)))
         sonuc.append(rc == 0 and "ADIM=Secretli adim HAL=OLCULEMEDI sebep=secret" in out
                      and ":: echo secret" not in out
-                     and son == "DAL_PROVA=YESIL kosulan=4 kirmizi=0 olculemedi=1 kosulmadi=0")
+                     and son == "DAL_PROVA=YESIL kosulan=5 kirmizi=0 olculemedi=1 kosulmadi=2")
     return all(sonuc), "env-vakalari=%s" % sonuc
 
 
@@ -173,7 +186,7 @@ def v_H(arac):
     rc, out, son = kos(arac, depo(fikstur()), "--haric", "Kanca kablosu")
     ok = (rc == 0 and "ADIM=Kanca kablosu (fikstur) HAL=KOSULMADI sebep=haric" in out
           and ":: echo kanca" not in out
-          and son == "DAL_PROVA=YESIL kosulan=3 kirmizi=0 olculemedi=1 kosulmadi=1")
+          and son == "DAL_PROVA=YESIL kosulan=4 kirmizi=0 olculemedi=1 kosulmadi=3")
     return ok, "rc=%d %s" % (rc, son)
 
 
@@ -188,6 +201,15 @@ def v_D(arac):
 def v_A(arac):
     rc, out, son = kos(arac, depo(fikstur(SON="touch kirli.txt")))
     return rc == 1 and "AGAC_KIRLETILDI=kirli.txt" in out and son.startswith("DAL_PROVA=KIRMIZI"), "rc=%d %s" % (rc, son)
+
+
+def v_A2(arac):
+    rc, out, son = kos(arac, depo(fikstur(A2="exit 3")))
+    kirmizi_ok = (rc == 1 and son == "DAL_PROVA=KIRMIZI kirmizi=1 ilk=Yalniz Pages adimi (a2)"
+                  and "ADIM=Kurulum HAL=KOSULMADI sebep=kurulum" in out and ":: pip install" not in out)
+    rc2, _, son2 = kos(arac, depo(fikstur(A2JOB="serit-baska")))
+    return kirmizi_ok and rc2 == 2 and son2 == "DAL_PROVA=OLCULEMEDI sebep=a2-job-yok", \
+        "rc=%d %s | rc=%d %s" % (rc, son, rc2, son2)
 
 
 def v_P(arac):
@@ -211,16 +233,19 @@ def v_P(arac):
 def v_G(arac):
     rc, out, son = kos(arac, EV, "--liste")
     adlar = [s.split("\t", 1)[1] for s in out.splitlines() if s.startswith("ADIM_IMZA ")]
-    ok = rc == 0 and len(adlar) >= 10 and adlar[0].startswith(CAPA_BAS) and son == "ADIM_LISTE=%d" % len(adlar)
+    ok = rc == 0 and len(adlar) >= 10 and adlar[0].startswith(CAPA_BAS) \
+        and any(a.startswith("Turnstile bot kapisi") for a in adlar) and son == "ADIM_LISTE=%d" % len(adlar)
     return ok, "rc=%d adim=%d ilk=%s" % (rc, len(adlar), adlar[0] if adlar else "-")
 
 
-VAKALAR = [("Y", v_Y), ("K", v_K), ("C", v_C), ("S", v_S), ("H", v_H), ("D", v_D), ("A", v_A), ("P", v_P), ("G", v_G)]
+VAKALAR = [("Y", v_Y), ("K", v_K), ("C", v_C), ("S", v_S), ("H", v_H), ("D", v_D), ("A", v_A), ("A2", v_A2),
+           ("P", v_P), ("G", v_G)]
 
 MUTANTLAR = [
     ("M-BOS-TURETIM", "    aralik = adimlar[bas[0]:son[0]]\n", "    aralik = []\n", {"Y", "G"}),
     ("M-ILK-KIRMIZIDA-DUR", "        if kirmizi_mi: kirmizi.append(ad)\n",
      "        if kirmizi_mi: kirmizi.append(ad); break\n", {"K"}),
+    ("M-A2-ATLA", "    aralik = aralik + a2_turet(a2)\n", "", {"A2", "G"}),
     ("M-SECRET-YESIL", '    return any("secrets." in v or "${{" in v for v in adim["env"].values())\n',
      "    return False\n", {"S"}),
 ]
