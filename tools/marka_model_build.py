@@ -3380,6 +3380,7 @@ def uret(products, ctx):
     product_chip_map: render_product ürün sayfasındaki marka çipini crawlable /marka hedefine
     bağlamak için kullanır (sayfası olmayan marka haritada YOK -> /?marka= fallback)."""
     ROOT = ctx["ROOT"]
+    YAZ_KOK = ctx.get("CIKTI_KOK") or ROOT      # okuma koku ROOT kalir, yazma koku yonlenir
     SITE = ctx["SITE"]
     with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as f:
         _index_html = f.read()
@@ -3395,7 +3396,7 @@ def uret(products, ctx):
 
     def yaz(url, html):
         yol = url[len(SITE):].strip("/")          # "marka/ford/focus"
-        klasor = os.path.join(ROOT, *yol.split("/"))
+        klasor = os.path.join(YAZ_KOK, *yol.split("/"))
         os.makedirs(klasor, exist_ok=True)
         with open(os.path.join(klasor, "index.html"), "w", encoding="utf-8") as f:
             f.write(html)
@@ -3404,7 +3405,7 @@ def uret(products, ctx):
         """Sayfanın yanındaki istemci verisi (parcalar.json). Deterministik: sort_keys."""
         yol = url[len(SITE):].strip("/")          # "marka/ford/parcalar.json"
         parcalar = yol.split("/")
-        klasor = os.path.join(ROOT, *parcalar[:-1])
+        klasor = os.path.join(YAZ_KOK, *parcalar[:-1])
         os.makedirs(klasor, exist_ok=True)
         with open(os.path.join(klasor, parcalar[-1]), "w", encoding="utf-8") as f:
             json.dump(obj, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
