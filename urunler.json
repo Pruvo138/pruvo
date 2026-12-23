@@ -152581,7 +152581,8 @@
         "etiket": "Sağ",
         "fark_tl": 0
       }
-    ]
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "land-rover-discovery-2-sunroof-su-tahliye-koseligi",
@@ -152672,7 +152673,8 @@
         "etiket": "Sağ",
         "fark_tl": 0
       }
-    ]
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "land-rover-lr3-orta-sira-emniyet-kemeri-toka-tutucu",
@@ -263443,7 +263445,8 @@
         "etiket": "Sağ",
         "fark_tl": 0
       }
-    ]
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "toyota-camry-bardaklik-ayraci",
@@ -277796,7 +277799,8 @@
         "etiket": "Sağ",
         "fark_tl": 0
       }
-    ]
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "audi-100-a6-c4-n-hoparl-r-adapt-r",
@@ -409370,7 +409374,8 @@
         "etiket": "Sol",
         "fark_tl": 0
       }
-    ]
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "toyota-avensis-t25-arka-denge-cubugu-burcu",
@@ -597704,7 +597709,8 @@
         "etiket": "Sağ",
         "fark_tl": 0
       }
-    ]
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "peugeot-405-vites-topuzu",
@@ -808902,7 +808908,8 @@
         "etiket": "Sağ",
         "fark_tl": 0
       }
-    ]
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "volvo-s40-cam-suyu-depo-kapa",
