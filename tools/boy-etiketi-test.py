@@ -24,6 +24,8 @@ VAKALAR
      istemci sahte boy_baslik gonderse de D1 kazanir; etiketsiz urunde boy_baslik YOK;
      onay e-postasi "Taraf: Sol", eski satir "Seçenek: Sol"
   Y1 yonetim paneli + dekont + uretim notu kaynakta satir adini okur
+  C1 sepet yeniden okununca (sayfa yenileme) satir adi KORUNUR: "Taraf: Sol"; adsiz eski
+     satir "Boy: Sol"; boysuz satira ad YAPISMAZ (23 Ara 2026, canli sepette olculdu)
   O1 siparisler.py format: "Taraf: Sol" / eski kayit "secenek: Sol"
 MUTANTLAR (izole kopya; OLMELI = ilgili vaka KIRMIZI)
   M1 arama: 30 karakter siniri kalkar -> S1 KIRMIZI
@@ -31,6 +33,7 @@ MUTANTLAR (izole kopya; OLMELI = ilgili vaka KIRMIZI)
   M3 build: secici etiketi sabit "Boy" -> P1 KIRMIZI
   M4 build: ozet kartina alan yazilmaz -> K1 KIRMIZI
   M5 arama: kusurlu etiket sessizce "Boy" olur -> P3 KIRMIZI
+  M6 secenekler.js: sepetYukle satir adini dusurur -> C1 KIRMIZI
 
 KOSUM: python3 tools/boy-etiketi-test.py   (rc 0 yalniz tum vakalar + tum mutantlar)
 CIKIS: 0 yesil · 1 kirmizi · 2 olculemedi (node yok).
@@ -327,6 +330,33 @@ def kaynak_ekseni():
     return h
 
 
+SEPET_CAPASI = "          s.boy_baslik = x.boy_baslik.slice(0, 30);\n"
+
+
+def sepet_ekseni(degistir=None):
+    """sepetYukle GERCEK kodu: localStorage'a yazilan satir geri okununca satir adi durur."""
+    with open(os.path.join(ROOT, "secenekler.js"), encoding="utf-8") as f:
+        kaynak = f.read()
+    if degistir:
+        if kaynak.count(degistir[0]) != 1:
+            return None
+        kaynak = kaynak.replace(*degistir)
+    satirlar = [{"id": "a", "boy_etiket": "Sol", "boy_baslik": "Taraf"},
+                {"id": "b", "boy_etiket": "Sol"},
+                {"id": "c", "boy_baslik": "Taraf"}]
+    betik = ("globalThis.localStorage={getItem:()=>%s};\n%s\n"
+             "const S=globalThis.PRUVO_SECENEK;console.log('SEPET='+JSON.stringify("
+             "S.sepetYukle().map(s=>[s.boy_baslik||null,s.boy_etiket])));"
+             % (json.dumps(json.dumps(satirlar)), kaynak))
+    r = subprocess.run(["node", "-"], input=betik, capture_output=True, text=True, timeout=60)
+    ham = [s for s in r.stdout.splitlines() if s.startswith("SEPET=")]
+    if r.returncode != 0 or not ham:
+        return ["node kosamadi: " + r.stderr.strip()[-200:]]
+    olculen = json.loads(ham[-1][6:])
+    beklenen = [["Taraf", "Sol"], [None, "Sol"], [None, None]]
+    return [] if olculen == beklenen else ["sepet %s, beklenen %s" % (olculen, beklenen)]
+
+
 def siparis_ekseni():
     h = []
     sp = _yukle("siparisler_boy_etiketi", os.path.join(TOOLS, "siparisler.py"))
@@ -363,6 +393,7 @@ def main():
     temel["D1"] = d1_ekseni(d1)
     temel["J1"] = node_ekseni(arama, d1)
     temel["Y1"] = kaynak_ekseni()
+    temel["C1"] = sepet_ekseni()
     temel["O1"] = siparis_ekseni()
     gecen = 0
     for ad, hata in temel.items():
@@ -402,8 +433,14 @@ def main():
         olen += oldu
     _yukle("arama", arama_yol)
 
-    print("BOY_ETIKETI VAKA=%d/%d MUTANT=%d/%d" % (gecen, len(temel), olen, len(mutantlar)))
-    return 0 if gecen == len(temel) and olen == len(mutantlar) else 1
+    m6 = sepet_ekseni((SEPET_CAPASI, ""))
+    print("MUTANT=M6 VAKA=C1 OLCULEN=%s SONUC=%s" % (
+        "CAPA_TUTMADI" if m6 is None else "; ".join(m6)[:160] or "vaka-yesil",
+        "OLDU" if m6 else "YASADI"))
+    olen += bool(m6)
+    mutant_adet = len(mutantlar) + 1
+    print("BOY_ETIKETI VAKA=%d/%d MUTANT=%d/%d" % (gecen, len(temel), olen, mutant_adet))
+    return 0 if gecen == len(temel) and olen == mutant_adet else 1
 
 
 if __name__ == "__main__":
