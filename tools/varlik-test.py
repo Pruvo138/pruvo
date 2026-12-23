@@ -615,8 +615,8 @@ BILEREK_DEGISEN_CSS = (
      "renk dugmesi 44 px (nobetci: sepet-dalga2-test.py V-D3c)"),
     ("font-size:14px;background:#fff;color:var(--navy);margin:6px 0 0 74px;max-width:260px}",
      "font-size:16px;min-height:44px;background:#fff;color:var(--navy);margin:6px 0 0 74px;"
-     "width:300px;max-width:calc(100% - 74px)}",
-     "serbest renk alani 44 px + 16 px, ipucu sigar (nobetci: sepet-dalga2-test.py V-D3d, V-D3e)"),
+     "width:calc(100% - 74px);max-width:300px}",
+     "serbest renk alani 44 px + 16 px, dar ekranda tasmaz (nobetci: sepet-dalga2-test.py V-D3d, V-D3e, V-D3g)"),
     # 2026-12-23 — SEPET DALGA 2 / K6: hover balonu yalniz FAREDE acilir. Dokunmatikte :hover
     # yapisik kaldigi icin kapatilan balon renk dugmelerinin ustunde kaliyordu. Iddia
     # tools/sepet-dalga2-test.py V-K6d + mutanti.

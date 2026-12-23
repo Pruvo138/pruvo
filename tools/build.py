@@ -2825,7 +2825,7 @@ PAGE_CSS = """
   .renk-yuvar-gokkusagi{background:conic-gradient(from 0deg,#ff004c,#ff8a00,#ffe600,
     #00d158,#00b3ff,#7a5cff,#ff004c)}
   .renk-ozel{padding:8px 10px;border:1px solid var(--gray-line);border-radius:7px;
-    font-size:16px;min-height:44px;background:#fff;color:var(--navy);margin:6px 0 0 74px;width:300px;max-width:calc(100% - 74px)}
+    font-size:16px;min-height:44px;background:#fff;color:var(--navy);margin:6px 0 0 74px;width:calc(100% - 74px);max-width:300px}
   .renk-ozel-not{display:block;margin:4px 0 0 74px;font-size:12px;color:var(--gray-text)}
   .opsiyon-row .renk-ozel-not{margin:0}
   #renkOzel[style*="none"]+.renk-ozel-not{display:none}

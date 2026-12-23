@@ -151,6 +151,11 @@ def urun_css_vakalari(css):
     ezen = sorted({s for s, oz, _ in kurallar("<style>%s</style>" % medya)
                    if s in D3_SECICI and {"width", "height", "min-height", "font-size"} & set(oz)})
     v["V-D3f"] = (not ezen, "dar ekran kurali olculeri ezmez (olculen %s)" % ezen)
+    # Sabit px en + yuzdeli tavan sutunu acar: 375 px'te sayfa 428 px'e genisledi (23 Ara tarayici
+    # olcumu). En yuzdeli, tavan px olmali.
+    en, tavan = coz(k, (".renk-ozel",), "width") or "", px(coz(k, (".renk-ozel",), "max-width"))
+    v["V-D3g"] = ("%" in en and tavan is not None and tavan <= 300,
+                  "serbest renk kutusu dar ekranda sayfayi genisletmez (olculen en %s, tavan %s)" % (en, tavan))
     return v
 
 
@@ -311,6 +316,8 @@ URUN_CSS_MUTANT = (
      "text-align:center;font-size:14px;font-weight:700;", "V-D3e"),
     ("M26 dar ekranda renk dugmesi kuculur", "    .serit-fiyat{font-size:15px}",
      "    .renk-btn{min-height:32px}\n    .serit-fiyat{font-size:15px}", "V-D3f"),
+    ("M27 serbest renk kutusu sabit 300 px'e doner", "width:calc(100% - 74px);max-width:300px}",
+     "width:300px;max-width:calc(100% - 74px)}", "V-D3g"),
     ("KONTROL C3 renk dugmesi rengi degisir", ".renk-btn:hover{border-color:var(--navy-2)}",
      ".renk-btn:hover{border-color:var(--navy)}", None),
 )
@@ -398,7 +405,7 @@ def main():
         shutil.rmtree(gecici, ignore_errors=True)
 
     gecen = sum(1 for ok, _ in vaka.values() if ok)
-    rc = 0 if not HATALAR and gecen == len(vaka) == 28 and olen == toplam else 1
+    rc = 0 if not HATALAR and gecen == len(vaka) == 29 and olen == toplam else 1
     for h in HATALAR:
         print("  KIRMIZI: " + h[:300])
     print("SEPET_DALGA2 VAKA=%d/%d MUTANT=%d/%d rc=%d" % (gecen, len(vaka), olen, toplam, rc))
