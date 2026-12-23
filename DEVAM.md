@@ -6,6 +6,12 @@
 
 - 🔴🔴🔴 **Okan 20 Eki 20:2x:** Okan'a "bas/tıkla/onayla" YOK, işi bitir, son çare pencere, cevap ≤2 cümle (hafıza `okan-emri-is-biter-pencere-son-care-20-eki`). **Okan kalıcı izni 14:2x:** çip dalı SERİT B yeşil → sormadan merge.
 
+## 🔁 DEVİR 23 Ara 07:2x — SEPET DALGA 2 CANLIDA (main `9bb256e0`; ödeme sunucusu `929f146c`, geri dönüş `8cc06222`) · bakım dalı testte · dalga 3 dalda (oturum 712/700 tur) kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
+- **SIRADAKİ (BaBa 06:5x hükmü):** (1) **`kral/bakim-22ara` `f85b8a5e`** (ağaç `kral-bakim-22ara`): SERİT B `51243069356` bitsin → `serit-b-uc-kapisi.py` rc 0 → `dal-deploy-prova.py` YENİDEN (07:03 koşumu devirde kesildi, hüküm YOK) → main (bu DEVAM bloğu yerel main'de commit'li: `DEVAM.md` üst blok çakışması beklenir, ikisi de kalır) → sayfalar → SONRA ödeme sunucusu (`secenekler.js` pakette) → canlıda sepet paneli "Taraf: Sol" · üç açık kalemi (WT-ITIS-VERI-KOKU · KAPAK-NOBETI-KAPSAM · PROVA-SERIT-A2, hepsi -23ARA) kapat. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
+- (2) **SEPET DALGA 3 `kral/sepet-dalga3-23ara` `e4688395`** (itildi; bakım ucunun üstünde, ağaç `kral-sepet-dalga3-23ara`): kalan = `filament-test.py` + `varlik-mutasyon.py` + 375 px'te serbest renk kutusu eni → bakım inince main'i al → SERİT B + uç kapısı + prova → main → sayfalar → 375 px kabul → yayın SAATİ BaBa + ArTisT ana oturumuna. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
+- (3) main SERİT B `51227883958` (`9bb256e0`) hükmü OKUNMADI · (4) iki ağaç/dal temizliği + `git gc`. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
+- **Tuzak:** bakım ağacında commit/itiş ortak kancayı değiştirir, ilk deneme durur: tekrar dene, testi ancak uzak uç = yerel uç iken başlat; sonra ana klasörde `kanca-kur.py --tazele`. Dalga 3 stilleri `build.py` `PAGE_CSS`'te. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
+
 ## 23 Ara 04:1x — ✅ SEPET DALGA 1 + 759 GÖRSEL CANLIDA (main `7dd58dac`, Pages `51206197308` 7/7, 03:59) — 23:1x DEVİR (0)(1)(2) KAPANDI kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
 - **Canlı kabul (375 px):** ürün alt çubuğu, sepet, form özeti ("Gönderim Ücretsiz"), gri düğme nedeni, başarısız ödeme kutusu; taşma 0. Kapağı değişen 12/12 ürün sağlam. D1 42.380 birebir. Ödeme formu gönderilmedi. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
 - **İlk yayın DÜŞTÜ (`51187066974`):** serit-a2'deki bot koruması testi dalda koşulmamıştı (SERİT B + prova bu şeridi ölçmez). Ders: dal `index.html`/`shop`a dokunuyorsa serit-a2 komutları merge ÖNCESİ elle koşulur. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
