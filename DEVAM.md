@@ -6,11 +6,21 @@
 
 - 🔴🔴🔴 **Okan 20 Eki 20:2x:** Okan'a "bas/tıkla/onayla" YOK, işi bitir, son çare pencere, cevap ≤2 cümle (hafıza `okan-emri-is-biter-pencere-son-care-20-eki`). **Okan kalıcı izni 14:2x:** çip dalı SERİT B yeşil → sormadan merge.
 
+## 23 Ara 07:4x — BİRLEŞİK İNİŞ: bakım + sepet dalga 3 tek SERİT B, tek yayın (BaBa hükmü; dal `kral/sepet-dalga3-23ara`) kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
+- **İçerik:** bakım dalının tamamı + çapa onarımı (bakım SERİT B `51243069356` `hijyen-a3` kırmızısı: bayat test çapası, site kusuru değil) + dalga 3 (375 px taşma onarımı dahil) + sabah kolu talimatı (açık dallara bak, main'e alma). Aşağıdaki 07:2x sırasının YERİNE GEÇER. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
+- **SIRADAKİ:** yerel kapılar TEK TEK (`filament-test`, `varlik-mutasyon`, prova; Faralya ≈12:30) → SERİT B + uç kapısı → main → sayfalar → ödeme sunucusu → 375 px kabul → yayın saati BaBa + ArTisT → `kur.py` ile sabah kolu kurulumu (24 Ara 06:20 öncesi) → mükerrer tamir dalı dahil ağaç/dal temizliği. Dalga 3 kırmızısı 30 dk'yı aşarsa bakım ayrılır, tek iner. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
+
 ## 23 Ara 06:5x — ✅ SEPET DALGA 2 CANLIDA (main `9bb256e0`, Pages `51227883915` 7/7; ödeme sunucusu `929f146c`, geri dönüş `8cc06222`) kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
 - **Canlı kabul (375 px):** malzeme balonu renk düğmesini örtmüyor (5/5), eksik seçim uyarısı seçime göre değişiyor, sepet düğmeleri 44×44, form alanları 16 px, taşma 0. D1 42.380 birebir. Reddedilen ödeme başlatma artık logda durum + kodla görünüyor. Ödeme formu gönderilmedi. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
 - **Yedek zinciri onarıldı:** `YEDEK=TAM ARDISIK=0`. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
 - **`kral/bakim-22ara` (yayında DEĞİL):** sözlük eki + üç açık kalemin onarımı + sepet satır adı ("Boy: Sol" → "Taraf: Sol", yalnız ekran). Prova 59/0, tam parite 1339/1339. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
 - **SIRADAKİ:** (1) bakım dalı SERİT B → uç kapısı → main → sayfalar → SONRA ödeme sunucusu (`secenekler.js` ödeme paketinin içinde) · (2) WT-ITIS-VERI-KOKU-23ARA · KAPAK-NOBETI-KAPSAM-23ARA · PROVA-SERIT-A2-23ARA main'e inince kapanır · (3) main SERİT B `9bb256e0` hükmü · (4) dalga 2 + bakım ağaç/dal temizliği, `git gc`. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
+
+## 🔁 DEVİR 23 Ara 07:2x — SEPET DALGA 2 CANLIDA (main `9bb256e0`; ödeme sunucusu `929f146c`, geri dönüş `8cc06222`) · bakım dalı testte · dalga 3 dalda (oturum 712/700 tur) kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
+- **SIRADAKİ (BaBa 06:5x hükmü):** (1) **`kral/bakim-22ara` `f85b8a5e`** (ağaç `kral-bakim-22ara`): SERİT B `51243069356` bitsin → `serit-b-uc-kapisi.py` rc 0 → `dal-deploy-prova.py` YENİDEN (07:03 koşumu devirde kesildi, hüküm YOK) → main (bu DEVAM bloğu yerel main'de commit'li: `DEVAM.md` üst blok çakışması beklenir, ikisi de kalır) → sayfalar → SONRA ödeme sunucusu (`secenekler.js` pakette) → canlıda sepet paneli "Taraf: Sol" · üç açık kalemi (WT-ITIS-VERI-KOKU · KAPAK-NOBETI-KAPSAM · PROVA-SERIT-A2, hepsi -23ARA) kapat. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
+- (2) **SEPET DALGA 3 `kral/sepet-dalga3-23ara` `e4688395`** (itildi; bakım ucunun üstünde, ağaç `kral-sepet-dalga3-23ara`): kalan = `filament-test.py` + `varlik-mutasyon.py` + 375 px'te serbest renk kutusu eni → bakım inince main'i al → SERİT B + uç kapısı + prova → main → sayfalar → 375 px kabul → yayın SAATİ BaBa + ArTisT ana oturumuna. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
+- (3) main SERİT B `51227883958` (`9bb256e0`) hükmü OKUNMADI · (4) iki ağaç/dal temizliği + `git gc`. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
+- **Tuzak:** bakım ağacında commit/itiş ortak kancayı değiştirir, ilk deneme durur: tekrar dene, testi ancak uzak uç = yerel uç iken başlat; sonra ana klasörde `kanca-kur.py --tazele`. Dalga 3 stilleri `build.py` `PAGE_CSS`'te. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
 
 ## 23 Ara 04:1x — ✅ SEPET DALGA 1 + 759 GÖRSEL CANLIDA (main `7dd58dac`, Pages `51206197308` 7/7, 03:59) — 23:1x DEVİR (0)(1)(2) KAPANDI kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
 - **Canlı kabul (375 px):** ürün alt çubuğu, sepet, form özeti ("Gönderim Ücretsiz"), gri düğme nedeni, başarısız ödeme kutusu; taşma 0. Kapağı değişen 12/12 ürün sağlam. D1 42.380 birebir. Ödeme formu gönderilmedi. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
