@@ -82,6 +82,19 @@ spec ADET=0 basacaktı. Sahte gh artık `--limit N`'e UYAR (ilk N kaydı verir):
   V36 bugün 61 koşum, kırmızı EN ESKİSİ (61. sıra) -> ADET=1 ∧ CANLI=1
   M21 MUTANT pencere 300 -> 30                      -> V36 KIRMIZI
 
+22 Ara 2026 — iki açık kalem (DEVREDEN-FANTOM-26EKI · CI-GUN-SINIRI-27KAS):
+  V37 main'de dosyası OLMAYAN iş akışının dünkü kırmızısı -> DEVREDEN DEĞİL, `olu` listesinde
+  V38 canli_adlar verilmedi (ölçülemedi)                 -> eski davranış (ikisi de DEVREDEN)
+  V39 pencerede main hükmü görünmeyen canlı iş akışı      -> pencere_disi_akislar onu döner
+  V40 dünkü UTC 21:00Z sonrası kırmızı -> GECE GEÇİŞİ (CANLI / ardılı yeşil); 20:59Z -> DEĞİL
+  V41 _devreden_blogu uçtan uca (sahte gh + canlı ad kümesi): pencere dışı iş akışının
+      kırmızısı DEVREDEN_CANLI'ya girer, ölü iş akışı OLU_AKIS'a düşer
+  V42 bugunun_kirmizilari uçtan uca: dal kırmızısı dün 22:00Z -> ADET=0 ∧ GECE_GECISI=1
+  M22 MUTANT ölü iş akışı süzgeci kalkar                  -> V37 KIRMIZI
+  M23 MUTANT gece eşiği kalkar (dünün tamamı girer)       -> V40 KIRMIZI
+  M24 MUTANT gece bloğu spec'e eklenmez                   -> V42 KIRMIZI
+  M25 MUTANT pencere dışı iş akışı listesi hep boş        -> V39 KIRMIZI
+
 Koşum: python3 tools/sabah-ardil-kova-test.py   (rc=0 = hepsi beklenen)
 """
 
@@ -149,6 +162,15 @@ MUTANTLAR = {
     # 24 Eki — gh run list penceresi günün tamamını görmeli
     "M21": ('"run", "list", "--limit", "300",\n',
             '"run", "list", "--limit", "30",  # MUTANT\n', "V36"),
+    # 22 Ara — ölü iş akışı fantomu · pencere dışı iş akışı · gece geçişi
+    "M22": ("        if canli_adlar is not None and ad not in canli_adlar:\n",
+            "        if False:  # MUTANT\n", "V37"),
+    "M23": ("        if t is not None and t.date() == dun and t.hour < esik:\n",
+            "        if False:  # MUTANT\n", "V40"),
+    "M24": ("        devreden += _gece_gecisi_blogu(data, bugun, ata_mi_git, icerik_main_de_mi_git)\n",
+            "        pass  # MUTANT\n", "V42"),
+    "M25": ("    return sorted((ad, yol) for ad, yol in (canli_akislar or {}).items() if ad not in gorulen)\n",
+            "    return []  # MUTANT\n", "V39"),
 }
 
 
@@ -362,6 +384,45 @@ def vakalar(mod, gun=GUN):
         v33[ad_] = bool(satir_) and "CANLI" in satir_[0] and "KAPANDI" not in satir_[0] and kpp == 0
     sonuc["V33"] = (all(v33.values()), v33)
     sonuc["V34"] = v34_git_icerik(mod)
+
+    # --- 22 Ara 2026: ölü iş akışı fantomu + pencere dışı + gece geçişi -----------
+    OLU = "Reklam OCI kosucu"
+    cift = [kd(OLU, "11:26:52", "failure", "45ea31ed", 40089938940),
+            kd(SB, "10:00:00", "failure", "aaaaaaaa", 1)]
+    olu = []
+    r = mod.devreden_canlilar(cift, gun, canli_adlar={SB, BD}, olu=olu)
+    sonuc["V37"] = (len(r) == 1 and SB in r[0] and "DEVREDEN CANLI" in r[0]
+                    and len(olu) == 1 and OLU in olu[0] and "ÖLÜ İŞ AKIŞI" in olu[0]
+                    and "40089938940" in olu[0], (r, olu))
+    olu = []
+    r = mod.devreden_canlilar(cift, gun, canli_adlar=None, olu=olu)
+    sonuc["V38"] = (len(r) == 2 and olu == [] and r == mod.devreden_canlilar(cift, gun), (r, olu))
+
+    HAFTALIK = "Haftalik tarama"
+    akislar = {SB: ".github/workflows/nobet.yml", BD: ".github/workflows/deploy.yml",
+               HAFTALIK: ".github/workflows/haftalik.yml"}
+    r = mod.pencere_disi_akislar(
+        [kd(SB, "10:00:00", "failure", "aaaaaaaa", 1), kd(BD, "10:00:00", "success", "aaaaaaaa", 2),
+         kd(HAFTALIK, "09:00:00", "failure", "aaaaaaaa", 3, dal="kral/x"),
+         kd(HAFTALIK, "09:30:00", None, "aaaaaaaa", 4, durum="in_progress")], akislar)
+    r2 = mod.pencere_disi_akislar(
+        [kd(SB, "10:00:00", "failure", "aaaaaaaa", 1), kd(BD, "10:00:00", "success", "aaaaaaaa", 2),
+         kd(HAFTALIK, "09:00:00", "success", "aaaaaaaa", 3)], akislar)
+    sonuc["V39"] = (r == [(HAFTALIK, ".github/workflows/haftalik.yml")] and r2 == []
+                    and mod.pencere_disi_akislar([], None) == [], (r, r2))
+
+    gg = lambda data: mod.gece_gecisi_kirmizilari(data, gun)
+    a_s, a_c, a_k = gg([kd(SB, "21:57:18", "failure", "340fc0cd", 45901590284)])
+    b_s, b_c, b_k = gg([kk(SB, "01:10:00", "success", "e85bb8c4", 45904142102),
+                        kd(SB, "21:57:18", "failure", "340fc0cd", 45901590284)])
+    c_s, c_c, c_k = gg([kd(BD, "20:59:59", "failure", "aaaaaaaa", 5),
+                        kk(BD, "01:00:00", "failure", "bbbbbbbb", 6)])
+    sonuc["V40"] = (len(a_s) == 1 and a_c == 1 and a_k == 0
+                    and "→ GECE GEÇİŞİ · CANLI" in a_s[0] and "45901590284" in a_s[0]
+                    and len(b_s) == 1 and b_c == 0 and b_k == 1 and "KAPANDI" in b_s[0]
+                    and c_s == [] and c_c == 0
+                    and mod.mekanik_adaylari("\n".join(a_s)) == [],
+                    (a_s, a_c, b_s, b_k, c_s))
     return sonuc
 
 
@@ -594,6 +655,67 @@ def v15_devreden_uctan_uca(mod):
     return ok, (hukum, adet, blok[-240:])
 
 
+def _sahte_gh_ile(mod, betik, fn, canli_akislar=None):
+    """Sahte `gh` (python betiği) + git DIŞI REPO ile `fn()` koşar; kancaları geri koyar."""
+    with tempfile.TemporaryDirectory() as td:
+        sahte = os.path.join(td, "gh")
+        with open(sahte, "w", encoding="utf-8") as f:
+            f.write("#!%s\n%s" % (sys.executable, betik))
+        os.chmod(sahte, 0o700)
+        eski = (mod.gh_yolu, mod._repo_slug, mod.REPO, mod.canli_akislar_git)
+        mod.gh_yolu = lambda: (sahte, "test")
+        mod._repo_slug = lambda: None
+        mod.REPO = type(mod.REPO)(td)
+        if canli_akislar is not None:
+            mod.canli_akislar_git = lambda dal=None: dict(canli_akislar)
+        try:
+            return fn()
+        finally:
+            mod.gh_yolu, mod._repo_slug, mod.REPO, mod.canli_akislar_git = eski
+
+
+def v41_devreden_blogu_uctan_uca(mod):
+    """Pencerede yalnız ölü iş akışının kırmızısı + SERIT B success var; canlı `Haftalik
+    tarama` pencerede HİÇ yok, son koşumu (sahte gh `--workflow haftalik.yml`) 20 gün önce
+    failure -> DEVREDEN_CANLI=1 (Haftalik) ∧ OLU_AKIS=1 (Reklam OCI) ∧ TARANAMADI yok."""
+    import json
+    bugun = dt.datetime.now(dt.timezone.utc).date()
+    dun = bugun - dt.timedelta(days=1)
+    eski_gun = bugun - dt.timedelta(days=20)
+    HAFTALIK = "Haftalik tarama"
+    pencere = [k("Reklam OCI kosucu", "11:26:52", "failure", "45ea31ed", 40089938940, gun=dun),
+               k(SB, "10:00:00", "success", "aaaaaaaa", 1, gun=dun)]
+    haftalik = [k(HAFTALIK, "05:00:00", "failure", "cccccccc", 777, gun=eski_gun)]
+    betik = ("import json, sys\n"
+             "a = sys.argv\n"
+             "if '--workflow' in a:\n"
+             "    ad = a[a.index('--workflow') + 1]\n"
+             "    sys.stdout.write(json.dumps(json.loads(%r) if ad == 'haftalik.yml' else []))\n"
+             "else:\n"
+             "    sys.stdout.write(%r)\n" % (json.dumps(haftalik), json.dumps(pencere)))
+    akislar = {SB: ".github/workflows/nobet.yml", HAFTALIK: ".github/workflows/haftalik.yml"}
+    blok = _sahte_gh_ile(mod, betik, lambda: mod._devreden_blogu(pencere, bugun), akislar)
+    ok = ("**DEVREDEN_CANLI=1**" in blok and "run 777" in blok and "**OLU_AKIS=1**" in blok
+          and "40089938940" in blok and "DEVREDEN_TARANAMADI" not in blok
+          and blok.count("→ DEVREDEN CANLI") == 1)
+    return ok, blok[-400:]
+
+
+def v42_gece_gecisi_uctan_uca(mod):
+    """Dün 22:00Z'de bir DAL kırmızısı (main değil -> DEVREDEN'e girmez), bugün koşum yok
+    -> ADET=0 (k333 anlamı korunur) ∧ blok `GECE_GECISI=1` taşır."""
+    import json
+    bugun = dt.datetime.now(dt.timezone.utc).date()
+    dun = bugun - dt.timedelta(days=1)
+    data = [k(SB, "22:00:00", "failure", "340fc0cd", 45901590284, dal="kral/x", gun=dun),
+            k(BD, "15:17:23", "success", "3d73bc45", 7, gun=dun)]
+    betik = "import sys\nsys.stdout.write(%r)\n" % json.dumps(data)
+    hukum, blok, adet, _ = _sahte_gh_ile(mod, betik, mod.bugunun_kirmizilari)
+    ok = (hukum == "OK" and adet == 0 and "**GECE_GECISI=1**" in blok
+          and "45901590284" in blok and "DEVREDEN_CANLI" not in blok)
+    return ok, (hukum, adet, blok[-300:])
+
+
 def v36_pencere_uctan_uca(mod):
     """24 Eki: sahte gh `--limit N`'e uyar. Bugün 60 yeni success (başka iş akışı, ardıl
     DEĞİL) + en eskide 1 failure -> pencere günü kapsıyorsa ADET=1 ∧ CANLI=1; 30'luk
@@ -647,6 +769,12 @@ def main():
     ok, kanit = v36_pencere_uctan_uca(mod)
     print("%s V36 %s" % ("YESIL " if ok else "KIRMIZI", "" if ok else kanit))
     kirmizi += 0 if ok else 1
+    ok, kanit = v41_devreden_blogu_uctan_uca(mod)
+    print("%s V41 %s" % ("YESIL " if ok else "KIRMIZI", "" if ok else kanit))
+    kirmizi += 0 if ok else 1
+    ok, kanit = v42_gece_gecisi_uctan_uca(mod)
+    print("%s V42 %s" % ("YESIL " if ok else "KIRMIZI", "" if ok else kanit))
+    kirmizi += 0 if ok else 1
 
     with open(KAYNAK, encoding="utf-8") as f:
         govde = f.read()
@@ -667,6 +795,8 @@ def main():
             sonuc["V29"] = v29_ardil_suruyor_uctan_uca(mm)
             sonuc["V35"] = v35_icerik_uctan_uca(mm)
             sonuc["V36"] = v36_pencere_uctan_uca(mm)
+            sonuc["V41"] = v41_devreden_blogu_uctan_uca(mm)
+            sonuc["V42"] = v42_gece_gecisi_uctan_uca(mm)
         hedef_dustu = not sonuc[hedef][0]
         kontrol = sonuc["V2"][0]
         ok = hedef_dustu and kontrol
@@ -675,7 +805,7 @@ def main():
             "YESIL " if ok else "KIRMIZI", mad, hedef, int(hedef_dustu), int(kontrol)))
         kirmizi += 0 if ok else 1
 
-    print("SABAH_ARDIL_KOVA VAKA=36 MUTANT_OLDU=%d/%d KIRMIZI=%d rc=%d" % (
+    print("SABAH_ARDIL_KOVA VAKA=42 MUTANT_OLDU=%d/%d KIRMIZI=%d rc=%d" % (
         oldu, len(MUTANTLAR), kirmizi, 1 if kirmizi else 0))
     return 1 if kirmizi else 0
 

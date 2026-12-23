@@ -589,11 +589,12 @@ fi
 thumb="$root/tools/thumbnail-uret.py"
 if [ -f "$thumb" ]; then
   echo "→ kapak thumbnail'leri uretiliyor (yalniz yeni urunler)..."
-  if python3 "$thumb"; then
+  # Katalog ITILEN commit'ten okunur: worktree'den itiste ana kopya geride olabilir.
+  if python3 "$thumb" --commit "$push_sha"; then
     :
   else
     echo "!! THUMBNAIL URETIMI BASARISIZ — push DEVAM ediyor ama yeni urunlerin karti buyuk gorsel cekebilir."
-    echo "!! Duzeltip elle calistir:  python3 $thumb"
+    echo "!! Duzeltip elle calistir:  python3 $thumb --commit $push_sha"
   fi
 fi
 

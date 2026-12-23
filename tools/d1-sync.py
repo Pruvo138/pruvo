@@ -1206,16 +1206,19 @@ atexit.register(gecici_kaynaklari_sil)
 def kaynak_coz(kaynak=None, head=False):
     """Katalog kaynagini SEC. Doner: (yol, beyan, gecici_mi).
     yol None = bayrak VERILMEDI -> cagiran modul sabitine DOKUNMAZ (bayt-ayni davranis)."""
+    global KAYNAK_SHA
     if kaynak and head:
         sys.exit("!! --kaynak ve --head BIRLIKTE verilemez (hangi kaynak? belirsizlik "
                  "fail-closed reddedilir).")
     if head:
         yol, sha = head_katalogu()
+        KAYNAK_SHA = sha
         return yol, "COMMIT'LI HEAD (%s)" % sha[:12], True
     if kaynak:
         yol = os.path.abspath(kaynak)
         if not os.path.exists(yol):
             sys.exit("!! --kaynak dosyasi YOK: %s" % yol)
+        KAYNAK_SHA = kaynak_commit_sha(yol)
         return yol, "--kaynak %s" % yol, False
     return None, "calisma agaci (%s)" % URUNLER, False
 
@@ -1282,6 +1285,22 @@ def kaynak_sapmasi(secilen_yol):
 # kapi hic calismaz, yayin yoluna maliyeti 0 sn.
 UZAK = "origin"
 UZAK_DAL = "refs/heads/main"
+# 23 Ara 2026: katalog bir COMMIT'ten secildiyse (`--head` ya da kancanin `--kaynak`i) o
+# commit'in sha'si. Bayatlik sorusu VERININ geldigi commit icin sorulur, ana kopyanin HEAD'i
+# icin DEGIL. Olculen vaka: worktree'den main'e itiste ana kopya geride -> "BAYAT", D1'e hicbir
+# sey yazilmadi, rc 0, push yesil, 759 urun bayat kaldi. None = bayraksiz kosum (davranis ayni).
+KAYNAK_SHA = None
+
+
+def kaynak_commit_sha(yol):
+    """`--kaynak` dosyasi PRUVO_D1_PUSH_SHA commit'inin katalogu mu? Doner: sha ya da None.
+    Ortamin BEYANI yetmez: icerik git nesnesiyle BIREBIR eslesmeli (hash-object)."""
+    sha = (os.environ.get("PRUVO_D1_PUSH_SHA") or "").strip()
+    if not sha:
+        return None
+    rc1, beklenen = _git(["rev-parse", "%s:urunler.json" % sha])
+    rc2, olculen = _git(["hash-object", "--no-filters", os.path.abspath(yol)])
+    return sha if rc1 == 0 and rc2 == 0 and beklenen and beklenen == olculen else None
 
 
 def _git(args, zaman_asimi=60):
@@ -1306,7 +1325,7 @@ def bayatlik_olc():
     rc, _ = _git(["rev-parse", "--git-dir"])
     if rc != 0:
         return _sonuc("OLCULEMEDI", "git deposu okunamadi (git yok / depo degil)")
-    rc, head = _git(["rev-parse", "HEAD"])
+    rc, head = _git(["rev-parse", KAYNAK_SHA or "HEAD"])
     if rc != 0 or not head:
         return _sonuc("OLCULEMEDI", "HEAD okunamadi (commit'siz depo?)")
     rc, cikti = _git(["ls-remote", UZAK, UZAK_DAL])
@@ -3768,6 +3787,7 @@ def _kt_bayatlik(yol):
 
 def kendini_test():
     """Doner: 0 (tum vakalar gecti) / 1 (en az bir vaka kaldi)."""
+    globals()["KAYNAK_SHA"] = None      # fiksturler kendi agacini olcer, secilen kaynagi degil
     gecen, kalan = [0], [0]
 
     def dogrula(ad, kosul, detay=""):

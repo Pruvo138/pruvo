@@ -36,7 +36,7 @@ MUTANTLAR = [
      "        yol, sha = head_katalogu()\n",
      "    if head:\n"
      "        yol, sha = URUNLER, ''\n",
-     ["A2a", "A2", "A4", "A5", "A6", "W1", "W2", "W3"],
+     ["A2a", "A2", "A4", "A5", "A6", "A7", "W1", "W2", "W3", "W4"],
      "SESSIZ ETKISIZLIK: --head verilince arac yine CALISMA AGACINDAN okur ama 'HEAD' "
      "der -> operator commit'lenmemis urunleri canliya yazarken yazmadigini sanir"),
     ("M2", "d1-sync.py",
@@ -99,9 +99,22 @@ MUTANTLAR = [
     ("M11", "d1-sync.py",
      '        p = subprocess.run(["git", "rev-parse", "HEAD"], cwd=_KOD_KOK,\n',
      '        p = subprocess.run(["git", "rev-parse", "HEAD"], cwd=KOK,\n',
-     ["W1", "W2"],
+     ["W1", "W2", "W4"],
      "WORKTREE PUSH'UNDA YANLIS HEAD: --head ana kopyanin HEAD'ini okur -> push edilen "
      "worktree commit'i DEGIL, eski katalog D1'e yazilir ('0 yeni satir', push yesil)"),
+    # 23 Ara 2026: bayatlik kapisi ana kopyanin HEAD'ine bakarsa worktree itisi yazmaz.
+    ("M12", "d1-sync.py",
+     '    rc, head = _git(["rev-parse", KAYNAK_SHA or "HEAD"])\n',
+     '    rc, head = _git(["rev-parse", "HEAD"])\n',
+     ["W4", "W6"],
+     "SESSIZ YAZMAMA: veri itilen commit'ten gelir ama bayatlik ana kopyaya sorulur -> "
+     "BAYAT, D1'e hicbir sey yazilmaz, rc 0, push yesil"),
+    ("M13", "d1-sync.py",
+     "    return sha if rc1 == 0 and rc2 == 0 and beklenen and beklenen == olculen else None\n",
+     "    return sha\n",
+     ["W7"],
+     "BEYANA GUVEN: ortamdaki sha icerikle karsilastirilmaz -> baska bir katalog 'uctayim' "
+     "diyerek D1'e yazilir"),
     ("K1", "d1-sync.py",
      '        return yol, "--kaynak %s" % yol, False\n',
      '        return yol, "--kaynak {}".format(yol), False\n',

@@ -11,8 +11,10 @@ MADDELER (ArTisT kusur numarasi):
                      altina iner); balon kapaninca yer geri verilir; hover balonu yalniz farede.
   K10 SECIM UYARISI  acik uyari her secimde tazelenir: tamamlanan grubun adi duser, eksik kalan
                      (boy/taraf dahil) DURUR; hepsi tamamlaninca kapanir.
+  D3  URUN SAYFASI   (dalga 3, 23 Ara) adet −/+ ve adet alani, renk dugmeleri, secim ve metin
+                     alanlari en az 44 px; alan yazisi 16 px; dar ekran kurali bunlari KUCULTMEZ.
 
-OLCUM YOLU: K8/K9 index.html'in <style> blogundan (secici eslesen kurallar, ozgulluk + sira ile
+OLCUM YOLU: D3 build.PAGE_CSS'ten ayni cozucuyle; K8/K9 index.html'in <style> blogundan (secici eslesen kurallar, ozgulluk + sira ile
 cozulur); K6/K10 GERCEK build.render_product ciktisinin KENDI JS'i node:vm'de kosar
 (tools/sepet-secim-kapisi.py kosucusu; kod kopyasi YOK).
 NE IDDIA EDILMEZ: gercek piksel yerlesimi (tarayici isi; canli 375 px kabulunde olculur).
@@ -115,6 +117,45 @@ def css_vakalari(html):
     alan = [px(coz(k, (s,), "min-height")) for s in FORM]
     v["V-K9b"] = (all(y is not None and y >= EN_AZ for y in alan),
                   "form alanlari en az %d px yuksek (olculen %s)" % (EN_AZ, alan))
+    return v
+
+
+# ------------------------------------------------------------------ D3 — urun sayfasi stili
+D3_ALAN = (("secim listesi", (".opsiyon-row select",)),
+           ("ayarli urun secim listesi", (".opsiyon-row select", ".konf-row select")),
+           ("ayarli urun metin alani", (".opsiyon-row input[type=text]", ".konf-row input[type=text]")),
+           ("serbest renk", (".renk-ozel",)),
+           ("serbest renk (satir ici)", (".renk-ozel", ".opsiyon-row input[type=text]")),
+           ("ayarli urun sayi alani", (".konf-sayi",)))
+D3_SECICI = {s for _, sec in D3_ALAN for s in sec} | {".adet-btn", ".adet-kutu input", ".renk-btn"}
+
+
+def urun_css_vakalari(css):
+    k = kurallar("<style>%s</style>" % css)
+    v = {}
+    for kod, ad, sec in (("V-D3a", "urun sayfasi adet −/+", ".adet-btn"),
+                         ("V-D3b", "urun sayfasi adet alani", ".adet-kutu input")):
+        g, y = px(coz(k, (sec,), "width")), px(coz(k, (sec,), "height"))
+        v[kod] = (g is not None and y is not None and g >= EN_AZ and y >= EN_AZ,
+                  "%s en az %dx%d (olculen %s x %s)" % (ad, EN_AZ, EN_AZ, g, y))
+    y = px(coz(k, (".renk-btn",), "min-height"))
+    v["V-D3c"] = (y is not None and y >= EN_AZ, "renk dugmesi en az %d px (olculen %s)" % (EN_AZ, y))
+    boy = {ad: px(coz(k, sec, "min-height")) for ad, sec in D3_ALAN}
+    v["V-D3d"] = (all(b is not None and b >= EN_AZ for b in boy.values()),
+                  "secim ve metin alanlari en az %d px (olculen %s)" % (EN_AZ, boy))
+    yazi = {ad: px(coz(k, sec, "font-size")) for ad, sec in D3_ALAN + (("adet", (".adet-kutu input",)),)}
+    v["V-D3e"] = (all(b is not None and b >= 16 for b in yazi.values()),
+                  "secim ve metin alanlari en az 16 px yazi (olculen %s)" % yazi)
+    # Medya bloklari: taban olcuyu ezen boy/yazi kurali YOK (cozucu yalniz tabani okur)
+    medya = "".join(re.findall(r"@media[^{}]*\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}", _YORUM.sub("", css)))
+    ezen = sorted({s for s, oz, _ in kurallar("<style>%s</style>" % medya)
+                   if s in D3_SECICI and {"width", "height", "min-height", "font-size"} & set(oz)})
+    v["V-D3f"] = (not ezen, "dar ekran kurali olculeri ezmez (olculen %s)" % ezen)
+    # Sabit px en + yuzdeli tavan sutunu acar: 375 px'te sayfa 428 px'e genisledi (23 Ara tarayici
+    # olcumu). En yuzdeli, tavan px olmali.
+    en, tavan = coz(k, (".renk-ozel",), "width") or "", px(coz(k, (".renk-ozel",), "max-width"))
+    v["V-D3g"] = ("%" in en and tavan is not None and tavan <= 300,
+                  "serbest renk kutusu dar ekranda sayfayi genisletmez (olculen en %s, tavan %s)" % (en, tavan))
     return v
 
 
@@ -262,6 +303,25 @@ SAYFA_MUTANT = (
     ("KONTROL C2 degisken adi degisir", "var _ek = [];", "var _ek = [], _bos = 0;", None),
 )
 
+URUN_CSS_MUTANT = (
+    ("M21 urun sayfasi −/+ 34x36'ya doner", ".adet-btn{width:44px;height:44px;",
+     ".adet-btn{width:34px;height:36px;", "V-D3a"),
+    ("M22 adet alani 36 px'e doner", ".adet-kutu input{width:52px;height:44px;",
+     ".adet-kutu input{width:52px;height:36px;", "V-D3b"),
+    ("M23 renk dugmesi boyu gider", "padding:7px 12px;min-height:44px;cursor:pointer;",
+     "padding:7px 12px;cursor:pointer;", "V-D3c"),
+    ("M24 serbest renk alani boyu gider", "font-size:16px;min-height:44px;background:#fff;color:var(--navy);margin:6px",
+     "font-size:16px;background:#fff;color:var(--navy);margin:6px", "V-D3d"),
+    ("M25 adet yazisi 14 px'e doner", "text-align:center;font-size:16px;font-weight:700;",
+     "text-align:center;font-size:14px;font-weight:700;", "V-D3e"),
+    ("M26 dar ekranda renk dugmesi kuculur", "    .serit-fiyat{font-size:15px}",
+     "    .renk-btn{min-height:32px}\n    .serit-fiyat{font-size:15px}", "V-D3f"),
+    ("M27 serbest renk kutusu sabit 300 px'e doner", "width:calc(100% - 74px);max-width:300px}",
+     "width:300px;max-width:calc(100% - 74px)}", "V-D3g"),
+    ("KONTROL C3 renk dugmesi rengi degisir", ".renk-btn:hover{border-color:var(--navy-2)}",
+     ".renk-btn:hover{border-color:var(--navy)}", None),
+)
+
 HATALAR = []
 
 
@@ -286,6 +346,7 @@ def main():
         sayfalar, hata = ssk.sayfalari_uret(gecici, fiksturler=[{"id": aday[0]}]) if aday \
             else (None, "Sol/Sag secenekli fikstur urunu yok")
         vaka = css_vakalari(index)
+        vaka.update(urun_css_vakalari(build.PAGE_CSS))
         vaka["V-K6d"] = hover_vakasi(build.PAGE_CSS)
         sayfa_metin = None
         if sayfalar is None:
@@ -322,6 +383,12 @@ def main():
                 HATALAR.append("mutant capa: %s (%d)" % (ad, index.count(eski)))
                 continue
             hukum(ad, beklenen, css_vakalari(index.replace(eski, yeni, 1)))
+        for ad, eski, yeni, beklenen in URUN_CSS_MUTANT:
+            toplam += 1
+            if build.PAGE_CSS.count(eski) != 1:
+                HATALAR.append("mutant capa: %s (%d)" % (ad, build.PAGE_CSS.count(eski)))
+                continue
+            hukum(ad, beklenen, urun_css_vakalari(build.PAGE_CSS.replace(eski, yeni, 1)))
         for i, (ad, eski, yeni, beklenen) in enumerate(SAYFA_MUTANT):
             toplam += 1
             if sayfa_metin is None or sayfa_metin.count(eski) != 1:
@@ -338,7 +405,7 @@ def main():
         shutil.rmtree(gecici, ignore_errors=True)
 
     gecen = sum(1 for ok, _ in vaka.values() if ok)
-    rc = 0 if not HATALAR and gecen == len(vaka) == 22 and olen == toplam else 1
+    rc = 0 if not HATALAR and gecen == len(vaka) == 29 and olen == toplam else 1
     for h in HATALAR:
         print("  KIRMIZI: " + h[:300])
     print("SEPET_DALGA2 VAKA=%d/%d MUTANT=%d/%d rc=%d" % (gecen, len(vaka), olen, toplam, rc))

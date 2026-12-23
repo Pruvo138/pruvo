@@ -593,6 +593,30 @@ BILEREK_DEGISEN_TAM = (
 #   5. IDDIA TASINIR: beyan edilen gorsel kural bir BASKA kapida fail-closed olculmelidir;
 #      gerekce satirinda o kapi YAZILIR.
 BILEREK_DEGISEN_CSS = (
+    # 2026-12-23 — SEPET DALGA 3: urun sayfasinda dokunma alanlari 44 px, alan yazisi 16 px (iOS
+    # odakta yakinlastirmasin). Iddia tools/sepet-dalga2-test.py V-D3a..f + M21-M26.
+    (".opsiyon-row input[type=text]{padding:8px 10px;border:1px solid var(--gray-line);\n"
+     "    border-radius:7px;font-size:14px;",
+     ".opsiyon-row input[type=text]{padding:8px 10px;border:1px solid var(--gray-line);\n"
+     "    border-radius:7px;font-size:16px;min-height:44px;",
+     "secim/metin alani 44 px + 16 px (nobetci: sepet-dalga2-test.py V-D3d, V-D3e)"),
+    (".adet-btn{width:34px;height:36px;", ".adet-btn{width:44px;height:44px;",
+     "adet −/+ 44x44 (nobetci: sepet-dalga2-test.py V-D3a)"),
+    (".adet-kutu input{width:52px;height:36px;", ".adet-kutu input{width:52px;height:44px;",
+     "adet alani 44 px (nobetci: sepet-dalga2-test.py V-D3b)"),
+    ("text-align:center;font-size:14px;font-weight:700;", "text-align:center;font-size:16px;font-weight:700;",
+     "adet yazisi 16 px (nobetci: sepet-dalga2-test.py V-D3e)"),
+    (".konf-sayi{width:110px;padding:8px 10px;border:1px solid var(--gray-line);\n"
+     "    border-radius:7px;font-size:14px;",
+     ".konf-sayi{width:110px;padding:8px 10px;border:1px solid var(--gray-line);\n"
+     "    border-radius:7px;font-size:16px;min-height:44px;",
+     "ayarli urun sayi alani 44 px + 16 px (nobetci: sepet-dalga2-test.py V-D3d, V-D3e)"),
+    ("padding:7px 12px;cursor:pointer;", "padding:7px 12px;min-height:44px;cursor:pointer;",
+     "renk dugmesi 44 px (nobetci: sepet-dalga2-test.py V-D3c)"),
+    ("font-size:14px;background:#fff;color:var(--navy);margin:6px 0 0 74px;max-width:260px}",
+     "font-size:16px;min-height:44px;background:#fff;color:var(--navy);margin:6px 0 0 74px;"
+     "width:calc(100% - 74px);max-width:300px}",
+     "serbest renk alani 44 px + 16 px, dar ekranda tasmaz (nobetci: sepet-dalga2-test.py V-D3d, V-D3e, V-D3g)"),
     # 2026-12-23 — SEPET DALGA 2 / K6: hover balonu yalniz FAREDE acilir. Dokunmatikte :hover
     # yapisik kaldigi icin kapatilan balon renk dugmelerinin ustunde kaliyordu. Iddia
     # tools/sepet-dalga2-test.py V-K6d + mutanti.

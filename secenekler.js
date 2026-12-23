@@ -1468,6 +1468,10 @@
           renk_ozel: x.renk_ozel || "", boy_etiket: x.boy_etiket || null,
           adet: adetDuzelt(x.adet == null ? 1 : x.adet)
         };
+        // Varyant satır adı ("Taraf") sayfa yenilenince korunur; düşerse sepet "Boy: Sol" yazar.
+        if (s.boy_etiket && typeof x.boy_baslik === "string" && x.boy_baslik) {
+          s.boy_baslik = x.boy_baslik.slice(0, 30);
+        }
         if (x.parametreler && typeof x.parametreler === "object") {
           s.parametreler = x.parametreler;
           s.parametre_detay = x.parametre_detay || "";

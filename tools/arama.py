@@ -923,7 +923,9 @@ UYUM_MARKA_IZINLI = frozenset({
     "Speeduino", "SsangYong", "Stihl", "Suzuki", "TMC", "Tesla", "Thermomix", "Tofaş",
     "Tohatsu", "Toyota", "Twin Disc", "Vespa", "Vetus", "Volkswagen", "Volvo",
     "Weinsberg", "Xbox", "Xiaomi", "Yamaha", "Yunteng", "Zelmer", "Zodiac", "Zontes",
-    # ── MIMAR ELIYLE EKLENEN (asagidaki UYUM_MARKA_MIMAR_EKI ile AYNI 124 jeton) ──
+    # ── MIMAR ELIYLE EKLENEN (asagidaki UYUM_MARKA_MIMAR_EKI ile AYNI 125 jeton) ──
+    # 27. tur (22 Ara 2026, MaCiT Ferrari): `len(UYUM_MARKA_MIMAR_EKI)` 124 -> 125,
+    # `len(UYUM_MARKA_IZINLI)` 263 -> 264, FARK 139 SABIT.
     # 26. tur (9 Ara 2026, TeKiN Wacaco): baslik BAYATTI (metin 66 diyordu; 20.-25. tur
     # govdeye yazdi, bu basligi guncellemedi). `len(UYUM_MARKA_MIMAR_EKI)` ile OLCULEREK
     # duzeltildi: once 123 -> sonra 124. `len(UYUM_MARKA_IZINLI)` 262 -> 263, FARK 139 SABIT.
@@ -1875,6 +1877,16 @@ UYUM_MARKA_IZINLI = frozenset({
     #   (`[{"marka":"Wacaco","model":"Picopresso"}]`); main'deki duzelt.py uyum kapisi bu
     #   jetonsuz yazimi REDDEDER (TeKiN 20:20 olcumu). FARK 139 SABIT. Kabul: `tools/sozluk26-marka-kabul-kapisi.py`.
     "Wacaco",
+    # 27. tur (22 Ara 2026) — MaCiT 02:0x talebi: bir arac parcasi (karburator ara
+    #   parcasi, 365 BB) `uyum[]` yazilamadigi icin eklenemedi, cunku sozluk `Ferrari`yi
+    #   kabul etmiyordu. SINIF: `Ferrari` OTOMOBIL ureticisi = EV SAHIBI marka, parca ONA
+    #   takilir -> UYUM. YENI SINIF ACMAZ: `Lamborghini`, `Maserati`, `Porsche` ZATEN kumede.
+    #   OLCULDU (main 42.404): `marka[]` TAM 0 · `uyum[].marka` TAM 0 · baslik TAM-YAZIM 0 ·
+    #   arama.py ve index.html'de 0. TEK KELIME -> index.html BILESIK_MARKA aynasi GEREKMEZ.
+    #   Katalogda kayit YOK -> bu ekleme HICBIR sayfa/cip/URL DOGURMAZ; urun (varsa) MaCiT
+    #   veri dalinda AYRI iner. Logo/amblem/duvar susu urunu bu jetonla ACILMAZ (yasak sinif,
+    #   hasat filtresi ayri). FARK 139 SABIT. Kabul: `tools/sozluk27-marka-kabul-kapisi.py`.
+    "Ferrari",
 })
 
 # 🔴 ONERI DISINDAN, MIMAR ONAYIYLA eklenen jetonlar. AYRI tutulmalari SART: budama
@@ -1993,6 +2005,9 @@ UYUM_MARKA_MIMAR_EKI = frozenset({
     # 26. tur (9 Ara 2026) — TeKiN Wacaco talebi. Gerekce UYUM_MARKA_IZINLI'nin 26. tur
     # basliginda yazili. TEKRAR EDILMEZ.
     "Wacaco",
+    # 27. tur (22 Ara 2026) — MaCiT Ferrari talebi. Gerekce UYUM_MARKA_IZINLI'nin 27. tur
+    # basliginda yazili. TEKRAR EDILMEZ.
+    "Ferrari",
 })
 
 # 🔴 REDDEDILEN ADAYLAR (2 Agu, mimar karari) — kayda geciyor ki bir sonraki tur ayni

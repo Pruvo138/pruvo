@@ -769,9 +769,57 @@ def kirmizi_siniflandir(data, bugun, ata_mi=None, icerik_mi=None):
     return kirmizi, hukumsuz, canli_n, kapanan_n
 
 
-def devreden_canlilar(data, bugun, dal="main"):
+def canli_akislar_git(dal=None):
+    """`origin/<dal>` (yoksa `<dal>`) ağacındaki iş akışı dosyalarını okur.
+
+    Döner: {iş_akışı_adı: dosya_yolu} ya da ÖLÇÜLEMEDİYSE `None` (git yok / ref yok /
+    dosya okunamadı). `name:` taşımayan dosyanın adı GitHub'da dosya yoludur.
+    🔴 `None` ≠ boş küme: tüketici `None`da ÖLÜ hükmü VEREMEZ (fail-closed görünürlük —
+    ölçemediysek kırmızı DEVREDEN kalır, sessizce düşmez).
+    """
+    dal = dal or ANA_DAL
+    for ref in ("origin/" + dal, dal):
+        try:
+            r = subprocess.run(["git", "ls-tree", "--name-only", ref, ".github/workflows/"],
+                               capture_output=True, text=True, timeout=20, cwd=str(REPO))
+        except Exception:
+            return None
+        if r.returncode != 0:
+            continue
+        yollar = [y for y in r.stdout.splitlines() if y.endswith((".yml", ".yaml"))]
+        if not yollar:
+            return None
+        akislar = {}
+        for yol in yollar:
+            try:
+                g = subprocess.run(["git", "show", "%s:%s" % (ref, yol)],
+                                   capture_output=True, text=True, timeout=20, cwd=str(REPO))
+            except Exception:
+                return None
+            if g.returncode != 0:
+                return None
+            ad = None
+            for satir in g.stdout.splitlines():
+                m = re.match(r"^name:\s*(.+?)\s*$", satir)
+                if m:
+                    ad = m.group(1).strip().strip("'\"")
+                    break
+            akislar[ad or yol] = yol
+        return akislar
+    return None
+
+
+def devreden_canlilar(data, bugun, dal="main", canli_adlar=None, olu=None):
     """`dal` üzerinde iş akışı başına EN YENİ hükümlü koşum kırmızıysa ve o koşum
     BUGÜNDEN ÖNCE açıldıysa satırını döner (saf fonksiyon — gh/ağ YOK, testlenir).
+
+    🔴 22 Ara 2026 (DEVREDEN-FANTOM-26EKI) — ÖLÜ İŞ AKIŞI ≠ CANLI KIRMIZI. `canli_adlar`
+    (main'de DOSYASI olan iş akışı adları kümesi) verilirse, adı o kümede OLMAYAN iş
+    akışının kırmızısı DEVREDEN SAYILMAZ: dosyası silinmiş iş akışı bir daha koşmaz,
+    ardıl success HİÇ gelmez, kalem hiç kapanmaz. ÖLÇÜLDÜ 26 Eki: `Reklam OCI kosucu`
+    `27e44cd3f`'te silindi, son koşumu failure → spec günlerce `DEVREDEN_CANLI=1` bastı.
+    Ölü satır SESSİZCE düşmez: `olu` listesi verilirse ORAYA yazılır (ayrı blokta basılır).
+    `canli_adlar is None` (ölçülemedi / verilmedi) → davranış 19 Eyl sözleşmesiyle AYNI.
 
     🔴 19 Eyl 2026 (KraL-Tamirci-19Eyl) — TARİH FİLTRESİ CANLI KIRMIZIYI YUTAR.
     `kirmizi_siniflandir()` tarihi `bugun` olmayan her koşumu İLK satırda atar.
@@ -801,6 +849,14 @@ def devreden_canlilar(data, bugun, dal="main"):
         conc = (run.get("conclusion") or "").lower()
         if conc not in KIRMIZI_KUME or t.date() >= bugun:
             continue
+        if canli_adlar is not None and ad not in canli_adlar:
+            if olu is not None:
+                olu.append("- [{}] {} · dal={} · sha=`{}` · run {} · {} → ÖLÜ İŞ AKIŞI: "
+                           "main'de dosyası YOK (silinmiş/yeniden adlandırılmış); bir daha "
+                           "koşmaz, DEVREDEN SAYILMAZ".format(
+                               conc, ad, dal, (run.get("headSha") or "?")[:8],
+                               run.get("databaseId", "?"), t.strftime("%Y-%m-%d %H:%MZ")))
+            continue
         satirlar.append("- [{}] {} · dal={} · sha=`{}` · run {} · {} → DEVREDEN CANLI: "
                         "iş akışının EN YENİ hükmü bu (ardıl success YOK)".format(
                             conc, ad, dal, (run.get("headSha") or "?")[:8],
@@ -808,13 +864,129 @@ def devreden_canlilar(data, bugun, dal="main"):
     return satirlar
 
 
+# Pencere tamamlama tavanı: 300 koşumluk pencerede main koşumu HİÇ görünmeyen canlı iş
+# akışı başına 1 `gh` çağrısı; tavanı aşan iş akışı TARANMAZ ve blokta ADIYLA yazılır.
+PENCERE_TAMAMLAMA_TAVANI = 6
+
+
+def pencere_disi_akislar(data, canli_akislar, dal="main"):
+    """Pencerede `dal` üzerinde HİÇ hükümlü koşumu görünmeyen canlı iş akışları (saf).
+
+    🔴 22 Ara 2026 (DEVREDEN-FANTOM-26EKI ikinci kol) — DEVREDEN taraması 300 koşumluk
+    pencereye bağlıydı: seyrek koşan iş akışının son kırmızısı pencereden çıkınca kalem
+    SESSİZCE kayboluyordu (ölçüldü 26 Eki: 06:20 spec'inde VAR, 07:5x'te YOK).
+    Döner: [(ad, dosya_yolu)] — ada göre sıralı.
+    """
+    gorulen = set()
+    for run in data:
+        if run.get("headBranch") != dal:
+            continue
+        if (run.get("status") or "").lower() != "completed":
+            continue
+        if (run.get("conclusion") or "").lower() not in HUKUM_KUME:
+            continue
+        gorulen.add(run.get("name", "?"))
+    return sorted((ad, yol) for ad, yol in (canli_akislar or {}).items() if ad not in gorulen)
+
+
+def _pencere_tamamla(data, canli_akislar, dal="main"):
+    """Pencere dışı canlı iş akışlarının son koşumlarını `gh` ile çekip veriye EKLER.
+
+    Döner: (genişletilmiş_veri, taranamayan_adlar). `gh` yoksa / çağrı düşerse o iş akışı
+    `taranamayan`a yazılır (ÖLÇÜLEMEDİ görünür kalır, yeşil sayılmaz).
+    """
+    eksik = pencere_disi_akislar(data, canli_akislar, dal)
+    if not eksik:
+        return data, []
+    yol, _kaynak = gh_yolu()
+    ek, taranamayan = [], []
+    slug = _repo_slug() if yol else None
+    for i, (ad, dosya) in enumerate(eksik):
+        if yol is None or i >= PENCERE_TAMAMLAMA_TAVANI:
+            taranamayan.append(ad)
+            continue
+        argv = [yol, "run", "list", "--workflow", os.path.basename(dosya), "--branch", dal,
+                "--limit", "5",
+                "--json", "conclusion,name,createdAt,headBranch,status,headSha,databaseId"]
+        if slug:
+            argv += ["-R", slug]
+        try:
+            r = subprocess.run(argv, capture_output=True, text=True, timeout=20, cwd=str(REPO))
+            if r.returncode != 0:
+                taranamayan.append(ad)
+                continue
+            import json
+            ek.extend(json.loads(r.stdout or "[]"))
+        except Exception:
+            taranamayan.append(ad)
+    return list(data) + ek, taranamayan
+
+
 def _devreden_blogu(data, bugun):
-    satirlar = devreden_canlilar(data, bugun)
+    canli_akislar = canli_akislar_git()
+    taranamayan = []
+    if canli_akislar is not None:
+        data, taranamayan = _pencere_tamamla(data, canli_akislar)
+    olu = []
+    satirlar = devreden_canlilar(
+        data, bugun,
+        canli_adlar=(set(canli_akislar) if canli_akislar is not None else None), olu=olu)
+    blok = ""
+    if satirlar:
+        blok += ("\n\n> 🔴 **DEVREDEN_CANLI={}** — bugünden ÖNCE düşmüş, iş akışının EN YENİ "
+                 "hükmü hâlâ kırmızı (main). ADET'e GİRMEZ ama TAMİR EDİLECEK kalemdir:\n"
+                 .format(len(satirlar)) + "\n".join(satirlar))
+    if olu:
+        blok += ("\n\n> ⚪ **OLU_AKIS={}** — son hükmü kırmızı ama iş akışı dosyası main'de "
+                 "YOK. Tamir edilecek kalem DEĞİLDİR (ardıl success gelmez), bilgi için:\n"
+                 .format(len(olu)) + "\n".join(olu))
+    if taranamayan:
+        blok += ("\n\n> ⚠️ **DEVREDEN_TARANAMADI={}** — pencerede main koşumu görünmeyen canlı "
+                 "iş akışı, son hükmü ÖLÇÜLEMEDİ (yeşil SAYILMAZ): {}"
+                 .format(len(taranamayan), " · ".join(taranamayan)))
+    return blok
+
+
+# Sabah spec'i yerel 06:20'de (03:20Z) üretilir; yerel gün UTC gününden bu kadar saat ÖNCE
+# başlar (Europe/Istanbul sabit UTC+3, yaz saati yok).
+YEREL_UTC_FARK_SAAT = 3
+
+
+def gece_gecisi_kirmizilari(data, bugun, ata_mi=None, icerik_mi=None):
+    """DÜNKÜ UTC gününün son `YEREL_UTC_FARK_SAAT` saatinde doğan kırmızılar (saf).
+
+    🔴 22 Ara 2026 (CI-GUN-SINIRI-27KAS) — "BUGÜNÜN KIRMIZILARI" UTC gününe bağlı; yerel
+    00:00–03:00 arası (= dünkü UTC 21:00–24:00) doğan kırmızı BUGÜNÜN spec'inde görünmüyor,
+    dünün spec'i de çoktan üretilmiş oluyordu (ölçüldü 27 Kas: run `45901590284`, 26 Kas
+    21:57Z = yerel 27 Kas 00:57, hiçbir günün listesine girmedi). ADET sözleşmesi (k333:
+    ADET = bugün UTC) DEĞİŞMEZ; bu eksen AYRI blokta basılır. Seviye (CANLI / KAPANDI)
+    `kirmizi_siniflandir` ile AYNI kuraldan gelir; ardıl aranırken verinin TAMAMI kullanılır
+    (dünkü erken koşumlar ardıl OLAMAZ — ardıl daha GEÇ açılan koşumdur — o yüzden atılır).
+    Döner: (satirlar, canli_n, kapanan_n)
+    """
+    dun = bugun - dt.timedelta(days=1)
+    esik = 24 - YEREL_UTC_FARK_SAAT
+    alt = []
+    for run in data:
+        t = _run_zamani(run)
+        if t is not None and t.date() == dun and t.hour < esik:
+            continue
+        alt.append(run)
+    kirmizi, _hukumsuz, canli_n, kapanan_n = kirmizi_siniflandir(alt, dun, ata_mi, icerik_mi)
+    # `→ CANLI` ile BAŞLAMASIN: `mekanik_adaylari()` yalnız bugünün bloğundan aday seçer.
+    satirlar = [s.replace(" → ", " → GECE GEÇİŞİ · ", 1) for s in kirmizi]
+    return satirlar, canli_n, kapanan_n
+
+
+def _gece_gecisi_blogu(data, bugun, ata_mi=None, icerik_mi=None):
+    satirlar, canli_n, kapanan_n = gece_gecisi_kirmizilari(data, bugun, ata_mi, icerik_mi)
     if not satirlar:
         return ""
-    return ("\n\n> 🔴 **DEVREDEN_CANLI={}** — bugünden ÖNCE düşmüş, iş akışının EN YENİ "
-            "hükmü hâlâ kırmızı (main). ADET'e GİRMEZ ama TAMİR EDİLECEK kalemdir:\n"
-            .format(len(satirlar)) + "\n".join(satirlar))
+    return ("\n\n> 🌙 **GECE_GECISI={}** (CANLI={} · ARDILI_YESIL={}) — dünkü UTC gününün son "
+            "{} saatinde (yerel gece yarısından sonra) doğan kırmızılar. ADET'e GİRMEZ "
+            "(ADET = bugün UTC); CANLI olan TAMİR EDİLECEK kalemdir:\n"
+            .format(len(satirlar), canli_n, kapanan_n, YEREL_UTC_FARK_SAAT)
+            + "\n".join(satirlar))
 
 
 def bugunun_kirmizilari() -> tuple[str, str, int | None, str]:
@@ -865,6 +1037,7 @@ def bugunun_kirmizilari() -> tuple[str, str, int | None, str]:
         kirmizi, hukumsuz, canli_n, kapanan_n = kirmizi_siniflandir(
             data, bugun, ata_mi_git, icerik_main_de_mi_git)
         devreden = _devreden_blogu(data, bugun)
+        devreden += _gece_gecisi_blogu(data, bugun, ata_mi_git, icerik_main_de_mi_git)
         if kirmizi:
             suruyor_n = len([x for x in kirmizi if "ARDIL SÜRÜYOR" in x])
             blok = ("> SEVİYE (iş akışı+dal başına EN YENİ hükümlü koşum; `cancelled` hüküm "
@@ -1319,6 +1492,14 @@ def build_spec(tarih: dt.date, kalemler: list[dict], kirmizi_blok: str, dal_blok
         "- Rapor, işçi→mimar rapor protokol adıyla yazılır ve DALDA tutulur; İZLENEN bırakılamaz.\n"
         "- İşçi etiketi `kabul-` içerir; `kabul:` alanı doluysa kalem kapatılabilir.\n"
         "- Bu rutin İŞÇİ DAĞITMAZ / TUR AÇMAZ — yalnız spec üretir; çipi teslim kolu düşürür.\n"
+        # 23 Ara 2026: işçi, açık dalda zaten onarılmış satırı ikinci kez onarıp yerel main'e aldı.
+        "- 🔴 ÖNCE AÇIK DALLARA BAK: bir dosyayı onarmadan önce `git fetch origin` ve "
+        "`git log --oneline --branches --remotes --not origin/main -- <dosya>` koş; çıkan commit'leri "
+        "`git show` ile oku. Aynı satır/kusur bir dalda onarılmışsa DUR: onarım YAZMA, rapora "
+        "`HUKUM=DALDA_ONARILMIS dal=<ad> sha=<sha>` yaz.\n"
+        "- 🔴 MAIN'E ALMA: onarımı `fix/tamirci-<konu>` dalında, kendi worktree'nde commit'le, dalı it, "
+        "rapora dal + SHA yaz ve orada BIRAK. main'e merge/push YOK; `tools/onarim-commit.py` KOŞULMAZ "
+        "(main'e alıp iter; ortak talimattaki o yordam bu kolda GEÇMEZ). Merge hükmü KraL'ındır.\n"
         "- Ölçülemeyen alana `OLCULEMEDI` yazılır; SESSİZCE sıfır yazılmaz.\n"
         "- 🔴 Ölçülemeyen CI alanı BOŞ LİSTE DEĞİL, AÇIK KALEMDİR (`{ci_kalem}`): kapanmadan "
         "'bugün kırmızı yok' hükmü verilemez.\n"
@@ -1617,7 +1798,7 @@ def drive_tahliye(kuru=False, argv=None, zaman_asimi=DRIVE_TAHLIYE_ZAMAN_ASIMI):
 # ============================================================================
 # 🔧 MEKANİK KOL KENDİ BAŞLAR (13 Ara 2026, BaBa 06:4x hükmü · KraL)
 # ----------------------------------------------------------------------------
-# ÖLÇÜLEN BOŞLUK: spec 06:20'de doğuyor, mekanik kol (`isci.sh minimax-m3 <ev>
+# ÖLÇÜLEN BOŞLUK: spec 06:20'de doğuyor, mekanik kol (`isci.sh sonnet <ev>
 # <spec> tamir`) ise BaBa'nın 09:00 teslim bloğu KraL'a ulaşıp bir oturum onu
 # okuyunca koşuyordu — canlı kırmızı en az ~3 saat (makine kapalıysa günlerce)
 # tamirsiz bekliyordu. Artık spec yazıldığı AN, BİLİNEN süzgecinden sonra CANLI
@@ -1634,7 +1815,7 @@ def drive_tahliye(kuru=False, argv=None, zaman_asimi=DRIVE_TAHLIYE_ZAMAN_ASIMI):
 # Aynı gün İKİNCİ kez başlamaz (işaret dosyası `<spec>.mekanik`).
 # Satır: MEKANIK_KOL=BASLADI|ATLANDI|ENGEL … — ENGEL rc'yi 1'e yükseltir.
 # ============================================================================
-MEKANIK_MOTOR = "minimax-m3"
+MEKANIK_MOTOR = "sonnet"
 MEKANIK_ETIKET = "tamir"
 ISCI_SH = Path(os.environ.get("_KRAL_SABAH_ISCI_SH")
                or (Path.home() / ".claude/cron/isci.sh"))

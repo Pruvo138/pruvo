@@ -26,12 +26,15 @@ Komut: python3 /Users/okan/dev/pruvo/tools/thumbnail-artimli-test.py
 
 import importlib.util
 import io
+import json
 import os
 import shutil
 import sys
 import tempfile
 import types
 
+
+from git_ortami import sentetik_git
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 KAYNAK = os.path.join(BASE, "thumbnail-uret.py")
@@ -321,11 +324,40 @@ def iddia_4_envanter_kapsami(mod):
     return (not eksik) and sayac["liste"] >= 3, detay
 
 
+def iddia_5_commit_katalogu(mod):
+    """5: --commit ITILEN commit'in katalogunu okur, veri kokunun (geride) agacini DEGIL;
+    okunamayan commit'te DURUR (agaca dusmez). 23 Ara 2026: 759 kapak bu yuzden eksik kaldi."""
+    kok = tempfile.mkdtemp(prefix="k306-commit-")
+    try:
+        depo, veri = os.path.join(kok, "depo"), os.path.join(kok, "veri")
+        os.makedirs(depo)
+        os.makedirs(veri)
+        for d, uid in ((depo, "itilen"), (veri, "geride")):
+            with open(os.path.join(d, "urunler.json"), "w", encoding="utf-8") as f:
+                json.dump([{"id": uid}], f)
+        for arg in (("init", "-q"), ("add", "-A"), ("commit", "-q", "-m", "x")):
+            sentetik_git(depo, *arg, capture_output=True, text=True)
+        sha = sentetik_git(depo, "rev-parse", "HEAD", capture_output=True, text=True).stdout.strip()
+        mod._KOD_KOK, mod.REPO = depo, veri
+        itilen = [u["id"] for u in mod.katalog_oku(sha)]
+        agac = [u["id"] for u in mod.katalog_oku(None)]
+        try:
+            mod.katalog_oku("0" * 40)
+            durdu = False
+        except SystemExit:
+            durdu = True
+        return (itilen == ["itilen"] and agac == ["geride"] and durdu,
+                "COMMIT=%s AGAC=%s YOK_COMMIT_DURDU=%s" % (itilen, agac, durdu))
+    finally:
+        shutil.rmtree(kok, ignore_errors=True)
+
+
 IDDIALAR = [
     ("1-on-eleme-artimli", iddia_1_on_eleme),
     ("2-emniyet-gercek-head", iddia_2_emniyet),
     ("3-uretim-kolu-canli", iddia_3_uretim),
     ("4-envanter-tam-kapsam", iddia_4_envanter_kapsami),
+    ("5-commit-katalogu", iddia_5_commit_katalogu),
 ]
 
 
@@ -333,6 +365,13 @@ IDDIALAR = [
 # MUTANTLAR — hedef kol ADIYLA yazılır, komşusunu DÜŞÜRMEMELİ
 # ---------------------------------------------------------------------------
 MUTANTLAR = [
+    {
+        "ad": "M4-commit-yok-sayilir",
+        "hedef_kol": "katalog_oku(): `if not commit` KATALOG KAYNAGI",
+        "eski": "    if not commit:\n",
+        "yeni": "    if True:\n",
+        "dusmeli": {"5-commit-katalogu"},
+    },
     {
         "ad": "M1-on-eleme-devre-disi",
         "hedef_kol": "calistir(): `adaylar = [... if tkey not in envanter]` "

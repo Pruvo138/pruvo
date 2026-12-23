@@ -9,6 +9,9 @@ kurali SERIT B'yi okuyor, deploy.yml'de bloklayan ayni adimi okumuyordu.
 Bu arac `<agac>/.github/workflows/deploy.yml`'in `serit-a3` job'indan
 "Fotograftan ozel uretim kabul testi" adimi (DAHIL) ile "Serit derinlik olcumu" adimi (HARIC)
 ARASINDAKI adimlarin `run:` govdelerini AYNI AGACTA (cwd=<agac>) satir satir kosar.
+Ardindan `serit-a2` job'inin TUM adimlarini kosar (23 Ara 2026: `turnstile-kapisi.mjs` V9d
+yalniz orada kosuyordu, Pages `51187066974` dustu, yayin ~1 sa 45 dk gecikti). Paket kurulumu
+(`pip install`/`npm ci`) makineye yazar -> KOSULMADI sebep=kurulum.
 Adim/komut listesi ELLE YAZILMAZ — her kosumda deploy.yml'den TURETILIR.
 
 Kullanim:
@@ -37,6 +40,8 @@ import sys
 import time
 
 JOB = "serit-a3"
+JOB_A2 = "serit-a2"
+KURULUM = re.compile(r"^(python3? -m )?pip3? install\b|^npm (ci|install)\b")
 CAPA_BAS = "Fotograftan ozel uretim kabul testi"
 CAPA_SON = "Serit derinlik olcumu"
 IS_AKISI = os.path.join(".github", "workflows", "deploy.yml")
@@ -73,10 +78,10 @@ def _adim_kur(ham):
     }
 
 
-def yaml_ayristir(metin):
+def yaml_ayristir(metin, job_adi=JOB):
     import yaml
     veri = yaml.safe_load(metin) or {}
-    job = (veri.get("jobs") or {}).get(JOB)
+    job = (veri.get("jobs") or {}).get(job_adi)
     if not isinstance(job, dict):
         return None
     return [_adim_kur(a) for a in (job.get("steps") or [])]
@@ -113,10 +118,10 @@ def _skaler(ham):
     return re.sub(r"\s+#.*$", "", ham).strip()
 
 
-def satir_ayristir(metin):
-    """PyYAML'siz yedek: yalniz `jobs.<JOB>.steps` icin, GitHub is akisi bicimine yetecek kadar."""
+def satir_ayristir(metin, job_adi=JOB):
+    """PyYAML'siz yedek: yalniz `jobs.<job_adi>.steps` icin, GitHub is akisi bicimine yetecek kadar."""
     satirlar = metin.split("\n")
-    bas = next((i for i, s in enumerate(satirlar) if re.match(r"^  %s:\s*(#.*)?$" % re.escape(JOB), s)), None)
+    bas = next((i for i, s in enumerate(satirlar) if re.match(r"^  %s:\s*(#.*)?$" % re.escape(job_adi), s)), None)
     if bas is None:
         return None
     son = next((i for i in range(bas + 1, len(satirlar)) if re.match(r"^ {0,2}[^\s#]", satirlar[i])), len(satirlar))
@@ -179,7 +184,7 @@ def satir_ayristir(metin):
     return [_adim_kur(a) for a in adimlar]
 
 
-def adimlari_oku(agac, ayristirici="oto"):
+def adimlari_oku(agac, ayristirici="oto", job_adi=JOB):
     yol = os.path.join(agac, IS_AKISI)
     try:
         with open(yol, encoding="utf-8") as f:
@@ -192,7 +197,7 @@ def adimlari_oku(agac, ayristirici="oto"):
             ayristirici = "yaml"
         except ImportError:
             ayristirici = "satir"
-    adimlar = yaml_ayristir(metin) if ayristirici == "yaml" else satir_ayristir(metin)
+    adimlar = (yaml_ayristir if ayristirici == "yaml" else satir_ayristir)(metin, job_adi)
     if adimlar is None:
         return None, "job-yok"
     return adimlar, None
@@ -210,6 +215,11 @@ def araligi_turet(adimlar):
         return None, "capa-sira"
     aralik = adimlar[bas[0]:son[0]]
     return aralik, None
+
+
+def a2_turet(adimlar):
+    """serit-a2'nin kosulacak adimlari: `run`i olan her adim (kurulum `uses` adimlari haric)."""
+    return [a for a in adimlar if a["run"] is not None]
 
 
 def ozet_imza(a):
@@ -277,13 +287,19 @@ def main():
     adimlar, sebep = adimlari_oku(agac, a.ayristirici)
     if adimlar is None:
         _cik("DAL_PROVA=OLCULEMEDI sebep=%s" % sebep, 2)
+    a2, sebep = adimlari_oku(agac, a.ayristirici, JOB_A2)
+    if not a2 or not a2_turet(a2):
+        _cik("DAL_PROVA=OLCULEMEDI sebep=a2-%s" % (sebep or "bos"), 2)
     if a.liste and a.tum:
+        adimlar = adimlar + a2
         for x in adimlar:
             print("ADIM_IMZA %s\t%s" % (ozet_imza(x), x["name"]))
         _cik("ADIM_LISTE=%d" % len(adimlar), 0)
     aralik, sebep = araligi_turet(adimlar)
     if not aralik:
         _cik("DAL_PROVA=OLCULEMEDI sebep=%s" % (sebep or "bos-aralik"), 2)
+    a3_adet = len(aralik)
+    aralik = aralik + a2_turet(a2)
     if a.liste:
         for x in aralik:
             print("ADIM_IMZA %s\t%s" % (ozet_imza(x), x["name"]))
@@ -297,7 +313,8 @@ def main():
         _cik("DAL_PROVA=OLCULEMEDI sebep=agac-kirli", 2)
 
     kosulan, kirmizi, olculemedi, kosulmadi = 0, [], 0, 0
-    print("DAL_PROVA_ARALIK adim=%d job=%s agac=%s" % (len(aralik), JOB, agac), flush=True)
+    print("DAL_PROVA_ARALIK adim=%d job=%s:%d+%s:%d agac=%s"
+          % (len(aralik), JOB, a3_adet, JOB_A2, len(aralik) - a3_adet, agac), flush=True)
     for no, adim in enumerate(aralik, 1):
         ad = adim["name"]
         if any(h in ad for h in a.haric):
@@ -307,6 +324,10 @@ def main():
         if "failure()" in adim["if"]:
             kosulmadi += 1
             print("ADIM=%s HAL=KOSULMADI sebep=if-failure" % ad, flush=True)
+            continue
+        if adim["run"] and all(KURULUM.search(k) for k in komutlar(adim["run"])):
+            kosulmadi += 1
+            print("ADIM=%s HAL=KOSULMADI sebep=kurulum" % ad, flush=True)
             continue
         neden = kosulamaz_sebep(adim)
         if neden:

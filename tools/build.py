@@ -2675,14 +2675,14 @@ PAGE_CSS = """
   .opsiyon-row:last-of-type{margin-bottom:0}
   .opsiyon-row label{font-size:13px;font-weight:700;color:var(--navy);min-width:64px}
   .opsiyon-row select,.opsiyon-row input[type=text]{padding:8px 10px;border:1px solid var(--gray-line);
-    border-radius:7px;font-size:14px;background:#fff;color:var(--navy)}
+    border-radius:7px;font-size:16px;min-height:44px;background:#fff;color:var(--navy)}
   .adet-kutu{display:inline-flex;align-items:center;border:1px solid var(--gray-line);
     border-radius:7px;background:#fff;overflow:hidden}
-  .adet-btn{width:34px;height:36px;border:none;background:#fff;color:var(--navy);
+  .adet-btn{width:44px;height:44px;border:none;background:#fff;color:var(--navy);
     font-size:18px;font-weight:700;cursor:pointer;line-height:1}
   .adet-btn:hover{background:var(--gray-bg)}
-  .adet-kutu input{width:52px;height:36px;border:none;border-left:1px solid var(--gray-line);
-    border-right:1px solid var(--gray-line);text-align:center;font-size:14px;font-weight:700;
+  .adet-kutu input{width:52px;height:44px;border:none;border-left:1px solid var(--gray-line);
+    border-right:1px solid var(--gray-line);text-align:center;font-size:16px;font-weight:700;
     color:var(--navy);background:#fff;-moz-appearance:textfield}
   .adet-kutu input::-webkit-outer-spin-button,
   .adet-kutu input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
@@ -2706,7 +2706,7 @@ PAGE_CSS = """
   .konf-baslik{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:12px}
   .konf-row label{min-width:130px}
   .konf-sayi{width:110px;padding:8px 10px;border:1px solid var(--gray-line);
-    border-radius:7px;font-size:14px;background:#fff;color:var(--navy)}
+    border-radius:7px;font-size:16px;min-height:44px;background:#fff;color:var(--navy)}
   .konf-birim{font-size:12.5px;color:var(--gray-text);font-weight:600}
   .konf-kaydirici-satir{margin:-4px 0 10px;padding-left:140px}
   .konf-kaydirici{width:100%;max-width:260px;accent-color:var(--navy-2)}
@@ -2816,7 +2816,7 @@ PAGE_CSS = """
   .opsiyon-renk{align-items:flex-start}
   .renk-butonlar{display:flex;flex-wrap:wrap;gap:8px}
   .renk-btn{display:inline-flex;align-items:center;gap:7px;background:var(--gray-card);
-    border:1px solid var(--gray-line);border-radius:9px;padding:7px 12px;cursor:pointer;
+    border:1px solid var(--gray-line);border-radius:9px;padding:7px 12px;min-height:44px;cursor:pointer;
     font-family:inherit;font-size:13.5px;font-weight:700;color:var(--navy);transition:.15s}
   .renk-btn:hover{border-color:var(--navy-2)}
   .renk-btn.secili{background:var(--navy);border-color:var(--navy);color:#fff;
@@ -2825,7 +2825,7 @@ PAGE_CSS = """
   .renk-yuvar-gokkusagi{background:conic-gradient(from 0deg,#ff004c,#ff8a00,#ffe600,
     #00d158,#00b3ff,#7a5cff,#ff004c)}
   .renk-ozel{padding:8px 10px;border:1px solid var(--gray-line);border-radius:7px;
-    font-size:14px;background:#fff;color:var(--navy);margin:6px 0 0 74px;max-width:260px}
+    font-size:16px;min-height:44px;background:#fff;color:var(--navy);margin:6px 0 0 74px;width:calc(100% - 74px);max-width:300px}
   .renk-ozel-not{display:block;margin:4px 0 0 74px;font-size:12px;color:var(--gray-text)}
   .opsiyon-row .renk-ozel-not{margin:0}
   #renkOzel[style*="none"]+.renk-ozel-not{display:none}

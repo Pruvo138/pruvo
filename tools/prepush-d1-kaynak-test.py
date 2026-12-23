@@ -537,6 +537,33 @@ try:
     dogrula("H5b 🔴 MUTANT: ortam sokulunce d1-sync push sha'yi GORMEDI (H4 KIRMIZI yanardi)",
             not ort_h5.get("PRUVO_D1_PUSH_SHA"), str(ort_h5))
 
+    # ══ I) KUCUK KAPAK — ITILEN commit'in katalogu (23 Ara 2026) ══════════════════
+    # Olculen vaka: worktree'den itiste ana kopya gerideydi, kapak adimi eski katalogu
+    # okudu (THUMB_URETILEN=0, 759 kapak eksik). Kanca itilen sha'yi FIILEN gecirmeli.
+    print("\n[I] KUCUK KAPAK — kanca itilen commit'i geciriyor mu")
+
+    def _kapak_vakasi(ad, govde):
+        iz = os.path.join(tmp, ad + "-kapak.json")
+        depo, _k = fikstur_kur(tmp, ad, kanca_govdesi=govde)
+        _yaz(os.path.join(depo, "tools", "thumbnail-uret.py"),
+             "import json, sys\njson.dump(sys.argv[1:], open(%r, 'w'))\n" % iz)
+        _katalog_yaz(depo, ["u-commitli", "u-taban"])
+        _git(depo, "add", "-A")
+        _git(depo, "commit", "-q", "-m", "commitli urun")
+        sha = _git(depo, "rev-parse", "HEAD").stdout.strip()
+        rc, _c, _s = push_et(depo)
+        return rc, kayit_oku(iz), sha
+
+    ham_i = open(KANCA_KAYNAGI, encoding="utf-8").read()
+    rc_i, argv_i, sha_i = _kapak_vakasi("i1", ham_i)
+    dogrula("I1 🔴 kapak adimi itilen commit'le kostu (argv=%s)" % argv_i,
+            rc_i == 0 and argv_i == ["--commit", sha_i], "rc=%d sha=%s" % (rc_i, sha_i))
+    mutant_i = ham_i.replace('python3 "$thumb" --commit "$push_sha"; then', 'python3 "$thumb"; then')
+    dogrula("I2a mutasyon FIILEN uygulandi (commit cagridan sokuldu)", mutant_i != ham_i)
+    rc_i2, argv_i2, _sha = _kapak_vakasi("i2", mutant_i)
+    dogrula("I2b 🔴 MUTANT: commit sokulunce kapak adimi calisma agacina bakar (I1 KIRMIZI "
+            "yanardi)", rc_i2 == 0 and argv_i2 == [], str(argv_i2))
+
     # ══ E) SURE TAVANI — fail-slow = fail-open ═══════════════════════════════════
     print("\n[E] SURE — asili kalan kol iptal edilir, kapi HIC olculmez")
     en_uzun = max(s for _d, s in sureler) if sureler else 0.0
