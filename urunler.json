@@ -624283,7 +624283,7 @@
       "Transit"
     ],
     "baslik": "Ford Transit (V363) Yağmur Suyu Tahliye Uzatması",
-    "aciklama": "Ford Transit (V363, 2020 model yıl referanslı) motor bölmesindeki yağmur suyu tahliye kanalının fabrika çıkışı kısa kaldığında suyun çamurluk yerine motor bölmesine akmasını önleyen uzatma parçasıdır.\nMevcut tahliye kanalına basitçe takılır, kanal aşağı çekilerek monte edilir.\nMevcut yağmur suyu tahliye kanalına doğrudan takılır.\n- Model dosyası: 1 dosya, 1 parça (59,1 × 42,2 × 42,1 mm)\n- Uyum: Ford Transit (V363) (kaynakta 2020 model yılı belirtilir)\nYaklaşık dış ölçüler: 59 × 42 × 42 mm.",
+    "aciklama": "Ford Transit (V363, 2020 model yıl referanslı) motor bölmesindeki yağmur suyu tahliye oluğunun fabrika çıkışı kısa kaldığında suyun çamurluk yerine motor bölmesine akmasını önleyen uzatma parçasıdır.\n- Aracın sol (sürücü) tarafı içindir; araca önden bakıldığında sağda kalır. Sağ taraf oluğu farklıdır.\n- Fabrika oluğunun ucuna geçer; montajda oluk aşağı çekilir. Oluğun kendisi dahil değildir, oluk eksikse tek başına takılamaz.\n- Oluk ucunun oturduğu iç genişlik: tabanda 24,7 mm, üst kısımda 35,4 mm\n- Model dosyası: 1 dosya, 1 parça (59,1 × 42,2 × 42,1 mm)\n- Uyum: Ford Transit (V363) (kaynakta 2020 model yılı belirtilir)\nYaklaşık dış ölçüler: 59 × 42 × 42 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th7081952-1.jpg",
