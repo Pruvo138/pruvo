@@ -9,7 +9,8 @@ Yayin origin'i GitHub Pages'tir ve sunucu tarafi 301 URETEMEZ; bugunku mekanizma
 301 yalnizca onundeki Cloudflare zone'unda kurulabilir. Zone'un A kayitlari
 `proxied=True` oldugu icin kenar kurallari trafigi GORUR ⇒ Bulk Redirects calisir.
 
-BU ARAC IKINCI KOPYA TUTMAZ: 5 esleme `yonlendirmeler.py::YONLENDIRMELER`'den,
+BU ARAC IKINCI KOPYA TUTMAZ: esleme `yonlendirmeler.py`'deki UC tablodan (icerik slug,
+urun adresi, silinen urun adresi -> ana sayfa),
 Cloudflare kimligi `cf-durum.py::kimlik_bul`'dan OKUNUR.
 
 KOLLAR
@@ -26,7 +27,7 @@ KOLLAR
   --kur       Listeyi olusturur/gunceller ve kurali **enabled=false** yazar.
               Kurali ACMA adimi BILEREK yapilmaz: acma = yayin yuzeyini degistiren
               tik, o OKAN KAPISI'dir.
-  --dogrula   5 eski URL'yi ister, gercek 3xx + Location + hedef 200 olcer.
+  --dogrula   Tablodaki HER eski URL'yi ister, gercek 3xx + Location + hedef 200 olcer.
   --kendini-test  Ag'a CIKMADAN ic iddialari kosar.
 
 KURULU DURUM (11 Eyl 2026, panelden elle kuruldu — API yolu 403)
@@ -64,6 +65,8 @@ _cf = importlib.import_module("cf-durum")
 _yon = importlib.import_module("yonlendirmeler")
 
 KOK = "https://pruvo3d.com"
+ANA_SAYFA = KOK + "/"
+SILINEN_GEREKCE = "katalogdan silinen urun adresi; devralan urun yok, hedef ana sayfa"
 # Cloudflare liste adi sozlesmesi: ^[a-zA-Z0-9_]+$ (TIRE KABUL EDILMEZ).
 LISTE_ADI = "pruvo_beyaz_esya_301"
 KURAL_ACIKLAMA = "beyaz-esya-kapsam-301"
@@ -77,7 +80,10 @@ def esleme_tablosu():
              for eski, hedef, gerekce in _yon.YONLENDIRMELER]
             # Urun adresleri (17 Ara 2026): /urun/<eski>/ -> /urun/<yeni>/, ayni liste.
             + [("%s/urun/%s/" % (KOK, eski), "%s/urun/%s/" % (KOK, yeni), gerekce)
-               for eski, yeni, gerekce in _yon.URUN_YONLENDIRMELERI])
+               for eski, yeni, gerekce in _yon.URUN_YONLENDIRMELERI]
+            # Silinen urun adresleri (22 Ara 2026): /urun/<silinen>/ -> ana sayfa, ayni liste.
+            + [("%s/urun/%s/" % (KOK, silinen), ANA_SAYFA, SILINEN_GEREKCE)
+               for silinen in _yon.SILINEN_URUN_ADRESLERI])
 
 
 def csv_metni(basliklI=True):
@@ -236,6 +242,7 @@ def _istek(url):
 def dogrula():
     hata = 0
     gercek_3xx = 0
+    hedef_kodu = {}  # ayni hedef (ana sayfa) her satirda yeniden istenmez
     for kaynak, hedef, _ in esleme_tablosu():
         kod, konum = _istek(kaynak)
         if kod == 301 and konum and konum.rstrip("/") == hedef.rstrip("/"):
@@ -245,7 +252,9 @@ def dogrula():
             hata += 1
             print("❌ %s -> kod=%s Location=%s (beklenen 301 -> %s)"
                   % (kaynak, kod, konum, hedef))
-        hkod, _ = _istek(hedef)
+        if hedef not in hedef_kodu:
+            hedef_kodu[hedef] = _istek(hedef)[0]
+        hkod = hedef_kodu[hedef]
         if hkod != 200:
             hata += 1
             print("❌ HEDEF %s kod=%s (beklenen 200)" % (hedef, hkod))
@@ -257,7 +266,8 @@ def dogrula():
 def kendini_test():
     hata = 0
     tablo = esleme_tablosu()
-    if len(tablo) != len(_yon.YONLENDIRMELER) + len(_yon.URUN_YONLENDIRMELERI):
+    if len(tablo) != (len(_yon.YONLENDIRMELER) + len(_yon.URUN_YONLENDIRMELERI)
+                      + len(_yon.SILINEN_URUN_ADRESLERI)):
         hata += 1
         print("❌ A1 tablo uzunlugu TEK KAYNAK ile ayrisiyor")
     else:
@@ -334,6 +344,23 @@ def kendini_test():
         hata += 1
         print("❌ A10 urun yonlendirme tablosu: gercek=%r dirilt=%r hedefsiz=%r"
               % (h_gercek, bool(h_dirilt), bool(h_hedefsiz)))
+
+    # A11 — silinen urun adreslerinin TAMAMI tabloda ve hedefi ana sayfa; ana sayfaya giden
+    # baska satir yok (kume esitligi: eksik de fazla da KIRMIZI). Silinen id, urun
+    # yonlendirme tablosunun iki ucunda da gecmez (ayni kaynak iki hedefe gidemez).
+    ana_sayfaya = {k for k, h, _ in tablo if h == ANA_SAYFA}
+    beklenen = {"%s/urun/%s/" % (KOK, s) for s in _yon.SILINEN_URUN_ADRESLERI}
+    kaynaklar = [k for k, _, _ in tablo]
+    cakisan = set(_yon.SILINEN_URUN_ADRESLERI) & (set(eskiler) | yeniler)
+    if (ANA_SAYFA == "https://pruvo3d.com/" and ana_sayfaya == beklenen
+            and len(kaynaklar) == len(set(kaynaklar)) and not cakisan):
+        print("✅ A11 silinen urun adresleri tabloda, hedef ana sayfa (%d); kaynak tekil"
+              % len(beklenen))
+    else:
+        hata += 1
+        print("❌ A11 silinen adres esleme: eksik=%d fazla=%d tekrar=%d cakisan=%d"
+              % (len(beklenen - ana_sayfaya), len(ana_sayfaya - beklenen),
+                 len(kaynaklar) - len(set(kaynaklar)), len(cakisan)))
 
     # KONTROL: gecerli bir tabloda ihlal URETILMEMELI
     print("(kontrol) K1 TEK KAYNAK okundu, ag cagrisi yapilmadi")
