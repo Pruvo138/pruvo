@@ -2773,8 +2773,8 @@ PAGE_CSS = """
 
   /* Malzeme bolumu: sitede satilan malzeme cipleri + tavsiye rozeti + aciklama balonu.
      Balon, cip satirinin ALTINDA konteyner genisliginde acilir (kenar ciplerinde
-     ekran disina tasmaz — mobil guvenli). Masaustunde hover, mobilde dokunma
-     (.acik sinifi, sayfa scriptindeki toggle) ile acilir; title= mobilde calismadigi
+     ekran disina tasmaz — mobil guvenli). Farede hover, dokunmada .acik sinifi
+     (sayfa scriptindeki toggle; altta balon boyu kadar yer acar) ile acilir; title= mobilde calismadigi
      icin bilerek CSS balon kullanildi. */
   .malzeme-blok{margin:4px 0 22px}
   .malzeme-baslik{font-size:13px;font-weight:700;letter-spacing:.4px;
@@ -2798,8 +2798,9 @@ PAGE_CSS = """
     border-radius:9px;padding:12px 14px;box-shadow:0 8px 24px rgba(13,30,58,.35);
     text-align:left;cursor:default}
   .fil-balon strong{color:#fff}
-  .fil-cip:hover .fil-balon,.fil-cip:focus-visible .fil-balon,
+  .fil-cip:focus-visible .fil-balon,
   .fil-cip.acik .fil-balon{display:block}
+  @media(hover:hover) and (pointer:fine){.fil-cip:hover .fil-balon{display:block}}
   .fil-not{font-size:12.5px;color:var(--gray-text);margin-top:9px}
   .malzeme-link{display:inline-block;margin-top:9px;font-size:12.5px;color:var(--navy-2)}
   /* Secili malzeme karti: DOLGU (lacivert zemin) — tavsiyeli kartin ince cercevesinden
@@ -3660,6 +3661,14 @@ function pv(el,src){{
     if(!kutu){{ if(typeof alert === "function"){{ alert(metin); }} return; }}
     kutu.textContent = metin; kutu.hidden = false; kutu.removeAttribute("hidden"); }}
   function hataGizle(){{ if(hataEl){{ hataEl.hidden = true; hataEl.setAttribute("hidden", "hidden"); hataEl.textContent = ""; }} }}
+  /* O AN eksik olan secimlerin uyari metni; hepsi tamamsa "" (DALGA 2 / K10). Gorunen uyari
+     her secimde buradan TAZELENIR: tamamlanan grubun adi duser, eksik kalan (boy/taraf dahil) durur. */
+  function eksikMetni(){{ var _ek = [];
+    if(KART_SECIM && !seciliMalzeme){{ _ek.push("malzeme"); }}
+    if(KART_SECIM && !seciliRenk){{ _ek.push("renk"); }}
+    if(boySec && !boySec.value){{ _ek.push(boySec.getAttribute("data-ad") || "boy"); }}
+    if(_ek.length){{ return "Sepete eklemek için " + _ek.join(" ve ") + " seçin."; }}
+    return (KART_SECIM && seciliRenk === "Diğer" && renkOzel && !renkOzel.value.trim()) ? "Sepete eklemek için istediğiniz rengi yazın." : ""; }}
 
   function currentSatir(){{
     var s = PRUVO_SECENEK.bosSatir(id);
@@ -3698,8 +3707,8 @@ function pv(el,src){{
     setTimeout(function(){{ el.classList.remove("titre", "hata-vurgu", "hata"); }}, 500);
   }}
   function render(){{
-    /* Eksik secim tamamlanir tamamlanmaz kirmizi uyari kendiliginden kalkar. */
-    if(!KART_SECIM || (seciliMalzeme && seciliRenk && !(seciliRenk === "Diğer" && renkOzel && !renkOzel.value.trim()))){{ hataGizle(); }}
+    /* Acik uyari her secimde tazelenir; eksik kalmayinca kendiliginden kalkar. */
+    if(hataEl && !hataEl.hidden){{ var _em = eksikMetni(); if(!_em){{ hataGizle(); }} else if(hataEl.textContent !== _em){{ hataEl.textContent = _em; }} }}
     /* 🔴 BILGILENDIRME (ENGEL DEGIL): onerdigimizden BASKA malzeme secildiginde musteri
        bunu ANLAMALI. Secim serbesttir — musterinin bilerek taban malzemeye ihtiyaci
        olabilir. Not YALNIZ ayrik durumda gorunur; onerilen seciliyken GORUNMEZ (gurultu
@@ -3905,12 +3914,18 @@ function pv(el,src){{
     serit.hidden = false; serit.removeAttribute("hidden"); document.body.classList.add("serit-var"); }}
   render();
 }})();
-/* Malzeme çipleri: masaüstünde hover (CSS), mobilde DOKUNMA ile açılır/kapanır.
+/* Malzeme çipleri: farede hover (CSS), DOKUNMA ile açılır/kapanır.
    title= mobilde çalışmadığı için balon .acik sınıfıyla toggle edilir; başka çipe
-   dokununca öncekiler kapanır, sayfada boş yere dokununca hepsi kapanır. */
+   dokununca öncekiler kapanır, sayfada boş yere dokununca hepsi kapanır.
+   DALGA 2 / K6: açık balon kadar yer kapsayıcının ALTINDA açılır (yerAc) — balon renk
+   düğmelerinin üstüne binmez, düğmeler balonun altına iner. */
 (function(){{
   var cips=document.querySelectorAll(".fil-cip");
+  function yerAc(acikCip){{ var acikBalon=(acikCip && acikCip.classList.contains("acik"))?acikCip.querySelector(".fil-balon"):null;
+    for(var y=0;y<cips.length;y++){{ if(cips[y].parentNode){{ cips[y].parentNode.style.marginBottom=""; }} }}
+    if(acikBalon && acikCip.parentNode){{ acikCip.parentNode.style.marginBottom=(acikBalon.offsetHeight+17)+"px"; }} }}
   function kapat(haric){{
+    yerAc(haric);
     for(var i=0;i<cips.length;i++){{
       if(cips[i]!==haric){{ cips[i].classList.remove("acik"); cips[i].setAttribute("aria-expanded","false"); }}
     }}
@@ -3924,6 +3939,7 @@ function pv(el,src){{
     }});
   }}
   document.addEventListener("click",function(){{ kapat(null); }});
+  window.addEventListener("resize",function(){{ yerAc(document.querySelector(".fil-cip.acik")); }});
 }})();
 {onizleme_js}
 """
