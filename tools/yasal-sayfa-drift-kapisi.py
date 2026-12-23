@@ -150,7 +150,16 @@ def olc(ayrintili=True):
         for s, bayt in once.items():                      # adli tip yedegi
             with open(os.path.join(ged, s + ".once"), "wb") as f:
                 f.write(bayt)
-        p = subprocess.run([sys.executable, BUILD], cwd=ROOT, capture_output=True, text=True)
+        # Yerel kosumda cikti gecici dizine yazilir ve asagida silinir: 23 Ara 2026'da ana
+        # klasorde 688 sayfa dizini + 42.380 urun sayfasi (1,5 GB) birikmisti. CI'da cikti
+        # YERINDE kalir, sonraki adimlar (surum-test vb.) o agaci okur.
+        ortam = dict(os.environ)
+        cikti = ROOT
+        if not (ortam.get("GITHUB_ACTIONS") or ortam.get("PRUVO_DRIFT_YERINDE")):
+            cikti = os.path.join(ged, "cikti")
+            os.makedirs(cikti)
+            ortam["PRUVO_CIKTI_KOK"] = cikti
+        p = subprocess.run([sys.executable, BUILD], cwd=ROOT, env=ortam, capture_output=True, text=True)
         if p.returncode != 0:
             R.append("KIRMIZI: build.py exit %d — olcum yapilamadi. Son satirlar:"
                      % p.returncode)
@@ -159,7 +168,9 @@ def olc(ayrintili=True):
             kirmizi = True
 
         for s, rel in yollar.items():
-            with open(os.path.join(ROOT, rel), "rb") as f:
+            # build.py sayfayi yalniz DEGISTIYSE yazar: gecici dizinde yoksa diskteki aynidir.
+            yol = os.path.join(cikti, rel)
+            with open(yol if os.path.isfile(yol) else os.path.join(ROOT, rel), "rb") as f:
                 uretilen[s] = f.read()
     finally:
         # --- GERI KOYMA (agaci kirletmeme sarti). Baska oturum araya yazdiysa DOKUNMA.
@@ -307,16 +318,32 @@ def kendini_test():
             subprocess.run(["git", "-C", depo] + c, capture_output=True)
         kayit("N0 depo kopyasi kuruldu", os.path.isfile(kapi), depo)
 
-        def kos(kapi_yolu=None, ek=()):
+        def kos(kapi_yolu=None, ek=(), yerel=False):
+            """yerel=False -> CI kolu (cikti yerinde) · True -> yerel kol (cikti gecici dizinde)."""
+            ortam = {k: v for k, v in os.environ.items()
+                     if k not in ("GITHUB_ACTIONS", "PRUVO_DRIFT_YERINDE", "PRUVO_CIKTI_KOK")}
+            if not yerel:
+                ortam["PRUVO_DRIFT_YERINDE"] = "1"
             p = subprocess.run([sys.executable, kapi_yolu or kapi] + list(ek),
-                               capture_output=True, text=True)
+                               capture_output=True, text=True, env=ortam)
             return p.stdout + p.stderr, p.returncode
+
+        def yerel_iz(kapi_yolu=None):
+            """Yerel kosum depoda urun sayfasi birakiyor mu? (iz_var, exit)"""
+            shutil.rmtree(os.path.join(depo, "urun"), ignore_errors=True)
+            _c, r = kos(kapi_yolu, yerel=True)
+            return os.path.isdir(os.path.join(depo, "urun")), r
 
         # --- YANLIS-POZITIF: dokunulmamis kopyada YESIL
         c, rk = kos()
         kayit("N1 temiz kopyada YESIL (exit 0)", rk == 0, "exit=%d" % rk)
         kayit("N1b agac notrlugu YESIL", "porcelain esit=True" in c and "sha256 esit=True" in c,
               [s for s in c.splitlines() if "AGAC NOTRLUGU" in s])
+        kayit("N1c CI kolu ciktiyi YERINDE birakir (sonraki adimlar okur)",
+              os.path.isdir(os.path.join(depo, "urun")), "urun/ var mi")
+        iz, rk = yerel_iz()
+        kayit("N7 yerel kosum YESIL ve depoda sayfa BIRAKMAZ", rk == 0 and not iz,
+              "exit=%d iz=%s" % (rk, iz))
 
         # --- POZITIF: her sayfayi tek tek bayatlat -> KIRMIZI
         for slug in TABAN_SLUGLAR:
@@ -426,6 +453,28 @@ def kendini_test():
                         "commit", "-q", "-m", "bayat-m"], capture_output=True)
         c, rk = kos()
         kayit("N3 taban: mutasyonsuz kapi bu sapmayi GORUYOR", rk == 1, "exit=%d" % rk)
+        iz, rk = yerel_iz()
+        kayit("N7b yerel kosum bayat sayfayi GORUR, sayfa birakmaz", rk == 1 and not iz,
+              "exit=%d iz=%s" % (rk, iz))
+
+        # M6/M7 YEREL KOL: yonlendirme ya da gecici ciktidan okuma bozulursa yakalanir.
+        for ad, eski, yeni, oldu in (
+                ("M6 yonlendirme kaldirildi -> depoda sayfa kalir",
+                 '            ortam["PRUVO_CIKTI_KOK"] = cikti\n', "            pass\n",
+                 lambda iz, rk: iz),
+                ("M7 gecici cikti yerine disk okunur -> bayat sayfa kacar",
+                 "            yol = os.path.join(cikti, rel)\n",
+                 "            yol = os.path.join(ROOT, rel)\n",
+                 lambda iz, rk: rk == 0)):
+            if kaynak.count(eski) != 1:
+                kayit(ad, False, "MUTASYON UYGULANAMADI: capa %d kez" % kaynak.count(eski))
+                continue
+            hedef = os.path.join(depo, "tools", "_mutant-kapi.py")
+            with open(hedef, "w", encoding="utf-8") as f:
+                f.write(kaynak.replace(eski, yeni, 1))
+            iz, rk = yerel_iz(hedef)
+            kayit(ad, oldu(iz, rk), "exit=%d iz=%s" % (rk, iz))
+            os.remove(hedef)
 
         mutasyonlar = [
             ("M1 karsilastirma kaldirildi (u==t her zaman)",
@@ -433,8 +482,8 @@ def kendini_test():
             ("M2 hukum no-op (sapan listesi doldurulmuyor)",
              "        sapan.append(rel)", "        pass"),
             ("M3 build.py hic kosturulmuyor",
-             "        p = subprocess.run([sys.executable, BUILD], cwd=ROOT, capture_output=True, text=True)",
-             "        p = subprocess.run([sys.executable, \"-c\", \"pass\"], cwd=ROOT, capture_output=True, text=True)"),
+             "        p = subprocess.run([sys.executable, BUILD], cwd=ROOT, env=ortam, capture_output=True, text=True)",
+             "        p = subprocess.run([sys.executable, \"-c\", \"pass\"], cwd=ROOT, env=ortam, capture_output=True, text=True)"),
             ("M4 cikis kodu daima 0",
              "    return kirmizi, R", "    return False, R"),
         ]

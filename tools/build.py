@@ -5902,6 +5902,9 @@ def marka_model_ctx():
     modül build.py'yi import ETMEZ, gereken her şeyi buradan alır)."""
     return {
         "ROOT": ROOT, "SITE": SITE, "TODAY": TODAY,
+        # YAZMA koku: yalniz yonlendirme varken dolu; None iken kardes moduller ROOT altina
+        # yazar (ctx["ROOT"]=tmp veren testler de gecici kokte kalir).
+        "CIKTI_KOK": CIKTI_KOK if _CIKTI_YONLENDIRILDI else None,
         "esc": esc, "surumle_scriptler": surumle_scriptler,
         "product_url": product_url, "FAVICON": FAVICON,
         # PAGE_CSS ham metni HALA verilir (kardes modul kendi kurallarini onun uzerine

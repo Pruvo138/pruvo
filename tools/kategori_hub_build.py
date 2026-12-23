@@ -213,6 +213,7 @@ def uret(products, ctx):
     Dönüş: {"sitemap":[...], "dizinler":["kategori"], "sitemap_sayfalari":[...],
             "sayim":{kategori: {...}}, "kategori_sayfasi_sayisi":N, "kategori_sayfa_sayisi":N}."""
     ROOT = ctx["ROOT"]
+    YAZ_KOK = ctx.get("CIKTI_KOK") or ROOT      # okuma koku ROOT kalir, yazma koku yonlenir
     SITE = ctx["SITE"]
     esc = ctx["esc"]
     kategori_listesi = ctx["kategori_evreni"]
@@ -230,7 +231,7 @@ def uret(products, ctx):
 
     def yaz(url, html):
         yol = url[len(SITE):].strip("/")          # "kategori/otomobil" ya da "kategori/otomobil/2"
-        klasor = os.path.join(ROOT, *yol.split("/"))
+        klasor = os.path.join(YAZ_KOK, *yol.split("/"))
         os.makedirs(klasor, exist_ok=True)
         with open(os.path.join(klasor, "index.html"), "w", encoding="utf-8") as f:
             f.write(html)

@@ -1500,6 +1500,11 @@ def build_spec(tarih: dt.date, kalemler: list[dict], kirmizi_blok: str, dal_blok
         "- 🔴 MAIN'E ALMA: onarımı `fix/tamirci-<konu>` dalında, kendi worktree'nde commit'le, dalı it, "
         "rapora dal + SHA yaz ve orada BIRAK. main'e merge/push YOK; `tools/onarim-commit.py` KOŞULMAZ "
         "(main'e alıp iter; ortak talimattaki o yordam bu kolda GEÇMEZ). Merge hükmü KraL'ındır.\n"
+        # 23 Ara 2026: kapanan işçilerin ağaçları 28'e birikip diski doldurdu.
+        "- 🔴 SON ADIM, AĞACINI KALDIR: dal itildiyse (`git rev-parse HEAD` = `origin/<dal>`) ve "
+        "`git status --short` boşsa ana klasörden `git worktree remove <ağaç>` koş (`--force` YOK), "
+        "rapora `AGAC=KALDIRILDI` yaz. İtilmemiş ya da kirliyse KALDIRMA, "
+        "`AGAC=KALDI yol=<ağaç> sebep=<neden>` yaz. Yalnız KENDİ açtığın ağaç; rapor dosyasını önce ağacın dışına al.\n"
         "- Ölçülemeyen alana `OLCULEMEDI` yazılır; SESSİZCE sıfır yazılmaz.\n"
         "- 🔴 Ölçülemeyen CI alanı BOŞ LİSTE DEĞİL, AÇIK KALEMDİR (`{ci_kalem}`): kapanmadan "
         "'bugün kırmızı yok' hükmü verilemez.\n"

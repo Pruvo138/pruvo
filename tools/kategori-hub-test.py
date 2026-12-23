@@ -28,6 +28,7 @@ sys.path.insert(0, TOOLS)
 
 import build                                                    # noqa: E402
 import kategori_hub_build as kb                                  # noqa: E402
+import landing_hub_build as lh                                   # noqa: E402
 import marka_model_build as mm                                   # noqa: E402
 
 KB_PATH = os.path.join(TOOLS, "kategori_hub_build.py")
@@ -384,6 +385,27 @@ def main():
                "stub_dogru=%s mutant_tablo_kirmizi=%s mutant_bos_alt_kirmizi=%s"
                % (t16_ok, t16_mutant1, t16_mutant2))
 
+        # ---- T17: CIKTI_KOK verilince uc uretici de ROOT altina HIC yazmaz ----------------
+        # 23 Ara 2026: marka/, kategori/ ve rehber hub yonlendirmeyi okumuyordu; "gecici
+        # klasore" yapilan yerel kosum calisma agacina yuzlerce sayfa birakiyordu.
+        def _t17_olc(yonlu):
+            girdi = tempfile.mkdtemp(prefix="kat-hub-")
+            cikti = tempfile.mkdtemp(prefix="kat-hub-")
+            tmp_listesi.extend((girdi, cikti))
+            shutil.copy(os.path.join(ROOT, "index.html"), girdi)
+            urunler = [urun(i, marka=["BMW", "E46"]) for i in range(12)]
+            for uret in (lambda c: mm.uret(urunler, c), lh.uret, lambda c: kb.uret(urunler, c)):
+                ctx = build.marka_model_ctx()
+                ctx["ROOT"], ctx["CIKTI_KOK"] = girdi, (cikti if yonlu else None)
+                uret(ctx)
+            sayfalar = {"marka", "kategori", lh.HUB_SLUG}
+            dolu, bos = (cikti, girdi) if yonlu else (girdi, cikti)
+            return (set(os.listdir(dolu)) - {"index.html"} == sayfalar
+                    and not set(os.listdir(bos)) - {"index.html"})
+        t17_yonlu, t17_yerinde = _t17_olc(True), _t17_olc(False)
+        kaydet("T17", t17_yonlu and t17_yerinde,
+               "yonlendirilince_kok_temiz=%s varsayilan_yerinde=%s" % (t17_yonlu, t17_yerinde))
+
         # ---- T14 MUTANT (T12): 0 urun Fidget ile mutant uretildiginde hub olmamali -------
         # (Bu T13'ün OLIMETI karsit olcusu: mutant 0-urunludan hub URETIRSE T12 invariant
         #  yikilir; mutant KENDISI 1-urunluda hub uretir. Burada asil iddia: T13 mutantinin
@@ -393,7 +415,7 @@ def main():
         for t in tmp_listesi:
             shutil.rmtree(t, ignore_errors=True)
 
-    print("VAKA=16 DUSEN=%d" % len(dusen))
+    print("VAKA=17 DUSEN=%d" % len(dusen))
     return 1 if dusen else 0
 
 

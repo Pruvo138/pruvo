@@ -150,6 +150,7 @@ def _landingler():
 
 def uret(ctx):
     ROOT = ctx["ROOT"]
+    YAZ_KOK = ctx.get("CIKTI_KOK") or ROOT      # okuma koku ROOT kalir, yazma koku yonlenir
     SITE = ctx["SITE"]
     esc = ctx["esc"]
     url = SITE + "/" + HUB_SLUG + "/"
@@ -192,7 +193,7 @@ def uret(ctx):
 
     html = _shell(ctx, HUB_H1, url, description, breadcrumb_ld, collection_ld, body)
 
-    klasor = os.path.join(ROOT, HUB_SLUG)
+    klasor = os.path.join(YAZ_KOK, HUB_SLUG)
     os.makedirs(klasor, exist_ok=True)
     with open(os.path.join(klasor, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)

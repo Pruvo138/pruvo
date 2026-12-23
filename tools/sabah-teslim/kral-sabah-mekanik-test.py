@@ -253,6 +253,10 @@ def main():
                 and "`tools/onarim-commit.py` KOŞULMAZ" in disiplin, disiplin)
         dogrula("M20 kol emekli motorla acilmaz", m.MEKANIK_MOTOR in ("sonnet", "haiku"),
                 m.MEKANIK_MOTOR)
+        # M21 (BaBa 23 Ara): kapanan iscilerin agaclari 28'e birikip diski doldurdu.
+        dogrula("M21 talimat: isci kapanista kendi agacini kaldirir, zorlama yok",
+                "`git worktree remove <ağaç>`" in disiplin and "`--force` YOK" in disiplin
+                and "AGAC=KALDI " in disiplin, disiplin[-400:])
     finally:
         for p in sorted(td.rglob("*"), reverse=True):
             p.unlink() if p.is_file() else p.rmdir()
