@@ -78,6 +78,10 @@ HUNI = {
 HUNI_DISI = {
     "generate_lead": "WhatsApp temas noktasi (help_cta | satir_soru) — "
                      "Meta ikizi (Lead) atesenmiyor, esleme uydurulmadi (K388)",
+    # 22 Ara 2026 (sepet dalga 1): odeme formu ACILDI. begin_checkout formu GONDERENi olcer;
+    # formu acip birakan olculmuyordu (ArTisT 22 Ara denetimi). Meta ikizi YOK ve EKLENMEDI.
+    "odeme_formu_acildi": "odeme formu acilisi (sepet oturumu basina 1) — GA4-only, "
+                          "begin_checkout'un (gonderim) ONCESI huni adimi",
 }
 
 # Istemciden GONDERILMEYECEK olay: sunucu ayni islemi transaction_id ile zaten atiyor;
@@ -522,6 +526,89 @@ process.stdout.write(JSON.stringify({ rizasiz: kos(false), rizali: kos(true) }))
     return gozlenen
 
 
+# --------------------------------------------- (D2) DAVRANIS · odeme formu acilisi
+FORM_BAS = "  var odemeFormuAcildiGitti = false;"
+FORM_SON = "  function odemeFormuGoster(ac){"
+
+
+def bolum_d2(kok, gecici):
+    print("\n(d2) DAVRANIS — odeme formu acilis olayi (odeme_formu_acildi) index.html'den KESILIP kosturulur")
+    index_metin = _oku(kok, "index.html")
+    if index_metin is None:
+        olculemedi("index.html okunamadi")
+        return []
+    i = index_metin.find(FORM_BAS)
+    j = index_metin.find(FORM_SON, i) if i != -1 else -1
+    if i == -1 or j == -1:
+        olculemedi("form acilis olayi capasi yok (%s ... %s)" % (FORM_BAS.strip(), FORM_SON.strip()))
+        return []
+    parca = index_metin[i:j]
+    gonderici = _dilim(index_metin, BEYAZ_LISTE_CAPA, GONDERICI_SON, "index.html")
+    node = shutil.which("node")
+    if gonderici is None or not node:
+        olculemedi("gonderici capasi ya da node yok")
+        return []
+    surucu = """
+const vm = require("node:vm");
+const PARCA = %s;
+const GONDERICI = %s;
+function kos(riza) {
+  const kuyruk = [];
+  const depo = new Map();
+  if (riza) { depo.set("pruvo_onay_analitik", "kabul"); }
+  const ctx = {
+    localStorage: { getItem: (k) => (depo.has(k) ? depo.get(k) : null), setItem() {}, removeItem() {} },
+    gtag: function () { kuyruk.push(Array.from(arguments)); },
+    console: { log() {}, warn() {}, error() {} },
+    JSON, Math, Date,
+    MUSTERI: %s,
+    pruvoFeedId: (id) => "FID:" + id,
+    cartToplamKurus: (ls) => ls.reduce((t, L) => t + (L.satir.adet * 12500), 0),
+    cartLines: () => [
+      { satir: { id: "urun-bir", adet: 2 }, urun: { baslik: "Ornek Parca A", kategori: "Otomobil" } },
+      { satir: { id: "urun-iki", adet: 1 }, urun: { baslik: "Ornek Parca B", kategori: "Marin" } },
+    ],
+    PRUVO_SECENEK: { adetDuzelt: (a) => (Number(a) > 0 ? Math.floor(Number(a)) : 1) },
+  };
+  ctx.window = ctx; ctx.globalThis = ctx;
+  vm.createContext(ctx);
+  vm.runInContext(GONDERICI, ctx, { filename: "index.html#gonderici" });
+  try {
+    vm.runInContext(PARCA + "\\nodemeFormuAcildiOlayi(); odemeFormuAcildiOlayi();", ctx, { filename: "index.html#form" });
+  } catch (e) { return { hata: String((e && e.message) || e) }; }
+  return { kuyruk };
+}
+process.stdout.write(JSON.stringify({ rizasiz: kos(false), rizali: kos(true) }));
+""" % (json.dumps(parca), json.dumps("  " + gonderici), json.dumps(list(PII_FIKSTUR)))
+    yol = os.path.join(gecici, "ga4-form-surucu.js")
+    with open(yol, "w", encoding="utf-8") as f:
+        f.write(surucu)
+    r = subprocess.run([node, yol], capture_output=True, text=True)
+    if r.returncode != 0 or not r.stdout.strip():
+        olculemedi("form acilis surucusu dustu (rc=%s): %s" % (r.returncode, (r.stderr or "")[-600:]))
+        return []
+    ret = json.loads(r.stdout)
+    rizasiz, rizali = ret.get("rizasiz") or {}, ret.get("rizali") or {}
+    if rizasiz.get("hata") or rizali.get("hata"):
+        olculemedi("kesilen parca kosmadi: %s" % (rizasiz.get("hata") or rizali.get("hata")))
+        return []
+    kontrol(not _ga4_olaylari(rizasiz.get("kuyruk")),
+            "RIZA YOK -> odeme_formu_acildi ATESLENMEDI (yanlis-pozitif ekseni)")
+    olaylar = _ga4_olaylari(rizali.get("kuyruk"))
+    ad_listesi = [a for a, _ in olaylar]
+    kontrol(ad_listesi == ["odeme_formu_acildi"],
+            "RIZA VAR -> iki cagrida TEK odeme_formu_acildi (sepet oturumu basina 1; kuyruk: %s)"
+            % (", ".join(ad_listesi) or "hicbir sey"))
+    if olaylar:
+        par = olaylar[0][1] or {}
+        kontrol([k.get("item_id") for k in (par.get("items") or [])] == ["FID:urun-bir", "FID:urun-iki"]
+                and [k.get("quantity") for k in (par.get("items") or [])] == [2, 1],
+                "odeme_formu_acildi kalemleri begin_checkout ile AYNI kaynaktan (kimlik + adet)")
+        kontrol(par.get("currency") == "TRY" and par.get("value") == 375,
+                "odeme_formu_acildi para birimi TRY + tutar urun toplami (%s)" % par.get("value"))
+    return [p for _, p in olaylar]
+
+
 # ------------------------------------------------------------- (E) KISISEL VERI
 def bolum_e(gozlenen):
     print("\n(e) KISISEL VERI — gozlenen TUM olay parametreleri musteri alanlarina karsi taranir")
@@ -610,6 +697,7 @@ def main():
         try:
             gozlenen.extend(bolum_c(gecici, kosucu))
             gozlenen.extend(bolum_d(a.kok, gecici))
+            gozlenen.extend(bolum_d2(a.kok, gecici))
         finally:
             shutil.rmtree(gecici, ignore_errors=True)
     bolum_e(gozlenen)

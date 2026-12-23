@@ -151,6 +151,25 @@ BILEREK_DEGISEN = (
      "YENI: ekran okuyucu metni gorunur metinle SENKRON (etiketli kalip kurali)"),
     ('if(seritLabel){ seritLabel.textContent',
      "YENI: serit etiketi 'Sepette ✓' / 'Sepete Ekle' — govde metniyle ayni sozluk"),
+    # 2026-12-22 — SEPET DALGA 1 / K7 (ArTisT mobil sepet denetimi kusur 7): yesil "Sepette ✓"
+    # dugmesine ikinci dokunus urunu SESSIZCE sepetten cikariyordu (1'den 0'a, olculdu). Artik
+    # ikinci dokunus sepet panelini acar (/?sepet=1 = FAB ile ayni yol); cikarma yalniz sepet
+    # panelindeki x ile. Dugme metni "Sepette ✓ — Sepete git". Bu bir KAYIP DEGIL, bilerek
+    # yapilan davranis degisimi; iddia tools/sepet-dalga1-test.py V-K7a/b/c + 3 mutant'ta olculur.
+    ('} else { c.splice(i,1); }',
+     "ESKI (K7): ikinci dokunusla urunu sepetten CIKARAN toggle kolu KALDIRILDI"),
+    ('location.href = "/?sepet=1"; return;',
+     "YENI (K7): sepetteki urune ikinci dokunus sepet paneline gider, urunu cikarmaz (nobetci: sepet-dalga1-test.py V-K7a/b)"),
+    ('label.textContent = has ? "Sepette ✓" : "Sepete Ekle"',
+     "ESKI (K7): dugme etiketi 'Sepette ✓' idi; artik 'Sepette ✓ — Sepete git'"),
+    ('label.textContent = has ? "Sepette ✓ — Sepete git"',
+     "YENI (K7): sepette iken dugme etiketi 'Sepette ✓ — Sepete git' (nobetci: sepet-dalga1-test.py V-K7c)"),
+    ('var bm = has ? "Sepette ✓ — çıkarmak için tıklayın"',
+     "ESKI (K7): yazisiz ikon butonunun durum metni 'cikarmak icin tiklayin' idi"),
+    ('var bm = has ? "Sepette ✓ — Sepete git"',
+     "YENI (K7): yazisiz ikon butonunun durum metni (aria/title) 'Sepette ✓ — Sepete git'"),
+    ('var eD = has ? "Sepette ✓ — Sepete git"',
+     "YENI (K7): etiketli sepet butonunda aria/title durum senkronu 'Sepete git' (ESKI tam-satir beyani ayrica durur)"),
     ('if(serit && seritSepet){ seritSepet.addEventListener',
      "YENI: serit butonu #cartBtn'e DELEGE eder — secim kilidi/konfigurator gecerliligi "
      "TEK kod yolundan gecer (nobetci: ilk-ekran-kapisi.py A7)"),
@@ -419,9 +438,31 @@ BILEREK_DEGISEN_TAM = (
     ('function hataGizle(){ if(hataEl){ hataEl.hidden = true; '
      'hataEl.setAttribute("hidden", "hidden"); hataEl.textContent = ""; } }',
      "YENI: eksik giderilince uyari kapanir"),
-    ('if(!KART_SECIM || (seciliMalzeme && seciliRenk && !(seciliRenk === "Diğer" '
-     '&& renkOzel && !renkOzel.value.trim()))){ hataGizle(); }',
-     "YENI: render() secim tamamlaninca uyariyi kaldirir"),
+    # 2026-12-23 — SEPET DALGA 2 (ArTisT mobil denetim kusur 6 + 10). K10: acik uyari her secimde
+    # TAZELENIR (onceden "renk ve boy secin" yazisi boy hala eksikken kayboluyordu). K6: acik
+    # malzeme balonu kadar yer acilir, balon renk dugmelerini ortmez. HEPSI YENI, kayip yok.
+    # 🔴 IDDIA TASINDI: tools/sepet-dalga2-test.py (V-K10*, V-K6*) + mutantlari.
+    ('function eksikMetni(){ var _ek = [];', "YENI (K10): uyari metni ureteci"),
+    ('if(KART_SECIM && !seciliMalzeme){ _ek.push("malzeme"); }', "YENI (K10): eksik malzeme"),
+    ('if(KART_SECIM && !seciliRenk){ _ek.push("renk"); }', "YENI (K10): eksik renk"),
+    ('if(boySec && !boySec.value){ _ek.push(boySec.getAttribute("data-ad") || "boy"); }',
+     "YENI (K10): eksik boy/taraf"),
+    ('if(_ek.length){ return "Sepete eklemek için " + _ek.join(" ve ") + " seçin."; }',
+     "YENI (K10): kalan eksikler metni"),
+    ('return (KART_SECIM && seciliRenk === "Diğer" && renkOzel && !renkOzel.value.trim()) ? '
+     '"Sepete eklemek için istediğiniz rengi yazın." : ""; }', "YENI (K10): serbest renk bos"),
+    ('if(hataEl && !hataEl.hidden){ var _em = eksikMetni(); if(!_em){ hataGizle(); } '
+     'else if(hataEl.textContent !== _em){ hataEl.textContent = _em; } }',
+     "YENI (K10): render() acik uyariyi tazeler, eksik kalmayinca kapatir"),
+    ('function yerAc(acikCip){ var acikBalon=(acikCip && acikCip.classList.contains("acik"))'
+     '?acikCip.querySelector(".fil-balon"):null;', "YENI (K6): acik balonun yeri"),
+    ('for(var y=0;y<cips.length;y++){ if(cips[y].parentNode){ '
+     'cips[y].parentNode.style.marginBottom=""; } }', "YENI (K6): yer sifirlanir"),
+    ('if(acikBalon && acikCip.parentNode){ acikCip.parentNode.style.marginBottom='
+     '(acikBalon.offsetHeight+17)+"px"; } }', "YENI (K6): balon boyu kadar yer"),
+    ("yerAc(haric);", "YENI (K6): ac/kapa ile yer senkron"),
+    ('window.addEventListener("resize",function(){ yerAc(document.querySelector(".fil-cip.acik")); });',
+     "YENI (K6): ekran donunce yer yeniden olculur"),
     ("var eksikAd = [];", "YENI: eksik secim grubu adlari"),
     ('if(eksikM){ eksikAd.push("malzeme"); }', "YENI: eksik malzeme adi"),
     ('if(eksikR){ eksikAd.push("renk"); }', "YENI: eksik renk adi"),
@@ -444,7 +485,7 @@ BILEREK_DEGISEN_TAM = (
     # olculur — uretilen sayfanin KENDI JS'i node:vm'de kosturulup olay kuyruguna DUSEN
     # cagri okunur; riza YOKKEN sifir olay beklenir. 10 mutant + 1 KONTROL nobetler
     # (tools/ga4-olay-mutasyon.py).
-    ("window.PRUVO_GA4_OLAYLARI = ['view_item','add_to_cart','begin_checkout','generate_lead'];",
+    ("window.PRUVO_GA4_OLAYLARI = ['view_item','add_to_cart','begin_checkout','generate_lead','odeme_formu_acildi'];",
      "YENI: GA4 olay beyaz listesi — tek kanonik kaynak (satin alma BILEREK yok). "
      "9 Eyl 2026: `generate_lead` EKLENDI — WhatsApp CTA tiklamasi tek kaynaktan "
      "(build.py::GA_HEAD_SNIPPET) uretilen 36k sayfada da olculsun diye; DAVRANIS "
@@ -552,6 +593,15 @@ BILEREK_DEGISEN_TAM = (
 #   5. IDDIA TASINIR: beyan edilen gorsel kural bir BASKA kapida fail-closed olculmelidir;
 #      gerekce satirinda o kapi YAZILIR.
 BILEREK_DEGISEN_CSS = (
+    # 2026-12-23 — SEPET DALGA 2 / K6: hover balonu yalniz FAREDE acilir. Dokunmatikte :hover
+    # yapisik kaldigi icin kapatilan balon renk dugmelerinin ustunde kaliyordu. Iddia
+    # tools/sepet-dalga2-test.py V-K6d + mutanti.
+    ("  .fil-cip:hover .fil-balon,.fil-cip:focus-visible .fil-balon,\n"
+     "  .fil-cip.acik .fil-balon{display:block}\n",
+     "  .fil-cip:focus-visible .fil-balon,\n"
+     "  .fil-cip.acik .fil-balon{display:block}\n"
+     "  @media(hover:hover) and (pointer:fine){.fil-cip:hover .fil-balon{display:block}}\n",
+     "hover balonu yalniz farede (nobetci: sepet-dalga2-test.py V-K6d)"),
     # 2026-08-11 — CTA DENGESI (Okan talebi). Iddia tools/cta-denge-kapisi.py'de fail-closed
     # olculur: CTA-A1-ORAN (Sepete Ekle alani >= WhatsApp), CTA-A2-BANT-PAYI (<%10),
     # CTA-A4-DOKUNMA-44. Mutasyon kaniti: tools/cta-denge-mutasyon.py (9 oldurucu).
@@ -636,10 +686,9 @@ BILEREK_DEGISEN_CSS = (
          "      background:var(--gray-card);border-top:1px solid var(--gray-line);\n"
          "      box-shadow:0 -2px 12px rgba(18,41,77,.14)}\n"
          "    .satin-serit[hidden]{display:none}\n"
+         "    \n\n\n"          # (22 Ara K2: uc satirlik yorum build'de silinir, bos satirlar kalir)
          "    .serit-fiyat{flex:1 1 auto;min-width:0;font-size:17px;font-weight:800;\n"
-         "      color:var(--navy);line-height:1.25;overflow:hidden;"
-         "text-overflow:ellipsis;\n"
-         "      white-space:nowrap}\n"
+         "      color:var(--navy);line-height:1.2;overflow-wrap:anywhere}\n"
          "    .serit-sepet{flex:none;display:inline-flex;align-items:center;"
          "justify-content:center;\n"
          "      gap:8px;min-height:44px;padding:10px 16px;border:none;"
@@ -654,8 +703,18 @@ BILEREK_DEGISEN_CSS = (
          "    body.serit-var .cart-fab{bottom:80px}\n"
          "    body.serit-var .top-btn{bottom:80px}\n"
          "    body.serit-var.fab-var .top-btn{bottom:142px",
-     "dar ekranda fiyat+CTA seridi + `serit-var` kancali dolgu "
-     "(nobetci: ilk-ekran-kapisi.py A1/A7)"),
+     "dar ekranda fiyat+CTA seridi + `serit-var` kancali dolgu; 22 Ara: fiyat kesilmez "
+     "(nobetci: ilk-ekran-kapisi.py A1/A7 · sepet-dalga1-test.py V-K2a + M19)"),
+    # 2026-12-22 — SEPET DALGA 1 / K2: alt serit fiyati dar ekranda KESILIYORDU (ArTisT 375 px
+    # denetimi: "320,00 TL'den başlay…"). <=420 px kademesi: yazi bir kademe kuculur, buton
+    # daralir, etiket kirilir. Saf eklenti (ESKI ""), ic ice @media DEGIL (cta-denge-kapisi
+    # ayristiricisi tek seviye bekler). Iddia tools/sepet-dalga1-test.py V-K2b + M19.
+    ("", "  \n\n\n  @media(max-width:420px){\n"
+         "    .serit-fiyat{font-size:15px}\n"
+         "    .serit-sepet{padding:10px 12px;gap:6px;font-size:14px;max-width:60%}\n"
+         "    .serit-label{white-space:normal;text-align:center;line-height:1.2}\n"
+         "  }\n",
+     "alt serit <=420 px kademesi, saf eklenti (nobetci: sepet-dalga1-test.py V-K2b)"),
     # 2026-10-19 — "Diğer" renk kutusunun notu ("En fazla 4 renk yazılabilir."): not
     # kutunun ardinda durur, kutu gizliyken (`style` display:none) kardes secici gizler.
     # Iddia tools/filament-test.py TEST 17'de fail-closed olculur (not + gizli-kutu CSS).

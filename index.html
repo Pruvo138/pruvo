@@ -53,7 +53,7 @@
      price/quantity/currency/value) ile KATEGORIK temas noktasi etiketi `method`
      (help_cta | cart_order | satir_soru — sabit kume, kullanicidan TURETILMEZ) girer;
      kisisel veri (ad/telefon/e-posta/adres) GIRMEZ. */
-  window.PRUVO_GA4_OLAYLARI = ['view_item','add_to_cart','begin_checkout','generate_lead'];
+  window.PRUVO_GA4_OLAYLARI = ['view_item','add_to_cart','begin_checkout','generate_lead','odeme_formu_acildi'];
   window.pruvoGA4Track = function(olay, veri){
     try { if(localStorage.getItem('pruvo_onay_analitik') !== 'kabul'){ return; } } catch(e){ return; }
     var a = window.PRUVO_GA4_OLAYLARI, i;
@@ -706,7 +706,7 @@ setTimeout(L,5000);})();
   }
   .cart-close{
     background:transparent;border:none;color:#fff;
-    font-size:26px;line-height:1;cursor:pointer;padding:0 4px;
+    font-size:26px;line-height:1;cursor:pointer;padding:0;width:44px;height:44px;flex:none;margin:-10px -10px -10px 0;
   }
   .cart-items{flex:1;overflow-y:auto;padding:14px}
   .cart-empty{color:var(--gray-text);text-align:center;padding:40px 20px;font-size:14.5px}
@@ -725,7 +725,7 @@ setTimeout(L,5000);})();
   .cart-item-opts{font-size:11.5px;color:var(--gray-text);margin-top:2px;line-height:1.4}
   .cart-item-remove{
     background:transparent;border:none;color:var(--gray-text);
-    font-size:20px;line-height:1;cursor:pointer;padding:4px 6px;flex:none;
+    font-size:22px;line-height:1;cursor:pointer;padding:0;width:44px;height:44px;flex:none;
   }
   .cart-item-remove:hover{color:var(--red)}
   .cart-panel-foot{
@@ -749,22 +749,22 @@ setTimeout(L,5000);})();
   .odeme-yontem{margin-bottom:10px}
   .odeme-yontem label{
     display:flex;align-items:center;gap:8px;font-size:14px;color:var(--navy);
-    border:1px solid var(--gray-line);border-radius:8px;padding:9px 11px;margin-bottom:6px;
+    border:1px solid var(--gray-line);border-radius:8px;padding:9px 11px;margin-bottom:6px;min-height:44px;
     cursor:pointer;background:#fff;
   }
   .odeme-yontem label:has(input:checked){border-color:var(--navy-2);background:#eef3fb}
-  /* .odeme-form input{width:100%} genel kurali radyo/kutuya da uygulaniyor -> dogal boyuta don */
+  /* .odeme-form input genel kurali (tam genislik, 44 px) radyo/kutuya uygulanmasin: 22 px kutu, dokunma alani etiketin tamami */
   .odeme-form .odeme-yontem input,.odeme-form .onay-kutu input{
-    width:auto;margin:0;padding:0;flex:none}
+    width:22px;height:22px;min-height:0;margin:0;padding:0;flex:none}
   /* min-width:0: flex ogesi icerigin tek satir genisligine kilitlenip paneli tasirmasin */
   .odeme-yontem label > span{flex:1;min-width:0}
   .odeme-yontem .yontem-not{color:var(--gray-text);font-size:12.5px}
   /* Sözleşme onay kutusu (kalem 9, yasal) — işaretlenmeden ödeme butonu çalışmaz */
   .onay-kutu{
-    display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--navy);
-    line-height:1.5;margin-bottom:10px;cursor:pointer;
+    display:flex;align-items:flex-start;gap:0;font-size:12.5px;color:var(--navy);
+    line-height:1.5;margin-bottom:6px;cursor:pointer;min-height:44px;padding:8px 0;
   }
-  .onay-kutu input{margin-top:2px}
+  .odeme-form .onay-kutu > input{margin:0 11px}
   .onay-kutu a{color:var(--navy-2)}
   .onay-kutu > span{flex:1;min-width:0}
   /* Havale/EFT sonuç ekranı: IBAN + unvan + TAM tutar + sipariş no talimatı */
@@ -780,7 +780,7 @@ setTimeout(L,5000);})();
   }
   .hv-kopyala{
     margin-top:6px;background:#fff;border:1px solid var(--navy-2);color:var(--navy-2);
-    border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;
+    border-radius:8px;padding:6px 14px;min-height:44px;font-size:12.5px;font-weight:700;cursor:pointer;
   }
   .hv-kopyala:hover{background:#eef3fb}
   .hv-kopyala.kopyalandi{border-color:#1a9e4b;color:#1a9e4b}
@@ -821,10 +821,10 @@ setTimeout(L,5000);})();
   }
   .cart-pay-btn:hover{background:var(--navy-2)}
   .cart-pay-btn.disabled{background:#aab4c4;cursor:default;font-size:13.5px}
-  .cart-adet{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .cart-adet{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:6px}
   .cart-adet button{
-    width:28px;height:28px;border:1px solid var(--gray-line);background:#fff;
-    color:var(--navy);border-radius:6px;font-size:15px;font-weight:700;cursor:pointer;line-height:1;
+    width:44px;height:44px;border:1px solid var(--gray-line);background:#fff;
+    color:var(--navy);border-radius:8px;font-size:18px;font-weight:700;cursor:pointer;line-height:1;
   }
   .cart-adet button:hover{background:var(--gray-bg)}
   .cart-adet-sayi{min-width:22px;text-align:center;font-size:13.5px;font-weight:700}
@@ -832,13 +832,20 @@ setTimeout(L,5000);})();
   .odeme-form{display:none;padding:14px;border-top:1px solid var(--gray-line);background:#fff;
     overflow-y:auto}
   .odeme-baslik{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:10px}
+  /* 16 px: iOS Safari 16'dan kucuk alanda odakta sayfayi yakinlastirir */
   .odeme-form input,.odeme-form textarea{
     width:100%;padding:10px 12px;margin-bottom:8px;border:1px solid var(--gray-line);
-    border-radius:8px;font-size:14px;color:var(--navy);font-family:inherit;background:#fff;
+    border-radius:8px;font-size:16px;min-height:44px;color:var(--navy);font-family:inherit;background:#fff;
   }
   .odeme-form input:focus,.odeme-form textarea:focus{outline:none;border-color:var(--navy-2)}
   .odeme-hata{color:var(--red);font-size:13px;font-weight:600;margin-bottom:8px}
   .odeme-hata:empty{margin:0}
+  /* Ödeme dönüşü hata kutusu (sepet panelinin üstünde; #cartItems'tan önce) */
+  .odeme-donus-hata{position:relative;flex:none;margin:12px 14px 0;padding:12px 48px 12px 14px;border:1px solid var(--red);border-radius:10px;background:#fff5f5}
+  .odeme-donus-baslik{color:var(--red);font-size:14.5px;font-weight:800;margin-bottom:4px}
+  .odeme-donus-alt{color:var(--gray-text);font-size:13px;line-height:1.45;margin-bottom:10px}
+  .odeme-donus-kapat{position:absolute;top:0;right:0;width:44px;height:44px;border:none;background:none;font-size:20px;line-height:1;color:var(--gray-text);cursor:pointer}
+  .odeme-donus-wa{display:block;text-align:center;font-size:14px;font-weight:700;color:var(--navy);text-decoration:underline;padding:6px 0 0}
   .odeme-yasal{font-size:11px;color:var(--gray-text);line-height:1.5;margin-bottom:10px}
   .odeme-yasal a{color:var(--navy-2)}
   /* Sınıf beyanı (cayma hakkı) — BOŞKEN hiç yer kaplamaz (:empty), yani hepsi özel
@@ -866,11 +873,27 @@ setTimeout(L,5000);})();
   }
   .cart-order-btn:hover{background:#0B6E36}
   .cart-clear{
-    display:block;width:100%;margin-top:8px;
+    display:block;width:100%;min-height:44px;margin-top:4px;
     background:transparent;border:none;color:var(--gray-text);
     font-size:12.5px;cursor:pointer;text-decoration:underline;
   }
   .cart-clear:hover{color:var(--red)}
+  /* Dalga 1 (22 Ara): sepet iskeleti (katalog gelene dek), form özeti, gri düğme nedeni, sepet altı yardım */
+  .cart-item.iskelet{pointer-events:none}
+  .cart-item.iskelet .isk-img{width:56px;height:56px;border-radius:7px;background:#e3e8ef;flex:none}
+  .cart-item.iskelet .isk-cizgi{height:11px;border-radius:5px;background:#e3e8ef;margin:6px 0}
+  .cart-item.iskelet .isk-cizgi.kisa{width:45%}
+  .odeme-ozet{background:var(--gray-bg);border:1px solid var(--gray-line);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13.5px;color:var(--navy)}
+  .odeme-ozet:empty{display:none}
+  .odeme-ozet .oz-satir{display:flex;justify-content:space-between;gap:10px;margin-bottom:2px}
+  .odeme-ozet .oz-toplam{font-weight:800;font-size:15px;margin-top:4px;margin-bottom:0}
+  .odeme-ozet .oz-kalem{color:var(--gray-text);font-size:12.5px;margin-bottom:4px}
+  .odeme-neden{font-size:12.5px;color:var(--gray-text);line-height:1.4;margin:-4px 0 10px}
+  .odeme-neden:empty{display:none}
+  .cart-yardim{margin-top:10px;padding-top:10px;border-top:1px solid var(--gray-line);font-size:12.5px;color:var(--gray-text);line-height:1.5}
+  .cart-yardim:empty{display:none}
+  .cart-yardim a{color:var(--navy);font-weight:700}
+  .cart-yardim .yardim-satir{margin-top:4px}
 
   .empty-state{
     text-align:center;
@@ -1179,6 +1202,9 @@ setTimeout(L,5000);})();
        Burada sadece teslimat/fatura bilgisi alınır; kart bilgisi iyzico'nun kendi
        sayfasında girilir (3DS dahil). -->
   <form id="odemeForm" class="odeme-form" autocomplete="on">
+    <!-- DALGA 1 / K1: form açıkken sepet özeti (kalem + ara toplam + gönderim + toplam).
+         İçeriği odemeOzetTazele() yazar — hesap sepet ekranıyla AYNI fonksiyonlardan (sepetHesap). -->
+    <div id="odemeOzet" class="odeme-ozet" aria-live="polite"></div>
     <div class="odeme-baslik">Teslimat bilgileri</div>
     <input type="text" id="oAd" name="name" autocomplete="name" placeholder="Ad Soyad" required>
     <input type="tel" id="oTel" name="tel" autocomplete="tel" placeholder="Telefon (5xx...)" required>
@@ -1229,6 +1255,8 @@ setTimeout(L,5000);})();
       <button type="button" id="odemeVazgec" class="odeme-vazgec">Geri</button>
       <button type="submit" id="odemeGonder" class="cart-pay-btn">iyzico ile Öde</button>
     </div>
+    <!-- DALGA 1 / K3: gönder düğmesi pasif/engelliyken düğmenin ALTINDA tek satır neden (odemeNedenTazele). -->
+    <div id="odemeNeden" class="odeme-neden" style="margin-top:8px" aria-live="polite"></div>
   </form>
 
   <!-- HAVALE/EFT sonucu (kalem 6): sipariş kaydedildikten sonra gösterilir. İçerik (IBAN,
@@ -1303,6 +1331,9 @@ setTimeout(L,5000);})();
       Havale/EFT veya Kartla Güvenli Öde
     </button>
     <button id="cartClear" class="cart-clear">Sepeti temizle</button>
+    <!-- DALGA 1 / K5: sepet altı yardım — WhatsApp (WHATSAPP sabiti, yalnız VERİ) + sitede
+         ZATEN yazan teslim cümlesi (secenekler.js BEYAN) + iade bağlantısı. cartYardimTazele() doldurur. -->
+    <div id="cartYardim" class="cart-yardim"></div>
   </div>
 </aside>
 
@@ -2040,6 +2071,8 @@ setTimeout(L,5000);})();
     fab.style.display = cart.length ? "inline-flex" : "none";
     // yukarı-çık oku FAB'la çakışmasın: FAB doluyken ok yukarı kayar (CSS: body.fab-var)
     document.body.classList.toggle("fab-var", cart.length > 0);
+    // DALGA 1 / OLAY: sepet boşalınca "sepet oturumu" biter; sonraki sepet formu yeniden sayılır.
+    if(!cart.length){ odemeFormuAcildiGitti = false; }
   }
   /* Sepet toplamı = satırların KURUŞLU tutarlarının toplamı (ara yuvarlama yok).
      Bu SADECE gösterim: ödenecek tutarı Worker D1 fiyatından yeniden hesaplar ve
@@ -2052,6 +2085,30 @@ setTimeout(L,5000);})();
       if(o.kurus != null){ t += o.kurus; }
     }
     return t;
+  }
+  /* DALGA 1 / K1: sepet ekranı ile ödeme formu özetinin TEK hesap noktası — yeni hesap YOK,
+     yalnız mevcut iki fonksiyonun (cartToplamKurus + secenekler.js kargoKurus) çağrısı. */
+  function sepetHesap(lines){
+    var ara = cartToplamKurus(lines);
+    var kargo = PRUVO_SECENEK.kargoKurus(ara);
+    return { ara: ara, kargo: kargo, toplam: ara + kargo };
+  }
+  /* DALGA 1 / K4: katalog (ozet.json / urunler.json) henüz GELMEDİ ya da eksik kalemler hâlâ
+     yoldaysa sepet satırı "kayıp" değil "yükleniyor"dur. Yükleme BİTİNCE (başarı ya da hata)
+     hâlâ kayıpsa bugünkü hata metni AYNEN çıkar — gerçek kayıp gizlenmez. */
+  var katalogHatali = false;        // ana katalog isteği DÜŞTÜ (artık beklenecek bir şey yok)
+  var yerelTazeUcusta = false;      // yerel yolda eksik ürünler için urunler.json tazelemesi uçuşta
+  function katalogBekleniyor(){
+    if(katalogHatali){ return false; }
+    if(!katalogYuklendi){ return true; }
+    if(yerelTazeUcusta){ return true; }
+    if(EDGE_KATALOG && typeof edgeTamamlaUcusta === "object" && edgeTamamlaUcusta){
+      for(var k in edgeTamamlaUcusta){ if(edgeTamamlaUcusta[k]){ return true; } }
+    }
+    return false;
+  }
+  function sepetYukleniyorMu(lines){
+    return katalogBekleniyor() && lines.some(function(L){ return L.kayip; });
   }
   /* ===== KONFİGÜR ÖDENEBİLİRLİK PROVASI ===== BEGIN konfigurProva
      SORUN (canlı ölçüm, 30 Tem): bir ürün urunler.json'da "konfigur" alanı taşıyorsa site onu
@@ -2201,10 +2258,24 @@ setTimeout(L,5000);})();
       return !L.kayip && konfigurSatirMi(L.satir, L.urun) && provaSonucu(L.satir) === "kapali";
     });
     var goster = lines.length > 0;
+    /* DALGA 1 / K4: katalog gelene dek yanlış "0,00 TL" / "Ödeme kapalı" gösterilmez —
+       toplam satırları gizli, düğme pasif + "Sepet yükleniyor…". Yükleme biterse bu dal
+       DEVRE DIŞI kalır ve aşağıdaki bugünkü akış (gerçek kayıp metni dahil) AYNEN çalışır. */
+    if(sepetYukleniyorMu(lines)){
+      ["cartTotalRow","cartAraRow","cartKargoRow","cartKargoEsikRow",
+       "cartKdvRow","cartKdvHaricRow","cartTotalNot","cartKayipNot","cartKonfigurNot"
+      ].forEach(function(id){ var e = document.getElementById(id); if(e){ e.style.display = "none"; } });
+      pay.style.display = PRUVO_SECENEK.ODEME_ACIK ? "block" : "none";
+      pay.className = "cart-pay-btn disabled";
+      pay.disabled = true;
+      pay.textContent = "Sepet yükleniyor…";
+      return;
+    }
     /* KARGO: kural + eşik secenekler.js'ten (tek kaynak — Worker tahsilatı AYNI fonksiyonla
        hesaplar). Burada görünen genel toplam = iyzico'da ödenen tutar, kuruşuyla. */
-    var ara = cartToplamKurus(lines);
-    var kargo = PRUVO_SECENEK.kargoKurus(ara);
+    var hesap = sepetHesap(lines);
+    var ara = hesap.ara;
+    var kargo = hesap.kargo;
     var parasal = goster && ara > 0;
     satir.style.display = goster ? "flex" : "none";
     araRow.style.display = parasal ? "flex" : "none";
@@ -2298,6 +2369,41 @@ setTimeout(L,5000);})();
       if(typeof console !== "undefined" && console.error){ console.error("Sepet görüntülenemedi:", e); }
       sepetKurtarmaGoster();
     }
+    try{ odemeDonusHataTazele(); }catch(e3){}
+    try{ cartYardimTazele(); }catch(e4){}
+  }
+  /* DALGA 1 / K5: sepet altı yardım. WhatsApp metni yalnız VERİ (sepetteki ürün başlıkları;
+     hazır cümle/selam YOK), numara WHATSAPP sabitinden. Teslim cümlesi secenekler.js BEYAN
+     (ürün sayfasında zaten yazan SAYFA_* cümleleri) — burada yeni cümle YAZILMAZ. */
+  function cartYardimTazele(){
+    var kutu = document.getElementById("cartYardim");
+    if(!kutu){ return; }
+    kutu.innerHTML = "";
+    var lines = cartLines();
+    if(!lines.length){ return; }
+    var basliklar = lines.map(function(L){
+      return L.urun ? L.urun.baslik : String(L.satir.baslik || L.satir.id || "");
+    });
+    var wa = document.createElement("a");
+    wa.id = "cartYardimWa";
+    wa.href = "https://wa.me/" + WHATSAPP + "?text=" + waKodla(waRefliMetin(basliklar.join("\n")));
+    wa.target = "_blank"; wa.rel = "noopener";
+    wa.textContent = "WhatsApp'tan yaz";
+    var wrap = document.createElement("div"); wrap.appendChild(wa);
+    kutu.appendChild(wrap);
+    var sinif = sepetBeyanSinifi();
+    var cumleler = sinif === "hazir" ? [PRUVO_SECENEK.BEYAN.SAYFA_HAZIR]
+      : sinif === "karma" ? [PRUVO_SECENEK.BEYAN.SAYFA_HAZIR, PRUVO_SECENEK.BEYAN.SAYFA_OZEL]
+      : [PRUVO_SECENEK.BEYAN.SAYFA_OZEL];
+    cumleler.forEach(function(c){
+      var d = document.createElement("div"); d.className = "yardim-satir"; d.textContent = c;
+      kutu.appendChild(d);
+    });
+    var iade = document.createElement("div"); iade.className = "yardim-satir";
+    var ia = document.createElement("a");
+    ia.href = "/teslimat-iade/"; ia.target = "_blank"; ia.rel = "noopener";
+    ia.textContent = "Teslimat & İade";
+    iade.appendChild(ia); kutu.appendChild(iade);
   }
   function sepetKurtarmaGoster(){
     var wrap = document.getElementById("cartItems");
@@ -2333,8 +2439,22 @@ setTimeout(L,5000);})();
       return;
     }
     cartToplamTazele(lines);
+    var yukleniyor = sepetYukleniyorMu(lines);
     lines.forEach(function(entry){
       var p = entry.urun, satir = entry.satir;
+      if(!p && yukleniyor){
+        // DALGA 1 / K4: katalog gelene dek hata yerine gri yer tutucu (satır çarpısı yok; yükleme bitince normal satır gelir).
+        var isk = document.createElement("div");
+        isk.className = "cart-item iskelet"; isk.setAttribute("aria-busy", "true");
+        var iImg = document.createElement("div"); iImg.className = "isk-img";
+        var iBilgi = document.createElement("div"); iBilgi.className = "cart-item-info";
+        var c1 = document.createElement("div"); c1.className = "isk-cizgi";
+        var c2 = document.createElement("div"); c2.className = "isk-cizgi kisa";
+        iBilgi.appendChild(c1); iBilgi.appendChild(c2);
+        isk.appendChild(iImg); isk.appendChild(iBilgi);
+        wrap.appendChild(isk);
+        return;
+      }
       // Kayıp satırda (p yok) elimizde yalnız localStorage seçimi var: başlık yerine
       // "Ürün bilgisi yüklenemedi", fiyat "—"; satır kaldırma çarpısı normal çalışır.
       var ozet = p ? PRUVO_SECENEK.satirOzeti(p, satir) : null;
@@ -2465,8 +2585,12 @@ setTimeout(L,5000);})();
     var kutu = document.getElementById("turnstileKutu");
     if(!kutu || turnstileWidget !== null){ return; }
     if(!window.turnstile || typeof window.turnstile.render !== "function"){ return; }
-    try{ turnstileWidget = window.turnstile.render(kutu, { sitekey: TURNSTILE_SITEKEY }); }
+    // DALGA 1 / K3: doğrulama çözülünce/sona erince "bekleniyor" satırı tazelenir (callback'ler yalnız metin yazar).
+    try{ turnstileWidget = window.turnstile.render(kutu, { sitekey: TURNSTILE_SITEKEY,
+           callback: odemeNedenTazele, "expired-callback": odemeNedenTazele,
+           "error-callback": odemeNedenTazele }); }
     catch(e){ turnstileWidget = null; }
+    odemeNedenTazele();
   }
   /* Token TEK KULLANIMLIKTIR: her /baslat cevabından sonra reset edilir, yoksa ikinci
      deneme sunucuda "timeout-or-duplicate" ile 403 alır ve müşteri sebebini göremez. */
@@ -2486,24 +2610,93 @@ setTimeout(L,5000);})();
         window.turnstile.reset(turnstileWidget);
       }
     }catch(e){}
+    try{ odemeNedenTazele(); }catch(e2){}
   }
 
+  /* DALGA 1 / OLAY: ödeme formu AÇILDI (sepet oturumu başına BİR kez — her odemeFormuGoster(true)
+     çağrısında DEĞİL). begin_checkout formu GÖNDERENi ölçer ve yerinde durur; bu olay formu AÇIP
+     bırakanı ölçer. Kalem dizisi begin_checkout ile AYNI biçimde kurulur; müşteri alanı GİRMEZ.
+     Riza kapısı pruvoGA4Track'in kendisidir (ek kapı yok). Meta tarafına olay EKLENMEDİ. */
+  var odemeFormuAcildiGitti = false;
+  function odemeFormuAcildiOlayi(){
+    if(odemeFormuAcildiGitti){ return; }
+    odemeFormuAcildiGitti = true;
+    try{
+      var oLines = cartLines();
+      var oVal = cartToplamKurus(oLines) / 100;
+      var oKalemler = oLines.map(function(L){
+        var kalem = { item_id: pruvoFeedId(L.satir.id),
+                      quantity: PRUVO_SECENEK.adetDuzelt(L.satir.adet) };
+        if(L.urun && L.urun.baslik){ kalem.item_name = L.urun.baslik; }
+        if(L.urun && L.urun.kategori){ kalem.item_category = L.urun.kategori; }
+        return kalem;
+      });
+      var oVeri = { currency: "TRY", items: oKalemler };
+      if(oVal > 0){ oVeri.value = oVal; }
+      if(typeof window.pruvoGA4Track === "function"){ window.pruvoGA4Track("odeme_formu_acildi", oVeri); }
+    }catch(e){}
+  }
   function odemeFormuGoster(ac){
-    if(ac){ turnstileYukle(); }
+    if(ac){ turnstileYukle(); odemeDonusHataKaldir(); odemeFormuAcildiOlayi(); }
     document.getElementById("odemeForm").style.display = ac ? "block" : "none";
     document.getElementById("havaleEkran").style.display = "none";
     document.getElementById("cartItems").style.display = ac ? "none" : "block";
     document.querySelector(".cart-panel-foot").style.display = ac ? "none" : "block";
     document.getElementById("odemeHata").textContent = "";
-    if(ac){ odemeYontemTazele(); }
+    if(ac){ odemeOzetTazele(); odemeYontemTazele(); }
+  }
+  /* DALGA 1 / K1: formun ÜSTÜNDE sepet özeti — kalem sayısı + Ara toplam + Gönderim + Toplam.
+     Sayılar sepetHesap'tan (sepet ekranıyla AYNI fonksiyonlar); textContent ile yazılır. */
+  function odemeOzetTazele(){
+    var kutu = document.getElementById("odemeOzet");
+    if(!kutu){ return; }
+    kutu.innerHTML = "";
+    var lines = cartLines();
+    var h = sepetHesap(lines);
+    if(!lines.length || !(h.ara > 0)){ return; }
+    function satir(sinif, etiket, deger){
+      var d = document.createElement("div"); d.className = "oz-satir " + sinif;
+      var a = document.createElement("span"); a.textContent = etiket;
+      var b = document.createElement("span"); b.textContent = deger;
+      d.appendChild(a); d.appendChild(b); kutu.appendChild(d);
+    }
+    var kalem = document.createElement("div");
+    kalem.className = "oz-kalem"; kalem.id = "odemeOzetKalem";
+    kalem.textContent = lines.length + " kalem";
+    kutu.appendChild(kalem);
+    satir("oz-ara", "Ara toplam", PRUVO_SECENEK.kurusMetni(h.ara));
+    satir("oz-kargo", "Gönderim", h.kargo > 0 ? PRUVO_SECENEK.kurusMetni(h.kargo) : "Ücretsiz");
+    satir("oz-toplam", "Toplam", PRUVO_SECENEK.kurusMetni(h.toplam));
   }
   // Seçili ödeme yöntemi ("kart" | "havale") — form radyosundan.
   function odemeYontemi(){
     var sec = document.querySelector('#odemeYontem input[name="oYontem"]:checked');
     return sec ? sec.value : "kart";
   }
+  /* TEK KAYNAK: son düğme metni. DALGA 1 / K1: toplam (sepetHesap) metne eklenir; toplam
+     hesaplanamazsa (boş/fiyatsız) eski kısa metin döner. Gönderim sırasındaki
+     "Sipariş kaydediliyor…" / "Ödeme sayfası hazırlanıyor…" metinleri BURADAN GEÇMEZ, AYNEN kalır. */
   function odemeButonMetni(){
-    return odemeYontemi() === "havale" ? "Havale ile Sipariş Ver" : "iyzico ile Öde";
+    var temel = odemeYontemi() === "havale" ? "Havale ile Sipariş Ver" : "iyzico ile Öde";
+    var h = sepetHesap(cartLines());
+    return h.ara > 0 ? temel + " — " + PRUVO_SECENEK.kurusMetni(h.toplam) : temel;
+  }
+  /* DALGA 1 / K3: gönder düğmesi engelliyken düğmenin altında TEK satır neden; engel kalkınca BOŞ.
+     Öncelik: onay kutusu (düğmeyi kilitleyen asıl engel) → güvenlik doğrulaması (widget çizildi,
+     jeton henüz yok). Düğmenin kilit kuralına DOKUNMAZ — yalnız metin yazar. */
+  function odemeNedenMetni(){
+    if(!document.getElementById("oOnay").checked){
+      return "Devam etmek için sözleşme onay kutusunu işaretleyin.";
+    }
+    if(turnstileWidget !== null && !turnstileJeton()){
+      return "Güvenlik doğrulaması bekleniyor…";
+    }
+    return "";
+  }
+  function odemeNedenTazele(){
+    var el = document.getElementById("odemeNeden");
+    if(!el){ return; }
+    el.textContent = odemeNedenMetni();
   }
   /* Yöntem/onay değişince buton metni + yasal metin + buton kilidi tazelenir.
      Onay kutusu (kalem 9) işaretsizken buton ÇALIŞMAZ — asıl zorunluluk sunucuda
@@ -2525,6 +2718,7 @@ setTimeout(L,5000);})();
     btn.textContent = odemeButonMetni();
     btn.disabled = !document.getElementById("oOnay").checked;
     btn.className = btn.disabled ? "cart-pay-btn disabled" : "cart-pay-btn";
+    odemeNedenTazele();
     document.getElementById("yasalKart").style.display = havale ? "none" : "inline";
     document.getElementById("yasalHavale").style.display = havale ? "inline" : "none";
     /* SINIF BEYANI: havale metni + cayma satırı sepetin sınıfına göre. Hepsi özel
@@ -2814,11 +3008,76 @@ setTimeout(L,5000);})();
       alert("Ödemeniz alındı ✅\nSipariş no: " + no + dokum +
             "\n\nÜretim başlıyor. Kargoya verildiğinde takip numarasını e-posta adresinize göndereceğiz.");
     }else{
-      alert("Ödeme tamamlanmadı.\nSepetiniz duruyor — tekrar deneyebilir veya WhatsApp'tan " +
-            "sipariş verebilirsiniz.");
+      /* Ödeme tamamlanmadı: alert yerine sepet paneli + "yeniden dene" / WhatsApp kutusu.
+         Sepet bu noktada HENÜZ yüklenmedi (loadCart betiğin sonunda) — kutu, betik sonu
+         bitince (setTimeout 0) kurulur. Hata kutuyu kurarken patlarsa dönüş akışı kırılmaz. */
+      setTimeout(function(){ try{ odemeDonusHataGoster(no); }catch(e){} }, 0);
     }
     history.replaceState(null, "", location.pathname);
   }
+
+  /* ===== ÖDEME DÖNÜŞ HATA KUTUSU ===== BEGIN odemeDonusHata
+     `?siparis=hata` dönüşünde sepet panelinin ÜSTÜNDE (#cartItems'tan önce) gösterilir.
+     `no` yalnız textContent/URL'ye yazılır. Ödeme/fiyat mantığına DOKUNMAZ: "yeniden dene"
+     mevcut odemeFormuGoster(true) yoludur; düğme #cartPay'in disabled halini izler. */
+  var odemeDonusHataNo = "";
+  function odemeDonusHataKaldir(){
+    var k = document.getElementById("odemeDonusHata");
+    if(k && k.parentNode){ k.parentNode.removeChild(k); }
+  }
+  function odemeDonusHataTazele(){
+    var k = document.getElementById("odemeDonusHata");
+    if(!k){ return; }
+    var pay = document.getElementById("cartPay");
+    var dugme = document.getElementById("odemeDonusYeniden");
+    if(dugme){ dugme.style.display = (pay && !pay.disabled) ? "block" : "none"; }
+    var satirlar = ["Ödeme tamamlanmadı"];
+    if(odemeDonusHataNo){ satirlar.push("Sipariş no: " + odemeDonusHataNo); }
+    cartLines().forEach(function(L){
+      satirlar.push(L.urun ? L.urun.baslik : String(L.satir.baslik || L.satir.id || ""));
+    });
+    var wa = document.getElementById("odemeDonusWa");
+    if(wa){ wa.href = "https://wa.me/" + WHATSAPP + "?text=" + waKodla(waRefliMetin(satirlar.join("\n"))); }
+  }
+  function odemeDonusHataGoster(no){
+    odemeDonusHataNo = no || "";
+    openCart();
+    odemeDonusHataKaldir();
+    var panel = document.getElementById("cartPanel");
+    var kutu = document.createElement("div");
+    kutu.id = "odemeDonusHata";
+    kutu.className = "odeme-donus-hata";
+    kutu.setAttribute("role", "alert");
+    var x = document.createElement("button");
+    x.type = "button"; x.className = "odeme-donus-kapat"; x.id = "odemeDonusKapat";
+    x.setAttribute("aria-label", "Kapat"); x.textContent = "×";
+    x.onclick = odemeDonusHataKaldir;
+    var baslik = document.createElement("div");
+    baslik.className = "odeme-donus-baslik"; baslik.textContent = "Ödeme tamamlanmadı";
+    var alt = document.createElement("div");
+    alt.className = "odeme-donus-alt";
+    alt.textContent = "Sepetiniz duruyor. Kartla yeniden deneyebilir, Havale / EFT seçebilir ya da WhatsApp'tan yazabilirsiniz.";
+    var noSatir = null;
+    if(odemeDonusHataNo){
+      noSatir = document.createElement("div");
+      noSatir.className = "odeme-donus-alt"; noSatir.id = "odemeDonusNo";
+      noSatir.textContent = "Sipariş no: " + odemeDonusHataNo;
+    }
+    var yeniden = document.createElement("button");
+    yeniden.type = "button"; yeniden.id = "odemeDonusYeniden"; yeniden.className = "cart-pay-btn";
+    yeniden.textContent = "Ödemeyi yeniden dene";
+    yeniden.onclick = function(){ odemeFormuGoster(true); };
+    var wa = document.createElement("a");
+    wa.id = "odemeDonusWa"; wa.className = "odeme-donus-wa";
+    wa.target = "_blank"; wa.rel = "noopener";
+    wa.textContent = "WhatsApp'tan yaz";
+    kutu.appendChild(x); kutu.appendChild(baslik); kutu.appendChild(alt);
+    if(noSatir){ kutu.appendChild(noSatir); }
+    kutu.appendChild(yeniden); kutu.appendChild(wa);
+    panel.insertBefore(kutu, document.getElementById("cartItems"));
+    odemeDonusHataTazele();
+  }
+  /* END odemeDonusHata ===== */
 
   var katalogTazelendi = false;   // sayfa başına BİR deneme — istek/döngü seli olmasın
   var katalogYuklendi = false;    // ANA katalog fetch'i çözüldü mü (success kolu set eder)
@@ -2849,9 +3108,13 @@ setTimeout(L,5000);})();
     // ikinci bir istek yarışı olmasın. Ana fetch çözülünce (başarı kolu) tekrar açılır/tazelenir.
     if(katalogYuklendi && !katalogTazelendi && cartLines().some(function(L){ return L.kayip; })){
       katalogTazelendi = true;
+      yerelTazeUcusta = !EDGE_KATALOG;   // DALGA 1 / K4: yerel yolda tazeleme bitene dek iskelet
       // EDGE: 5-15 MB katalogu indirmek yerine SADECE eksik id'leri getir (/katalog?ids=).
       // Aynı sözleşme: başarısız olursa kayıp satır görünür kalır, ödeme kilitli.
-      if(EDGE_KATALOG){ edgeSepetiTamamla(); return; }
+      // DALGA 1 / K4: yukarıdaki ilk render istek BAŞLAMADAN çizildi (kayıp metni); uçuş bayrağı
+      // artık set — aynı turda yeniden çiz, iskelet görünsün (boyama arası yok).
+      if(EDGE_KATALOG){ edgeSepetiTamamla(); renderCartPanel(); return; }
+      renderCartPanel();
       fetch("urunler.json", { cache: "no-cache" })
         .then(function(r){ return r.json(); })
         .then(function(data){
@@ -2861,15 +3124,21 @@ setTimeout(L,5000);})();
           // `yayinda=1` süzer; yerel yol aynı sözleşmeyi uygular. Satır `kayip` kalır,
           // müşteri çarpıyla kaldırır (ödeme o satır dururken kilitli — bilinçli).
           data.forEach(function(p){ if(!bilinen[p.id] && !p.gizli){ PRODUCTS.push(p); } });
+          yerelTazeUcusta = false;
           renderCartPanel();
           updateCartFab();
         })
-        .catch(function(){ /* ağ yok/başarısız: kayıp satır zaten görünüyor */ });
+        .catch(function(){
+          /* ağ yok/başarısız: kayıp satır görünür (iskelet kalkar) */
+          yerelTazeUcusta = false;
+          try{ renderCartPanel(); }catch(e){}
+        });
     }
   }
   function closeCart(){
     document.getElementById("cartOverlay").classList.remove("open");
     document.getElementById("cartPanel").classList.remove("open");
+    odemeDonusHataKaldir();
   }
 
   function imagesOf(p){
@@ -5071,7 +5340,11 @@ setTimeout(L,5000);})();
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(d){
         delete edgeTamamlaUcusta[anahtar];
-        if(!d || d.hata){ return; }
+        if(!d || d.hata){
+          // DALGA 1 / K4: yükleme BİTTİ (başarısız) — iskelet yerine gerçek kayıp metni çıksın.
+          if(document.getElementById("cartPanel").classList.contains("open")){ renderCartPanel(); }
+          return;
+        }
         kartBellegeAl(d.urunler || []);
         updateCartFab();
         if(document.getElementById("cartPanel").classList.contains("open")){ renderCartPanel(); }
@@ -5079,6 +5352,7 @@ setTimeout(L,5000);})();
       .catch(function(e){
         delete edgeTamamlaUcusta[anahtar];
         console.error("sepet urunleri alinamadi:", e);
+        if(document.getElementById("cartPanel").classList.contains("open")){ try{ renderCartPanel(); }catch(e2){} }
       });
   }
 
@@ -5303,6 +5577,10 @@ setTimeout(L,5000);})();
         // ozet.json bile inmediyse sayfa yine ÇÖKMEZ: Worker'ı deneriz, o da düşerse
         // edgeYedek() görünür mesajı basar (boş beyaz ekran YOK).
         console.error("ozet.json yuklenemedi:", err);
+        katalogHatali = true;             // DALGA 1 / K4: beklenecek katalog kalmadı — iskelet yerine gerçek metin
+        try{
+          if(document.getElementById("cartPanel").classList.contains("open")){ renderCartPanel(); }
+        }catch(e0){}
         try{
           applyUrlParams();
           renderCats();
@@ -5348,6 +5626,10 @@ setTimeout(L,5000);})();
     })
     .catch(function(err){
       console.error("Ürünler yüklenemedi:", err);
+      katalogHatali = true;             // DALGA 1 / K4: beklenecek katalog kalmadı — iskelet yerine gerçek metin
+      try{
+        if(document.getElementById("cartPanel").classList.contains("open")){ renderCartPanel(); }
+      }catch(e0){}
       var title = document.getElementById("sectionTitle");
       if(title){ title.textContent = "Ürünler yüklenemedi"; }
       // Görünür, müşteri-dili tek satır uyarı: sepet + FAB katalogtan bağımsız zaten yüklendi;

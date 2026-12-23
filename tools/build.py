@@ -558,7 +558,7 @@ GA_HEAD_SNIPPET = """<!-- Google Analytics 4 (gtag.js) + Consent Mode v2 — KVK
      price/quantity/currency/value) ile KATEGORIK temas noktasi etiketi `method`
      (help_cta | cart_order | satir_soru — sabit kume, kullanicidan TURETILMEZ) girer;
      kisisel veri (ad/telefon/e-posta/adres) GIRMEZ. */
-  window.PRUVO_GA4_OLAYLARI = ['view_item','add_to_cart','begin_checkout','generate_lead'];
+  window.PRUVO_GA4_OLAYLARI = ['view_item','add_to_cart','begin_checkout','generate_lead','odeme_formu_acildi'];
   window.pruvoGA4Track = function(olay, veri){
     try { if(localStorage.getItem('pruvo_onay_analitik') !== 'kabul'){ return; } } catch(e){ return; }
     var a = window.PRUVO_GA4_OLAYLARI, i;
@@ -1138,7 +1138,7 @@ def yayin_index(marka_sonuc=None, products=None):
                                    marka_sonuc.get("slug_map", {}))
     if products is not None:
         metin = cip_indeks.enjekte(metin, cip_indeks.indeks_uret(products, metin))
-    return surumle_scriptler(attribution_ekle(metin))
+    return surumle_scriptler(kargo_bant_ekle(attribution_ekle(metin)))
 
 
 def _js_sabiti(kaynak, ad):
@@ -2773,8 +2773,8 @@ PAGE_CSS = """
 
   /* Malzeme bolumu: sitede satilan malzeme cipleri + tavsiye rozeti + aciklama balonu.
      Balon, cip satirinin ALTINDA konteyner genisliginde acilir (kenar ciplerinde
-     ekran disina tasmaz — mobil guvenli). Masaustunde hover, mobilde dokunma
-     (.acik sinifi, sayfa scriptindeki toggle) ile acilir; title= mobilde calismadigi
+     ekran disina tasmaz — mobil guvenli). Farede hover, dokunmada .acik sinifi
+     (sayfa scriptindeki toggle; altta balon boyu kadar yer acar) ile acilir; title= mobilde calismadigi
      icin bilerek CSS balon kullanildi. */
   .malzeme-blok{margin:4px 0 22px}
   .malzeme-baslik{font-size:13px;font-weight:700;letter-spacing:.4px;
@@ -2798,8 +2798,9 @@ PAGE_CSS = """
     border-radius:9px;padding:12px 14px;box-shadow:0 8px 24px rgba(13,30,58,.35);
     text-align:left;cursor:default}
   .fil-balon strong{color:#fff}
-  .fil-cip:hover .fil-balon,.fil-cip:focus-visible .fil-balon,
+  .fil-cip:focus-visible .fil-balon,
   .fil-cip.acik .fil-balon{display:block}
+  @media(hover:hover) and (pointer:fine){.fil-cip:hover .fil-balon{display:block}}
   .fil-not{font-size:12.5px;color:var(--gray-text);margin-top:9px}
   .malzeme-link{display:inline-block;margin-top:9px;font-size:12.5px;color:var(--navy-2)}
   /* Secili malzeme karti: DOLGU (lacivert zemin) — tavsiyeli kartin ince cercevesinden
@@ -2904,9 +2905,11 @@ PAGE_CSS = """
       background:var(--gray-card);border-top:1px solid var(--gray-line);
       box-shadow:0 -2px 12px rgba(18,41,77,.14)}
     .satin-serit[hidden]{display:none}
+    /* DALGA 1 / K2 (22 Ara): secili fiyat 375 px'te "320,00 TL'den başlay…" diye KESILIYORDU
+       (ellipsis + nowrap). Artik satir kirilir (nowrap/ellipsis YOK), dar ekranda yazi bir kademe
+       kuculur ve buton daralir; fiyat metni ve "'den baslayan" mantigi DEGISMEZ. */
     .serit-fiyat{flex:1 1 auto;min-width:0;font-size:17px;font-weight:800;
-      color:var(--navy);line-height:1.25;overflow:hidden;text-overflow:ellipsis;
-      white-space:nowrap}
+      color:var(--navy);line-height:1.2;overflow-wrap:anywhere}
     .serit-sepet{flex:none;display:inline-flex;align-items:center;justify-content:center;
       gap:8px;min-height:44px;padding:10px 16px;border:none;border-radius:9px;
       background:var(--navy);color:#fff;font-size:15px;font-weight:700;
@@ -2925,6 +2928,14 @@ PAGE_CSS = """
     body.serit-var .cart-fab{bottom:80px}
     body.serit-var .top-btn{bottom:80px}
     body.serit-var.fab-var .top-btn{bottom:142px}
+  }
+  /* DALGA 1 / K2 (22 Ara): dar ekranda alt serit fiyati bir kademe kuculur, buton daralir, etiket
+     (or. "Sepette ✓ — Sepete git") kirilir. Ic ice @media YOK (cta-denge-kapisi ayristiricisi tek
+     seviye bekler): 760 px blogunun HEMEN ARDINDA, kendi basina. */
+  @media(max-width:420px){
+    .serit-fiyat{font-size:15px}
+    .serit-sepet{padding:10px 12px;gap:6px;font-size:14px;max-width:60%}
+    .serit-label{white-space:normal;text-align:center;line-height:1.2}
   }
 """
 PAGE_CSS += CONTENT_CSS
@@ -3227,8 +3238,43 @@ def eski_fiyat_html(p):
 # Ucretsiz kargo seridi (Okan karari, 22 Ara): tum urunlerde gonderim ucretsiz; fiyatin hemen
 # altinda sabit metin (tutar/esik YOK). Stil SATIR-ICI: ortak CSS'e kural eklenmez (varlik-test CSS
 # bayt-esitligi beyan tablosuna satir eklemeyi gerektirirdi). Her urun sayfasinda fiyat blogu bu yardimciyla kurulur.
-KARGO_SERIT_HTML = ('<div class="kargo-serit" style="margin:6px 0 14px;font-size:13px;font-weight:700;'
-                     'line-height:1.4;color:#178a44">Tüm ürünlerde ücretsiz kargo</div>')
+# 22 Ara (Okan): "daha gorunur, tum sayfalarda belirgin" -> (1) fiyat altindaki yazi kamyon
+# simgeli yesil rozet; (2) KARGO_BANT_HTML: HER sayfanin EN USTUNDE tam genislik yesil bant.
+# Bant uretilen her sayfa sablonunda (urun, icerik/yasal, marka/model/kategori, liste) `<body>`
+# acilisindan hemen sonra basilir; ana sayfa ayni bandi index.html'de tasir.
+KARGO_KAMYON_YOLU = (
+    'M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 '
+    '3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 '
+    '1.5zm13.5-9 1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 '
+    '1.5-.67 1.5-1.5 1.5z')
+KARGO_KAMYON_SVG = ('<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" '
+                    'aria-hidden="true" style="flex:none"><path d="' + KARGO_KAMYON_YOLU + '"/></svg>')
+KARGO_SERIT_HTML = (
+    '<div class="kargo-serit" style="display:flex;align-items:center;gap:8px;width:fit-content;'
+    'max-width:100%;margin:10px 0 16px;padding:8px 14px;border:1.5px solid #12753a;border-radius:10px;'
+    'background:#e4f5ea;color:#0f6431;font-size:16px;font-weight:800;line-height:1.3">'
+    + KARGO_KAMYON_SVG + '<span>Tüm ürünlerde ücretsiz kargo</span></div>')
+KARGO_BANT_HTML = (
+    '<div class="kargo-bant" role="note" style="display:flex;align-items:center;justify-content:center;'
+    'gap:10px;padding:10px 14px;background:#12753a;color:#fff;font-size:clamp(16px,1vw + 11px,20px);'
+    'font-weight:800;line-height:1.3;text-align:center">'
+    + KARGO_KAMYON_SVG + '<span>Tüm ürünlerde ücretsiz kargo</span></div>')
+# Sablondan URETILMEYEN yuzeyler (ana sayfanin yayin kopyasi + 4 statik sayfa) ayni bandi
+# isaretcili blokla alir; attribution/meta/yukari-cik bloklariyla AYNI idempotent desen.
+KARGO_BANT_START = "<!-- PRUVO kargo bandi: start -->"
+KARGO_BANT_END = "<!-- PRUVO kargo bandi: end -->"
+
+
+def kargo_bant_ekle(html_metni):
+    """Ucretsiz kargo bandini `<header>`in hemen USTUNE ekler ya da mevcut blogu tek kaynaktan
+    (KARGO_BANT_HTML) yeniler. Tekrar kosunca cift bant basmaz; `<header>` yoksa DURUR."""
+    snippet = KARGO_BANT_START + "\n" + KARGO_BANT_HTML + "\n" + KARGO_BANT_END
+    pattern = re.compile(re.escape(KARGO_BANT_START) + r".*?" + re.escape(KARGO_BANT_END), re.S)
+    if pattern.search(html_metni):
+        return pattern.sub(lambda m: snippet, html_metni, count=1)
+    if "\n<header>" not in html_metni:
+        raise RuntimeError("kargo bandi ekleme noktasi (<header>) bulunamadi")
+    return html_metni.replace("\n<header>", "\n" + snippet + "\n<header>", 1)
 
 
 def fiyat_satiri(eski_html, ic_html):
@@ -3615,6 +3661,14 @@ function pv(el,src){{
     if(!kutu){{ if(typeof alert === "function"){{ alert(metin); }} return; }}
     kutu.textContent = metin; kutu.hidden = false; kutu.removeAttribute("hidden"); }}
   function hataGizle(){{ if(hataEl){{ hataEl.hidden = true; hataEl.setAttribute("hidden", "hidden"); hataEl.textContent = ""; }} }}
+  /* O AN eksik olan secimlerin uyari metni; hepsi tamamsa "" (DALGA 2 / K10). Gorunen uyari
+     her secimde buradan TAZELENIR: tamamlanan grubun adi duser, eksik kalan (boy/taraf dahil) durur. */
+  function eksikMetni(){{ var _ek = [];
+    if(KART_SECIM && !seciliMalzeme){{ _ek.push("malzeme"); }}
+    if(KART_SECIM && !seciliRenk){{ _ek.push("renk"); }}
+    if(boySec && !boySec.value){{ _ek.push(boySec.getAttribute("data-ad") || "boy"); }}
+    if(_ek.length){{ return "Sepete eklemek için " + _ek.join(" ve ") + " seçin."; }}
+    return (KART_SECIM && seciliRenk === "Diğer" && renkOzel && !renkOzel.value.trim()) ? "Sepete eklemek için istediğiniz rengi yazın." : ""; }}
 
   function currentSatir(){{
     var s = PRUVO_SECENEK.bosSatir(id);
@@ -3653,8 +3707,8 @@ function pv(el,src){{
     setTimeout(function(){{ el.classList.remove("titre", "hata-vurgu", "hata"); }}, 500);
   }}
   function render(){{
-    /* Eksik secim tamamlanir tamamlanmaz kirmizi uyari kendiliginden kalkar. */
-    if(!KART_SECIM || (seciliMalzeme && seciliRenk && !(seciliRenk === "Diğer" && renkOzel && !renkOzel.value.trim()))){{ hataGizle(); }}
+    /* Acik uyari her secimde tazelenir; eksik kalmayinca kendiliginden kalkar. */
+    if(hataEl && !hataEl.hidden){{ var _em = eksikMetni(); if(!_em){{ hataGizle(); }} else if(hataEl.textContent !== _em){{ hataEl.textContent = _em; }} }}
     /* 🔴 BILGILENDIRME (ENGEL DEGIL): onerdigimizden BASKA malzeme secildiginde musteri
        bunu ANLAMALI. Secim serbesttir — musterinin bilerek taban malzemeye ihtiyaci
        olabilir. Not YALNIZ ayrik durumda gorunur; onerilen seciliyken GORUNMEZ (gurultu
@@ -3669,11 +3723,11 @@ function pv(el,src){{
     /* 🔴 ETIKETLI KALIPTA DA ARIA SENKRON (11 Agu): sepet butonu artik yazili; gorunur
        metin "Sepette ✓" olurken aria-label "Sepete Ekle"de kalsaydi ekran okuyucu
        kullanicisi butonun ne yaptigini YANLIS duyardi. Tek satir, ayirt edici. */
-    if(label){{ var eD = has ? "Sepette ✓ — çıkarmak için tıklayın" : "Sepete Ekle"; btn.setAttribute("aria-label", eD); btn.setAttribute("title", eD); }}
-    if(label){{ label.textContent = has ? "Sepette ✓" : "Sepete Ekle"; }}
+    if(label){{ var eD = has ? "Sepette ✓ — Sepete git" : "Sepete Ekle"; btn.setAttribute("aria-label", eD); btn.setAttribute("title", eD); }}
+    if(label){{ label.textContent = has ? "Sepette ✓ — Sepete git" : "Sepete Ekle"; }}
     else {{
       /* İkon buton (yazısız, madde 7): durum bildirimi title + aria-label ile. */
-      var bm = has ? "Sepette ✓ — çıkarmak için tıklayın" : "Sepete Ekle";
+      var bm = has ? "Sepette ✓ — Sepete git" : "Sepete Ekle";
       btn.setAttribute("aria-label", bm); btn.setAttribute("title", bm);
     }}
     if(count){{ count.textContent = c.length; }}
@@ -3722,10 +3776,10 @@ function pv(el,src){{
        HESAPLAMAZ. Fiyat metni bos gelirse serit fiyati da bos kalir (uydurma tutar
        basmaz), buton durumu/kilidi #cartBtn'den birebir kopyalanir. */
     if(seritFiyat && fiyatKaynak){{ seritFiyat.textContent = fiyatKaynak.textContent; }}
-    if(seritSepet){{ var sD = has ? "Sepette ✓ — çıkarmak için tıklayın" : "Sepete Ekle";
+    if(seritSepet){{ var sD = has ? "Sepette ✓ — Sepete git" : "Sepete Ekle";
       seritSepet.classList.toggle("added", has); seritSepet.classList.toggle("kilitli", !!btn.disabled); seritSepet.disabled = !!btn.disabled;
       seritSepet.setAttribute("aria-label", sD); seritSepet.setAttribute("title", sD);
-      if(seritLabel){{ seritLabel.textContent = has ? "Sepette ✓" : "Sepete Ekle"; }} }}
+      if(seritLabel){{ seritLabel.textContent = has ? "Sepette ✓ — Sepete git" : "Sepete Ekle"; }} }}
   }}
   btn.addEventListener("click", function(){{{konf_klik_guard}
     /* Malzeme + renk seçilmeden sepete eklenemez (istemci 1. savunma; Worker 2. savunma).
@@ -3786,7 +3840,7 @@ function pv(el,src){{
           if(gAtcAdet > 0){{ gAtcKalem.price = mAtcVeri.value / gAtcAdet; }} }}
         if(typeof window.pruvoGA4Track === "function"){{ window.pruvoGA4Track("add_to_cart", gAtcVeri); }}
       }} catch(e) {{}}
-    }} else {{ c.splice(i,1); }}
+    }} else {{ location.href = "/?sepet=1"; return; /* DALGA 1 / K7: sepetteki urune ikinci dokunus CIKARMAZ, sepeti acar (FAB ile ayni yol); cikarma yalniz sepet panelindeki x ile */ }}
     /* Uyari ayrica sokulmez: asagidaki render() secim tamamlandiginda kutuyu kapatir. */
     PRUVO_SECENEK.sepetKaydet(c); render();
   }});
@@ -3860,12 +3914,18 @@ function pv(el,src){{
     serit.hidden = false; serit.removeAttribute("hidden"); document.body.classList.add("serit-var"); }}
   render();
 }})();
-/* Malzeme çipleri: masaüstünde hover (CSS), mobilde DOKUNMA ile açılır/kapanır.
+/* Malzeme çipleri: farede hover (CSS), DOKUNMA ile açılır/kapanır.
    title= mobilde çalışmadığı için balon .acik sınıfıyla toggle edilir; başka çipe
-   dokununca öncekiler kapanır, sayfada boş yere dokununca hepsi kapanır. */
+   dokununca öncekiler kapanır, sayfada boş yere dokununca hepsi kapanır.
+   DALGA 2 / K6: açık balon kadar yer kapsayıcının ALTINDA açılır (yerAc) — balon renk
+   düğmelerinin üstüne binmez, düğmeler balonun altına iner. */
 (function(){{
   var cips=document.querySelectorAll(".fil-cip");
+  function yerAc(acikCip){{ var acikBalon=(acikCip && acikCip.classList.contains("acik"))?acikCip.querySelector(".fil-balon"):null;
+    for(var y=0;y<cips.length;y++){{ if(cips[y].parentNode){{ cips[y].parentNode.style.marginBottom=""; }} }}
+    if(acikBalon && acikCip.parentNode){{ acikCip.parentNode.style.marginBottom=(acikBalon.offsetHeight+17)+"px"; }} }}
   function kapat(haric){{
+    yerAc(haric);
     for(var i=0;i<cips.length;i++){{
       if(cips[i]!==haric){{ cips[i].classList.remove("acik"); cips[i].setAttribute("aria-expanded","false"); }}
     }}
@@ -3879,6 +3939,7 @@ function pv(el,src){{
     }});
   }}
   document.addEventListener("click",function(){{ kapat(null); }});
+  window.addEventListener("resize",function(){{ yerAc(document.querySelector(".fil-cip.acik")); }});
 }})();
 {onizleme_js}
 """
@@ -4622,6 +4683,7 @@ def render_product(p, all_products, chip_map=None):
 {stil}
 </head>
 <body>
+{kargo_bant}
 <header>
   <div class="header-inner">
     <a class="brand-link" href="/">
@@ -4713,6 +4775,7 @@ var URUN_KART_SECIM = {kart_secim};{konfigur_tanim}
         product_ld=ld(product_ld),
         breadcrumb_ld=ld(breadcrumb_ld),
         stil=stil_bloklari(),
+        kargo_bant=KARGO_BANT_HTML,
         # GORUNEN yuzey (breadcrumb metni+linki, `.cat` rozeti) IC seri adini tasimaz.
         katq=esc(kategori_hub_url(p.get("kategori") or "", gorunur_kat)),
         kategori=esc(gorunur_kat),
@@ -4840,6 +4903,7 @@ def render_content_page(slug, title, meta, body_html):
 {stil}
 </head>
 <body>
+{kargo_bant}
 <header>
   <div class="header-inner">
     <a class="brand-link" href="/">
@@ -4871,6 +4935,7 @@ def render_content_page(slug, title, meta, body_html):
         url=esc(url),
         favicon=FAVICON,
         stil=stil_bloklari(),
+        kargo_bant=KARGO_BANT_HTML,
         body=body_html + wa_cta + ld_blok,
         foot_nav=FOOT_NAV_HTML,
         pay_band=PAY_BAND_HTML,
@@ -5842,6 +5907,7 @@ def marka_model_ctx():
         # PAGE_CSS ham metni HALA verilir (kardes modul kendi kurallarini onun uzerine
         # yaziyor olabilir); stil YUZEYI ise TEK KAYNAK stil_bloklari'ndan gelir.
         "PAGE_CSS": PAGE_CSS, "stil_bloklari": stil_bloklari,
+        "KARGO_BANT_HTML": KARGO_BANT_HTML,
         "varlik_adres": varlik_adres, "FOOT_NAV_HTML": FOOT_NAV_HTML,
         "PAY_BAND_HTML": PAY_BAND_HTML, "PV_SCRIPT_HTML": PV_SCRIPT_HTML,
         "GA_HEAD_SNIPPET": GA_HEAD_SNIPPET, "META_HEAD_SNIPPET": META_HEAD_SNIPPET,
@@ -5926,7 +5992,7 @@ def main():
         statik_yol = os.path.join(ROOT, slug, "index.html")
         with open(statik_yol, encoding="utf-8") as f:
             statik_html = f.read()
-        yenilenmis = top_btn_ekle(meta_ekle(attribution_ekle(statik_html)))
+        yenilenmis = kargo_bant_ekle(top_btn_ekle(meta_ekle(attribution_ekle(statik_html))))
         if yenilenmis != statik_html:
             statik_yaz_yol = os.path.join(CIKTI_KOK, slug, "index.html")
             os.makedirs(os.path.dirname(statik_yaz_yol), exist_ok=True)

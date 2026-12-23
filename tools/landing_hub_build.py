@@ -93,6 +93,7 @@ def _shell(ctx, title, canonical_url, description, breadcrumb_ld, collection_ld,
 {stil}
 </head>
 <body>
+{kargo_bant}
 <header>
   <div class="header-inner">
     <a class="brand-link" href="/">
@@ -124,6 +125,7 @@ def _shell(ctx, title, canonical_url, description, breadcrumb_ld, collection_ld,
         url=esc(canonical_url),
         favicon=ctx["FAVICON"],
         stil=stil,
+        kargo_bant=ctx["KARGO_BANT_HTML"],
         body=body_html,
         foot_nav=ctx["FOOT_NAV_HTML"],
         pay_band=ctx["PAY_BAND_HTML"],
