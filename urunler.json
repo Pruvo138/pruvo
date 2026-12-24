@@ -43643,7 +43643,7 @@
       }
     ],
     "baslik": "BYD Dolphin Bagaj Kapağı Örtüsü Klipsi",
-    "aciklama": "Dolphin GS/Plus bagaj kapağı örtüsünün gevşeyip ses yapmasını önleyen klipstir; sağ (R) ve sol (L) işaretlidir.\n- Model dosyası: 2 dosya, 2 parça (2 adet 37 × 26,2 × 14,6 mm)\n- Uyum: BYD Dolphin; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 37 × 26 × 15 mm.",
+    "aciklama": "Dolphin GS/Plus bagaj kapağı örtüsünün gevşeyip ses yapmasını önleyen klipstir; sağ (R) ve sol (L) işaretlidir. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: 2 dosya, 2 parça (2 adet 37 × 26,2 × 14,6 mm)\n- Uyum: BYD Dolphin; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 37 × 26 × 15 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th7179206-1.jpg",
@@ -43653,7 +43653,18 @@
     "lisans": {
       "tur": "CC BY-SA 4.0",
       "tasarimci": "Renatopps"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "byd-sealion-7-arka-orta-kemer-tokasi-tutucusu",
@@ -371532,13 +371543,24 @@
       "X-Type"
     ],
     "baslik": "Jaguar X-Type (2009-2010) Sis Farı Çerçevesi",
-    "aciklama": "Jaguar X-Type ön tampon sis farı çerçevesi/bezeli. Orijinal parçadan taranarak üretildi, sağ ve sol taraf için ayna simetrik olarak kullanılabilir.\n- Model dosyası: 2 dosya, 2 parça (174,7 × 157,4 × 53,5 mm; 174,7 × 155,8 × 53,5 mm)\n- Uyum: Jaguar X-Type (kaynakta 2009–2010 yılları belirtilir)\nYaklaşık dış ölçüler: 175 × 157 × 54 mm.",
+    "aciklama": "Jaguar X-Type ön tampon sis farı çerçevesi/bezeli. Orijinal parçadan taranarak üretildi; sağ ve sol çerçeve birbirinin aynasıdır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: 2 dosya, 2 parça (174,7 × 157,4 × 53,5 mm; 174,7 × 155,8 × 53,5 mm)\n- Uyum: Jaguar X-Type (kaynakta 2009–2010 yılları belirtilir)\nYaklaşık dış ölçüler: 175 × 157 × 54 mm.",
     "fiyat": "825 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th3359190-1.jpg",
       "https://media.pruvo3d.com/urunler/th3359190-2.jpg",
       "https://media.pruvo3d.com/urunler/th3359190-3.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "jaguar-kapi-paneli-tapasi-v2",
@@ -372286,7 +372308,7 @@
       "XJ6"
     ],
     "baslik": "Jaguar XJ6/XJ12 B Direği İç Aydınlatma Lensi (Sağ-Sol)",
-    "aciklama": "Zamanla ve ısıdan dolayı ufalanan orijinal lensin yerine geçen, sağ ve sol için ayrı üretilen parça.\n- Model dosyası: 2 dosya, 2 parça (2 adet farklı biçimli 68 × 46 × 14,6 mm)\n- Uyum: Jaguar XJ6/XJ12; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 68 × 46 × 15 mm.",
+    "aciklama": "Zamanla ve ısıdan dolayı ufalanan orijinal lensin yerine geçen, sağ ve sol için ayrı üretilen parça. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: 2 dosya, 2 parça (2 adet farklı biçimli 68 × 46 × 14,6 mm)\n- Uyum: Jaguar XJ6/XJ12; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 68 × 46 × 15 mm.",
     "fiyat": "750 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6229425-1.jpg",
@@ -372296,7 +372318,18 @@
     "lisans": {
       "tasarimci": "pgmk",
       "tur": "Creative Commons - Attribution - Share Alike"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "jaguar-xjs-cakmak-usb-tabani",
@@ -376441,7 +376474,7 @@
       "MX-5"
     ],
     "baslik": "Mazda MX-5 / Fiat 124 Spider Güneş Siperliği Kapağı",
-    "aciklama": "Mazda MX-5 ve Fiat 124 Spider (2016 model) için güneş siperliği yedek kaplama parçası.\nSağ ve sol taraf için ayrı tasarlanmıştır.\n- Model dosyası: 2 dosya, 2 parça (2 adet farklı biçimli 124 × 73 × 9,5 mm)\n- Uyum: Fiat 124 Spider (kaynakta 2016 model yılı belirtilir); Mazda MX-5 (Miata) için üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 124 × 73 × 10 mm.",
+    "aciklama": "Mazda MX-5 ve Fiat 124 Spider (2016 model) için güneş siperliği yedek kaplama parçası.\nSağ ve sol taraf için ayrı tasarlanmıştır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: 2 dosya, 2 parça (2 adet farklı biçimli 124 × 73 × 9,5 mm)\n- Uyum: Fiat 124 Spider (kaynakta 2016 model yılı belirtilir); Mazda MX-5 (Miata) için üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 124 × 73 × 10 mm.",
     "fiyat": "750 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th7386297-1.jpg",
@@ -376456,7 +376489,18 @@
     "lisans": {
       "tasarimci": "mcj1966",
       "tur": "Creative Commons - Attribution - Share Alike"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "mazda-mx-5-nd-vites-topuzu-ara-parcasi",
@@ -416442,7 +416486,7 @@
       "Mazda3"
     ],
     "baslik": "Mazda 3 Vites Kolu Paddle Shifter Uzantısı",
-    "aciklama": "Mazda 3 direksiyon arkasındaki vites kürek (paddle) mekanizması için uzatma parçası.\n- Orijinal paddle koluna doğrudan takılır.\n- Sürücüye daha yakın erişim sağlar.\n- Model dosyası: Sol için 3 alternatif sürüm, her sürüm 1 parça (sürüm 1: 140,2 × 34,7 × 11,9 mm; sürüm 2: 155,4 × 35,5 × 11,9 mm; sürüm 3: 152,5 × 35,6 × 11,9 mm) + Sağ için 3 alternatif sürüm, her sürüm 1 parça (sürüm 1: 140,2 × 34,7 × 11,9 mm; sürüm 2: 155,4 × 35,5 × 11,9 mm; sürüm 3: 152,5 × 35,6 × 11,9 mm); siparişte sürüm belirtin\n- Uyum: Mazda 3 (kaynakta 2014-2018 model yılları belirtilir)\nYaklaşık dış ölçüler: 155 × 36 × 12 mm.",
+    "aciklama": "Mazda 3 direksiyon arkasındaki vites kürek (paddle) mekanizması için uzatma parçası.\n- Orijinal paddle koluna doğrudan takılır.\n- Sürücüye daha yakın erişim sağlar.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: Sol için 3 alternatif sürüm, her sürüm 1 parça (sürüm 1: 140,2 × 34,7 × 11,9 mm; sürüm 2: 155,4 × 35,5 × 11,9 mm; sürüm 3: 152,5 × 35,6 × 11,9 mm) + Sağ için 3 alternatif sürüm, her sürüm 1 parça (sürüm 1: 140,2 × 34,7 × 11,9 mm; sürüm 2: 155,4 × 35,5 × 11,9 mm; sürüm 3: 152,5 × 35,6 × 11,9 mm); siparişte sürüm belirtin\n- Uyum: Mazda 3 (kaynakta 2014-2018 model yılları belirtilir)\nYaklaşık dış ölçüler: 155 × 36 × 12 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr62326-1.jpg",
@@ -416451,7 +416495,18 @@
     "lisans": {
       "tasarimci": "avivm",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "mazda-nb-miata-megasquirt-montaj-braketleri",
@@ -435229,7 +435284,7 @@
       "Sportage"
     ],
     "baslik": "Kia Sportage 2007 Güneşlik Stoperi (V3)",
-    "aciklama": "2007 Kia Sportage'da zamanla gerginlik mekanizması gevşeyen güneşliği kapalı tutan klips; sıcak günlerde eğilmeyi önlemek için M3x35mm cıvata ile güçlendirilmiş ince versiyonu da içerir.\n- Model dosyası: Sol için 4 alternatif sürüm, her sürüm 1 parça (sürüm 1: 93 × 31,1 × 10 mm; sürüm 2: 93 × 31,1 × 30 mm; sürüm 3: 93 × 31,1 × 10 mm; sürüm 4: 93 × 31,1 × 30 mm) + Sağ için 4 alternatif sürüm, her sürüm 1 parça (sürüm 1: 93 × 31,1 × 10 mm; sürüm 2: 93 × 31,1 × 30 mm; sürüm 3: 93 × 31,1 × 10 mm; sürüm 4: 93 × 31,1 × 30 mm); siparişte sürüm belirtin\n- Uyum: Kia Sportage (kaynakta 2007 model yılı belirtilir)\nYaklaşık dış ölçüler: 93 × 31 × 30 mm.",
+    "aciklama": "2007 Kia Sportage'da zamanla gerginlik mekanizması gevşeyen güneşliği kapalı tutan klips; sıcak günlerde eğilmeyi önlemek için M3x35mm cıvata ile güçlendirilmiş ince sürümü de vardır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: Sol için 4 alternatif sürüm, her sürüm 1 parça (sürüm 1: 93 × 31,1 × 10 mm; sürüm 2: 93 × 31,1 × 30 mm; sürüm 3: 93 × 31,1 × 10 mm; sürüm 4: 93 × 31,1 × 30 mm) + Sağ için 4 alternatif sürüm, her sürüm 1 parça (sürüm 1: 93 × 31,1 × 10 mm; sürüm 2: 93 × 31,1 × 30 mm; sürüm 3: 93 × 31,1 × 10 mm; sürüm 4: 93 × 31,1 × 30 mm); siparişte sürüm belirtin\n- Uyum: Kia Sportage (kaynakta 2007 model yılı belirtilir)\nYaklaşık dış ölçüler: 93 × 31 × 30 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr325168-1.jpg",
@@ -435243,7 +435298,18 @@
     "lisans": {
       "tasarimci": "Radu20",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "kia-niro-2023-ek-bardaklik",
@@ -444943,7 +445009,7 @@
       "NSX"
     ],
     "baslik": "Honda / Acura NSX Fren Soğutma Hava Kanalı",
-    "aciklama": "1991 Acura NSX ön tekerlek içine takılan fren soğutma hava kanalı. Ön tamponun alt bölgesinden gelen havayı fren diskine yönlendirir; uzun inişlerde ve sert kullanımda disk sıcaklığının yükselmesini geciktirir. Sağ ve sol için ayrı gövde bulunur, parçanın üzerindeki tek harf yalnızca taraf işaretidir. Diskten yayılan ısı nedeniyle ısıya dayanıklı bir malzeme tercih edilmesi uygun olur. Geniş lastik kullanan araçlarda direksiyon sonuna kadar çevrildiğinde temas olup olmadığı kontrol edilmelidir.\n- Model dosyası: 2 dosya, 2 parça (225,5 × 201,2 × 113,8 mm; 219,6 × 206,4 × 113,8 mm)\n- Uyum: Acura NSX (kaynakta 1991 model yılı belirtilir)\nYaklaşık dış ölçüler: 220 × 206 × 114 mm.",
+    "aciklama": "1991 Acura NSX ön tekerlek içine takılan fren soğutma hava kanalı. Ön tamponun alt bölgesinden gelen havayı fren diskine yönlendirir; uzun inişlerde ve sert kullanımda disk sıcaklığının yükselmesini geciktirir. Sağ ve sol için ayrı gövde bulunur, parçanın üzerindeki tek harf yalnızca taraf işaretidir. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Diskten yayılan ısı nedeniyle ısıya dayanıklı bir malzeme tercih edilmesi uygun olur. Geniş lastik kullanan araçlarda direksiyon sonuna kadar çevrildiğinde temas olup olmadığı kontrol edilmelidir.\n- Model dosyası: 2 dosya, 2 parça (225,5 × 201,2 × 113,8 mm; 219,6 × 206,4 × 113,8 mm)\n- Uyum: Acura NSX (kaynakta 1991 model yılı belirtilir)\nYaklaşık dış ölçüler: 220 × 206 × 114 mm.",
     "fiyat": "630 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr1642060-1.jpg",
@@ -444954,7 +445020,18 @@
     "lisans": {
       "tasarimci": "Alpine Fab",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "honda-civic-type-r-fl5-magsafe-sarj-pedi-yuvasi",
@@ -477137,7 +477214,7 @@
       "Honda"
     ],
     "baslik": "Honda Clarity Havalandırma Yönlendirici/Yansıtıcı",
-    "aciklama": "Honda Clarity (Comma C2/C3 dönüşümlü modellerde) klima soğutmasını hızlandırmak için havalandırmayı yönlendiren parçadır.\nSol ve sağ olmak üzere ayrı parçalar halinde sunulur.\nHava koşullarına dayanıklı sert bir malzeme tercih edilmesi, parçaların bantla birleştirilmesi önerilir.\n- Model dosyası: 2 dosya, 2 parça (2 adet farklı biçimli 125,4 × 65 × 37,3 mm)\n- Uyum: Honda Clarity; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 125 × 65 × 37 mm.",
+    "aciklama": "Honda Clarity (Comma C2/C3 dönüşümlü modellerde) klima soğutmasını hızlandırmak için havalandırmayı yönlendiren parçadır.\nSol ve sağ parça ayrıdır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\nHava koşullarına dayanıklı sert bir malzeme tercih edilmesi, parçaların bantla birleştirilmesi önerilir.\n- Model dosyası: 2 dosya, 2 parça (2 adet farklı biçimli 125,4 × 65 × 37,3 mm)\n- Uyum: Honda Clarity; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 125 × 65 × 37 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6123605-1.jpg",
@@ -477148,7 +477225,18 @@
     "lisans": {
       "tasarimci": "the132",
       "tur": "Creative Commons - Attribution"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "honda-cd90-arka-stop-adaptoru",
@@ -478859,7 +478947,7 @@
       "Honda"
     ],
     "baslik": "Honda Fit Tavan Lambası Kapağı",
-    "aciklama": "Honda Fit'te kırılan tavan aydınlatma lambası kapağının muadilidir, sol ve sağ taraf birbiriyle uyumlu üretilir.\nYuvaya oturması için hafif kuvvet gerekebilir.\nDarbeye dayanıklı sert malzeme tercih edilmesi uygun olur.\n- Model dosyası: 2 dosya, 2 parça (2 adet farklı biçimli 78,7 × 37,4 × 10,8 mm)\n- Uyum: Honda Fit; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 79 × 37 × 11 mm.",
+    "aciklama": "Honda Fit'te kırılan tavan aydınlatma lambası kapağının muadilidir, sol ve sağ kapak ayrıdır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\nYuvaya oturması için hafif kuvvet gerekebilir.\nDarbeye dayanıklı sert malzeme tercih edilmesi uygun olur.\n- Model dosyası: 2 dosya, 2 parça (2 adet farklı biçimli 78,7 × 37,4 × 10,8 mm)\n- Uyum: Honda Fit; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 79 × 37 × 11 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th4580858-1.jpg",
@@ -478870,7 +478958,18 @@
     "lisans": {
       "tasarimci": "Juooon",
       "tur": "Creative Commons - Attribution"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "honda-xr250-arka-zincir-damperi",
@@ -569342,7 +569441,7 @@
       "Toyota"
     ],
     "baslik": "Toyota Avalon Ön Menfez Kanat Ayar Dili (2013-2018)",
-    "aciklama": "2013-2018 Avalon'un ön dış havalandırma menfezlerindeki kanat ayar dilidir; sağ ve sol menfez için aynalı olarak ayrı ayrı üretilir. Kırılan orijinal yüzünden hava yönü ayarlanamaz, kanatları hareket ettirecek bir tutamak kalmaz. Bu parça menfezin içindeki yatay kanadın dişlisine oturur ve dikey kanatları da birlikte çevirir. Menfez sökülmeden, yerine bastırılarak takılır. Kabin sıcaklığında biçimini koruyan sert malzemeyle üretilir.\n- Model dosyası: 3 dosya, 3 parça (2 adet farklı biçimli 39,5 × 31,8 × 17 mm; 25 × 25 × 9,3 mm)\n- Uyum: Toyota Avalon (kaynakta 2013-2018 model yılı belirtilir)\nYaklaşık dış ölçüler: 40 × 32 × 17 mm.",
+    "aciklama": "2013-2018 Avalon'un ön dış havalandırma menfezlerindeki kanat ayar dilidir; sağ ve sol menfez için aynalı olarak ayrı ayrı üretilir. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Kırılan orijinal yüzünden hava yönü ayarlanamaz, kanatları hareket ettirecek bir tutamak kalmaz. Bu parça menfezin içindeki yatay kanadın dişlisine oturur ve dikey kanatları da birlikte çevirir. Menfez sökülmeden, yerine bastırılarak takılır. Kabin sıcaklığında biçimini koruyan sert malzemeyle üretilir.\n- Model dosyası: 3 dosya, 3 parça (2 adet farklı biçimli 39,5 × 31,8 × 17 mm; 25 × 25 × 9,3 mm)\n- Uyum: Toyota Avalon (kaynakta 2013-2018 model yılı belirtilir)\nYaklaşık dış ölçüler: 40 × 32 × 17 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6740183-1.jpg",
@@ -569359,7 +569458,18 @@
       {
         "marka": "Toyota"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "toyota-auris-alt-panel-plastik-somunu",
@@ -604002,7 +604112,7 @@
       "Renault"
     ],
     "baslik": "Renault Espace 5 Bagaj Perde Stoperi",
-    "aciklama": "Renault Espace 5 bagaj perdesinin stoper parçası. Kırılan orijinalin yerine takılır; sağ ve sol (aynalanmış) versiyonları mevcuttur.\n- Model dosyası: 2 dosya, 2 parça (2 adet farklı biçimli 63 × 40,6 × 17,4 mm)\n- Uyum: Renault Espace 5; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 63 × 41 × 17 mm.",
+    "aciklama": "Renault Espace 5 bagaj perdesinin stoper parçası. Kırılan orijinalin yerine takılır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: 2 dosya, 2 parça (2 adet farklı biçimli 63 × 40,6 × 17,4 mm)\n- Uyum: Renault Espace 5; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 63 × 41 × 17 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th7148200-1.jpg",
@@ -604014,7 +604124,18 @@
       {
         "marka": "Renault"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "renault-5-tx-sis-far-cercevesi",
@@ -632203,7 +632324,7 @@
       "Ford"
     ],
     "baslik": "Ford (2018 ve Sonrası) Bagaj Örtüsü Kancası",
-    "aciklama": "Ford (2018 model ve sonrası) bagaj örtüsünü (parsel rafı) askıya alan kancadır.\nSağ ve sol taraf için ayrı parça olarak üretilir.\nKırılan orijinal kancanın yerine kullanılabilir.\nMevcut bagaj örtüsü mekanizmasına doğrudan takılır.\n- Model dosyası: 2 dosya, 2 parça (2 adet 50 × 20 × 13,5 mm)\n- Uyum: Ford (MK4) (kaynakta 2018 ve sonrası belirtilir)\nYaklaşık dış ölçüler: 50 × 20 × 14 mm.",
+    "aciklama": "Ford (2018 model ve sonrası) bagaj örtüsünü (parsel rafı) askıya alan kancadır.\nSağ ve sol taraf için ayrı parça olarak üretilir. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\nKırılan orijinal kancanın yerine kullanılabilir.\nMevcut bagaj örtüsü mekanizmasına doğrudan takılır.\n- Model dosyası: 2 dosya, 2 parça (2 adet 50 × 20 × 13,5 mm)\n- Uyum: Ford (MK4) (kaynakta 2018 ve sonrası belirtilir)\nYaklaşık dış ölçüler: 50 × 20 × 14 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6218728-1.jpg",
@@ -632219,7 +632340,18 @@
       {
         "marka": "Ford"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "ford-maverick-konsol-dugme-koruyucu",
@@ -645144,7 +645276,7 @@
       "Fiesta"
     ],
     "baslik": "Ford Fiesta Mk5 Amortisör Üst Yatağı Kapağı",
-    "aciklama": "Ford Fiesta Mk5 facelift (2004-2008) ön amortisör üst yatağı için koruyucu kapaktır.\nSol ve sağ taraf için farklı sürümleri bulunur.\nMevcut yatak yuvasına doğrudan takılır.\n- Model dosyası: 2 dosya, 2 parça (44 × 44 × 9,7 mm; 42 × 42 × 5,7 mm)\n- Uyum: Ford Fiesta Mk5 facelift (kaynakta 2004–2008 yılları belirtilir)\nYaklaşık dış ölçüler: 44 × 44 × 10 mm.",
+    "aciklama": "Ford Fiesta Mk5 facelift (2004-2008) ön amortisör üst yatağı için koruyucu kapaktır.\nSol ve sağ taraf için farklı sürümleri bulunur. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\nMevcut yatak yuvasına doğrudan takılır.\n- Model dosyası: 2 dosya, 2 parça (44 × 44 × 9,7 mm; 42 × 42 × 5,7 mm)\n- Uyum: Ford Fiesta Mk5 facelift (kaynakta 2004–2008 yılları belirtilir)\nYaklaşık dış ölçüler: 44 × 44 × 10 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th4070272-1.jpg",
@@ -645165,7 +645297,18 @@
     ],
     "tavsiyeFilament": [
       "ABS"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "ford-focus-2000-2004-alasim-jant-gobek-kapagi",
@@ -647816,7 +647959,7 @@
       "Fiesta"
     ],
     "baslik": "Ford Fiesta Mk7 Paspas Klips Adaptörü",
-    "aciklama": "Ford Fiesta Mk7 (2010) için yeni tip yuvarlak delikli paspasları eski oval delikli klipslere uyarlayan adaptördür.\nSağ ve sol taraf için ayrı versiyonları bulunur.\nMevcut koltuk altı klipsine takılır.\n- Model dosyası: 2 dosya, 2 parça (100,7 × 59,5 × 25 mm; 100,7 × 25 × 24,5 mm)\n- Uyum: Ford Fiesta Mk7 (kaynakta 2010 model yılı belirtilir)\nYaklaşık dış ölçüler: 101 × 60 × 25 mm.",
+    "aciklama": "Ford Fiesta Mk7 (2010) için yeni tip yuvarlak delikli paspasları eski oval delikli klipslere uyarlayan adaptördür.\nSağ ve sol taraf için ayrı versiyonları bulunur. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\nMevcut koltuk altı klipsine takılır.\n- Model dosyası: 2 dosya, 2 parça (100,7 × 59,5 × 25 mm; 100,7 × 25 × 24,5 mm)\n- Uyum: Ford Fiesta Mk7 (kaynakta 2010 model yılı belirtilir)\nYaklaşık dış ölçüler: 101 × 60 × 25 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th2819652-1.jpg",
@@ -647834,7 +647977,18 @@
         "marka": "Ford",
         "model": "Fiesta"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "ford-ranger-havalandirma-telefon-tutucu-universal",
@@ -660815,7 +660969,7 @@
       "S-MAX"
     ],
     "baslik": "Ford S-MAX Far Yıkama Kapak Değişimi (Sağ ve Sol)",
-    "aciklama": "2016 S-MAX için baş/lamba yıkama kapağı ikamelerinin sağ ve sol seçenekleri içerir.\nDış kenarda pah kırılımını azaltmak için seçmeli kenar (fillet) varyantlarıyla sunulur.\nMotosiklet değil, doğrudan araç ön cam aksesuar bölgesi için üretim parçasıdır.\n- Model dosyası: Sol için 2 alternatif sürüm, her sürüm 1 parça (sürüm 1: 68,2 × 62 × 25,4 mm; sürüm 2: 68,2 × 62 × 25,4 mm) + Sağ için 2 alternatif sürüm, her sürüm 1 parça (sürüm 1: 68,2 × 62 × 25,4 mm; sürüm 2: 68,2 × 62 × 25,4 mm); siparişte sürüm belirtin\n- Uyum: Ford S-Max (kaynakta 2016 model yılı belirtilir)\nYaklaşık dış ölçüler: 68 × 62 × 25 mm.",
+    "aciklama": "2016 S-MAX far yıkama kapağının yerine takılan yedek parçadır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\nDış kenarda pah kırılımını azaltmak için seçmeli kenar (fillet) varyantlarıyla sunulur.\nMotosiklet değil, doğrudan araç ön cam aksesuar bölgesi için üretim parçasıdır.\n- Model dosyası: Sol için 2 alternatif sürüm, her sürüm 1 parça (sürüm 1: 68,2 × 62 × 25,4 mm; sürüm 2: 68,2 × 62 × 25,4 mm) + Sağ için 2 alternatif sürüm, her sürüm 1 parça (sürüm 1: 68,2 × 62 × 25,4 mm; sürüm 2: 68,2 × 62 × 25,4 mm); siparişte sürüm belirtin\n- Uyum: Ford S-Max (kaynakta 2016 model yılı belirtilir)\nYaklaşık dış ölçüler: 68 × 62 × 25 mm.",
     "fiyat": "675 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr1395389-1.jpg",
@@ -660826,7 +660980,18 @@
       "tasarimci": "P_created_this",
       "tur": "CC BY 4.0"
     },
-    "altkategori": "Aydınlatma"
+    "altkategori": "Aydınlatma",
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "ford-fiesta-vavol-vent-kapagi-magsafe-kanca",
@@ -683088,7 +683253,7 @@
       "Passat"
     ],
     "baslik": "VW Passat '98 Menteşe Kolçak Yedeği",
-    "aciklama": "Passat 98 için kolçak kapağının menteşe elemanı olarak hazırlanmış parçadır.\nSol ve sağ olmak üzere iki dosya halinde üretilmiştir.\nPin çıkıntısı yukarı bakacak şekilde montajı önerilir.\n- Model dosyası: 2 dosya, 2 parça (2 adet farklı biçimli 60 × 37,9 × 33 mm)\n- Uyum: Volkswagen Passat; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 60 × 38 × 33 mm.",
+    "aciklama": "Passat 98 için kolçak kapağının menteşe elemanı olarak hazırlanmış parçadır.\nSol ve sağ parça ayrıdır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\nPin çıkıntısı yukarı bakacak şekilde montajı önerilir.\n- Model dosyası: 2 dosya, 2 parça (2 adet farklı biçimli 60 × 37,9 × 33 mm)\n- Uyum: Volkswagen Passat; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 60 × 38 × 33 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th2538665-1.jpg",
@@ -683108,7 +683273,18 @@
         "marka": "Volkswagen",
         "model": "Passat"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "vw-golf-6-dash-clamp-satnav",
@@ -685195,7 +685371,7 @@
       "Volkswagen"
     ],
     "baslik": "Volkswagen 1.9 TDI Motor Montaj Plakası (ALH, AHF)",
-    "aciklama": "ALH ve AHF motorlar için sol ve sağ tarafta kullanılan montaj plakalarını temsil eder.\nMotor takozu civarında sabitleme alanını düzenli bir şekilde tamamlar.\nTork hattındaki yük dağılımını destekleyen fonksiyonel bir ara elemandır.\n- Model dosyası: 2 dosya, 2 parça (161,9 × 80 × 29,5 mm; 132 × 75 × 26 mm)\n- Uyum: Volkswagen; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 132 × 75 × 26 mm.",
+    "aciklama": "ALH ve AHF motorlar için motor montaj plakasıdır; sol ve sağ plaka farklıdır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\nMotor takozu civarında sabitleme alanını düzenli bir şekilde tamamlar.\nTork hattındaki yük dağılımını destekleyen fonksiyonel bir ara elemandır.\n- Model dosyası: 2 dosya, 2 parça (161,9 × 80 × 29,5 mm; 132 × 75 × 26 mm)\n- Uyum: Volkswagen; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 132 × 75 × 26 mm.",
     "fiyat": "910 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr1637684-1.jpg",
@@ -685209,7 +685385,18 @@
     ],
     "tavsiyeFilament": [
       "ABS"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "volkswagen-id3-bardaklik-ici-yuva",
@@ -725358,7 +725545,7 @@
       "E28"
     ],
     "baslik": "Işık Anahtarı Çerçevesi (BMW E28 Uyumlu)",
-    "aciklama": "BMW 5 Serisi E28 sedanlarda bulunan ışık anahtarı çerçevesinin birebir kopyasıdır.\n- Sağ ve sol montaj için iki dosya olarak sunulur.\n- Kırılan orijinal çerçevenin yerine takılır.\n- Siparişe göre özel tasarım üretimle hazırlanır.\n- Uyum: BMW E28 (model üretim yılları 1981-1987)\nYaklaşık dış ölçüler: 256 × 96 × 33 mm.",
+    "aciklama": "BMW 5 Serisi E28 sedanlarda bulunan ışık anahtarı çerçevesinin birebir kopyasıdır.\n- Sağ ve sol montaj için ayrı üretilir. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Kırılan orijinal çerçevenin yerine takılır.\n- Siparişe göre özel tasarım üretimle hazırlanır.\n- Uyum: BMW E28 (model üretim yılları 1981-1987)\nYaklaşık dış ölçüler: 256 × 96 × 33 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th2497939-1.jpg",
@@ -725376,7 +725563,18 @@
         "marka": "BMW",
         "model": "E28"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "bmw-e36-uyumlu-radyator-tahliye-aleti",
@@ -908935,7 +909133,7 @@
       "Audi"
     ],
     "baslik": "Audi A8 (D3) Arka Kolçak Açma Düğmesi Tamir Parçası (4E08862436PS)",
-    "aciklama": "Audi A8 (D3, 2002-2010) arka orta kolçağını açan düğme/kilit mekanizmasındaki kırılan parçanın özel üretim yedeği. Bu parça kırıldığında kolçak açılmaz veya boşta kalır; yedek mekanizmayı yeniden çalışır hale getirir. Tüm D3 kasa A8'lere uyar (orijinal PN 4E08862436PS).\n\nSağ ve sol parçalar mevcuttur. Dayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n- Model dosyası: 2 dosya, 2 parça (2 adet 26,4 × 9 × 6,7 mm)\n- Uyum: Audi A8 (D3) (kaynakta 2002-2010 model yılları belirtilir)\n\nYaklaşık dış ölçüler: 26 × 9 × 7 mm.",
+    "aciklama": "Audi A8 (D3, 2002-2010) arka orta kolçağını açan düğme/kilit mekanizmasındaki kırılan parçanın özel üretim yedeği. Bu parça kırıldığında kolçak açılmaz veya boşta kalır; yedek mekanizmayı yeniden çalışır hale getirir. Tüm D3 kasa A8'lere uyar (orijinal PN 4E08862436PS).\n\nSağ ve sol parçalar ayrıdır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Dayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n- Model dosyası: 2 dosya, 2 parça (2 adet 26,4 × 9 × 6,7 mm)\n- Uyum: Audi A8 (D3) (kaynakta 2002-2010 model yılları belirtilir)\n\nYaklaşık dış ölçüler: 26 × 9 × 7 mm.",
     "fiyat": "975 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/audi-a8-d3-arka-kolcak-dugmesi-tamir-parcasi-1.jpg",
@@ -908950,7 +909148,18 @@
       {
         "marka": "Audi"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "mercedes-actros-hiz-sabitleyici-mandal",
