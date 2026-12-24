@@ -3,6 +3,12 @@
 """tools/kapak-varlik-nobeti.py — yeni eklenen urunlerin gorsel nesnelerinin R2'de
 VARLIGINI head_object ile olcen fail-closed nobetci (K415 ⑤, K412 sinifinin 3. tekrarini onler).
 
+OLCUM YERI = PRE-PUSH (24 Ara 2026): CI'daki R2 anahtari yalniz gizli paket deposunu okur,
+gorsel deposunda HER istek 403 aliyordu (20 Ara: 98 adresin 98'i HATA, is yesil yandi). Gorsel
+deposunu okuyan anahtar yalniz bu makinede -> `--itis` kolu itisten ONCE olcer; CI'da yalniz
+`--kendini-test` kosar. `--itis` hukmu: depoda OLMADIGI olculen gorsel (YOK) itisi DURDURUR;
+HATA / GELENEK_DISI / kimlik yok yalniz UYARIR.
+
 MIMAR TASARIMI (kopyalanmaz, buraya civilenir):
   a. `--taban <sha>` (ZORUNLU): `git show <sha>:urunler.json` ile `HEAD:urunler.json`
      id farki -> yeni kayitlarin TUM `gorseller` URL'leri -> R2 anahtari
@@ -55,12 +61,17 @@ MIMAR TASARIMI (kopyalanmaz, buraya civilenir):
      M4 degisen adres evreni bosaltilir => V9 KIRMIZI
      M5 HATA sayaci karara baglanmaz    => V10 KIRMIZI
      M3 env dortlu AND -> OR (bir alan dolu ise dict doner)         => V8 KIRMIZI
+     V11-V17 itis kolu: YOK durdurur · HATA uyarir · baska dal/silme olculmez · katalog itilen
+     commit'ten okunur · tabansiz yeni dal origin/main'e gore olculur
+     M6 YOK itisi durdurmaz => V11 KIRMIZI · M7 commit yok sayilir => V14 KIRMIZI
 """
 import argparse
+import concurrent.futures
 import importlib.util
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -219,8 +230,10 @@ def head_var_mi(s3, bucket, anahtar):
 # ---------------------------------------------------------------------------
 # Katalog farki
 # ---------------------------------------------------------------------------
-def kataloglari_oku(taban_sha):
-    """(tabandaki_id_seti, tabandaki_adres_seti, head_kayitlari, hata_soz)."""
+def kataloglari_oku(taban_sha, commit=None):
+    """(tabandaki_id_seti, tabandaki_adres_seti, head_kayitlari, hata_soz).
+
+    commit verilirse yeni katalog calisma agacindan degil O COMMIT'ten okunur."""
     try:
         sha_kontrol = subprocess.run(
             ["git", "-C", ROOT, "cat-file", "-t", taban_sha],
@@ -239,7 +252,12 @@ def kataloglari_oku(taban_sha):
         return None, None, None, "TABAN_YOK: %s:urunler.json okunamadi: %s" % (taban_sha, exc)
 
     try:
-        head_raw = open(URUNLER).read()
+        if commit:
+            head_raw = subprocess.run(
+                ["git", "-C", ROOT, "show", "%s:urunler.json" % commit],
+                capture_output=True, text=True, check=True).stdout
+        else:
+            head_raw = open(URUNLER).read()
     except Exception as exc:
         return None, None, None, "HEAD_OKUNAMADI: urunler.json acilamadi: %s" % exc
 
@@ -263,7 +281,8 @@ def adres_kumesi(kayitlar):
 # Asil nobet kosumu
 # ---------------------------------------------------------------------------
 def nobet_calistir(taban_sha, s3=None, bucket=None, head_kayitlari=None,
-                   taban_id=None, env=None, kimlik_dosyasi=None, taban_url=None):
+                   taban_id=None, env=None, kimlik_dosyasi=None, taban_url=None,
+                   commit=None):
     """Taban/HEAD farki -> URL -> head_object -> sayac. s3 ENJEKTE edilebilir (kendini-test).
 
     Donus: (sayac, hata_soz). hata_soz None ise sayac gecerli; degilse nobet calismadi.
@@ -293,7 +312,7 @@ def nobet_calistir(taban_sha, s3=None, bucket=None, head_kayitlari=None,
             bucket = kimlik["bucket"]
 
     if taban_id is None or head_kayitlari is None:
-        taban_id2, taban_url, head2, hata = kataloglari_oku(taban_sha)
+        taban_id2, taban_url, head2, hata = kataloglari_oku(taban_sha, commit)
         if hata:
             return None, hata
         taban_id = taban_id2
@@ -318,6 +337,7 @@ def nobet_calistir(taban_sha, s3=None, bucket=None, head_kayitlari=None,
         sayac["degisen_urun"] = len(degisen)
         olculecek += degisen
 
+    sorulacak = []
     for rid, urls in olculecek:
         for url in urls:
             sayac["url"] += 1
@@ -326,18 +346,79 @@ def nobet_calistir(taban_sha, s3=None, bucket=None, head_kayitlari=None,
                 sayac["gelenek_disi"] += 1
                 print("GELENEK_DISI %s %s" % (rid, anahtar or url))
                 continue
-            try:
-                var = head_var_mi(s3, bucket, anahtar)
-            except Exception as exc:
-                sayac["hata"] += 1
-                print("HATA %s %s %s" % (rid, anahtar, exc))
-                continue
-            if var:
-                sayac["var"] += 1
-            else:
-                sayac["yok"] += 1
-                print("YOK %s %s" % (rid, anahtar))
+            sorulacak.append((rid, anahtar))
+
+    def sor(cift):
+        try:
+            return head_var_mi(s3, bucket, cift[1]), None
+        except Exception as exc:
+            return None, exc
+
+    # Paralel: buyuk partide (binlerce adres) sirali sorgu itisi dakikalarca bekletirdi.
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as havuz:
+        cevaplar = list(havuz.map(sor, sorulacak))
+    for (rid, anahtar), (var, exc) in zip(sorulacak, cevaplar):
+        if exc is not None:
+            sayac["hata"] += 1
+            print("HATA %s %s %s" % (rid, anahtar, exc))
+        elif var:
+            sayac["var"] += 1
+        else:
+            sayac["yok"] += 1
+            print("YOK %s %s" % (rid, anahtar))
     return sayac, None
+
+
+# ---------------------------------------------------------------------------
+# --itis — pre-push kolu
+# ---------------------------------------------------------------------------
+ITIS_DALLARI = ("refs/heads/main", "refs/heads/urun-kuyruk")
+
+
+def ana_kimlik_dosyasi():
+    """Kimlik dosyasi yalniz ANA checkout'ta durur; worktree'den itiste oradan cozulur."""
+    try:
+        ortak = subprocess.run(["git", "-C", ROOT, "rev-parse", "--path-format=absolute",
+                                "--git-common-dir"],
+                               capture_output=True, text=True, check=True).stdout.strip()
+    except Exception:
+        return None
+    yol = os.path.join(os.path.dirname(ortak), ".r2-credentials.json")
+    return yol if os.path.exists(yol) else None
+
+
+def itis_kolu(satirlar, olc=None):
+    """git pre-push stdin satirlari -> rc. 1 = depoda olmayan gorsel var (itis DURUR), 0 = devam.
+
+    olc(taban, commit) -> (sayac, hata) ENJEKTE edilebilir (kendini-test)."""
+    olc = olc or (lambda taban, commit: nobet_calistir(
+        taban, commit=commit, kimlik_dosyasi=ana_kimlik_dosyasi()))
+    durdur = False
+    for satir in satirlar:
+        parca = satir.split()
+        if len(parca) != 4:
+            continue
+        _yerel_ref, yerel_sha, uzak_ref, uzak_sha = parca
+        if uzak_ref not in ITIS_DALLARI or not yerel_sha.strip("0"):
+            continue
+        taban = uzak_sha if uzak_sha.strip("0") else "origin/main"
+        sayac, hata = olc(taban, yerel_sha)
+        if hata is not None:
+            print("KAPAK_VARLIK=OLCULEMEDI sebep=%s (itis DEVAM ediyor)" % hata.split(":", 1)[0])
+            continue
+        print(ozet_satiri(sayac))
+        if sayac["hata"] or sayac["gelenek_disi"]:
+            print("!! KAPAK_VARLIK UYARI: olculemeyen=%d kalip-disi=%d (itis DEVAM ediyor)" % (
+                sayac["hata"], sayac["gelenek_disi"]))
+        if sayac["yok"] > 0:
+            durdur = True
+    return RC_YOK_VAR if durdur else 0
+
+
+def ozet_satiri(sayac):
+    return ("KAPAK_VARLIK YENI_URUN=%d URL=%d VAR=%d YOK=%d HATA=%d GELENEK_DISI=%d DEGISEN_URUN=%d"
+            % (sayac["yeni_urun"], sayac["url"], sayac["var"], sayac["yok"], sayac["hata"],
+               sayac["gelenek_disi"], sayac["degisen_urun"]))
 
 
 # ---------------------------------------------------------------------------
@@ -650,6 +731,113 @@ def vaka_10_hata_yesil_degil():
     return rc == RC_OLCULEMEDI, "rc=%d" % rc
 
 
+_SHA_A, _SHA_B, _SIFIR = "a" * 40, "b" * 40, "0" * 40
+
+
+def _itis_kos(mod, uzak_ref, yerel=_SHA_A, uzak=_SHA_B, olcum_hatasi=None, **alan):
+    """(rc, olc cagrilari, cikti) — itis kolu sahte olcumle."""
+    import contextlib, io
+    sayac = {"yeni_urun": 0, "degisen_urun": 1, "url": 2, "var": 1, "yok": 0, "hata": 0,
+             "gelenek_disi": 0}
+    sayac.update(alan)
+    cagri, buf = [], io.StringIO()
+
+    def olc(taban, commit):
+        cagri.append((taban, commit))
+        return (None, olcum_hatasi) if olcum_hatasi else (sayac, None)
+    with contextlib.redirect_stdout(buf):
+        rc = mod.itis_kolu(["refs/heads/x %s %s %s" % (yerel, uzak_ref, uzak)], olc=olc)
+    return rc, cagri, buf.getvalue()
+
+
+def vaka_11_itis_yok_durdurur():
+    mod = sys.modules[__name__]
+    r = [_itis_kos(mod, d, yok=1)[0] for d in ITIS_DALLARI]
+    return r == [1, 1], "rc=%r" % r
+
+
+def vaka_12_itis_olculemeyen_uyarir():
+    mod = sys.modules[__name__]
+    r1, _, c1 = _itis_kos(mod, ITIS_DALLARI[0], hata=1)
+    r2, _, c2 = _itis_kos(mod, ITIS_DALLARI[0], gelenek_disi=1)
+    r3, _, c3 = _itis_kos(mod, ITIS_DALLARI[0], olcum_hatasi="KIMLIK_YOK: x")
+    return ((r1, r2, r3) == (0, 0, 0) and "olculemeyen=1" in c1 and "UYARI" in c2
+            and "OLCULEMEDI sebep=KIMLIK_YOK" in c3), "rc=%r" % ((r1, r2, r3),)
+
+
+def vaka_13_itis_kapsam_disi():
+    mod = sys.modules[__name__]
+    a = _itis_kos(mod, "refs/heads/baska", yok=1)
+    b = _itis_kos(mod, ITIS_DALLARI[0], yerel=_SIFIR, yok=1)
+    return (a[0], a[1], b[0], b[1]) == (0, [], 0, []), "%r %r" % (a[:2], b[:2])
+
+
+def _v14_kos(mod):
+    """Calisma agaci dosyasi YOK iken katalog commit'ten okunabiliyor mu -> hata soz."""
+    eski = (mod.ROOT, mod.URUNLER)
+    try:
+        mod.ROOT, mod.URUNLER = ROOT, os.path.join(ROOT, "yok-boyle-katalog.json")
+        return mod.kataloglari_oku("HEAD", "HEAD")[3]
+    finally:
+        mod.ROOT, mod.URUNLER = eski
+
+
+def vaka_14_committen_okur():
+    hata = _v14_kos(sys.modules[__name__])
+    return hata is None, "hata=%s" % hata
+
+
+def vaka_15_yeni_dal_tabani():
+    cagri = _itis_kos(sys.modules[__name__], ITIS_DALLARI[1], uzak=_SIFIR)[1]
+    return cagri == [("origin/main", _SHA_A)], "cagri=%r" % cagri
+
+
+def _kanca_blogu_kos(arac_rc, bozucu=lambda b: b, eski_arac=False):
+    """pre-push'taki KAPAK VARLIK BLOGU'nu sahte aracla kosar -> (rc, sonraki bloga kalan stdin)."""
+    with open(os.path.join(ROOT, "tools", "kancalar", "pre-push"), encoding="utf-8") as f:
+        govde = f.read()
+    bas, son = "# >>> KAPAK VARLIK BLOGU", "# <<< KAPAK VARLIK BLOGU <<<"
+    blok = govde[govde.index(bas):govde.index(son)]
+    if not govde.index(son) < govde.index("# urunler.json main'e push edilirken D1'i"):
+        raise RuntimeError("blok D1 senkronundan ONCE degil")
+    with tempfile.TemporaryDirectory(prefix="kapak-kanca-") as d:
+        os.makedirs(os.path.join(d, "tools"))
+        with open(os.path.join(d, "tools", "kapak-varlik-nobeti.py"), "w") as f:
+            f.write("import sys\nsys.exit(2)\n" if eski_arac else
+                    "import sys\nsys.exit(%d if sys.stdin.read() and '--itis' in sys.argv else 9)\n"
+                    % arac_rc)
+        kok = "pruvo_kv_kok=$(git rev-parse --show-toplevel 2>/dev/null)"
+        if blok.count(kok) != 1:
+            raise RuntimeError("blokta kok satiri tek degil")
+        betik = bozucu(blok.replace(kok, "pruvo_kv_kok='%s'" % d)) + "\ncat\n"
+        p = subprocess.run(["sh", "-c", betik], input="a b c d\n", capture_output=True, text=True)
+        return p.returncode, p.stdout
+
+
+def vaka_16_kanca_blogu():
+    """rc 1 itisi durdurur, rc 0 gecirir ve ref satirlarini sonraki bloga aynen birakir."""
+    r = [_kanca_blogu_kos(0), _kanca_blogu_kos(1)]
+    # Blogun rc kontrolu korlesirse vaka bunu GORMELI (bos olcum degil).
+    bozuk = _kanca_blogu_kos(1, lambda b: b.replace('"$pruvo_kv_rc" -ne 0', '"$pruvo_kv_rc" -gt 1'))
+    return r == [(0, "a b c d\n"), (1, "")] and bozuk[0] == 0, "%r bozuk=%r" % (r, bozuk)
+
+
+def vaka_17_eski_agac_kilitlenmez():
+    """Kurulu kanca ORTAK: araci --itis tanimayan eski agacta itis uyariyla GECER."""
+    r = _kanca_blogu_kos(1, eski_arac=True)
+    return r == (0, "a b c d\n"), "%r" % (r,)
+
+
+M6_CAPA = (
+    '        if sayac["yok"] > 0:\n            durdur = True\n',
+    '        if False:\n            durdur = True\n',
+)
+M7_CAPA = (
+    '        if commit:\n            head_raw',
+    '        if False:\n            head_raw',
+)
+
+
 def mutant_calistir(capa):
     """Mutantli nobet_calistir: kaynagi gecici dizine kopyala, capa ile yama,
     gercek kopyayi IMPORT ET, nobet_calistir'i cagir. M1/M2 icin.
@@ -679,13 +867,9 @@ def mutant_calistir(capa):
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         return mod
-    except Exception:
-        try:
-            import shutil
-            shutil.rmtree(gecici)
-        except Exception:
-            pass
-        raise
+    finally:
+        # Modul bellekte; kopya diskte kalirsa her kosum 7 klasor birakirdi.
+        shutil.rmtree(gecici, ignore_errors=True)
 
 
 # Mutant capalari — (hedef_dize, yama_dize). TEK_isabet_olcumune uyruk: hedef
@@ -838,7 +1022,7 @@ def _m3_ozet(arg):
 
 
 def kendini_test():
-    """10 vaka + 5 mutant. rc=0 = HEPSI gecti. Hata: hangi vakanin neyinden dolayi
+    """17 vaka + 7 mutant. rc=0 = HEPSI gecti. Hata: hangi vakanin neyinden dolayi
     kactigi AYKRI AYRI basilir; tek sayi OZETI vakalardan once gelmez."""
     vakalar = [
         ("V1 hepsi VAR (rc=0)", vaka_1_hepsi_var),
@@ -851,6 +1035,13 @@ def kendini_test():
         ("V8 env R2_BUCKET yok + dosya yok (rc=3)", vaka_8_env_r2_bucket_yok),
         ("V9 var olan urunun yeni adresi YOK (rc=1)", vaka_9_degisen_adres),
         ("V10 R2 HATA (rc=3)", vaka_10_hata_yesil_degil),
+        ("V11 itis: YOK durdurur (rc=1)", vaka_11_itis_yok_durdurur),
+        ("V12 itis: olculemeyen uyarir (rc=0)", vaka_12_itis_olculemeyen_uyarir),
+        ("V13 itis: baska dal / dal silme olculmez", vaka_13_itis_kapsam_disi),
+        ("V14 itis: katalog commit'ten okunur", vaka_14_committen_okur),
+        ("V15 itis: yeni dalin tabani origin/main", vaka_15_yeni_dal_tabani),
+        ("V16 kanca blogu durdurur / gecirir", vaka_16_kanca_blogu),
+        ("V17 eski agacta itis kilitlenmez", vaka_17_eski_agac_kilitlenmez),
     ]
     gecmedi = []
     print("=== VAKALAR ===")
@@ -877,6 +1068,9 @@ def kendini_test():
         ("M3", M3_CAPA, _m3_fikstur, _m3_hukum, _m3_ozet),
         ("M4", M4_CAPA, lambda mod: _v9_kos(mod)[2], _m1_hukum, _m1_ozet_rc),
         ("M5", M5_CAPA, _v10_kos, _m1_hukum, _m1_ozet_rc),
+        ("M6", M6_CAPA, lambda mod: _itis_kos(mod, ITIS_DALLARI[0], yok=1)[0],
+         _m1_hukum, _m1_ozet_rc),
+        ("M7", M7_CAPA, _v14_kos, lambda h: h is not None, lambda h: "hata=%s" % h),
     ]
     for ad, capa, fikstur_fn, hukum_fn, ozet_fn in _mutant_blok:
         try:
@@ -967,8 +1161,12 @@ def main():  # noqa: F811 — main'i yeniden tanimla
                          "okunur; verilmezse <kok>/.r2-credentials.json'a dusulur).")
     ap.add_argument("--kendini-test", dest="kendini_test",
                     action="store_true",
-                    help="AGSIZ kabul testi: SAHTE S3 + 5 vaka + 2 mutant. CI'da kosar.")
+                    help="AGSIZ kabul testi: SAHTE S3 + 17 vaka + 7 mutant. CI'da kosar.")
+    ap.add_argument("--itis", action="store_true",
+                    help="pre-push kolu: ref satirlari stdin'den; YOK varsa rc=1.")
     a = ap.parse_args()
+    if a.itis:
+        sys.exit(itis_kolu(sys.stdin.read().splitlines()))
     if a.kendini_test:
         rc = kendini_test()
         sys.exit(rc)
@@ -988,9 +1186,7 @@ def main():  # noqa: F811 — main'i yeniden tanimla
         else:
             print("HAL=OLCULEMEDI SEBEP=%s" % hata.split(":", 1)[0])
         sys.exit(RC_OLCULEMEDI)
-    print("KAPAK_VARLIK YENI_URUN=%d URL=%d VAR=%d YOK=%d HATA=%d GELENEK_DISI=%d DEGISEN_URUN=%d" % (
-        sayac["yeni_urun"], sayac["url"], sayac["var"],
-        sayac["yok"], sayac["hata"], sayac["gelenek_disi"], sayac["degisen_urun"]))
+    print(ozet_satiri(sayac))
     sys.exit(_cikis_kodu(sayac))
 
 
