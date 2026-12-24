@@ -2640,7 +2640,7 @@ PAGE_CSS = """
 
   .detail{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
   .gallery{position:sticky;top:78px}
-  .main-img{width:100%;aspect-ratio:1/1;object-fit:contain;background:var(--gray-card);
+  .main-img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:var(--gray-card);
     border:1px solid var(--gray-line);border-radius:var(--radius);display:block}
   .thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
   .thumb{width:74px;height:74px;object-fit:cover;border-radius:8px;
@@ -2847,7 +2847,7 @@ PAGE_CSS = """
     border-radius:var(--radius);overflow:hidden;text-decoration:none;color:var(--navy);
     display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
   .rel-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(18,41,77,.14)}
-  .rel-img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#dbe2ec;display:block}
+  .rel-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#dbe2ec;display:block}
   .rel-body{padding:12px 13px 14px}
   .rel-title{font-size:14px;font-weight:700;line-height:1.35;margin-bottom:6px}
   .rel-price{font-size:14px;font-weight:800;color:var(--navy)}

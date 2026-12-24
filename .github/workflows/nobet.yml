@@ -4995,13 +4995,13 @@ jobs:
       # kelimesini YAKALAMAZ — "degisim/iade hakki" ibaresi 23.968 ozel uretim sayfasina
       # SESSIZCE girebilirdi. Olcuye ozel uretim Mesafeli Sozlesmeler Yonetmeligi m.15
       # kapsaminda cayma hakki DISINDADIR; o ibare VAR OLMAYAN bir hak vaat eder.
-      # Offline, bloklayici. Mutasyon bataryasi (7 oldurucu, hedef-kol atifli):
+      # Offline, bloklayici. Mutasyon bataryasi (8 oldurucu, hedef-kol atifli):
       #   python3 tools/ilk-ekran-kapisi.py --kendini-test
       - name: Ilk ekran + guven seridi kapisi (fiyat/CTA erisimi · hukuki vaat yok)
         if: ${{ !cancelled() }}
         run: python3 tools/ilk-ekran-kapisi.py
 
-      - name: Ilk ekran kapisi — mutasyon bataryasi (7 oldurucu)
+      - name: Ilk ekran kapisi — mutasyon bataryasi (8 oldurucu)
         if: ${{ !cancelled() }}
         run: python3 tools/ilk-ekran-kapisi.py --kendini-test
 
