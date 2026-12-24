@@ -150,6 +150,9 @@ BEKLENEN = (
         ("tools/d1-kaynak-sync.py",
          "gizli kaynak linki senkronu (main/urun-kuyruk push'u); kosmazsa panelde "
          "yeni urunlerin kaynak satiri SESSIZCE eksik kalir"),
+        ("tools/kapak-varlik-nobeti.py",
+         "yeni/degisen urun gorselinin depoda varligi (main/urun-kuyruk push'u); kosmazsa "
+         "kirik gorselli urun yayina cikar (15 Eyl: 528 urun)"),
         # 1 Agu 2026 eklendi (kurucu: tools/gecmis-geri-donus-hook-kur.py).
         # GEREKCE: `main`in gecmisi tedarikci adindan IKI KEZ temizlendi, IKI KEZ de
         # geri geldi — her seferinde temizlik ONCESI taban uzerine kurulmus bir dalin

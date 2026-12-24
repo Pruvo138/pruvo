@@ -177,6 +177,10 @@ FAIL_CLOSED = {
     ("pre-push", "tools/gecmis-geri-donus-kapisi.py"):
         "temizlenmis sizintiyi geri getiren itmeyi DURDURUR; yutulursa gecmis "
         "temizligi ucuncu kez geri doner ve hicbir yerde alarm calmaz.",
+    ("pre-push", "tools/kapak-varlik-nobeti.py"):
+        "depoda OLMAYAN urun gorseli itisi durdurur; CI'daki anahtar gorsel deposunu "
+        "okuyamadigi icin tek gercek olcum yeri budur. Cikis kodu yutulursa kirik "
+        "gorselli urun yayina cikar.",
     ("pre-push", "tools/kisisel-veri-test.py"):
         "gecmis ekseni ic rapor nobeti: ic rapor EKLEYEN commit public'e gidince "
         "anonim cekilebilir ve geri alinamaz (blok `.git/hooks`ta OLU kaldigi "

@@ -25,6 +25,9 @@ BU KAPININ IDDIASI
   A6  ID TEKLIGI: serit ikinci bir #cartBtn / #opsiyonFiyat / #sinifBeyan DOGURMAZ.
   A7  DELEGASYON: serit butonu #cartBtn'e delege eder (ikinci sepet mantigi yok) ve
       fiyati sunucudan BOS gelir (istemcide aynalanir; uydurma tutar basilmaz).
+  A8  GORSEL KUTUSU: `height=` niteligi tasiyan gorselin sinifi oran veriyorsa
+      `height:auto` da verir. Yoksa nitelik orani EZER: 8 Tem - 24 Ara arasinda
+      telefonda ana gorsel 335x335 yerine 335x800 yer kapladi, sepet 465 px asagidaydi.
 
 A4 NEDEN BURADA (ve `cayma-beyani-kapisi.py`da DEGIL)
 ----------------------------------------------------
@@ -246,6 +249,25 @@ def olc(mod=build, ayrintili=True):
             a7.append("%s: sunucu seride tutar BASMIS: %r" % (ad, m.group(1)))
     ol("A7", "serit CTA delege eder + fiyati sunucudan BOS gelir", not a7, "; ".join(a7))
 
+    # --- A8  (height= niteligi oranli kutuyu EZMEZ)
+    a8, olculen = [], set()
+    for ad, h in yollar:
+        for etiket in re.findall(r"<img\b[^>]*>", h):
+            sinif = re.search(r'\bclass="([^"]+)"', etiket)
+            if not sinif or not re.search(r'\bheight="', etiket):
+                continue
+            for s in sinif.group(1).split():
+                for govde in re.findall(r"\.%s\{([^}]*)\}" % re.escape(s), mod.PAGE_CSS):
+                    if "aspect-ratio" not in govde:
+                        continue
+                    olculen.add(s)
+                    if not re.search(r"(?:^|;)\s*height:auto", govde):
+                        a8.append("%s: .%s oran veriyor ama height:auto YOK" % (ad, s))
+    if "main-img" not in olculen:
+        a8.append("OLCULEMEDI: .main-img kurali ya da height= niteligi bulunamadi")
+    ol("A8", "gorsel kutusu oranini korur (height= niteligi EZMEZ)", not a8,
+       "; ".join(a8) if a8 else "sinif=%s" % sorted(olculen))
+
     if ayrintili:
         for satir in rapor:
             print(satir)
@@ -274,6 +296,8 @@ MUTANTLAR = [
     ("yasal link etiketi UYDURULDU", "GUVEN_SERIT_HTML",
      lambda v: re.sub(r'(guven-link" href="[^"]+">)[^<]*', r"\1Kolay İade Garantisi", v),
      {"A5"}),
+    ("ana gorsel boyu SABIT", "PAGE_CSS",
+     lambda v: v.replace("height:auto;aspect-ratio:1/1", "aspect-ratio:1/1"), {"A8"}),
 ]
 
 
@@ -327,7 +351,7 @@ def mutasyon_kosumu():
 #   * `/varlik/<ad>` -> render sirasinda ZATEN yazilmis olan yerel dosya,
 #   * `/secenekler.js` · `/konfigur.js` · `/jenerator/*.js` -> depo kokundeki dosya,
 #   * uzak gorseller -> gri data: URI (ag istegi YOK).
-# 🔴 Gorsel degistirmek OLCUMU BOZMAZ: `.main-img` yuksekligi `aspect-ratio:1/1`,
+# 🔴 Gorsel degistirmek OLCUMU BOZMAZ: `.main-img` yuksekligi `aspect-ratio:1/1` (A8),
 # `.thumb` ise sabit 74x74 ile CSS'ten gelir — bayt degil KUTU olculur.
 # 🔴 DISK KURALI: cikti dizinini CAGIRAN SILER; bu arac depo agacina hicbir kalici
 # dosya birakmaz (`varlik/` dizinini render zaten uretir, o da temizlenmelidir).

@@ -593,6 +593,12 @@ BILEREK_DEGISEN_TAM = (
 #   5. IDDIA TASINIR: beyan edilen gorsel kural bir BASKA kapida fail-closed olculmelidir;
 #      gerekce satirinda o kapi YAZILIR.
 BILEREK_DEGISEN_CSS = (
+    # 2026-12-24 — GORSEL KUTUSU: `height=` niteligi orani eziyordu (375 px'te ana gorsel
+    # 335x800). Iddia tools/ilk-ekran-kapisi.py A8 + 8. mutant.
+    (".main-img{width:100%;aspect-ratio:1/1;", ".main-img{width:100%;height:auto;aspect-ratio:1/1;",
+     "ana gorsel kare kalir (nobetci: ilk-ekran-kapisi.py A8)"),
+    (".rel-img{width:100%;aspect-ratio:4/3;", ".rel-img{width:100%;height:auto;aspect-ratio:4/3;",
+     "benzer urun karti 4:3 kalir (nobetci: ilk-ekran-kapisi.py A8)"),
     # 2026-12-23 — SEPET DALGA 3: urun sayfasinda dokunma alanlari 44 px, alan yazisi 16 px (iOS
     # odakta yakinlastirmasin). Iddia tools/sepet-dalga2-test.py V-D3a..f + M21-M26.
     (".opsiyon-row input[type=text]{padding:8px 10px;border:1px solid var(--gray-line);\n"

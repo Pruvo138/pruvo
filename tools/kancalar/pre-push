@@ -419,6 +419,33 @@ else
   rm -f "$pruvo_ks_girdi"
 fi
 # <<< KAYNAK SENKRON BLOGU <<<
+# >>> KAPAK VARLIK BLOGU (24 Ara 2026 — olcer: tools/kapak-varlik-nobeti.py --kendini-test) >>>
+# main/urun-kuyruk itisinde yeni ya da degisen urun gorselinin depoda VARLIGI olculur; D1
+# senkronundan ONCE durur ki eksik gorselli urun aramaya da girmesin. Depoda OLMAYAN gorsel
+# itisi DURDURUR; olculemeyen (ag, kimlik yok) yalniz satir basar. CI'da olculemez: oradaki
+# anahtar gorsel deposunu okuyamaz.
+pruvo_kv_kok=$(git rev-parse --show-toplevel 2>/dev/null)
+pruvo_kv_girdi=$(mktemp 2>/dev/null)
+if [ -z "$pruvo_kv_girdi" ] || [ ! -f "$pruvo_kv_girdi" ]; then
+  echo "!! PUSH DURDURULDU — kapak varlik girdisi icin gecici dosya acilamadi." >&2
+  exit 1
+fi
+cat > "$pruvo_kv_girdi"
+if ! grep -q -e '--itis' "$pruvo_kv_kok/tools/kapak-varlik-nobeti.py" 2>/dev/null; then
+  # Kurulu kanca ORTAK, arac agacin kendisinden: eski agacta bayrak yoktur, itis kilitlenmez.
+  echo "KAPAK_VARLIK=OLCULEMEDI sebep=bu agactaki arac eski ya da yok (itis DEVAM ediyor)" >&2
+else
+  python3 "$pruvo_kv_kok/tools/kapak-varlik-nobeti.py" --itis < "$pruvo_kv_girdi"
+  pruvo_kv_rc=$?
+  if [ "$pruvo_kv_rc" -ne 0 ]; then
+    rm -f "$pruvo_kv_girdi"
+    echo "!! PUSH DURDURULDU — yukaridaki YOK satirlarindaki gorseller depoda yok (rc=$pruvo_kv_rc): once yukle, sonra it." >&2
+    exit 1
+  fi
+fi
+exec 0< "$pruvo_kv_girdi"
+rm -f "$pruvo_kv_girdi"
+# <<< KAPAK VARLIK BLOGU <<<
 # urunler.json main'e push edilirken D1'i OTOMATIK senkronla.
 #
 # NEDEN VAR: Ege (WhatsApp botu) urunleri artik urunler.json'dan degil D1'DEN okuyor

@@ -231,6 +231,17 @@ if [ -f "$pruvo_ks_ana/.urun-kaynaklari.json" ] && [ -f "$pruvo_ks_arac" ]; then
   [ "$pruvo_ks_rc" = "0" ] || echo "KAYNAK_SYNC=OLCULEMEDI rc=$pruvo_ks_rc" >&2
 fi
 # <<< KAYNAK SENKRON BLOGU <<<
+# >>> KAPAK VARLIK BLOGU (gercek govdenin cagri bicimi; fail-closed) >>>
+pruvo_kv_kok=$(git rev-parse --show-toplevel 2>/dev/null)
+if [ -f "$pruvo_kv_kok/tools/kapak-varlik-nobeti.py" ]; then
+  python3 "$pruvo_kv_kok/tools/kapak-varlik-nobeti.py" --itis </dev/null
+  pruvo_kv_rc=$?
+  if [ "$pruvo_kv_rc" -ne 0 ]; then
+    echo "!! PUSH DURDURULDU (rc=$pruvo_kv_rc)" >&2
+    exit 1
+  fi
+fi
+# <<< KAPAK VARLIK BLOGU <<<
 # urunler.json main'e push edilirken D1'i OTOMATIK senkronla.
 root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 sync="$root/tools/d1-sync.py"
