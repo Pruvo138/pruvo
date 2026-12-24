@@ -624299,6 +624299,16 @@
     "aciklama": "Ford Transit (V363, 2020 model yıl referanslı) motor bölmesindeki yağmur suyu tahliye oluğunun fabrika çıkışı kısa kaldığında suyun çamurluk yerine motor bölmesine akmasını önleyen uzatma parçasıdır.\n- Aracın sol (sürücü) tarafı içindir; araca önden bakıldığında sağda kalır. Sağ taraf oluğu farklıdır.\n- Fabrika oluğunun ucuna geçer; montajda oluk aşağı çekilir. Oluğun kendisi dahil değildir, oluk eksikse tek başına takılamaz.\n- Oluk ucunun oturduğu iç genişlik: tabanda 24,7 mm, üst kısımda 35,4 mm\n- Model dosyası: 1 dosya, 1 parça (59,1 × 42,2 × 42,1 mm)\n- Uyum: Ford Transit (V363) (kaynakta 2020 model yılı belirtilir)\nYaklaşık dış ölçüler: 59 × 42 × 42 mm.",
     "fiyat": "450 TL",
     "gorseller": [
+      "https://media.pruvo3d.com/urunler/ford-transit-yagmur-suyu-tahliye-uzatmasi-siparis-1.jpg",
+      "https://media.pruvo3d.com/urunler/ford-transit-yagmur-suyu-tahliye-uzatmasi-siparis-2.jpg",
+      "https://media.pruvo3d.com/urunler/ford-transit-yagmur-suyu-tahliye-uzatmasi-siparis-3.jpg",
+      "https://media.pruvo3d.com/urunler/ford-transit-yagmur-suyu-tahliye-uzatmasi-siparis-tema-1.jpg",
+      "https://media.pruvo3d.com/urunler/ford-transit-yagmur-suyu-tahliye-uzatmasi-siparis-tema-2.jpg",
+      "https://media.pruvo3d.com/urunler/ford-transit-yagmur-suyu-tahliye-uzatmasi-siparis-tema-3.jpg",
+      "https://media.pruvo3d.com/urunler/ford-transit-yagmur-suyu-tahliye-uzatmasi-siparis-tema-4.jpg",
+      "https://media.pruvo3d.com/urunler/ford-transit-yagmur-suyu-tahliye-uzatmasi-siparis-tema-5.jpg",
+      "https://media.pruvo3d.com/urunler/ford-transit-yagmur-suyu-tahliye-uzatmasi-siparis-tema-6.jpg",
+      "https://media.pruvo3d.com/urunler/ford-transit-yagmur-suyu-tahliye-uzatmasi-siparis-tema-7.jpg",
       "https://media.pruvo3d.com/urunler/th7081952-1.jpg",
       "https://media.pruvo3d.com/urunler/th7081952-2.jpg",
       "https://media.pruvo3d.com/urunler/th7081952-3.jpg",
@@ -624319,7 +624329,11 @@
     ],
     "tavsiyeFilament": [
       "ABS"
-    ]
+    ],
+    "reel": {
+      "mp4": "https://media.pruvo3d.com/videolar/ford-transit-yagmur-suyu-tahliye-uzatmasi-siparis-reel.mp4",
+      "poster": "https://media.pruvo3d.com/videolar/ford-transit-yagmur-suyu-tahliye-uzatmasi-siparis-reel.jpg"
+    }
   },
   {
     "id": "ford-f250-f350-dash-kor-kapak",
