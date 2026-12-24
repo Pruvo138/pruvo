@@ -281790,7 +281790,7 @@
       }
     ],
     "baslik": "Seat Ibiza 6J Far Kapağı (2008+ LED Uyumlu)",
-    "aciklama": "Seat Ibiza 6J (2008 sonrası) çift parabol ön farının alt huzme kapağı. Orijinal kapak, LED kitinin soğutucu ve kontrol ünitesini kapatamaz; far içindeki elektronik açıkta kalır ve toz/nem alır.\n\nBu kapak orijinal kapak ölçülerine göre genişletilmiş iç hacimle tasarlanmıştır; fanlı veya fansız LED soğutucusu ile sürücüyü bir arada barındırır, farın toz ve nem geçirmezliğini korur. Sol kapak ihtiyacı için aynadaki gibi çevrilebilir. Isıya dayanıklı malzeme ile üretilmesi uygundur.\n- Model dosyası: 1 dosya, 1 parça (116,8 × 77,9 × 75 mm)\n- Uyum: Seat Ibiza 4. nesil (model üretim yılları 2008-2017)\n\nYaklaşık dış ölçüler: 117 × 78 × 75 mm.",
+    "aciklama": "Seat Ibiza 6J (2008 sonrası) çift parabol ön farının alt huzme kapağı. Orijinal kapak, LED kitinin soğutucu ve kontrol ünitesini kapatamaz; far içindeki elektronik açıkta kalır ve toz/nem alır.\n\nBu kapak orijinal kapak ölçülerine göre genişletilmiş iç hacimle tasarlanmıştır; fanlı veya fansız LED soğutucusu ile sürücüyü bir arada barındırır, farın toz ve nem geçirmezliğini korur. Fiyat 1 adet kapak içindir; sipariş verirken sağ veya sol tarafı seçin, iki far için birer adet ekleyin. Isıya dayanıklı malzeme ile üretilmesi uygundur.\n- Model dosyası: 1 dosya, 1 parça (116,8 × 77,9 × 75 mm)\n- Uyum: Seat Ibiza 4. nesil (model üretim yılları 2008-2017)\n\nYaklaşık dış ölçüler: 117 × 78 × 75 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th2507835-1.jpg"
@@ -281798,7 +281798,18 @@
     "lisans": {
       "tasarimci": "bla_comunicazione",
       "tur": "CC BY-SA 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "seat-leon-arka-koltuk-isofix-tutucusu",
