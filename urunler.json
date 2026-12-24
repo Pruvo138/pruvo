@@ -17937,7 +17937,7 @@
       }
     ],
     "baslik": "Suzuki XF650 Çatal Koruyucu",
-    "aciklama": "Suzuki XF650'nin çatal borusunun üzerine geçen kozmetik bir kılıf parçasıdır. Parça, çatal borusunun dış yüzeyine oturan kovan biçimli bir gövdeden oluşur ve çatal kelepçe vidalarıyla bağlanır. Kaynağında parçanın sol taraf için tasarlandığı ve sağ taraf için aynalanabileceği yazılır. Motosiklet ürüne dahil değildir.\nYaklaşık dış ölçüler: 92 × 79 × 78 mm.",
+    "aciklama": "Suzuki XF650'nin çatal borusunun üzerine geçen kozmetik bir kılıf parçasıdır. Parça, çatal borusunun dış yüzeyine oturan kovan biçimli bir gövdeden oluşur ve çatal kelepçe vidalarıyla bağlanır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Motosiklet ürüne dahil değildir.\nYaklaşık dış ölçüler: 92 × 79 × 78 mm.",
     "fiyat": "600 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6494812-1.jpg",
@@ -17947,7 +17947,18 @@
     "lisans": {
       "tasarimci": "flydown",
       "tur": "CC BY-SA 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "th6576219-yamaha-fz-07-gosterge-konum-braketi",
@@ -25938,7 +25949,7 @@
       }
     ],
     "baslik": "Ryobi PBLHM101 Matkap İçin Çok Uçlu Tutucu",
-    "aciklama": "Ryobi PBLHM101 darbeli matkabın alt kısmına takılarak birden fazla vidalama ucunu taşımak için hazırlanmış küçük bir uç tutucusudur. Kaynağında matkapla birlikte uç tutucu gelmediği için hazırlandığı, tutucunun kemer klipsi vidasıyla matkaba bağlandığı anlatılır. Sağ ve sol taraf için iki ayrı sürümü bulunur. Matkap, uçlar ve vida ürüne dahil değildir.\nYaklaşık dış ölçüler: 35 × 18 × 14 mm.",
+    "aciklama": "Ryobi PBLHM101 darbeli matkabın alt kısmına takılarak birden fazla vidalama ucunu taşımak için hazırlanmış küçük bir uç tutucusudur. Kaynağında matkapla birlikte uç tutucu gelmediği için hazırlandığı, tutucunun kemer klipsi vidasıyla matkaba bağlandığı anlatılır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Matkap, uçlar ve vida ürüne dahil değildir.\nYaklaşık dış ölçüler: 35 × 18 × 14 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr115175-1.jpg",
@@ -25948,7 +25959,18 @@
       "tasarimci": "JPMakesStuff",
       "tur": "CC BY-SA 4.0"
     },
-    "altkategori": "Duvar ve Askı"
+    "altkategori": "Duvar ve Askı",
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "pr338143-ryobi-surucu-uc-rafi",
@@ -27540,7 +27562,7 @@
       }
     ],
     "baslik": "Ryobi Darbeli Tornavida Uç Tutucusu",
-    "aciklama": "Ryobi darbeli tornavida için hazırlanmış, üç uç yuvalı basit bir tutucudur. Kaynağında tutucunun aletteki kemer klipsi için açılmış deliklerden birine vidayla takılabileceği, uygun vidanın ayrıca bulunması gerektiği anlatılır. Alet sağ taraf için hazırlanmıştır; kaynağında aynalanırsa sol taraf için de kullanılabileceği, ayrıca daha geniş yuvalı ikinci bir seçenek bulunduğu belirtilir. Alet, uçlar ve vida ürüne dahil değildir.\nYaklaşık dış ölçüler: 52 × 24 × 20 mm.",
+    "aciklama": "Ryobi darbeli tornavida için hazırlanmış, üç uç yuvalı basit bir tutucudur. Kaynağında tutucunun aletteki kemer klipsi için açılmış deliklerden birine vidayla takılabileceği, uygun vidanın ayrıca bulunması gerektiği anlatılır. Daha geniş yuvalı ikinci bir seçenek de bulunur. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Alet, uçlar ve vida ürüne dahil değildir.\nYaklaşık dış ölçüler: 52 × 24 × 20 mm.",
     "fiyat": "525 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr381653-1.jpg",
@@ -27551,7 +27573,18 @@
       "tur": "CC BY 4.0",
       "tasarimci": "Laguite"
     },
-    "altkategori": "Duvar ve Askı"
+    "altkategori": "Duvar ve Askı",
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "pr15876-raspberry-pi-3-iki-parcali-kilif",
@@ -27588,7 +27621,7 @@
       }
     ],
     "baslik": "IKEA Skadis Kağıt Havlu Tutucusu",
-    "aciklama": "IKEA Skadis delikli panolarına takılmak üzere hazırlanmış, az malzeme kullanan bir kağıt havlu rulosu tutucusudur. Sağ ve sol yöne göre iki ayrı gövde seçeneği ile birlikte bir vida parçası bulunur. Kağıt havlu rulosu ve pano ürüne dahil değildir.\nYaklaşık dış ölçüler: 102 × 83 × 35 mm.",
+    "aciklama": "IKEA Skadis delikli panolarına takılmak üzere hazırlanmış, az malzeme kullanan bir kağıt havlu rulosu tutucusudur. Birlikte bir vida parçası bulunur. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Kağıt havlu rulosu ve pano ürüne dahil değildir.\nYaklaşık dış ölçüler: 102 × 83 × 35 mm.",
     "fiyat": "600 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr144888-1.jpg",
@@ -27596,7 +27629,18 @@
       "https://media.pruvo3d.com/urunler/pr144888-3.jpg",
       "https://media.pruvo3d.com/urunler/pr144888-4.jpg"
     ],
-    "altkategori": "Saklama ve Düzen"
+    "altkategori": "Saklama ve Düzen",
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "pr41393-ikea-skadis-tornavida-tutucusu",
@@ -40766,7 +40810,7 @@
       }
     ],
     "baslik": "MINI Cooper R50/R52/R53 Telefon Tutucu Braket",
-    "aciklama": "Birinci nesil MINI Cooper R50, R52 ve R53'ün krono paketli gösterge paneline takılan, sağ ve sol direksiyon seçenekleri bulunan telefon tutucu braketidir; arkasındaki dört milimetre vida yuvasıyla harici klips monte edilir.\n- Model dosyası: 2 alternatif sürüm, her sürüm 1 parça (sürüm 1: 192,6 × 107,4 × 17 mm; sürüm 2: 192,6 × 107,4 × 17 mm); siparişte sürüm belirtin\n- Uyum: MINI Hatch (R50/R52/R53) (model üretim yılları 2001-2008)\nYaklaşık dış ölçüler: 193 × 107 × 17 mm.",
+    "aciklama": "Birinci nesil MINI Cooper R50, R52 ve R53'ün krono paketli gösterge paneline takılan telefon tutucu braketidir; arkasındaki dört milimetre vida yuvasıyla harici klips monte edilir. Fiyat 1 adet içindir; sipariş verirken direksiyon yönünü (Sol / Sağ) seçin.\n- Model dosyası: 2 alternatif sürüm, her sürüm 1 parça (sürüm 1: 192,6 × 107,4 × 17 mm; sürüm 2: 192,6 × 107,4 × 17 mm); siparişte sürüm belirtin\n- Uyum: MINI Hatch (R50/R52/R53) (model üretim yılları 2001-2008)\nYaklaşık dış ölçüler: 193 × 107 × 17 mm.",
     "fiyat": "675 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th4864283-1.jpg",
@@ -40776,7 +40820,18 @@
     "lisans": {
       "tur": "GPL 3.0",
       "tasarimci": "MisterWh33l"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Direksiyon"
   },
   {
     "id": "mini-r56-vites-topuzu-yan-kanca",
@@ -40866,7 +40921,7 @@
       }
     ],
     "baslik": "MINI Cooper Countryman Bagaj Kapağı Donanım Parçası",
-    "aciklama": "MINI Cooper Countryman bagaj kapağı iç donanımının sol ya da sağ tarafına ayna çevirme yöntemiyle takılan montaj parçasıdır.\n- Uyum: MINI Cooper Countryman; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 72 × 59 × 24 mm.",
+    "aciklama": "MINI Cooper Countryman bagaj kapağı iç donanımının sol ya da sağ tarafına takılan montaj parçasıdır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Uyum: MINI Cooper Countryman; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 72 × 59 × 24 mm.",
     "fiyat": "525 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6620060-1.jpg"
@@ -40874,7 +40929,18 @@
     "lisans": {
       "tur": "CC BY-SA 4.0",
       "tasarimci": "24fisher"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "mini-r50-r53-krank-kece-takim-aleti",
@@ -43016,7 +43082,7 @@
       }
     ],
     "baslik": "MINI Cooper R55/R56 Top Bağlantılı Telefon Tutucu",
-    "aciklama": "Mıknatıs yerine top bağlantılı başlığa sahip, sol ve sağ direksiyon seçenekleri bulunan R55/R56 MINI Cooper telefon tutucu remikstir.\n- Model dosyası: 2 alternatif sürüm, her sürüm 1 parça (sürüm 1: 210 × 115 × 25,4 mm; sürüm 2: 210 × 115 × 25,4 mm); siparişte sürüm belirtin\n- Uyum: MINI Cooper; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 210 × 115 × 25 mm.",
+    "aciklama": "Mıknatıs yerine top bağlantılı başlığa sahip R55/R56 MINI Cooper telefon tutucu remikstir. Fiyat 1 adet içindir; sipariş verirken direksiyon yönünü (Sol / Sağ) seçin.\n- Model dosyası: 2 alternatif sürüm, her sürüm 1 parça (sürüm 1: 210 × 115 × 25,4 mm; sürüm 2: 210 × 115 × 25,4 mm); siparişte sürüm belirtin\n- Uyum: MINI Cooper; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 210 × 115 × 25 mm.",
     "fiyat": "825 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th3593661-1.jpg",
@@ -43027,7 +43093,18 @@
     "lisans": {
       "tur": "CC BY 4.0",
       "tasarimci": "UninspiringUnicorn"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Direksiyon"
   },
   {
     "id": "mini-cooper-r56-yag-toplama-hortum-adaptor",
@@ -62113,7 +62190,7 @@
     "marka": [],
     "uyum": [],
     "baslik": "Döner Kollu Sade Tuvalet Kâğıdı Tutucusu (Bantla Takılır)",
-    "aciklama": "Tek parça hâlinde, kolu menteşe gibi dönen sade tuvalet kâğıdı tutucusu. Çift taraflı bantla ya da yapışkan şeritle duvara takılır; ayna görüntüsü alınarak sağdan ya da soldan yüklemeli yapılabilir. Fotoğraflarda siyah tutucu duvarda boş ve rulolu hâlde gösterilir.\nDüz yatık hâlinde 145 × 121 × 10 mm'dir.\n- Model dosyası: 1 dosya, 2 parça (144,5 × 110 × 9,5 mm; 35 × 35 × 10 mm)\nYaklaşık dış ölçüler: 145 × 121 × 10 mm.",
+    "aciklama": "Tek parça hâlinde, kolu menteşe gibi dönen sade tuvalet kâğıdı tutucusu. Çift taraflı bantla ya da yapışkan şeritle duvara takılır. Fiyat 1 adet içindir; sipariş verirken yükleme yönünü (Sol / Sağ) seçin. Fotoğraflarda siyah tutucu duvarda boş ve rulolu hâlde gösterilir.\nDüz yatık hâlinde 145 × 121 × 10 mm'dir.\n- Model dosyası: 1 dosya, 2 parça (144,5 × 110 × 9,5 mm; 35 × 35 × 10 mm)\nYaklaşık dış ölçüler: 145 × 121 × 10 mm.",
     "fiyat": "525 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr163695-1.jpg",
@@ -62123,7 +62200,18 @@
     "lisans": {
       "tasarimci": "Willis Works",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Yükleme yönü"
   },
   {
     "id": "banyo-genis-rafli-tuvalet-kagidi-tutucusu-islak-mendil-icin-pr975778",
@@ -63274,7 +63362,7 @@
     "marka": [],
     "uyum": [],
     "baslik": "Menteşe Üzerine Takılan Kapı Stoperi (Sağ ve Sol Sürüm)",
-    "aciklama": "Kapıyı 90 derecede açık tutan, menteşenin üzerine kayarak oturan kapı stoperi. Kapı açıkken menteşenin iç tarafına geçirilir ve kapının kendiliğinden kapanmasını engeller. Birbirinin ayna görüntüsü olan iki sürümü vardır; kapınızın açılma yönüne uygun olanı seçin. Görsellerde stoper menteşe yuvasında ve tek başına çizimle gösterilir.\nYaklaşık dış ölçüler: 40 × 35,4 × 25,4 mm.",
+    "aciklama": "Kapıyı 90 derecede açık tutan, menteşenin üzerine kayarak oturan kapı stoperi. Kapı açıkken menteşenin iç tarafına geçirilir ve kapının kendiliğinden kapanmasını engeller. Fiyat 1 adet içindir; sipariş verirken kapınızın açılma yönüne uygun olan tarafı (Sol / Sağ) seçin. Görsellerde stoper menteşe yuvasında ve tek başına çizimle gösterilir.\nYaklaşık dış ölçüler: 40 × 35,4 × 25,4 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr622340-1.jpg",
@@ -63283,7 +63371,18 @@
     "lisans": {
       "tasarimci": "Steven Quinn",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Açılış yönü"
   },
   {
     "id": "tamirat-altigen-petek-desenli-cekmece-dugmesi-pr305053",
@@ -80665,14 +80764,25 @@
     "marka": [],
     "uyum": [],
     "baslik": "Telefon Raflı Tuvalet Kâğıdı Tutucusu (Sağdan veya Soldan Yüklemeli, Küçük ve Büyük Rulo)",
-    "aciklama": "Üst tablası telefon rafı olarak kullanılan, sade çizgili tuvalet kâğıdı tutucusu. Kol açılarak rulo takılır; sağdan ve soldan yüklemeli iki sürümü ve küçük ile büyük rulo için iki boyu vardır. Arka yüzdeki iki anahtar deliği vidayla gizli montaja izin verir; düz arka yüzey çift taraflı bantla yapıştırmak için de uygundur. Fotoğraflarda beyaz tutucu duvarda, rafta telefonla birlikte görülür.\n- Model dosyası: 4 alternatif sürüm, her sürüm 1 parça (sürüm 1: 175 × 91,5 × 91 mm; sürüm 2: 175 × 91,5 × 91 mm; sürüm 3: 175 × 94 × 80,5 mm; sürüm 4: 175 × 94 × 80,5 mm); siparişte sürüm belirtin\nYaklaşık dış ölçüler: küçük rulo sürümü 175 × 94 × 81 mm; büyük rulo sürümü 175 × 92 × 91 mm.",
+    "aciklama": "Üst tablası telefon rafı olarak kullanılan, sade çizgili tuvalet kâğıdı tutucusu. Kol açılarak rulo takılır; küçük ile büyük rulo için iki boyu vardır. Fiyat 1 adet içindir; sipariş verirken yükleme yönünü (Sol / Sağ) seçin. Arka yüzdeki iki anahtar deliği vidayla gizli montaja izin verir; düz arka yüzey çift taraflı bantla yapıştırmak için de uygundur. Fotoğraflarda beyaz tutucu duvarda, rafta telefonla birlikte görülür.\n- Model dosyası: 4 alternatif sürüm, her sürüm 1 parça (sürüm 1: 175 × 91,5 × 91 mm; sürüm 2: 175 × 91,5 × 91 mm; sürüm 3: 175 × 94 × 80,5 mm; sürüm 4: 175 × 94 × 80,5 mm); siparişte sürüm belirtin\nYaklaşık dış ölçüler: küçük rulo sürümü 175 × 94 × 81 mm; büyük rulo sürümü 175 × 92 × 91 mm.",
     "fiyat": "525 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr1771189-1.jpg",
       "https://media.pruvo3d.com/urunler/pr1771189-2.jpg",
       "https://media.pruvo3d.com/urunler/pr1771189-3.jpg",
       "https://media.pruvo3d.com/urunler/pr1771189-4.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Yükleme yönü"
   },
   {
     "id": "ofis-tilki-sekilli-telefon-standi-sevimli-pr502260",
@@ -111167,14 +111277,25 @@
       "Civic"
     ],
     "baslik": "Honda Civic EF (4. Nesil, Facelift) Far Hava Alma Kanalı",
-    "aciklama": "Honda Civic EF kasa (4. nesil, facelift) için orijinal ön farın yerine takılan, hava filtresi/emiş kanalına bağlantı sağlayan far şekilli dönüşüm parçası.\n- Orijinal far montaj noktalarına aynen oturur.\n- Emiş hattı bağlantısı için yuvarlak ağız içerir.\n- Sağ/sol taraf simetriğinde üretilebilir, sipariş sırasında tarafı belirtin.\n- Özel sipariş üzerine üretilir.\nNot: Bu bir motor emiş/hava kanalı dönüşüm parçasıdır; yola çıkmadan önce yerel mevzuata uygunluğunu kontrol edin.",
+    "aciklama": "Honda Civic EF kasa (4. nesil, facelift) için orijinal ön farın yerine takılan, hava filtresi/emiş kanalına bağlantı sağlayan far şekilli dönüşüm parçası.\n- Orijinal far montaj noktalarına aynen oturur.\n- Emiş hattı bağlantısı için yuvarlak ağız içerir.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Özel sipariş üzerine üretilir.\nNot: Bu bir motor emiş/hava kanalı dönüşüm parçasıdır; yola çıkmadan önce yerel mevzuata uygunluğunu kontrol edin.",
     "fiyat": "9240 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/cgt6248397-1.jpg",
       "https://media.pruvo3d.com/urunler/cgt6248397-2.jpg",
       "https://media.pruvo3d.com/urunler/cgt6248397-3.jpg",
       "https://media.pruvo3d.com/urunler/cgt6248397-4.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "nikon-th3241475",
@@ -152598,7 +152719,7 @@
       }
     ],
     "baslik": "Land Rover Discovery 2 Sunroof Su Tahliye Köşe Parçası",
-    "aciklama": "Discovery 2 sunroof su tahliye kanalının köşe bağlantı parçası; sağ taraf için üretilmiştir, ayna alınarak sol taraf da elde edilebilir.\n- Uyum: Land Rover Discovery 2 (kaynakta 2003 model yılı belirtilir)\nYaklaşık dış ölçüler: 60 × 38 × 28 mm.",
+    "aciklama": "Discovery 2 sunroof su tahliye kanalının köşe bağlantı parçası. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Uyum: Land Rover Discovery 2 (kaynakta 2003 model yılı belirtilir)\nYaklaşık dış ölçüler: 60 × 38 × 28 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th3907837-1.jpg",
@@ -152609,7 +152730,18 @@
     "lisans": {
       "tur": "CC BY 4.0",
       "tasarimci": "rogerlos"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "land-rover-discovery-2-konsol-kutusu-telefon-tepsisi",
@@ -172460,8 +172592,8 @@
     "kategori": "Bisiklet",
     "marka": [],
     "uyum": [],
-    "baslik": "Bisiklet Yakima Corebar Uç Kapağı (Güncellenmiş, Sağ Taraf)",
-    "aciklama": "Yakima Corebar port bagaj çubuğunun kalın versiyonuna uyan, dış kenarı pahlı güncellenmiş uç kapağı; sağ taraf içindir, ayna alınarak sol tarafta da kullanılabilir.\nYaklaşık dış ölçüler: 78 × 36 × 35 mm.",
+    "baslik": "Bisiklet Yakima Corebar Uç Kapağı (Güncellenmiş)",
+    "aciklama": "Yakima Corebar port bagaj çubuğunun kalın versiyonuna uyan, dış kenarı pahlı güncellenmiş uç kapağı. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\nYaklaşık dış ölçüler: 78 × 36 × 35 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6114345-1.jpg",
@@ -172472,7 +172604,18 @@
     "lisans": {
       "tasarimci": "Akuake",
       "tur": "CC BY-SA 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "bisiklet-bisikletli-siluet-dekor",
@@ -181263,7 +181406,7 @@
     "marka": [],
     "uyum": [],
     "baslik": "Bisiklet Taşıma Rafı Ayarlanabilir Çubuk Tutucusu",
-    "aciklama": "Taşıma rafı çubuğunu sabitlemek için ayarlanabilir tutucu, sağ/sol/çift taraflı üç seçenek içerir.\n- Standart raf çubuğu ölçülerine uyumludur.\n- İhtiyaca göre üç farklı montaj seçeneği sunar.",
+    "aciklama": "Taşıma rafı çubuğunu sabitlemek için ayarlanabilir tutucu. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ / Çift taraflı) seçin.\n- Standart raf çubuğu ölçülerine uyumludur.\n- İhtiyaca göre üç farklı montaj seçeneği sunar.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/mw2804034-1.jpg",
@@ -181274,7 +181417,22 @@
     "lisans": {
       "tur": "CC BY 4.0",
       "tasarimci": "krUst_GAMEPLAYER"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Çift taraflı",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "bisiklet-tasima-rafi-pim-dugmesi",
@@ -189660,7 +189818,7 @@
     "marka": [],
     "uyum": [],
     "baslik": "Bisiklet Vites Kolu Alt Kapağı",
-    "aciklama": "Kaybolan orijinal kapağın yerine geçen vites kolu alt kapağı; sağ kol için tasarlanmıştır, sol kol için ayna alınabilir.\nYaklaşık dış ölçüler: 38 × 37 × 10 mm.",
+    "aciklama": "Kaybolan orijinal kapağın yerine geçen vites kolu alt kapağı. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\nYaklaşık dış ölçüler: 38 × 37 × 10 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th4815656-1.jpg",
@@ -189670,7 +189828,18 @@
     "lisans": {
       "tasarimci": "Szcz3pan1",
       "tur": "CC-BY"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "bisiklet-matara-kafesi-80mm-vidasiz",
@@ -200343,7 +200512,7 @@
     "marka": [],
     "uyum": [],
     "baslik": "Bisiklet Mudhugger Çamurluk Tutucusu (Kelepçesiz)",
-    "aciklama": "Mudhugger marka ön/arka çamurlukların kablo bağı yerine düzgün şekilde çerçeveye bağlanmasını sağlayan tutucu.\n- Sol ve sağ taraf için ayrı üretilir\n- Tek parça, sade gövde tasarımı\nYaklaşık dış ölçüler: 140 × 32,1 × 23 mm.",
+    "aciklama": "Mudhugger marka ön/arka çamurlukların kablo bağı yerine düzgün şekilde çerçeveye bağlanmasını sağlayan tutucu.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Tek parça, sade gövde tasarımı\nYaklaşık dış ölçüler: 140 × 32,1 × 23 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th4076766-1.jpg",
@@ -200355,7 +200524,18 @@
       "tasarimci": "Kujaku80",
       "tur": "CC-BY"
     },
-    "altkategori": "Çamurluk ve Bagaj"
+    "altkategori": "Çamurluk ve Bagaj",
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "bisiklet-v-fren-toz-koruma-kapagi",
@@ -208830,7 +209010,7 @@
     "marka": [],
     "uyum": [],
     "baslik": "Bisiklet 50W LED Far Reflektörü",
-    "aciklama": "50W COB LED ile kullanılan, sağdan trafik ülkeleri için asimetrik far reflektörü.\n- Işığı yola doğru yönlendirir\n- Sol trafik ülkeleri için ayna simetriği alınarak kullanılabilir\nYaklaşık dış ölçüler: 119,5 × 97,4 × 62,4 mm.",
+    "aciklama": "50W COB LED ile kullanılan asimetrik far reflektörü.\n- Işığı yola doğru yönlendirir\n- Fiyat 1 adet içindir; sipariş verirken trafik yönünü (Sağdan trafik / Soldan trafik) seçin.\nYaklaşık dış ölçüler: 119,5 × 97,4 × 62,4 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th3188517-1.jpg",
@@ -208841,7 +209021,18 @@
       "tasarimci": "kruiskop",
       "tur": "CC BY 4.0"
     },
-    "altkategori": "Aydınlatma"
+    "altkategori": "Aydınlatma",
+    "boy_secenekleri": [
+      {
+        "etiket": "Sağdan trafik",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Soldan trafik",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Trafik yönü"
   },
   {
     "id": "bisiklet-ortlieb-quicklock1-adaptoru",
@@ -262727,7 +262918,7 @@
       }
     ],
     "baslik": "Ön Kapı Trim Cep (Toyota Land Cruiser FJ60/FJ62)",
-    "aciklama": "Toyota Land Cruiser FJ60/FJ62 1982-1990 için ön kapı trim cebidir.\n- 3D tarama ile orijinal parçadan çıkarılmıştır.\n- 67778-22030 ve 67777-22040 parçalarıyla birlikte kullanılır.\n- Ayna çevirme ile sol kapıya da uyar.\n- Siparişe göre özel tasarım üretimle hazırlanır.\n- Uyum: Toyota Land Cruiser FJ60 ve FJ62 (kaynakta 1982-90 model yılı belirtilir)\n\nYaklaşık dış ölçüler: 367 × 112 × 39 mm.",
+    "aciklama": "Toyota Land Cruiser FJ60/FJ62 1982-1990 için ön kapı trim cebidir.\n- 3D tarama ile orijinal parçadan çıkarılmıştır.\n- 67778-22030 ve 67777-22040 parçalarıyla birlikte kullanılır.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Siparişe göre özel tasarım üretimle hazırlanır.\n- Uyum: Toyota Land Cruiser FJ60 ve FJ62 (kaynakta 1982-90 model yılı belirtilir)\n\nYaklaşık dış ölçüler: 367 × 112 × 39 mm.",
     "fiyat": "525 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th7391416-1.jpg",
@@ -262737,7 +262928,18 @@
     "lisans": {
       "tasarimci": "eddiaz",
       "tur": "CC BY-SA 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "toyota-land-cruiser-kumbarasi",
@@ -262940,7 +263142,7 @@
       }
     ],
     "baslik": "Hoparlör Adaptörü (Toyota Yaris/Vitz XP13)",
-    "aciklama": "Toyota Yaris/Vitz XP13 için hoparlör adaptörüdür.\n- Orijinal soket kullanılarak kablo lehimleme uyumu.\n- Taban 3 mm'ye kalınlaştırılmış, üst kısım 25,5 mm'ye çıkarılmıştır.\n- Su/yagmur kalkanı için oluk eklenmiştir.\n- Sol kapı için tasarlanmıştır; aynalama ile sağ kapıya uyar.\n- Siparişe göre özel tasarım üretimle hazırlanır.\n- Model dosyası: 2 alternatif sürüm, her sürüm 1 parça (sürüm 1: 204,8 × 200,1 × 26,5 mm; sürüm 2: 204,8 × 200,1 × 26,5 mm); siparişte sürüm belirtin\n- Uyum: Toyota Yaris (XP13) ve Toyota Vitz (XP13); üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 205 × 200 × 26 mm.",
+    "aciklama": "Toyota Yaris/Vitz XP13 için hoparlör adaptörüdür.\n- Orijinal soket kullanılarak kablo lehimleme uyumu.\n- Taban 3 mm'ye kalınlaştırılmış, üst kısım 25,5 mm'ye çıkarılmıştır.\n- Su/yagmur kalkanı için oluk eklenmiştir.\n- Kapı için tasarlanmıştır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Siparişe göre özel tasarım üretimle hazırlanır.\n- Model dosyası: 2 alternatif sürüm, her sürüm 1 parça (sürüm 1: 204,8 × 200,1 × 26,5 mm; sürüm 2: 204,8 × 200,1 × 26,5 mm); siparişte sürüm belirtin\n- Uyum: Toyota Yaris (XP13) ve Toyota Vitz (XP13); üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 205 × 200 × 26 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6976221-1.jpg",
@@ -262951,7 +263153,18 @@
     "lisans": {
       "tasarimci": "haunter1982",
       "tur": "CC BY-SA 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "toyota-yaris-2023-cop-kutusu",
@@ -267819,7 +268032,7 @@
       "Fiesta"
     ],
     "baslik": "Krikolama Noktası Kapağı - Ön (Ford Fiesta MK6 ST150/XR4 Uyumlu)",
-    "aciklama": "Ford Fiesta MK6 ST150/XR4 yan marşpiyel krikolama deliğinin kapağıdır.\n- Sağ ön ve sol ön için ayrı versiyonları vardır.\n- Kayıp veya kırık orijinal kapağın yerine geçer.\n- Siparişe göre özel tasarım üretimle hazırlanır.\n- Uyum: Ford Fiesta Mk6 ST150/XR4 (kaynakta 2004–2008 yılları belirtilir)\nYaklaşık dış ölçüler: 129 × 66 × 53 mm.",
+    "aciklama": "Ford Fiesta MK6 ST150/XR4 yan marşpiyel krikolama deliğinin kapağıdır.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Kayıp veya kırık orijinal kapağın yerine geçer.\n- Siparişe göre özel tasarım üretimle hazırlanır.\n- Uyum: Ford Fiesta Mk6 ST150/XR4 (kaynakta 2004–2008 yılları belirtilir)\nYaklaşık dış ölçüler: 129 × 66 × 53 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th5382416-1.jpg",
@@ -267829,7 +268042,18 @@
     "lisans": {
       "tasarimci": "ecsv",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "ford-fiesta-mk6-uyumlu-cam-suyu-deposu-kapagi",
@@ -281942,7 +282166,7 @@
       }
     ],
     "baslik": "Seat Altea Kapı Kolu Uç Kapağı",
-    "aciklama": "Seat Altea'nın dış kapı kolunun arka ucundaki küçük kapak. Orijinal parça çalındığında, kırıldığında veya yaşlandığında kapı kolunun metal mekanizması ve bağlantı noktaları dışarıdan görünür, su ve kir girişi artar.\n\nParça, kapı kolu ucunun iç boşluğuna oturacak şekilde biçimlendirilmiştir; iç kısımdaki kilit çıkıntıları orijinal yuvaya geçer, dış yüzey kapı koluyla aynı eğimde düzgün bir bitiş sunar. Sağ kapı için üretilmiştir, sol kapı için aynadaki gibi çevrilebilir.\n- Model dosyası: 1 dosya, 1 parça (40,5 × 37,9 × 32 mm)\n- Uyum: Seat Altea (model üretim yılları 2004-2015)\n\nYaklaşık dış ölçüler: 40 × 38 × 32 mm.",
+    "aciklama": "Seat Altea'nın dış kapı kolunun arka ucundaki küçük kapak. Orijinal parça çalındığında, kırıldığında veya yaşlandığında kapı kolunun metal mekanizması ve bağlantı noktaları dışarıdan görünür, su ve kir girişi artar.\n\nParça, kapı kolu ucunun iç boşluğuna oturacak şekilde biçimlendirilmiştir; iç kısımdaki kilit çıkıntıları orijinal yuvaya geçer, dış yüzey kapı koluyla aynı eğimde düzgün bir bitiş sunar. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: 1 dosya, 1 parça (40,5 × 37,9 × 32 mm)\n- Uyum: Seat Altea (model üretim yılları 2004-2015)\n\nYaklaşık dış ölçüler: 40 × 38 × 32 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th5464169-1.jpg",
@@ -281953,7 +282177,18 @@
     "lisans": {
       "tasarimci": "JuusozRandom",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "seat-altea-xl-bardaklik-daraltici-250ml",
@@ -282083,7 +282318,7 @@
       }
     ],
     "baslik": "Seat Leon 2003 Yuvarlak Havalandırma Menfezi",
-    "aciklama": "Seat Leon 2003 modelinin orta konsolundaki yuvarlak havalandırma menfezi ızgarası. Orijinal parça kırılırsa veya kaybolursa konsolda boş delik kalır; havalandırma verimsizleşir ve iç görünüm bozulur.\n\nParça, menfez gözünün iç çapına oturan dairesel bir gövdedir; iç kısımdaki çapraz kanatlar havayı yönlendirir, dış çerçeve göz kenarına baskıyla oturur. Sağ taraf içindir; sol taraf için aynadaki gibi çevrilebilir.\n- Uyum: Seat Leon (kaynakta 2003 model yılı belirtilir)\n\nYaklaşık dış ölçüler: 54 × 54 × 20 mm.",
+    "aciklama": "Seat Leon 2003 modelinin orta konsolundaki yuvarlak havalandırma menfezi ızgarası. Orijinal parça kırılırsa veya kaybolursa konsolda boş delik kalır; havalandırma verimsizleşir ve iç görünüm bozulur.\n\nParça, menfez gözünün iç çapına oturan dairesel bir gövdedir; iç kısımdaki çapraz kanatlar havayı yönlendirir, dış çerçeve göz kenarına baskıyla oturur. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Uyum: Seat Leon (kaynakta 2003 model yılı belirtilir)\n\nYaklaşık dış ölçüler: 54 × 54 × 20 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th4818504-1.jpg",
@@ -282093,7 +282328,18 @@
     "lisans": {
       "tasarimci": "papendzel",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "seat-alhambra-arka-klima-kapagi",
@@ -285641,7 +285887,7 @@
       }
     ],
     "baslik": "Tesla mobil şarj konektörü duvar yuvası",
-    "aciklama": "Mobil şarj konektörünü duvarda dik tutan, fabrika görünümlü yuvadır.\n- Konektör yuvaya oturur, kablo yerde sürünmez\n- Öne, sola ve sağa takmaya uygun üç ayrı gövde biçimi vardır\n- Arka plakadaki delikler duvar vidasına göre açılmıştır; vidalar ürüne dahil değildir",
+    "aciklama": "Mobil şarj konektörünü duvarda dik tutan, fabrika görünümlü yuvadır.\n- Konektör yuvaya oturur, kablo yerde sürünmez\n- Fiyat 1 adet içindir; sipariş verirken takma yönünü (Sol / Sağ / Ön) seçin.\n- Arka plakadaki delikler duvar vidasına göre açılmıştır; vidalar ürüne dahil değildir",
     "fiyat": "600 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/mw2966440-1.jpg",
@@ -285652,7 +285898,22 @@
     "lisans": {
       "tasarimci": "DR.BRICKS",
       "tur": "CC BY-SA 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Ön",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Takma yönü"
   },
   {
     "id": "tesla-model-s-gozluk-tutucusu",
@@ -295608,7 +295869,7 @@
       "307"
     ],
     "baslik": "Peugeot 307 SW Estate Arka Tampon Üstü Tampon Parçası",
-    "aciklama": "Peugeot 307 SW Estate bagaj kapağı üstündeki arka tampon üst plastik parçalarının özel üretim yedeğidir.\nOrijinal Peugeot 307 SW tampon üstü sol ve sağ stop noktaları referans alınarak modellenmiştir; mevcut tampon bağlantı noktalarına doğrudan oturur.\nKırılan ya da düşen orijinal plastik tampon üstü parçalarının yedek parça olarak pahalıya mal olması sorununu çözer; sol-sağ simetri için yazıcıda aynalama gerekir.\nDayanıklı malzemeyle üretilir.",
+    "aciklama": "Peugeot 307 SW Estate bagaj kapağı üstündeki arka tampon üst plastik parçalarının özel üretim yedeğidir.\nOrijinal Peugeot 307 SW tampon üstü sol ve sağ stop noktaları referans alınarak modellenmiştir; mevcut tampon bağlantı noktalarına doğrudan oturur.\nKırılan ya da düşen orijinal plastik tampon üstü parçalarının yedek parça olarak pahalıya mal olması sorununu çözer. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\nDayanıklı malzemeyle üretilir.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3ddjlab-1.jpg",
@@ -295619,7 +295880,18 @@
     "lisans": {
       "tasarimci": "DjLab",
       "tur": "CC BY"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "peugeot-106-s2-dimmer-anahatar",
@@ -346580,7 +346852,7 @@
       "MSX125"
     ],
     "baslik": "Honda Grom Aftermarket Ön Sinyal Montaj Tutucusu",
-    "aciklama": "Honda Grom ön çatalına sonradan takılan küçük gövdeli aftermarket sinyal lambalarını sabitleyen montaj tutucusu. Küçük sinyal gövdeleri orijinal yuvaya doğrudan oturmadığı için genelde kablo bağıyla asılı bırakılır; bu tutucu sinyali sabit ve düzgün açıda tutar.\n• Orijinal ön çatal braketi bağlantı noktasını kullanır\n• Sinyal gövdesini titreşimde oynamayacak şekilde kavrar\n• Sağ ve sol taraf için ayrı ayrı parça olarak temin edilir\n• Yalnızca tutucu parçasıdır, sinyal lambası dahil değildir",
+    "aciklama": "Honda Grom ön çatalına sonradan takılan küçük gövdeli aftermarket sinyal lambalarını sabitleyen montaj tutucusu. Küçük sinyal gövdeleri orijinal yuvaya doğrudan oturmadığı için genelde kablo bağıyla asılı bırakılır; bu tutucu sinyali sabit ve düzgün açıda tutar.\n• Orijinal ön çatal braketi bağlantı noktasını kullanır\n• Sinyal gövdesini titreşimde oynamayacak şekilde kavrar\n• Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n• Yalnızca tutucu parçasıdır, sinyal lambası dahil değildir",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dhonda-grom-aftermarket-front-turn-signal-mounts-1.jpg",
@@ -346590,7 +346862,18 @@
     "lisans": {
       "tasarimci": "NMdesertracer",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "honda-grom-emis-hunisi-hava-kutusu-modifikasyonu",
@@ -347645,8 +347928,8 @@
       "Citroen",
       "2CV"
     ],
-    "baslik": "Citroën 2CV Arka Kapı İç Açma Düğmesi (Sağ)",
-    "aciklama": "Citroën 2CV'nin sağ arka kapısı için iç açma düğmesinin (kolunun) özel üretim yedeği; sol kapı için ayna simetriğiyle de uyarlanabilir. Düğme kırıldığında kapı içeriden açılamaz.\n\nOrijinal mile birebir oturacak şekilde ölçülendirilmiştir, hafif konik açı ile sıkı geçme sağlar. Dayanıklı malzemeyle özel olarak üretilir.\n- Model dosyası: 1 dosya, 1 parça (28 × 21,4 × 18 mm)\n- Uyum: Citroën 2CV (model üretim yılları 1948-1990)\nYaklaşık dış ölçüler: 28 × 21 × 18 mm.",
+    "baslik": "Citroën 2CV Arka Kapı İç Açma Düğmesi",
+    "aciklama": "Citroën 2CV arka kapısı için iç açma düğmesinin (kolunun) özel üretim yedeği. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Düğme kırıldığında kapı içeriden açılamaz.\n\nOrijinal mile birebir oturacak şekilde ölçülendirilmiştir, hafif konik açı ile sıkı geçme sağlar. Dayanıklı malzemeyle özel olarak üretilir.\n- Model dosyası: 1 dosya, 1 parça (28 × 21,4 × 18 mm)\n- Uyum: Citroën 2CV (model üretim yılları 1948-1990)\nYaklaşık dış ölçüler: 28 × 21 × 18 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6773607-1.jpg",
@@ -347656,7 +347939,18 @@
     "lisans": {
       "tasarimci": "Jmzwiers",
       "tur": "CC BY-SA 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "citroen-2cv-bardaklik-katlanir",
@@ -347968,7 +348262,7 @@
       "C3 Pluriel"
     ],
     "baslik": "Citroën C3 Pluriel Açık Tavan Bagaj Kancası",
-    "aciklama": "Citroën C3 Pluriel'de tavan açık (discoverable) modda bagaj örtüsünü tutan sol/sağ kancaların özel üretim yedeği. Kancalar kırıldığında bagaj örtüsü açık tavan modunda sabit kalmaz.\n\nOrijinal yuvaya birebir oturacak şekilde ölçülendirilmiştir, sağ ve sol için ayrı üretilir. Dış koşullara dayanıklı malzemeyle özel olarak üretilir.\n- Model dosyası: 1 dosya, 1 parça (44,5 × 23,3 × 15 mm)\n- Uyum: Citroën C3 Pluriel; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 44 × 23 × 15 mm.",
+    "aciklama": "Citroën C3 Pluriel'de tavan açık (discoverable) modda bagaj örtüsünü tutan sol/sağ kancaların özel üretim yedeği. Kancalar kırıldığında bagaj örtüsü açık tavan modunda sabit kalmaz.\n\nOrijinal yuvaya birebir oturacak şekilde ölçülendirilmiştir. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Dış koşullara dayanıklı malzemeyle özel olarak üretilir.\n- Model dosyası: 1 dosya, 1 parça (44,5 × 23,3 × 15 mm)\n- Uyum: Citroën C3 Pluriel; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 44 × 23 × 15 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th4419986-1.jpg",
@@ -347979,7 +348273,18 @@
     "lisans": {
       "tasarimci": "MaelG",
       "tur": "BSD"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "citroen-c4-ii-far-kapagi",
@@ -350295,14 +350600,25 @@
       "Citroën"
     ],
     "baslik": "Citroën C5 X7 (2008-2017) Torpido Bardaklık (Sol/Sağ Direksiyon)",
-    "aciklama": "Citroën C5 X7 (2008-2017) için torpido/gösterge paneline monte edilen bardaklık.\n- Sol direksiyon (LHD) ve sağ direksiyon (RHD) araçlar için ayrı montaj seçeneği\n- Aracın orijinal konsol tasarımındaki dar bardaklık sorununa alternatif çözüm sağlar\n- Vidasız, mevcut montaj noktasına takılır",
+    "aciklama": "Citroën C5 X7 (2008-2017) için torpido/gösterge paneline monte edilen bardaklık.\n- Fiyat 1 adet içindir; sipariş verirken direksiyon yönünü (Sol / Sağ) seçin.\n- Aracın orijinal konsol tasarımındaki dar bardaklık sorununa alternatif çözüm sağlar\n- Vidasız, mevcut montaj noktasına takılır",
     "fiyat": "645 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/cgt4035550-1.jpg",
       "https://media.pruvo3d.com/urunler/cgt4035550-2.jpg",
       "https://media.pruvo3d.com/urunler/cgt4035550-3.jpg",
       "https://media.pruvo3d.com/urunler/cgt4035550-4.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Direksiyon"
   },
   {
     "id": "citroen-c5-x7-cift-bardaklik-telefon-tutucu",
@@ -354679,7 +354995,7 @@
       "Alfa Romeo"
     ],
     "baslik": "Alfa Romeo 166 Marşpiyel Klipsi",
-    "aciklama": "Marşpiyel kaplamasını gövdeye tutturan klips.\n- Kırıldığında kaplama sallanır ve zamanla düşer\n- Orijinal parçanın yerine geçecek şekilde çıkarıldı\n- Sağ taraf için çizilmiştir; sol taraf ayna simetriği alınarak üretilir\n- Model dosyası: 1 dosya, 1 parça (40 × 24,3 × 16 mm)\n- Uyum: Alfa Romeo 166 (model üretim yılları 1996-2007)\nYaklaşık dış ölçüler: 40 × 24 × 16 mm.",
+    "aciklama": "Marşpiyel kaplamasını gövdeye tutturan klips.\n- Kırıldığında kaplama sallanır ve zamanla düşer\n- Orijinal parçanın yerine geçecek şekilde çıkarıldı\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: 1 dosya, 1 parça (40 × 24,3 × 16 mm)\n- Uyum: Alfa Romeo 166 (model üretim yılları 1996-2007)\nYaklaşık dış ölçüler: 40 × 24 × 16 mm.",
     "fiyat": "750 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th4402213-1.jpg",
@@ -354693,7 +355009,18 @@
     },
     "tavsiyeFilament": [
       "ABS"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "alfa-romeo-stelvio-giulia-isofix-delik-kapagi",
@@ -360343,7 +360670,7 @@
       "Fiat"
     ],
     "baslik": "Fiat Panda Arka Panel Desteği",
-    "aciklama": "Arka bagaj perdesi panelini yanlardan tasiyan destek parcasi.\n- Yan duvardaki orijinal yuvaya gecer, vida gerektirmez\n- Panelin seyir halinde asagi kacmasini ve tikirdamasini onler\n- Sol taraf icindir; sag taraf ayna simetrigi olarak uretilir\n- Model dosyası: 1 dosya, 1 parça (60,5 × 31 × 25 mm)\n- Uyum: Fiat Panda (kaynakta 2007 model yılı belirtilir)\nYaklaşık dış ölçüler: 60 × 31 × 25 mm.",
+    "aciklama": "Arka bagaj perdesi panelini yanlardan tasiyan destek parcasi.\n- Yan duvardaki orijinal yuvaya gecer, vida gerektirmez\n- Panelin seyir halinde asagi kacmasini ve tikirdamasini onler\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: 1 dosya, 1 parça (60,5 × 31 × 25 mm)\n- Uyum: Fiat Panda (kaynakta 2007 model yılı belirtilir)\nYaklaşık dış ölçüler: 60 × 31 × 25 mm.",
     "fiyat": "750 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th2790448-1.jpg",
@@ -360353,7 +360680,18 @@
     "lisans": {
       "tasarimci": "alexhome",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "fiat-panda-169-sabit-hava-menfezi",
@@ -366152,7 +366490,7 @@
       "Mazda"
     ],
     "baslik": "Mazda Miata NB Rüzgarlık Hoparlör Kutusu (Sökülebilir)",
-    "aciklama": "Rüzgarlığı ve arka rafı kesmeden baş hizasına hoparlör eklemeyi sağlayan hoparlör kutusu.\n- NB kasa Miata / MX-5 rüzgarlık düzeniyle uyumludur\n- Kutu arka raf filesinin içine oturur ve file tarafından örtülür\n- Rüzgarlığın katlanma işlevi korunur, gövdeye delik açılmaz\n- İstendiğinde tümüyle sökülüp orijinal hâline dönülebilir\n- Sol taraf için verilir; sağ taraf ayna simetriği alınarak üretilir",
+    "aciklama": "Rüzgarlığı ve arka rafı kesmeden baş hizasına hoparlör eklemeyi sağlayan hoparlör kutusu.\n- NB kasa Miata / MX-5 rüzgarlık düzeniyle uyumludur\n- Kutu arka raf filesinin içine oturur ve file tarafından örtülür\n- Rüzgarlığın katlanma işlevi korunur, gövdeye delik açılmaz\n- İstendiğinde tümüyle sökülüp orijinal hâline dönülebilir\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.",
     "fiyat": "975 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/mw2640073-1.jpg",
@@ -366163,7 +366501,18 @@
     "lisans": {
       "tasarimci": "mrgunpowder1",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "mazda-miata-na-sogutma-suyu-doldurma-hunisi",
@@ -393783,7 +394132,7 @@
       "Subaru"
     ],
     "baslik": "Subaru CVT'den STI Vites Çerçevesine Dönüşüm Adaptörü (V3)",
-    "aciklama": "CVT şanzımanlı Crosstrek veya Impreza'da STI tip vites çerçevesi kullanabilmek için tasarlanmış dönüşüm adaptörüdür.\n- Subaru Crosstrek ve Impreza CVT modelleriyle uyumludur\n- Sol direksiyon için tasarlanmıştır, sağ direksiyon için ayna alınarak kullanılabilir\n- Uyum: Subaru Crosstrek ve Subaru Impreza; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 161 × 154 × 13 mm.",
+    "aciklama": "CVT şanzımanlı Crosstrek veya Impreza'da STI tip vites çerçevesi kullanabilmek için tasarlanmış dönüşüm adaptörüdür.\n- Subaru Crosstrek ve Impreza CVT modelleriyle uyumludur\n- Fiyat 1 adet içindir; sipariş verirken direksiyon yönünü (Sol / Sağ) seçin.\n- Uyum: Subaru Crosstrek ve Subaru Impreza; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 161 × 154 × 13 mm.",
     "fiyat": "900 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6162366-1.jpg",
@@ -393797,7 +394146,18 @@
     },
     "tavsiyeFilament": [
       "ABS"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Direksiyon"
   },
   {
     "id": "subaru-svx-havalandirmali-arka-fren-diski-adaptoru",
@@ -395880,7 +396240,7 @@
       "Subaru"
     ],
     "baslik": "Subaru Forester SH Orta Konsol Anahtar Paneli",
-    "aciklama": "Orta konsola iki adet ek anahtar/switch yerleştirmek için kullanılan panel parçasıdır.\n- Subaru Forester SH ile uyumludur, sağ direksiyon versiyonu için ayna alınarak da kullanılabilir\n- Model dosyası: 1 dosya, 1 parça (129,8 × 107,7 × 73 mm)\n- Uyum: Subaru Forester 3. nesil (model üretim yılları 2008-2013)\nYaklaşık dış ölçüler: 130 × 108 × 73 mm.",
+    "aciklama": "Orta konsola iki adet ek anahtar/switch yerleştirmek için kullanılan panel parçasıdır.\n- Subaru Forester SH ile uyumludur. Fiyat 1 adet içindir; sipariş verirken direksiyon yönünü (Sol / Sağ) seçin.\n- Model dosyası: 1 dosya, 1 parça (129,8 × 107,7 × 73 mm)\n- Uyum: Subaru Forester 3. nesil (model üretim yılları 2008-2013)\nYaklaşık dış ölçüler: 130 × 108 × 73 mm.",
     "fiyat": "750 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6141598-1.jpg",
@@ -395890,7 +396250,18 @@
     "lisans": {
       "tasarimci": "Kiahn",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Direksiyon"
   },
   {
     "id": "subaru-forester-sh-bardaklik-ic-adaptoru",
@@ -396839,13 +397210,24 @@
       "GT86"
     ],
     "baslik": "Subaru BRZ / Toyota 86 İnce Plaka Tutucu Adaptörü",
-    "aciklama": "Standart plaka çerçevesinin taşırdığı ince plakaları taşırmadan tutan adaptördür.\n- Toyota 86 orijinal plaka yuvasına göre tasarlandı, Subaru BRZ ile de uyumlu olabilir\n- Sağ ve sol taraf için iki adet gerekir, biri ayna alınarak kullanılır\n- Ön taraftan sade görünüm için sıfırdan tasarlandı\n- Model dosyası: 1 dosya, 1 parça (59,2 × 26,7 × 8,8 mm)\n- Uyum: Subaru BRZ 1. nesil (model üretim yılları 2012-2020); Toyota 86 (model üretim yılları 2012'den itibaren)\nYaklaşık dış ölçüler: 59 × 27 × 9 mm.",
+    "aciklama": "Standart plaka çerçevesinin taşırdığı ince plakaları taşırmadan tutan adaptördür.\n- Toyota 86 orijinal plaka yuvasına göre tasarlandı, Subaru BRZ ile de uyumlu olabilir\n- Araçta sağ ve sol taraf için iki adet gerekir. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Ön taraftan sade görünüm için sıfırdan tasarlandı\n- Model dosyası: 1 dosya, 1 parça (59,2 × 26,7 × 8,8 mm)\n- Uyum: Subaru BRZ 1. nesil (model üretim yılları 2012-2020); Toyota 86 (model üretim yılları 2012'den itibaren)\nYaklaşık dış ölçüler: 59 × 27 × 9 mm.",
     "fiyat": "750 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6310291-1.jpg",
       "https://media.pruvo3d.com/urunler/th6310291-2.jpg",
       "https://media.pruvo3d.com/urunler/th6310291-3.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "subaru-gr86-konsol-12v-soket-yuvasi",
@@ -399537,8 +399919,8 @@
     "marka": [
       "Subaru"
     ],
-    "baslik": "Subaru Brat GL Kapı Kolu Kaplaması (1. Nesil, Sol)",
-    "aciklama": "İç kapı açma kolu çevresindeki kaplama/trim parçasıdır.\n- 1977-1982 1. nesil Subaru Brat GL serisi için tasarlandı\n- Sol taraf için tasarlandı, ayna alınarak sağ tarafta da kullanılabilir\n- Model dosyası: 1 dosya, 1 parça (129 × 65 × 26,5 mm)\n- Uyum: Subaru Brat (kaynakta 1977-1982 model yılı belirtilir)\nYaklaşık dış ölçüler: 129 × 65 × 26 mm.",
+    "baslik": "Subaru Brat GL Kapı Kolu Kaplaması (1. Nesil)",
+    "aciklama": "İç kapı açma kolu çevresindeki kaplama/trim parçasıdır.\n- 1977-1982 1. nesil Subaru Brat GL serisi için tasarlandı\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: 1 dosya, 1 parça (129 × 65 × 26,5 mm)\n- Uyum: Subaru Brat (kaynakta 1977-1982 model yılı belirtilir)\nYaklaşık dış ölçüler: 129 × 65 × 26 mm.",
     "fiyat": "750 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th5510488-1.jpg",
@@ -399547,7 +399929,18 @@
     "lisans": {
       "tasarimci": "mattsoft1",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "subaru-wrx-hoparlor-montaj-halkasi-2022",
@@ -403876,7 +404269,7 @@
       "Subaru"
     ],
     "baslik": "Subaru WRX Süper Tiz Hoparlör Montaj Braketi (2016)",
-    "aciklama": "Dashboard içine gömme süper tiz hoparlör montajı için braket parçasıdır.\n- 2016 model WRX ile uyumludur\n- Sağ ve sol taraf için aynı parça aynalanarak kullanılır\n- Model dosyası: 1 dosya, 1 parça (111 × 68,9 × 8 mm)\n- Uyum: Subaru WRX (kaynakta 2016 model yılı belirtilir)\nYaklaşık dış ölçüler: 111 × 69 × 8 mm.",
+    "aciklama": "Dashboard içine gömme süper tiz hoparlör montajı için braket parçasıdır.\n- 2016 model WRX ile uyumludur\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: 1 dosya, 1 parça (111 × 68,9 × 8 mm)\n- Uyum: Subaru WRX (kaynakta 2016 model yılı belirtilir)\nYaklaşık dış ölçüler: 111 × 69 × 8 mm.",
     "fiyat": "750 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th2803555-1.jpg"
@@ -403884,7 +404277,18 @@
     "lisans": {
       "tasarimci": "CyberCod",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "subaru-crosstrek-xv-tavan-rayi-led-isik-cubugu-montaji",
@@ -410681,7 +411085,7 @@
     "id": "toyota-alphard-2007-mnh15-camurluk-genisletme-parcasi",
     "kategori": "Otomobil",
     "baslik": "Toyota Alphard (2007, MNH15) Çamurluk Genişletme Parçası",
-    "aciklama": "Toyota Alphard MNH15 şasi kodlu 2007 model için 3D tarama ile üretilen çamurluk genişletme (fender flare) parçası.\n- Orijinal çamurluk hattına birebir uyumludur.\n- Tekerlek boşluğu kenarını korur.\n- Sağ ve sol için ayrı ayrı üretilir.",
+    "aciklama": "Toyota Alphard MNH15 şasi kodlu 2007 model için 3D tarama ile üretilen çamurluk genişletme (fender flare) parçası.\n- Orijinal çamurluk hattına birebir uyumludur.\n- Tekerlek boşluğu kenarını korur.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.",
     "fiyat": "525 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dtoyota-alphard-fender-flare-2007-mnh15-3d-scan-1.jpg",
@@ -410706,7 +411110,18 @@
     "altkategori": "Tekerlek ve Jant",
     "tavsiyeFilament": [
       "ABS"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "toyota-ergonomik-vites-topuzu",
@@ -419740,7 +420155,7 @@
       "LS430"
     ],
     "baslik": "Lexus LS430 (2004-2006, Facelift) Küllük Yerine Bardaklık",
-    "aciklama": "Facelift sonrası 6 vitesli LS430 için küllük bölmesini bardaklığa çeviren parça.\n- Sağ direksiyon (RHD) versiyonu ayna alınarak sunulmuştur.\n- Model dosyası: 2 alternatif sürüm, her sürüm 1 parça (sürüm 1: 227,5 × 95 × 76,7 mm; sürüm 2: 227,5 × 95 × 76,7 mm); siparişte sürüm belirtin\n- Uyum: Lexus LS430 (kaynakta 2004–2006 yılları belirtilir)\nYaklaşık dış ölçüler: 228 × 95 × 77 mm.",
+    "aciklama": "Facelift sonrası 6 vitesli LS430 için küllük bölmesini bardaklığa çeviren parça.\n- Fiyat 1 adet içindir; sipariş verirken direksiyon yönünü (Sol / Sağ) seçin.\n- Model dosyası: 2 alternatif sürüm, her sürüm 1 parça (sürüm 1: 227,5 × 95 × 76,7 mm; sürüm 2: 227,5 × 95 × 76,7 mm); siparişte sürüm belirtin\n- Uyum: Lexus LS430 (kaynakta 2004–2006 yılları belirtilir)\nYaklaşık dış ölçüler: 228 × 95 × 77 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6986707-1.jpg",
@@ -419750,7 +420165,18 @@
     "lisans": {
       "tasarimci": "cafepur",
       "tur": "CC BY-SA 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Direksiyon"
   },
   {
     "id": "lexus-jant-gobek-kapagi-65mm",
@@ -423064,14 +423490,25 @@
       "Corolla"
     ],
     "baslik": "Toyota Corolla E12 2004-2007 Tampon Izgarası",
-    "aciklama": "2004-2007 Toyota Corolla E12 kasa ön tampon alt ızgarası. Orijinal numarası 52127-02130/52127-02160 olan parçanın yedeğidir.\n- Tampon açıklığına mevcut klips noktalarından oturur.\n- Sağ ve sol taraf için ayna simetriğinde kullanılabilir.\n- Kırık ya da eksik ızgara yüzünden açıkta kalan boşluğu kapatır.\n- Özel sipariş üzerine üretilir.",
+    "aciklama": "2004-2007 Toyota Corolla E12 kasa ön tampon alt ızgarası. Orijinal numarası 52127-02130/52127-02160 olan parçanın yedeğidir.\n- Tampon açıklığına mevcut klips noktalarından oturur.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Kırık ya da eksik ızgara yüzünden açıkta kalan boşluğu kapatır.\n- Özel sipariş üzerine üretilir.",
     "fiyat": "2064 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/cgt5010122-1.jpg",
       "https://media.pruvo3d.com/urunler/cgt5010122-2.jpg",
       "https://media.pruvo3d.com/urunler/cgt5010122-3.jpg",
       "https://media.pruvo3d.com/urunler/cgt5010122-4.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "toyota-mr2-havalandirma-kancasi",
@@ -423294,13 +423731,24 @@
       "Crown"
     ],
     "baslik": "Toyota Crown JZS133 Ayna İç Vida Kapağı",
-    "aciklama": "Toyota Crown JZS133 dış ayna iç montaj vidasını kapatan küçük kapak parçası.\n- Ayna iç montaj noktasındaki vida başını gizler.\n- Sağ ve sol taraf için ayna simetriğinde kullanılabilir.\n- Kayıp ya da kırılan orijinal kapağın yedeğidir.\n- Özel sipariş üzerine üretilir.",
+    "aciklama": "Toyota Crown JZS133 dış ayna iç montaj vidasını kapatan küçük kapak parçası.\n- Ayna iç montaj noktasındaki vida başını gizler.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Kayıp ya da kırılan orijinal kapağın yedeğidir.\n- Özel sipariş üzerine üretilir.",
     "fiyat": "2520 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/cgt5486904-1.jpg",
       "https://media.pruvo3d.com/urunler/cgt5486904-2.jpg",
       "https://media.pruvo3d.com/urunler/cgt5486904-3.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "toyota-crown-koltuk-dugmesi-kapagi",
@@ -423326,12 +423774,23 @@
       "Vitz"
     ],
     "baslik": "Toyota Yaris (Vitz XP90) Sis Farı Bezeli",
-    "aciklama": "Toyota Yaris/Vitz XP90 ön tampon sis farı ağzının çerçeve bezeli. Orijinal numarası 52437-52050 olan parçanın yedeğidir.\n- Tampondaki sis farı açıklığını çevreleyerek fabrika görünümünü korur.\n- Sağ ve sol taraf OEM numarasına göre ayrı üretilir.\n- Kırık ya da eksik bezel yüzünden açıkta kalan boşluğu kapatır.\n- Özel sipariş üzerine üretilir.",
+    "aciklama": "Toyota Yaris/Vitz XP90 ön tampon sis farı ağzının çerçeve bezeli. Orijinal numarası 52437-52050 olan parçanın yedeğidir.\n- Tampondaki sis farı açıklığını çevreleyerek fabrika görünümünü korur.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Kırık ya da eksik bezel yüzünden açıkta kalan boşluğu kapatır.\n- Özel sipariş üzerine üretilir.",
     "fiyat": "1118 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/cgt7272445-1.jpg",
       "https://media.pruvo3d.com/urunler/cgt7272445-2.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "toyota-hilux-koltuk-rayi-kaplama-kiti",
@@ -425185,7 +425644,7 @@
       "BMW"
     ],
     "baslik": "BMW E36 Sinyal Farına Entegre Ön Hava Kanalı (Sağ/Sol)",
-    "aciklama": "BMW E36 ön sinyal (dönüş) farı bölgesine monte edilen hava giriş kanalıdır — ana farı sökmeden ek hava girişi sağlar, turbo araçlar için uygundur.\n- Motor bölmesine yönlendirilmiş hava akışı sağlar.\n- Klipsli tutma ayaklarıyla montaj kolaydır.\n- Sağ ve sol taraf için ayrı parça olarak üretilir.",
+    "aciklama": "BMW E36 ön sinyal (dönüş) farı bölgesine monte edilen hava giriş kanalıdır — ana farı sökmeden ek hava girişi sağlar, turbo araçlar için uygundur.\n- Motor bölmesine yönlendirilmiş hava akışı sağlar.\n- Klipsli tutma ayaklarıyla montaj kolaydır.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.",
     "fiyat": "2040 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e36-ducto-de-aire-frontal-en-direccional-intermitente-1.jpg",
@@ -425195,7 +425654,18 @@
     ],
     "tavsiyeFilament": [
       "ABS"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "c3dbmw-e36-cold-air-headlight-3-versions",
@@ -425204,7 +425674,7 @@
       "BMW"
     ],
     "baslik": "BMW E36 Far İçi Halka Çerçeveli Soğuk Hava Kanalı (131mm Angel Eye Uyumlu)",
-    "aciklama": "BMW E36 için ön farın içine monte edilen, halka/çerçeve formlu soğuk hava giriş kanalıdır.\n- Çerçeve içine 131 mm çaplı angel-eye aydınlatma eklenebilir.\n- Logosuz, sade çerçeve tasarımı olarak üretilir.\n- Turbo ve atmosferik motorlu araçlarda soğutmayı artırır.\n- Sağ ve sol taraf için ayrı parça olarak üretilir.",
+    "aciklama": "BMW E36 için ön farın içine monte edilen, halka/çerçeve formlu soğuk hava giriş kanalıdır.\n- Çerçeve içine 131 mm çaplı angel-eye aydınlatma eklenebilir.\n- Logosuz, sade çerçeve tasarımı olarak üretilir.\n- Turbo ve atmosferik motorlu araçlarda soğutmayı artırır.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.",
     "fiyat": "3200 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e36-cold-air-headlight-3-versions-1.jpg",
@@ -425214,7 +425684,18 @@
     ],
     "tavsiyeFilament": [
       "ABS"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "c3dbmw-e90-e91-air-intake-hose-pipe-adapter-to-high-flow-filter",
@@ -425418,14 +425899,25 @@
       "BMW"
     ],
     "baslik": "BMW E36 Far İçi Soğuk Hava Kanalı (Sade Versiyon)",
-    "aciklama": "BMW E36 için ön farın içine monte edilen, sade/logosuz tasarımlı soğuk hava giriş kanalıdır.\n- Motor bölmesine yönlendirilmiş hava akışıyla filtreye taze hava taşır.\n- Sağ ve sol taraf için ayrı parça olarak üretilir.",
+    "aciklama": "BMW E36 için ön farın içine monte edilen, sade/logosuz tasarımlı soğuk hava giriş kanalıdır.\n- Motor bölmesine yönlendirilmiş hava akışıyla filtreye taze hava taşır.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.",
     "fiyat": "2520 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e36-cold-air-headlight-only-simple-version-1.jpg"
     ],
     "tavsiyeFilament": [
       "ABS"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "c3dbmw-e36-dash-center-vent-cup-holder-automatic",
@@ -425450,7 +425942,7 @@
       "Audi"
     ],
     "baslik": "Audi A3/S3 8L Far İçi Soğuk Hava Kanalı",
-    "aciklama": "Audi A3/S3 8L için ön farın içine monte edilen soğuk hava giriş kanalıdır.\n- Motor bölmesine yönlendirilmiş hava akışıyla filtreye taze hava taşır.\n- Sağ ve sol taraf için ayrı parça olarak üretilir.",
+    "aciklama": "Audi A3/S3 8L için ön farın içine monte edilen soğuk hava giriş kanalıdır.\n- Motor bölmesine yönlendirilmiş hava akışıyla filtreye taze hava taşır.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.",
     "fiyat": "2500 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-audi-a3-s3-8l-cold-air-headlight-entrada-de-aire-faro-1.jpg",
@@ -425460,7 +425952,18 @@
     ],
     "tavsiyeFilament": [
       "ABS"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "c3dcitroen-saxo-vts-cold-air-headlight-entrada-de-aire-faro-2",
@@ -425469,14 +425972,25 @@
       "Citroen"
     ],
     "baslik": "Citroen Saxo VTS Far İçi Soğuk Hava Kanalı",
-    "aciklama": "Citroen Saxo VTS için ön farın içine monte edilen, yüksek hava akışı ve filtrasyon sağlayan hava giriş kanalıdır.\n- Petek desenli ve orijinal tasarım olmak üzere 2 seçenek içerir.\n- 75 mm (3 inç) ağız çapı, hortum bağlantısına uygundur.\n- Sağ ve sol taraf için ayrı parça olarak üretilir.",
+    "aciklama": "Citroen Saxo VTS için ön farın içine monte edilen, yüksek hava akışı ve filtrasyon sağlayan hava giriş kanalıdır.\n- Petek desenli ve orijinal tasarım olmak üzere 2 seçenek içerir.\n- 75 mm (3 inç) ağız çapı, hortum bağlantısına uygundur.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.",
     "fiyat": "2500 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-citroen-saxo-vts-cold-air-headlight-entrada-de-aire-faro-2-1.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-citroen-saxo-vts-cold-air-headlight-entrada-de-aire-faro-2-2.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-citroen-saxo-vts-cold-air-headlight-entrada-de-aire-faro-2-3.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-citroen-saxo-vts-cold-air-headlight-entrada-de-aire-faro-2-4.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "c3dbmw-e46-cold-air-headlight-2-different-designs",
@@ -425485,14 +425999,25 @@
       "BMW"
     ],
     "baslik": "BMW E46 Far İçi Soğuk Hava Kanalı",
-    "aciklama": "BMW E46 için ön farın içine monte edilen, yüksek hava akışı ve filtrasyon sağlayan hava giriş kanalıdır.\n- Petek desenli ızgaralı ve doğrudan akışlı (ızgarasız) olmak üzere 2 tasarım seçeneği.\n- Sağ ve sol taraf için ayrı parça olarak üretilir.",
+    "aciklama": "BMW E46 için ön farın içine monte edilen, yüksek hava akışı ve filtrasyon sağlayan hava giriş kanalıdır.\n- Petek desenli ızgaralı ve doğrudan akışlı (ızgarasız) olmak üzere 2 tasarım seçeneği.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.",
     "fiyat": "3200 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e46-cold-air-headlight-2-different-designs-1.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e46-cold-air-headlight-2-different-designs-2.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e46-cold-air-headlight-2-different-designs-3.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e46-cold-air-headlight-2-different-designs-4.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "c3dmercedes-benz-190e-w201-portavasos-cup-holder-con-monedero",
@@ -425533,14 +426058,25 @@
       "BMW"
     ],
     "baslik": "BMW E36 M Tampon Petek Desenli Hava Kanalı (Sağ/Sol)",
-    "aciklama": "BMW E36 M tamponlu tüm modellerle uyumlu, petek desenli ön hava kanalıdır.\n- 50 mm ve 72 mm ağız çaplı iki farklı versiyon içerir; hortum bağlanarak yönlendirilmiş hava akışı sağlanabilir.\n- Sağ ve sol parça tampona tam oturacak şekilde tasarlanmıştır.",
+    "aciklama": "BMW E36 M tamponlu tüm modellerle uyumlu, petek desenli ön hava kanalıdır.\n- 50 mm ve 72 mm ağız çaplı iki farklı versiyon içerir; hortum bağlanarak yönlendirilmiş hava akışı sağlanabilir.\n- Parça tampona tam oturacak şekilde tasarlanmıştır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.",
     "fiyat": "1320 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e36-air-duct-for-bumper-m-real-honeycomb-1.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e36-air-duct-for-bumper-m-real-honeycomb-2.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e36-air-duct-for-bumper-m-real-honeycomb-3.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e36-air-duct-for-bumper-m-real-honeycomb-4.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "c3dbmw-e36-embellecedor-de-pilar-b-para-bmw-e36-coupe-y-cabrio",
@@ -425549,12 +426085,23 @@
       "BMW"
     ],
     "baslik": "BMW E36 Coupe/Cabrio B Sütunu İç Trim Kaplaması",
-    "aciklama": "BMW E36 Coupe ve Cabrio (1991-1999) için B sütunu iç trim kaplamasıdır.\n- Orijinal parça taraması üzerinden tasarlanmıştır.\n- Kayar kapağı da dahil, komple ve montaja hazır parçadır.\n- Sağ ve sol taraf için ayrı parça olarak üretilir.",
+    "aciklama": "BMW E36 Coupe ve Cabrio (1991-1999) için B sütunu iç trim kaplamasıdır.\n- Orijinal parça taraması üzerinden tasarlanmıştır.\n- Kayar kapağı da dahil, komple ve montaja hazır parçadır.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.",
     "fiyat": "2700 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e36-embellecedor-de-pilar-b-para-bmw-e36-coupe-y-cabrio-1.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e36-embellecedor-de-pilar-b-para-bmw-e36-coupe-y-cabrio-2.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "c3dbmw-e36-embellecedor-de-la-cubierta-del-cinturon-de-seguridad",
@@ -425563,12 +426110,23 @@
       "BMW"
     ],
     "baslik": "BMW E36 Cabrio Emniyet Kemeri Üst Kapak Trim'i (Sağ/Sol)",
-    "aciklama": "BMW E36 Cabrio için emniyet kemeri üst kapağının trim (kaplama) parçasıdır.\n- Sağ ve sol taraf için ayrı parça olarak üretilir.\n- Orijinal parçaya sadık ölçülerle tasarlanmıştır.",
+    "aciklama": "BMW E36 Cabrio için emniyet kemeri üst kapağının trim (kaplama) parçasıdır.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Orijinal parçaya sadık ölçülerle tasarlanmıştır.",
     "fiyat": "1680 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e36-embellecedor-de-la-cubierta-del-cinturon-de-seguridad-1.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e36-embellecedor-de-la-cubierta-del-cinturon-de-seguridad-2.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "c3dmercedes-benz-190e-w201-portavasos-lateral-automatico-y-manua",
@@ -425593,14 +426151,25 @@
       "BMW"
     ],
     "baslik": "BMW E46 Pre-Facelift Coupe/Cabrio Far İçi Soğuk Hava Kanalı",
-    "aciklama": "BMW E46 Pre-Facelift Coupe / Cabrio için ön farın içine monte edilen, yüksek hava akışı ve filtrasyon sağlayan hava giriş kanalıdır.\n- Petek desenli ızgaralı ve doğrudan akışlı (ızgarasız) olmak üzere 2 tasarım seçeneği.\n- Sağ ve sol taraf için ayrı parça olarak üretilir.",
+    "aciklama": "BMW E46 Pre-Facelift Coupe / Cabrio için ön farın içine monte edilen, yüksek hava akışı ve filtrasyon sağlayan hava giriş kanalıdır.\n- Petek desenli ızgaralı ve doğrudan akışlı (ızgarasız) olmak üzere 2 tasarım seçeneği.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.",
     "fiyat": "3200 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e46-pre-facelift-cold-air-headlight-coupe-convertible-1.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e46-pre-facelift-cold-air-headlight-coupe-convertible-2.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e46-pre-facelift-cold-air-headlight-coupe-convertible-3.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e46-pre-facelift-cold-air-headlight-coupe-convertible-4.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "c3dbmw-e46-facelift-cold-air-headlight",
@@ -425609,14 +426178,25 @@
       "BMW"
     ],
     "baslik": "BMW E46 Facelift Far İçi Soğuk Hava Kanalı",
-    "aciklama": "BMW E46 Facelift için ön farın içine monte edilen, yüksek hava akışı ve filtrasyon sağlayan hava giriş kanalıdır.\n- Petek desenli ızgaralı ve doğrudan akışlı (ızgarasız) olmak üzere 2 tasarım seçeneği.\n- Sağ ve sol taraf için ayrı parça olarak üretilir.",
+    "aciklama": "BMW E46 Facelift için ön farın içine monte edilen, yüksek hava akışı ve filtrasyon sağlayan hava giriş kanalıdır.\n- Petek desenli ızgaralı ve doğrudan akışlı (ızgarasız) olmak üzere 2 tasarım seçeneği.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.",
     "fiyat": "3200 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e46-facelift-cold-air-headlight-1.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e46-facelift-cold-air-headlight-2.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e46-facelift-cold-air-headlight-3.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e46-facelift-cold-air-headlight-4.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "c3dbmw-e36-moldura-izquierda-para-el-parachoques-delantero-m-tec",
@@ -425641,14 +426221,25 @@
       "Alfa Romeo"
     ],
     "baslik": "Alfa Romeo MiTo Tampon Alt Izgarası (Sağ/Sol)",
-    "aciklama": "Alfa Romeo MiTo (2008-2013) tampon alt kısmı için petek desenli ızgaradır.\n- Biri kompakt küçük boy, diğeri orijinaline yakın büyük boy olmak üzere 2 versiyon içerir.\n- Sağ ve sol taraf için ayrı parça olarak üretilir.",
+    "aciklama": "Alfa Romeo MiTo (2008-2013) tampon alt kısmı için petek desenli ızgaradır.\n- Biri kompakt küçük boy, diğeri orijinaline yakın büyük boy olmak üzere 2 versiyon içerir.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.",
     "fiyat": "2280 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-alfa-romeo-mito-rejilla-inferior-para-parachoques-lower-fron-1.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-alfa-romeo-mito-rejilla-inferior-para-parachoques-lower-fron-2.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-alfa-romeo-mito-rejilla-inferior-para-parachoques-lower-fron-3.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-alfa-romeo-mito-rejilla-inferior-para-parachoques-lower-fron-4.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "c3dalfa-romeo-mito-rejilla-de-panal-mito-front-center-honeycomb",
@@ -425676,14 +426267,25 @@
       "Renault"
     ],
     "baslik": "Renault Twingo Far Üstü Kirpik Kapağı (Sağ/Sol)",
-    "aciklama": "Renault Twingo ön farlar için takılan, sportif/agresif görünüm kazandıran kirpik (göz kapağı) formunda kapaktır.\n- Farı tutan vidalar üzerinden monte edilir.\n- Orijinal parça taraması üzerinden ölçülendirilmiştir.\n- Sağ ve sol taraf için ayrı parça olarak üretilir.",
+    "aciklama": "Renault Twingo ön farlar için takılan, sportif/agresif görünüm kazandıran kirpik (göz kapağı) formunda kapaktır.\n- Farı tutan vidalar üzerinden monte edilir.\n- Orijinal parça taraması üzerinden ölçülendirilmiştir.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.",
     "fiyat": "2280 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-renault-twingo-faro-enojado-renault-twingo-angry-lighthouse-1.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-renault-twingo-faro-enojado-renault-twingo-angry-lighthouse-2.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-renault-twingo-faro-enojado-renault-twingo-angry-lighthouse-3.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-renault-twingo-faro-enojado-renault-twingo-angry-lighthouse-4.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "c3dtwingo-rejilla-del-altavoz-de-la-puerta",
@@ -425740,14 +426342,25 @@
       "BMW"
     ],
     "baslik": "BMW E46 Far Altı Trim Parçası (Sağ/Sol)",
-    "aciklama": "BMW E46 (3 Serisi) için farın alt kısmına takılan trim/kaplama parçasıdır.\n- Orijinal parça numarası: 51138208485.\n- Sağ ve sol taraf için ayrı parça olarak üretilir.\n- Orijinal montaj noktalarına birebir uyumludur.",
+    "aciklama": "BMW E46 (3 Serisi) için farın alt kısmına takılan trim/kaplama parçasıdır.\n- Orijinal parça numarası: 51138208485.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Orijinal montaj noktalarına birebir uyumludur.",
     "fiyat": "1920 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e46-moldura-inferior-de-faro-para-bmw-serie-3-e46-1.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e46-moldura-inferior-de-faro-para-bmw-serie-3-e46-2.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e46-moldura-inferior-de-faro-para-bmw-serie-3-e46-3.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e46-moldura-inferior-de-faro-para-bmw-serie-3-e46-4.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "c3dbmw-e30-cold-air-headlight-x-honeycomb",
@@ -425791,14 +426404,25 @@
       "Subaru"
     ],
     "baslik": "Subaru Impreza GC/GF Far İçi Soğuk Hava Kanalı",
-    "aciklama": "Subaru Impreza GC/GF için ön farın içine monte edilen, yüksek hava akışı ve filtrasyon sağlayan hava giriş kanalıdır.\n- Petek desenli ızgaralı ve doğrudan akışlı (ızgarasız) olmak üzere 2 tasarım seçeneği.\n- Sağ ve sol taraf için ayrı dosya olarak üretilir.\n- Orijinal far montaj noktalarına uyumlu tasarlanmıştır.",
+    "aciklama": "Subaru Impreza GC/GF için ön farın içine monte edilen, yüksek hava akışı ve filtrasyon sağlayan hava giriş kanalıdır.\n- Petek desenli ızgaralı ve doğrudan akışlı (ızgarasız) olmak üzere 2 tasarım seçeneği.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Orijinal far montaj noktalarına uyumlu tasarlanmıştır.",
     "fiyat": "2500 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-subaru-impreza-gc-gf-cold-air-headlight-entrada-de-aire-far-1.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-subaru-impreza-gc-gf-cold-air-headlight-entrada-de-aire-far-2.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-subaru-impreza-gc-gf-cold-air-headlight-entrada-de-aire-far-3.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-subaru-impreza-gc-gf-cold-air-headlight-entrada-de-aire-far-4.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "c3dbmw-e36-gauge-pod-52mm-dash-center-vent-honeycomb",
@@ -425826,14 +426450,25 @@
       "BMW"
     ],
     "baslik": "BMW E46 Coupe/Cabrio 2003-2006 Far İçi Soğuk Hava Kanalı",
-    "aciklama": "BMW E46 Coupe / Cabrio (2003-2006) için ön farın içine monte edilen, yüksek hava akışı ve filtrasyon sağlayan hava giriş kanalıdır.\n- Petek desenli ızgaralı, ızgarasız ve 4 inç düz ağızlı olmak üzere 3 farklı tasarım seçeneği.\n- 3B tarama parametreleriyle üretilmiştir.\n- Kendi tutucu ayaklarıyla birlikte gelir.\n- Sağ ve sol taraf için ayrı parça olarak üretilir.",
+    "aciklama": "BMW E46 Coupe / Cabrio (2003-2006) için ön farın içine monte edilen, yüksek hava akışı ve filtrasyon sağlayan hava giriş kanalıdır.\n- Petek desenli ızgaralı, ızgarasız ve 4 inç düz ağızlı olmak üzere 3 farklı tasarım seçeneği.\n- 3B tarama parametreleriyle üretilmiştir.\n- Kendi tutucu ayaklarıyla birlikte gelir.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.",
     "fiyat": "3300 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e46-cold-air-headlight-coupe-cabrio-1.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e46-cold-air-headlight-coupe-cabrio-2.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e46-cold-air-headlight-coupe-cabrio-3.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-bmw-e46-cold-air-headlight-coupe-cabrio-4.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "c3dbmw-e46-canards-performance-left-right-bmw-e46-bumper-series",
@@ -425858,13 +426493,24 @@
       "Honda"
     ],
     "baslik": "Honda Integra DC2 90-93 Far İçi Soğuk Hava Kanalı",
-    "aciklama": "Honda Integra DC2 (1990-1993) için ön farın içine monte edilen, motora yüksek hava akışı ve filtrasyon sağlayan hava giriş kanalıdır.\n- 4 inç ağız çapıyla doğrudan hava akışı sağlar.\n- Kendi tutucu/montaj ayaklarıyla birlikte gelir.\n- Yüksek çözünürlük ve standart çözünürlük olmak üzere iki versiyonu bulunur.\n- Sağ ve sol taraf için ayrı parça olarak üretilir.",
+    "aciklama": "Honda Integra DC2 (1990-1993) için ön farın içine monte edilen, motora yüksek hava akışı ve filtrasyon sağlayan hava giriş kanalıdır.\n- 4 inç ağız çapıyla doğrudan hava akışı sağlar.\n- Kendi tutucu/montaj ayaklarıyla birlikte gelir.\n- Yüksek çözünürlük ve standart çözünürlük olmak üzere iki versiyonu bulunur.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.",
     "fiyat": "3300 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercialhond-integra-cold-air-headlight-entrada-de-aire-faro-h-o-n-d-1.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercialhond-integra-cold-air-headlight-entrada-de-aire-faro-h-o-n-d-2.jpg",
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercialhond-integra-cold-air-headlight-entrada-de-aire-faro-h-o-n-d-3.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "c3dhond-civic-eg-92-95-entrada-de-aire-faro-h-o-n-d-a",
@@ -425873,7 +426519,7 @@
       "Honda"
     ],
     "baslik": "Honda Civic EG 92-95 Sinyalli Far İçi Soğuk Hava Kanalı",
-    "aciklama": "Honda Civic EG (1992-1995) ön farın içine monte edilen, sinyal aydınlatmalı soğuk hava giriş kanalıdır.\n- Motor bölmesine yönlendirilmiş hava akışıyla filtreye taze hava taşır.\n- 3 inç ve 4 inç ağız çaplı iki farklı boy seçeneği bulunur.\n- Sağ ve sol taraf için ayrı parça olarak üretilir.\n- Orijinal far montaj noktalarına uyumlu tasarlanmıştır.",
+    "aciklama": "Honda Civic EG (1992-1995) ön farın içine monte edilen, sinyal aydınlatmalı soğuk hava giriş kanalıdır.\n- Motor bölmesine yönlendirilmiş hava akışıyla filtreye taze hava taşır.\n- 3 inç ve 4 inç ağız çaplı iki farklı boy seçeneği bulunur.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Orijinal far montaj noktalarına uyumlu tasarlanmıştır.",
     "fiyat": "3200 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dlicencia-comercial-hond-civic-eg-92-95-entrada-de-aire-faro-h-o-n-d-a-1.jpg",
@@ -425883,7 +426529,18 @@
     ],
     "tavsiyeFilament": [
       "ABS"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "hyundai-terracan-jant-merkezleme-halkasi",
@@ -430891,7 +431548,7 @@
       "Hyundai"
     ],
     "baslik": "Hyundai Ioniq 6 Kablosuz Şarj Telefon Tutucusu",
-    "aciklama": "Kablosuz şarj yüzeyinde telefonun kaymasını önleyen basit tutucudur.\n- Telefonun şarj pedi üzerinde sabit kalmasını sağlar\n- Farklı telefon modelleriyle de uyumludur\n- Sağ ve sol direksiyonlu araçlar için iki farklı tasarımı vardır\n- Model dosyası: 2 alternatif sürüm, her sürüm 1 parça (sürüm 1: 170,4 × 149,2 × 19,2 mm; sürüm 2: 170,4 × 149,2 × 19,2 mm); siparişte sürüm belirtin\n- Uyum: Hyundai Ioniq 6 (model üretim yılları 2022'den itibaren)\nYaklaşık dış ölçüler: 170 × 149 × 19 mm.",
+    "aciklama": "Kablosuz şarj yüzeyinde telefonun kaymasını önleyen basit tutucudur.\n- Telefonun şarj pedi üzerinde sabit kalmasını sağlar\n- Farklı telefon modelleriyle de uyumludur\n- Fiyat 1 adet içindir; sipariş verirken direksiyon yönünü (Sol / Sağ) seçin.\n- Model dosyası: 2 alternatif sürüm, her sürüm 1 parça (sürüm 1: 170,4 × 149,2 × 19,2 mm; sürüm 2: 170,4 × 149,2 × 19,2 mm); siparişte sürüm belirtin\n- Uyum: Hyundai Ioniq 6 (model üretim yılları 2022'den itibaren)\nYaklaşık dış ölçüler: 170 × 149 × 19 mm.",
     "fiyat": "600 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr1516581-1.jpg",
@@ -430899,7 +431556,18 @@
       "https://media.pruvo3d.com/urunler/pr1516581-3.jpg",
       "https://media.pruvo3d.com/urunler/pr1516581-4.jpg",
       "https://media.pruvo3d.com/urunler/pr1516581-5.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Direksiyon"
   },
   {
     "id": "hyundai-vc915-supurge-stand-yedek-parcasi",
@@ -435859,7 +436527,7 @@
       "Kia"
     ],
     "baslik": "Kia Tavan Rayı Lastik Parçası",
-    "aciklama": "Tavan rayı ucundaki lastik parçanın taranarak yeniden üretilmiş halidir.\n- Sağ ve sol taraf için ayna simetriğinde kullanılabilir\n- Orijinal parçanın üç boyutlu taramasına dayanır\n- Yıpranan veya eksik lastik parçanın yerine kullanılabilir\n- Model dosyası: 1 dosya, 1 parça (97,3 × 76,5 × 69,5 mm)\n- Uyum: Kia; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 97 × 76 × 70 mm.",
+    "aciklama": "Tavan rayı ucundaki lastik parçanın taranarak yeniden üretilmiş halidir.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Orijinal parçanın üç boyutlu taramasına dayanır\n- Yıpranan veya eksik lastik parçanın yerine kullanılabilir\n- Model dosyası: 1 dosya, 1 parça (97,3 × 76,5 × 69,5 mm)\n- Uyum: Kia; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 97 × 76 × 70 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th5420268-1.jpg",
@@ -435869,7 +436537,18 @@
     "lisans": {
       "tasarimci": "Lindh3D",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "kia-spectra-emme-rezonatoru-iptal-tapasi",
@@ -441079,7 +441758,7 @@
       "Hyundai"
     ],
     "baslik": "Hyundai Kona OBD Uyumlu Sigorta Kutusu Kapağı",
-    "aciklama": "Hyundai Kona'nın orijinal sigorta kutusu kapağı, tutamağının biçimi yüzünden OBD soketine takılı bir cihaz varken kapanmıyor; bu kapak o sorunu çözer.\n- Tutamak çıkıntısı kaldırılarak sokete takılı cihaza yer açılmıştır.\n- Kilit tırnakları orijinal yuvalara aynı şekilde oturur.\n- Direksiyonu sağda olan araçlar için ayrı sürümü de bulunur.\n- Uyum: Hyundai Kona; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 150 × 143 × 17 mm.",
+    "aciklama": "Hyundai Kona'nın orijinal sigorta kutusu kapağı, tutamağının biçimi yüzünden OBD soketine takılı bir cihaz varken kapanmıyor; bu kapak o sorunu çözer.\n- Tutamak çıkıntısı kaldırılarak sokete takılı cihaza yer açılmıştır.\n- Kilit tırnakları orijinal yuvalara aynı şekilde oturur.\n- Fiyat 1 adet içindir; sipariş verirken direksiyon yönünü (Sol / Sağ) seçin.\n- Uyum: Hyundai Kona; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 150 × 143 × 17 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th3499492-1.jpg",
@@ -441094,7 +441773,18 @@
     },
     "tavsiyeFilament": [
       "ABS"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Direksiyon"
   },
   {
     "id": "hyundai-tucson-direksiyon-kolonu-telefon-tutucusu",
@@ -442755,14 +443445,25 @@
       "R15"
     ],
     "baslik": "Yamaha R15 Ayna Kanatçığı",
-    "aciklama": "Yamaha R15 üzerinde ayna gövdesinin yanına takılan, hava akışını yönlendiren dekoratif-fonksiyonel kanatçık parçasıdır.\n- Ayna bağlantı vidalarını kullanarak sabitlenir.\n- Sağ ve sol taraf için ayna simetrisine uygundur.\n- İnce yapısı nedeniyle esnek dayanımı yüksek malzeme tercih edilmelidir.",
+    "aciklama": "Yamaha R15 üzerinde ayna gövdesinin yanına takılan, hava akışını yönlendiren dekoratif-fonksiyonel kanatçık parçasıdır.\n- Ayna bağlantı vidalarını kullanarak sabitlenir.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- İnce yapısı nedeniyle esnek dayanımı yüksek malzeme tercih edilmelidir.",
     "fiyat": "1236 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/cgt3331876-1.jpg",
       "https://media.pruvo3d.com/urunler/cgt3331876-2.jpg",
       "https://media.pruvo3d.com/urunler/cgt3331876-3.jpg",
       "https://media.pruvo3d.com/urunler/cgt3331876-4.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "yamaha-r3-mt-03-hava-kutusu-kapagi",
@@ -446852,7 +447553,7 @@
       "Mitsubishi"
     ],
     "baslik": "Mitsubishi Canter Far Köşe Çıtası Parçası",
-    "aciklama": "2010 sonrası Mitsubishi Canter'ın far köşesindeki çıta parçası (MK581221 / MK581222).\n- Sık kırılan, işlevi olmayıp yalnızca görünüşü tamamlayan bir parçadır.\n- Yuvasına geçme yaparak oturur, boya gerektirmeden kullanılabilir.\n- Sol ve sağ için ayrı ayrı üretilir.\n- Model dosyası: 1 dosya, 1 parça (25,7 × 20,7 × 5,1 mm)\n- Uyum: Mitsubishi Canter (kaynakta 2010 ve sonrası model yılı belirtilir)\nYaklaşık dış ölçüler: 26 × 21 × 5 mm.",
+    "aciklama": "2010 sonrası Mitsubishi Canter'ın far köşesindeki çıta parçası (MK581221 / MK581222).\n- Sık kırılan, işlevi olmayıp yalnızca görünüşü tamamlayan bir parçadır.\n- Yuvasına geçme yaparak oturur, boya gerektirmeden kullanılabilir.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: 1 dosya, 1 parça (25,7 × 20,7 × 5,1 mm)\n- Uyum: Mitsubishi Canter (kaynakta 2010 ve sonrası model yılı belirtilir)\nYaklaşık dış ölçüler: 26 × 21 × 5 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th5387683-1.jpg",
@@ -446864,7 +447565,18 @@
     "lisans": {
       "tasarimci": "markosaurus",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "mitsubishi-got2000-operator-paneli-acili-tutucusu",
@@ -479419,7 +480131,7 @@
       "Honda"
     ],
     "baslik": "Honda HM CRE450 Ayak Basamağı Kızak Parçası",
-    "aciklama": "Honda HM CRE450'de ayak basamağı mekanizmasının kızak ve tutucu parçalarıdır.\nSağ ve sol taraf için ayna simetriğinde iki farklı geometride üretilir.\nDarbeye dayanıklı sert malzeme tercih edilmesi uygun olur.\nYaklaşık dış ölçüler: 58 × 56 × 20 mm.",
+    "aciklama": "Honda HM CRE450'de ayak basamağı mekanizmasının kızak ve tutucu parçalarıdır.\nFiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\nDarbeye dayanıklı sert malzeme tercih edilmesi uygun olur.\nYaklaşık dış ölçüler: 58 × 56 × 20 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th4680152-1.jpg",
@@ -479429,7 +480141,18 @@
     "lisans": {
       "tasarimci": "Exotechd",
       "tur": "Creative Commons - Attribution"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "honda-c95-baby-dream-emme-hunisi",
@@ -490462,7 +491185,7 @@
       "Mitsubishi"
     ],
     "baslik": "Mitsubishi Delica Koltuk Sırtlığı Eğim Ayar Kolu",
-    "aciklama": "Mitsubishi Delica PE8W ön yolcu koltuğu sırtlık eğim ayar kolu.\n- Sürücü koltuğu (sağ taraf) için ayna simetriği alınarak da kullanılabilir.\n- Kırılan orijinal kolun yerine doğrudan geçer.\n- Koltuk eğim ayarını yeniden kullanılabilir hale getirir.\n- Uyum: Mitsubishi Delica PE8W; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 121 × 80 × 20 mm.",
+    "aciklama": "Mitsubishi Delica PE8W ön koltuk sırtlık eğim ayar kolu (sağdan direksiyonlu araçta Sol = yolcu, Sağ = sürücü koltuğu).\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Kırılan orijinal kolun yerine doğrudan geçer.\n- Koltuk eğim ayarını yeniden kullanılabilir hale getirir.\n- Uyum: Mitsubishi Delica PE8W; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 121 × 80 × 20 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6820767-1.jpg",
@@ -490474,7 +491197,18 @@
     "lisans": {
       "tasarimci": "RAZOR_65_RUS",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "mitsubishi-outlander-2004-bardaklik-yedek-parcasi",
@@ -490651,7 +491385,7 @@
       "Mitsubishi"
     ],
     "baslik": "Mitsubishi Lancer Klima Menfezi Bağlantısı",
-    "aciklama": "Mitsubishi Lancer sol taraf dikey klima menfezlerini birbirine bağlayan parça.\n- Bağımsız hareket eden menfez kanatlarını senkronize eder.\n- Sağ taraf için aynalanarak da kullanılabilir.\n- İnce yapısı menfez mekanizmasına sorunsuz oturur.\n- Model dosyası: 1 dosya, 1 parça (72 × 10,9 × 3 mm)\n- Uyum: Mitsubishi Lancer CJ; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 72 × 11 × 3 mm.",
+    "aciklama": "Mitsubishi Lancer dikey yan klima menfezlerini birbirine bağlayan parça.\n- Bağımsız hareket eden menfez kanatlarını senkronize eder.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- İnce yapısı menfez mekanizmasına sorunsuz oturur.\n- Model dosyası: 1 dosya, 1 parça (72 × 10,9 × 3 mm)\n- Uyum: Mitsubishi Lancer CJ; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 72 × 11 × 3 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6626504-1.jpg",
@@ -490662,7 +491396,18 @@
     "lisans": {
       "tasarimci": "tmarshall60",
       "tur": "CC BY-SA 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "mitsubishi-5-25-disket-surucu-kilitleme-kami",
@@ -498985,7 +499730,7 @@
       "Honda"
     ],
     "baslik": "Honda Del Sol tavan açma kolu",
-    "aciklama": "- 1993 model Del Sol'un katlanır tavanını açmak için kullanılan koldur.\n- Sürücü tarafı için tasarlanmıştır; yolcu tarafı için ayna simetriği de hazırlanabilir.\n- Orijinal kolun kırılması durumunda doğrudan takılır.\n- Model dosyası: 1 dosya, 1 parça (79,7 × 70,5 × 22,1 mm)\n- Uyum: Honda Del Sol (kaynakta 1993 model yılı belirtilir)\nYaklaşık dış ölçüler: 80 × 70 × 22 mm.",
+    "aciklama": "- 1993 model Del Sol'un katlanır tavanını açmak için kullanılan koldur.\n- Fiyat 1 adet içindir; sipariş verirken tarafı seçin (direksiyonu solda araçta Sol = sürücü tarafı, Sağ = yolcu tarafı).\n- Orijinal kolun kırılması durumunda doğrudan takılır.\n- Model dosyası: 1 dosya, 1 parça (79,7 × 70,5 × 22,1 mm)\n- Uyum: Honda Del Sol (kaynakta 1993 model yılı belirtilir)\nYaklaşık dış ölçüler: 80 × 70 × 22 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th765875-1.jpg",
@@ -498996,7 +499741,18 @@
     "lisans": {
       "tasarimci": "nierro",
       "tur": "CC BY-SA 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "kucuk-motorlar-icin-karburator-adaptoru",
@@ -499045,7 +499801,7 @@
       "Honda"
     ],
     "baslik": "Honda CRX ön çamurluk eteği (2. nesil)",
-    "aciklama": "- Alçaltılmış CRX'ler için tasarlanmış düşük profilli ön çamurluk eteğidir.\n- Sol taraf için üretilmiştir; sağ taraf için ayna simetriği de hazırlanabilir.\n- Orijinal parçadaki fazla çıkıntılar kaldırılarak sadeleştirilmiştir.\n- Model dosyası: 1 dosya, 1 parça (215,3 × 210,4 × 58,2 mm)\n- Uyum: Honda CR-X 2. nesil (model üretim yılları 1987-1991)\nYaklaşık dış ölçüler: 215 × 210 × 58 mm.",
+    "aciklama": "- Alçaltılmış CRX'ler için tasarlanmış düşük profilli ön çamurluk eteğidir.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Orijinal parçadaki fazla çıkıntılar kaldırılarak sadeleştirilmiştir.\n- Model dosyası: 1 dosya, 1 parça (215,3 × 210,4 × 58,2 mm)\n- Uyum: Honda CR-X 2. nesil (model üretim yılları 1987-1991)\nYaklaşık dış ölçüler: 215 × 210 × 58 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th5341175-1.jpg",
@@ -499056,7 +499812,18 @@
     "lisans": {
       "tasarimci": "AirFell85",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "honda-civic-arka-raf-klipsi",
@@ -499187,8 +499954,8 @@
     "marka": [
       "Honda"
     ],
-    "baslik": "Honda CRX EE8 (VTI) tampon sinyal muhafazası (sağ)",
-    "aciklama": "- 1988-1991 CRX VTEC (EE8-EF8) tampon sinyal lambası muhafazasının yerine geçer.\n- Şeffaf bir kapak eklenerek kullanılmak üzere tasarlanmıştır.\n- Sağ taraf içindir; sol taraf için ayna simetriği de hazırlanabilir.\n- Model dosyası: 2 dosya, 2 parça (324,1 × 104,9 × 50 mm; 327,9 × 86,4 × 50,7 mm)\n- Uyum: Honda CRX VTi (EE8) (kaynakta 1988–1991 yılları belirtilir)\nYaklaşık dış ölçüler: 324 × 105 × 50 mm.",
+    "baslik": "Honda CRX EE8 (VTI) tampon sinyal muhafazası",
+    "aciklama": "- 1988-1991 CRX VTEC (EE8-EF8) tampon sinyal lambası muhafazasının yerine geçer.\n- Şeffaf bir kapak eklenerek kullanılmak üzere tasarlanmıştır.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: 2 dosya, 2 parça (324,1 × 104,9 × 50 mm; 327,9 × 86,4 × 50,7 mm)\n- Uyum: Honda CRX VTi (EE8) (kaynakta 1988–1991 yılları belirtilir)\nYaklaşık dış ölçüler: 324 × 105 × 50 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6203048-1.jpg",
@@ -499199,7 +499966,18 @@
     "lisans": {
       "tasarimci": "Ktsiou",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "honda-civic-eg-ic-mek-n-fan-adaptoru",
@@ -501896,7 +502674,7 @@
       "3TB"
     ],
     "baslik": "Yamaha XT600 (3TB) Depo Paneli Onarım Parçası",
-    "aciklama": "Yamaha XT600 3TB gövde kodlu modelin depo panelinde kırılan bölgeyi onarmak için tasarlanmış yedek parçadır.\n- Panelin sağ tarafına uygundur; sol taraf için ayna alınarak kullanılabilir.\n- Mevcut panele yapıştırılarak sabitlenir.\n- Tek parçadan oluşur; sağlam malzeme tercih edilmesi uygun olur.\nYaklaşık dış ölçüler: 53 × 24 × 24 mm.",
+    "aciklama": "Yamaha XT600 3TB gövde kodlu modelin depo panelinde kırılan bölgeyi onarmak için tasarlanmış yedek parçadır.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Mevcut panele yapıştırılarak sabitlenir.\n- Tek parçadan oluşur; sağlam malzeme tercih edilmesi uygun olur.\nYaklaşık dış ölçüler: 53 × 24 × 24 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th2117946-1.jpg",
@@ -501907,7 +502685,18 @@
     "lisans": {
       "tasarimci": "ropa26",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "yamaha-mt09-fz09-yag-doldurma-hunisi",
@@ -509741,7 +510530,7 @@
       "Mitsubishi"
     ],
     "baslik": "Mitsubishi Galant ayna köşeliği tweeter yuvası (40 mm)",
-    "aciklama": "2002 Mitsubishi Galant'ta dış ayna köşeliğinin yerine geçen, 40 mm tweeter taşıyan üçgen kapak.\n- Fabrika köşelik yuvasına oturur, kapı döşemesinde kesme gerektirmez.\n- Tweeter'i kabin içine dönük açıda konumlandırır.\n- Sağ ve sol için aynalanarak kullanılır.\n- Model dosyası: 2 dosya, 2 parça (122,3 × 96 × 46,7 mm; 43 × 33,4 × 28,5 mm)\n- Uyum: Mitsubishi Galant (kaynakta 2002 model yılı belirtilir)\nYaklaşık dış ölçüler: 122 × 96 × 47 mm.",
+    "aciklama": "2002 Mitsubishi Galant'ta dış ayna köşeliğinin yerine geçen, 40 mm tweeter taşıyan üçgen kapak.\n- Fabrika köşelik yuvasına oturur, kapı döşemesinde kesme gerektirmez.\n- Tweeter'i kabin içine dönük açıda konumlandırır.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: 2 dosya, 2 parça (122,3 × 96 × 46,7 mm; 43 × 33,4 × 28,5 mm)\n- Uyum: Mitsubishi Galant (kaynakta 2002 model yılı belirtilir)\nYaklaşık dış ölçüler: 122 × 96 × 47 mm.",
     "fiyat": "750 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th3081213-1.jpg",
@@ -509753,7 +510542,18 @@
     "lisans": {
       "tasarimci": "denisgorevich",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "mitsubishi-pajero-kolcak-kilit-mandali",
@@ -513464,14 +514264,25 @@
       "Del Sol",
       "CRX"
     ],
-    "baslik": "Honda Del Sol Arka Kanat Takozu (Sağ)",
-    "aciklama": "Honda Del Sol'un arka kanadını bagaj kapağına dayayan takozun yedeğidir.\n- Sağ taraf için çizilmiştir; aynalanarak sol taraf da elde edilir.\n- Kanadın gövdeye sürtmesini ve sesli oturmasını önler.\n- Esnek malzeme tercih edilmesi uygun olur.\n- Model dosyası: 1 dosya, 1 parça (49 × 22,1 × 16,3 mm)\n- Uyum: Honda Del Sol; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 49 × 22 × 16 mm.",
+    "baslik": "Honda Del Sol Arka Kanat Takozu",
+    "aciklama": "Honda Del Sol'un arka kanadını bagaj kapağına dayayan takozun yedeğidir.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Kanadın gövdeye sürtmesini ve sesli oturmasını önler.\n- Esnek malzeme tercih edilmesi uygun olur.\n- Model dosyası: 1 dosya, 1 parça (49 × 22,1 × 16,3 mm)\n- Uyum: Honda Del Sol; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 49 × 22 × 16 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr1494290-1.jpg",
       "https://media.pruvo3d.com/urunler/pr1494290-2.jpg",
       "https://media.pruvo3d.com/urunler/pr1494290-3.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "honda-cr-v-anahtar-koruma-kapagi",
@@ -519111,7 +519922,7 @@
       "YZF-R6"
     ],
     "baslik": "Yamaha R1 / R6 Ön Fren Hava Kanalı (Brake Duct)",
-    "aciklama": "Yamaha R1 ve R6'nın ön çatalına kelepçelenen, fren kaliperine hava yönlendiren kanaldır.\n- Aynı çatal tasarımına sahip diğer modellerde de kullanılabilir.\n- Sol taraf için model dosyası aynalanarak ikinci adet alınır.\n- Isıya dayanıklı malzeme tercih edilmesi uygun olur.\nYaklaşık dış ölçüler: 158 × 105 × 48 mm.",
+    "aciklama": "Yamaha R1 ve R6'nın ön çatalına kelepçelenen, fren kaliperine hava yönlendiren kanaldır.\n- Aynı çatal tasarımına sahip diğer modellerde de kullanılabilir.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Isıya dayanıklı malzeme tercih edilmesi uygun olur.\nYaklaşık dış ölçüler: 158 × 105 × 48 mm.",
     "fiyat": "750 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6750961-1.jpg",
@@ -519122,7 +519933,18 @@
     "lisans": {
       "tasarimci": "Kr3jzy",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "yamaha-tenere-700-garmin-zumo-aparati",
@@ -522734,7 +523556,7 @@
       "YZF-R1"
     ],
     "baslik": "Yamaha YZF-R1 Ön Grenaj Braketi (4XV-2836E / 4XV-2836A)",
-    "aciklama": "2000-2006 model Yamaha YZF-R1 ön grenajını taşıyan yan brakettir.\nOrijinal 4XV-2836E-00-00 ve 4XV-2836A-00-00 numaralı parçaların karşılığıdır; sağ taraf için hazırlanmıştır, aynalanarak sol taraf da elde edilir.\n- Grenaj iç iskeletindeki mevcut vida noktalarına oturur.\n- Kaza sonrası kırılan orijinal braketin yerine yedek olarak kullanılır.\n- Yük taşıyan bir parça olduğu için sağlam ve tok bir malzeme tercih edilmesi uygun olur.",
+    "aciklama": "2000-2006 model Yamaha YZF-R1 ön grenajını taşıyan yan brakettir.\nOrijinal 4XV-2836E-00-00 ve 4XV-2836A-00-00 numaralı parçaların karşılığıdır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Grenaj iç iskeletindeki mevcut vida noktalarına oturur.\n- Kaza sonrası kırılan orijinal braketin yerine yedek olarak kullanılır.\n- Yük taşıyan bir parça olduğu için sağlam ve tok bir malzeme tercih edilmesi uygun olur.",
     "fiyat": "675 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/mw2388856-1.jpg",
@@ -522745,7 +523567,18 @@
     "lisans": {
       "tasarimci": "KevLard",
       "tur": "CC BY-SA 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "yamaha-ck-potansiyometre-dugme-seti",
@@ -523672,7 +524505,7 @@
       "Sidekick"
     ],
     "baslik": "Suzuki Sidekick 6x9 Hoparlör Yuvası",
-    "aciklama": "Suzuki Sidekick ve Geo Tracker arka yan panellerine 6x9 oval hoparlör takmaya yarayan taşıyıcı plakadır.\nPanelin arkasına oturur, hoparlörü kaportaya değdirmeden sabitler.\nSol ve sağ taraf için aynalanarak üretilir.\n- Model dosyası: 2 dosya, 2 parça (263,5 × 142,9 × 6,3 mm; 203,2 × 44,5 × 6,3 mm)\n- Uyum: Suzuki Sidekick; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 264 × 143 × 6 mm.",
+    "aciklama": "Suzuki Sidekick ve Geo Tracker arka yan panellerine 6x9 oval hoparlör takmaya yarayan taşıyıcı plakadır.\nPanelin arkasına oturur, hoparlörü kaportaya değdirmeden sabitler.\nFiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: 2 dosya, 2 parça (263,5 × 142,9 × 6,3 mm; 203,2 × 44,5 × 6,3 mm)\n- Uyum: Suzuki Sidekick; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 264 × 143 × 6 mm.",
     "fiyat": "600 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6460255-1.jpg",
@@ -523682,7 +524515,18 @@
     "lisans": {
       "tasarimci": "CHADRACKMESHACK",
       "tur": "CC BY-SA 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "suzuki-hayabusa-debriyaj-aparati",
@@ -525071,7 +525915,7 @@
       "DL650"
     ],
     "baslik": "Suzuki V-Strom Basamak Kör Kapağı",
-    "aciklama": "Suzuki V-Strom DL650 sürücü basamağının yanındaki kauçuk kapağın yerine geçen kör kapaktır.\nŞase üzerindeki açıklığı örter, çamur ve suyun içeri girmesini engeller.\nSol ve sağ taraf için ayrı ayrı üretilir.\nYaklaşık dış ölçüler: 90 × 85 × 13 mm.",
+    "aciklama": "Suzuki V-Strom DL650 sürücü basamağının yanındaki kauçuk kapağın yerine geçen kör kapaktır.\nŞase üzerindeki açıklığı örter, çamur ve suyun içeri girmesini engeller.\nFiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\nYaklaşık dış ölçüler: 90 × 85 × 13 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th5761012-1.jpg",
@@ -525081,7 +525925,18 @@
     "lisans": {
       "tasarimci": "joeyrei",
       "tur": "CC BY 4.0"
-    }
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "suzuki-splash-anahtar-arka-kapagi",
@@ -528539,13 +529394,24 @@
       "Peugeot"
     ],
     "baslik": "Peugeot 3008 / 4008 / 5008 Ayna Üçgeni (9811661880)",
-    "aciklama": "Peugeot 3008, 4008 ve 5008 dış dikiz aynası üçgen kapak parçası. Kırılan veya kaybolan orijinalin yerine geçer, ayna tabanındaki üçgen bölgeyi temizce kapatır. Sol taraf içindir; karşı taraf için aynalanarak kullanılabilir. Orijinali lazer tarama ile modellenmiştir.\n- Peugeot 3008, Peugeot 4008 ve Peugeot 5008 ile uyumludur.\n- OEM 9811661880 referansına sadıktır.\n- Dayanıklı malzemeyle özel üretilir.",
+    "aciklama": "Peugeot 3008, 4008 ve 5008 dış dikiz aynası üçgen kapak parçası. Kırılan veya kaybolan orijinalin yerine geçer, ayna tabanındaki üçgen bölgeyi temizce kapatır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Orijinali lazer tarama ile modellenmiştir.\n- Peugeot 3008, Peugeot 4008 ve Peugeot 5008 ile uyumludur.\n- OEM 9811661880 referansına sadıktır.\n- Dayanıklı malzemeyle özel üretilir.",
     "fiyat": "1776 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dpeugeot-3008-peugeot-4008-peugeot-5008-mirror-triangle-9811661880-1.jpg",
       "https://media.pruvo3d.com/urunler/c3dpeugeot-3008-peugeot-4008-peugeot-5008-mirror-triangle-9811661880-2.jpg",
       "https://media.pruvo3d.com/urunler/c3dpeugeot-3008-peugeot-4008-peugeot-5008-mirror-triangle-9811661880-3.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "volkswagen-jetta-far-yikama-kapagi-2010-2015-5c6955109",
@@ -528555,7 +529421,7 @@
       "Jetta"
     ],
     "baslik": "Volkswagen Jetta Far Yıkama Kapağı (2010-2015, 5C6955109)",
-    "aciklama": "Volkswagen Jetta tampon far yıkama fıskiye kapağı. Kırılan veya kaybolan orijinalin yerine geçer, tampondaki fıskiye açıklığını temizce kapatır. Sol taraf içindir; karşı taraf için aynalanarak kullanılabilir. Orijinali lazer tarama ile modellenmiştir.\n- Volkswagen Jetta (2010-2015) ile uyumludur.\n- OEM 5C6955109 referansına sadıktır.\n- Dayanıklı malzemeyle özel üretilir.",
+    "aciklama": "Volkswagen Jetta tampon far yıkama fıskiye kapağı. Kırılan veya kaybolan orijinalin yerine geçer, tampondaki fıskiye açıklığını temizce kapatır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Orijinali lazer tarama ile modellenmiştir.\n- Volkswagen Jetta (2010-2015) ile uyumludur.\n- OEM 5C6955109 referansına sadıktır.\n- Dayanıklı malzemeyle özel üretilir.",
     "fiyat": "735 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dvolkswagen-jetta-headlight-washer-cover-2010-2015-5c6955109-1.jpg",
@@ -528571,7 +529437,18 @@
         "marka": "Volkswagen",
         "model": "Jetta"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "honda-accord-on-cam-yan-citasi-2021-2025",
@@ -530509,13 +531386,24 @@
       "Citroen"
     ],
     "baslik": "Citroen Saxo Arka Çamurluk Çıtası",
-    "aciklama": "Citroen Saxo arka çamurluk çıta parçası. Kırılan veya kaybolan orijinalin yerine geçer, çamurluk kenarını temizce tamamlar. Sol taraf içindir; aynalanarak sağ taraf da üretilebilir. Orijinali lazer tarama ile modellenmiştir.\n- Citroen Saxo ile uyumludur.\n- Orijinal ölçülere birebir sadıktır.\n- Dayanıklı malzemeyle özel üretilir.",
+    "aciklama": "Citroen Saxo arka çamurluk çıta parçası. Kırılan veya kaybolan orijinalin yerine geçer, çamurluk kenarını temizce tamamlar. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Orijinali lazer tarama ile modellenmiştir.\n- Citroen Saxo ile uyumludur.\n- Orijinal ölçülere birebir sadıktır.\n- Dayanıklı malzemeyle özel üretilir.",
     "fiyat": "1274 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dcitroen-saxo-rear-fender-trim-1.jpg",
       "https://media.pruvo3d.com/urunler/c3dcitroen-saxo-rear-fender-trim-2.jpg",
       "https://media.pruvo3d.com/urunler/c3dcitroen-saxo-rear-fender-trim-3.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "renault-clio-1-sol-kalorifer-izgarasi",
@@ -530524,8 +531412,8 @@
       "Renault",
       "Clio"
     ],
-    "baslik": "Renault Clio 1 Sol Kalorifer Izgarası",
-    "aciklama": "Renault Clio 1 torpido sol yan kalorifer havalandırma ızgarası. Kırılan veya kaybolan orijinalin yerine geçer, yan havalandırma açıklığını temizce tamamlar. Aynalanarak sağ taraf da üretilebilir. Orijinal ölçülerde hazırlanmıştır.\n- Renault Clio 1 ile uyumludur.\n- Orijinal ölçülere birebir sadıktır.\n- Dayanıklı malzemeyle özel üretilir.",
+    "baslik": "Renault Clio 1 Kalorifer Izgarası",
+    "aciklama": "Renault Clio 1 torpido yan kalorifer havalandırma ızgarası. Kırılan veya kaybolan orijinalin yerine geçer, yan havalandırma açıklığını temizce tamamlar. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Orijinal ölçülerde hazırlanmıştır.\n- Renault Clio 1 ile uyumludur.\n- Orijinal ölçülere birebir sadıktır.\n- Dayanıklı malzemeyle özel üretilir.",
     "fiyat": "1170 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3drenault-clio-1-first-left-heating-grill-1.jpg",
@@ -530543,7 +531431,18 @@
         "marka": "Renault",
         "model": "Clio"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "renault-clio-1-orta-kalorifer-izgarasi",
@@ -543939,13 +544838,24 @@
     "kategori": "Marin",
     "marka": [],
     "baslik": "Goiot Tradition Ambar Kapagi Icin Yedek Tutamak",
-    "aciklama": "Goiot Tradition serisi tekne ambar kapaklarinin zamanla kirilan tutamaklarinin yerine gecen yedek parca.\n- Goiot Tradition serisi kapaklarla uyumludur.\n- Sag ve sol taraf icin iki tip saglar.\n- Tek parcadan olusur.",
+    "aciklama": "Goiot Tradition serisi tekne ambar kapaklarinin zamanla kirilan tutamaklarinin yerine gecen yedek parca.\n- Goiot Tradition serisi kapaklarla uyumludur.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Tek parcadan olusur.",
     "fiyat": "525 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/mw710641-1-v3.jpg",
       "https://media.pruvo3d.com/urunler/mw710641-2.jpg"
     ],
-    "altkategori": "Güverte ve Donanım"
+    "altkategori": "Güverte ve Donanım",
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "yelkenli-korkuluk-olta-tutucusu",
@@ -558854,7 +559764,7 @@
     "kategori": "Marin",
     "marka": [],
     "baslik": "FeelFree Kayak Unibar Kilit Braketi",
-    "aciklama": "FeelFree kayak unibar sistemi için yedek kol kilidi/montaj braketi.\n- FeelFree kayak unibar sistemine özeldir.\n- Menteşe noktasında esneme gerektirdiği için tok ve dayanıklı malzemeyle üretilir.\n- Sağ taraf (R/H) braketidir; sol taraf için ayna simetrik versiyonu mevcuttur.\nYaklaşık dış ölçüler: 117 × 38 × 22 mm.",
+    "aciklama": "FeelFree kayak unibar sistemi için yedek kol kilidi/montaj braketi.\n- FeelFree kayak unibar sistemine özeldir.\n- Menteşe noktasında esneme gerektirdiği için tok ve dayanıklı malzemeyle üretilir.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\nYaklaşık dış ölçüler: 117 × 38 × 22 mm.",
     "fiyat": "750 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th4096707-1.jpg",
@@ -558867,7 +559777,18 @@
       "tasarimci": "jonnyg30",
       "tur": "CC BY 4.0"
     },
-    "altkategori": "Kano ve Kayak"
+    "altkategori": "Kano ve Kayak",
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "marin-guverte-kablo-gecis-rakoru",
@@ -569154,8 +570075,8 @@
     "marka": [
       "Volvo"
     ],
-    "baslik": "Volvo 340 Ön Izgara Alt Bağlantısı (Sağ)",
-    "aciklama": "Volvo 340'ın ön ızgarasını alt taraftan gövdeye bağlayan parçadır. Kırılan orijinal yüzünden ızgaranın alt kenarı boşta kalır, sürüşte titrer ve öne doğru açılır. Bu parça orijinalinden biraz daha kalın gövdeyle üretilir; mevcut cıvatayla yerine takılır. Sağ (yolcu) taraf içindir, sol taraf için ayna görüntüsü üretilir. Dış ortam koşullarına dayanıklı sert malzemeyle üretilir.\n- Model dosyası: 1 dosya, 1 parça (35 × 33 × 8 mm)\n- Uyum: Volvo 300 serisi (model üretim yılları 1976-1991)\nYaklaşık dış ölçüler: 35 × 33 × 8 mm.",
+    "baslik": "Volvo 340 Ön Izgara Alt Bağlantısı",
+    "aciklama": "Volvo 340'ın ön ızgarasını alt taraftan gövdeye bağlayan parçadır. Kırılan orijinal yüzünden ızgaranın alt kenarı boşta kalır, sürüşte titrer ve öne doğru açılır. Bu parça orijinalinden biraz daha kalın gövdeyle üretilir; mevcut cıvatayla yerine takılır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Sağ taraf yolcu tarafıdır. Dış ortam koşullarına dayanıklı sert malzemeyle üretilir.\n- Model dosyası: 1 dosya, 1 parça (35 × 33 × 8 mm)\n- Uyum: Volvo 300 serisi (model üretim yılları 1976-1991)\nYaklaşık dış ölçüler: 35 × 33 × 8 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th7272944-1.jpg",
@@ -569171,7 +570092,18 @@
       {
         "marka": "Volvo"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "volvo-v40-bardaklik-pivot-klipsi",
@@ -570011,7 +570943,7 @@
       "Toyota"
     ],
     "baslik": "Toyota 4Runner Koltuk Sırtlık Eğim Kolu (2. Nesil)",
-    "aciklama": "İkinci nesil 4Runner'ın ön koltuğunda sırtlık eğimini ayarlayan kolun yedeğidir. Yıllar içinde kırılan ya da dişleri sıyrılan orijinalin yerine geçer; koltuk sırtlığı yeniden kademeli olarak ayarlanabilir hale gelir. Koltuk mekanizmasındaki mevcut mile oturur, ek parça gerektirmez. Sol ve sağ koltuk için ayrı ayrı üretilebilir. Kabin sıcaklığına dayanıklı sert malzemeyle üretilir.\n- Model dosyası: 1 dosya, 1 parça (65 × 30 × 30 mm)\n- Uyum: Toyota 4Runner; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 65 × 30 × 30 mm.",
+    "aciklama": "İkinci nesil 4Runner'ın ön koltuğunda sırtlık eğimini ayarlayan kolun yedeğidir. Yıllar içinde kırılan ya da dişleri sıyrılan orijinalin yerine geçer; koltuk sırtlığı yeniden kademeli olarak ayarlanabilir hale gelir. Koltuk mekanizmasındaki mevcut mile oturur, ek parça gerektirmez. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Kabin sıcaklığına dayanıklı sert malzemeyle üretilir.\n- Model dosyası: 1 dosya, 1 parça (65 × 30 × 30 mm)\n- Uyum: Toyota 4Runner; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 65 × 30 × 30 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6543994-1.jpg",
@@ -570027,7 +570959,18 @@
       {
         "marka": "Toyota"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "toyota-mr2-spyder-bagaj-kilit-acma-kolu",
@@ -571115,7 +572058,7 @@
       "Toyota"
     ],
     "baslik": "Toyota Celica Pandizot Kelepçesi (1994-1999)",
-    "aciklama": "Altıncı nesil Celica'da arka pandizotu yerinde tutan kelepçenin yedeğidir; orijinal karşılığı 64323-20061'dir. Kırılan ya da eksik olan orijinal yüzünden pandizot oturmaz ve bagaj kapağıyla birlikte kalkmaz. Sağ ve sol taraf için ayrı ayrı üretilebilir. Yüksek dayanımlı malzemeyle üretilir.\n- Model dosyası: 1 dosya, 1 parça (30,6 × 25,3 × 19,1 mm)\n- Uyum: Toyota Celica 6. nesil (kaynakta 1994-1999 model yılı belirtilir)\nYaklaşık dış ölçüler: 31 × 25 × 19 mm.",
+    "aciklama": "Altıncı nesil Celica'da arka pandizotu yerinde tutan kelepçenin yedeğidir; orijinal karşılığı 64323-20061'dir. Kırılan ya da eksik olan orijinal yüzünden pandizot oturmaz ve bagaj kapağıyla birlikte kalkmaz. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Yüksek dayanımlı malzemeyle üretilir.\n- Model dosyası: 1 dosya, 1 parça (30,6 × 25,3 × 19,1 mm)\n- Uyum: Toyota Celica 6. nesil (kaynakta 1994-1999 model yılı belirtilir)\nYaklaşık dış ölçüler: 31 × 25 × 19 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th4883440-1.jpg",
@@ -571133,7 +572076,18 @@
       {
         "marka": "Toyota"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "toyota-ceki-kancasi-saklama-aparati",
@@ -571547,8 +572501,8 @@
       "Volvo",
       "XC90"
     ],
-    "baslik": "Volvo XC90 Bagaj Örtüsü Mandalı (Sağ)",
-    "aciklama": "2003-2014 XC90'ın bagaj örtüsünü yan panele kilitleyen sağ mandalın yedeği; orijinal karşılığı 39984225'tir. Kopan mandal yüzünden örtü yerinde durmaz; bu parça örtünün ucuna geçerek yuvaya kilitlenir. Ayna görüntüsü alındığında sol taraf mandalı olarak da kullanılır. Yüksek dayanımlı malzemeyle üretilir.\nYaklaşık dış ölçüler: 52 × 45 × 23 mm.",
+    "baslik": "Volvo XC90 Bagaj Örtüsü Mandalı",
+    "aciklama": "2003-2014 XC90'ın bagaj örtüsünü yan panele kilitleyen mandalın yedeği; sağ tarafın orijinal karşılığı 39984225'tir. Kopan mandal yüzünden örtü yerinde durmaz; bu parça örtünün ucuna geçerek yuvaya kilitlenir. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Yüksek dayanımlı malzemeyle üretilir.\nYaklaşık dış ölçüler: 52 × 45 × 23 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6520159-1.jpg"
@@ -571567,7 +572521,18 @@
         "marka": "Volvo",
         "model": "XC90"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "toyota-corolla-cross-orta-konsol-rafi",
@@ -595696,7 +596661,7 @@
       "Astra GTC"
     ],
     "baslik": "Opel Astra GTC Kaput Destek Mesnedi",
-    "aciklama": "Opel Astra GTC kaput destek çubuğunun mesnet parçası (sağ taraf; sol için aynalanabilir). Eski parçanın üzerine oturarak orijinal klipslerin yeniden kullanılmasını sağlar.\nYerine geçmeli yedek parça.\n- Model dosyası: 2 alternatif sürüm, her sürüm 1 parça (sürüm 1: 67,5 × 29,2 × 22 mm; sürüm 2: 67,5 × 30 × 29,2 mm); siparişte sürüm belirtin\n- Uyum: Opel Astra GTC; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 68 × 30 × 29 mm.",
+    "aciklama": "Opel Astra GTC kaput destek çubuğunun mesnet parçası. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Eski parçanın üzerine oturarak orijinal klipslerin yeniden kullanılmasını sağlar.\nYerine geçmeli yedek parça.\n- Model dosyası: 2 alternatif sürüm, her sürüm 1 parça (sürüm 1: 67,5 × 29,2 × 22 mm; sürüm 2: 67,5 × 30 × 29,2 mm); siparişte sürüm belirtin\n- Uyum: Opel Astra GTC; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 68 × 30 × 29 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th6638337-1.jpg",
@@ -595714,7 +596679,18 @@
         "marka": "Opel",
         "model": "Astra GTC"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "opel-vectra-b-corsa-c-arka-cam-krikosu-onarim-kiti",
@@ -596604,8 +597580,8 @@
       "Volvo",
       "C70"
     ],
-    "baslik": "Volvo C70 Cabrio Güneşlik Braketi (Sol)",
-    "aciklama": "Volvo C70 I cabrio modelinde sol taraf güneşlik braketi. Kırılan orijinalin yerine geçer; sağ taraf için aynalanarak üretilebilir.\nIsıya dayanıklı malzemeyle üretilir.\n- Model dosyası: 2 dosya, 2 parça (73,2 × 39,4 × 14,4 mm; 65,7 × 39,4 × 14,4 mm)\n- Uyum: Volvo C70; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 73 × 39 × 14 mm.",
+    "baslik": "Volvo C70 Cabrio Güneşlik Braketi",
+    "aciklama": "Volvo C70 I cabrio modelinde güneşlik braketi. Kırılan orijinalin yerine geçer. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\nIsıya dayanıklı malzemeyle üretilir.\n- Model dosyası: 2 dosya, 2 parça (73,2 × 39,4 × 14,4 mm; 65,7 × 39,4 × 14,4 mm)\n- Uyum: Volvo C70; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 73 × 39 × 14 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th4765708-1.jpg",
@@ -596622,7 +597598,18 @@
         "marka": "Volvo",
         "model": "C70"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "volvo-v70-bagaj-perdesi-serbest-birakma-dugmesi",
@@ -596937,7 +597924,7 @@
       "Volvo"
     ],
     "baslik": "Volvo Bagaj Perdesi (Cargo Screen) Braketi",
-    "aciklama": "Volvo station wagon modellerinde bagaj bölme perdesini (cargo screen) tutan braket. Kırılan orijinal braketin yerine geçer; sadeleştirilmiş sol taraf tasarımıdır (sağ taraf için aynalanabilir).\nDayanıklı malzemeyle üretilir.\n- Model dosyası: 1 dosya, 1 parça (43 × 36,4 × 14,3 mm)\n- Uyum: Volvo; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 43 × 36 × 14 mm.",
+    "aciklama": "Volvo station wagon modellerinde bagaj bölme perdesini (cargo screen) tutan braket. Kırılan orijinal braketin yerine geçer; sadeleştirilmiş tasarımdır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\nDayanıklı malzemeyle üretilir.\n- Model dosyası: 1 dosya, 1 parça (43 × 36,4 × 14,3 mm)\n- Uyum: Volvo; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 43 × 36 × 14 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th5173001-1.jpg",
@@ -596952,7 +597939,18 @@
       {
         "marka": "Volvo"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "volvo-s80-bagaj-ucgen-reflektor-mandali",
@@ -598139,7 +599137,7 @@
       "408"
     ],
     "baslik": "Peugeot 408 Yan Ayna Panel Kapağı",
-    "aciklama": "Peugeot 408 (2012) sağ yan dikiz aynasının panel kapağı (parça no 9670916977). Kırılan ya da eksik orijinal panelin yerine geçer. Sol taraf için ayna görüntüsü olarak da üretilebilir.\nDoğrudan güneşe maruz kaldığı için ASA gibi dayanıklı bir malzemeyle üretilir.\n- Model dosyası: 1 dosya, 1 parça (178,8 × 54,3 × 21,1 mm)\n- Uyum: Peugeot 408 (kaynakta 2012 model yılı belirtilir)\nYaklaşık dış ölçüler: 179 × 54 × 21 mm.",
+    "aciklama": "Peugeot 408 (2012) yan dikiz aynasının panel kapağı (sağ taraf parça no 9670916977). Kırılan ya da eksik orijinal panelin yerine geçer. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\nDoğrudan güneşe maruz kaldığı için ASA gibi dayanıklı bir malzemeyle üretilir.\n- Model dosyası: 1 dosya, 1 parça (178,8 × 54,3 × 21,1 mm)\n- Uyum: Peugeot 408 (kaynakta 2012 model yılı belirtilir)\nYaklaşık dış ölçüler: 179 × 54 × 21 mm.",
     "fiyat": "525 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th7054465-1.jpg",
@@ -598158,7 +599156,18 @@
         "marka": "Peugeot",
         "model": "408"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "peugeot-106-radyo-yeri-kor-kapagi",
@@ -602390,7 +603399,7 @@
       "Renault"
     ],
     "baslik": "Renault Captur Port Bagaj Lastik Tapası",
-    "aciklama": "Renault Captur tavan port bagajının montaj noktasındaki lastik tapa. Sol ve sağ için aynalanabilir; kaybolan orijinalin yerine geçer.\n- Model dosyası: 1 dosya, 1 parça (124 × 25,5 × 6 mm)\n- Uyum: Renault Captur; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 124 × 26 × 6 mm.",
+    "aciklama": "Renault Captur tavan port bagajının montaj noktasındaki lastik tapa. Kaybolan orijinalin yerine geçer. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: 1 dosya, 1 parça (124 × 25,5 × 6 mm)\n- Uyum: Renault Captur; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 124 × 26 × 6 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th4438510-1.jpg",
@@ -602406,7 +603415,18 @@
       {
         "marka": "Renault"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "renault-trafic-2-arka-kapi-vida-tapasi",
@@ -607405,7 +608425,7 @@
       "Renault"
     ],
     "baslik": "Renault Modus Elektrikli Cam Sürgüsü",
-    "aciklama": "Renault Modus elektrikli cam kaldırma mekanizmasının kırılan sürgü/klips parçası. Sağ taraf için tasarlanmıştır; sol taraf için ayna simetriği alınarak üretilebilir.\n- Model dosyası: 1 dosya, 1 parça (78 × 38 × 23 mm)\n- Uyum: Renault Modus; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 78 × 38 × 23 mm.",
+    "aciklama": "Renault Modus elektrikli cam kaldırma mekanizmasının kırılan sürgü/klips parçası. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: 1 dosya, 1 parça (78 × 38 × 23 mm)\n- Uyum: Renault Modus; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 78 × 38 × 23 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th3761693-1.jpg",
@@ -607420,7 +608440,18 @@
       {
         "marka": "Renault"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "renault-4l-kaput-destek-cubugu-klipsi",
@@ -607550,7 +608581,7 @@
       "Clio"
     ],
     "baslik": "Renault Clio 1 Kapı Kolu Destek Parçası",
-    "aciklama": "Renault Clio 1 (1996 model yılı ve sonrası) iç kapı kolu mekanizması için destek/gövde parçası. Ön veya arka, sol ya da sağ kapıya ayna simetriğiyle uyumludur; kırılan orijinal desteğin yerine takılır.\n- Model dosyası: 1 dosya, 1 parça (108 × 63,5 × 28,8 mm)\n- Uyum: Renault Clio 1 (kaynakta 1996 model yılı belirtilir)\nYaklaşık dış ölçüler: 108 × 64 × 29 mm.",
+    "aciklama": "Renault Clio 1 (1996 model yılı ve sonrası) iç kapı kolu mekanizması için destek/gövde parçası. Ön veya arka kapıda kullanılır; kırılan orijinal desteğin yerine takılır. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: 1 dosya, 1 parça (108 × 63,5 × 28,8 mm)\n- Uyum: Renault Clio 1 (kaynakta 1996 model yılı belirtilir)\nYaklaşık dış ölçüler: 108 × 64 × 29 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th4277446-1.jpg",
@@ -607569,7 +608600,18 @@
         "marka": "Renault",
         "model": "Clio"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "renault-scenic-2-silecek-adaptoru",
@@ -616288,8 +617330,8 @@
       "Ford",
       "Focus"
     ],
-    "baslik": "Ford Focus MK1 Far Yıkama Fıskiyesi Kapağı (Sağ)",
-    "aciklama": "Ford Focus MK1 ksenon far yıkama fıskiyesi kapağıdır (sağ taraf).\nEksik veya kırık orijinal kapağın yerine geçer.\nSol taraf için aynalanmış sürümü de üretilebilir; dayanıklı malzemeyle üretilir.\n- Uyum: Ford Focus 1. nesil (model üretim yılları 1998-2007)\nYaklaşık dış ölçüler: 66 × 39 × 25 mm.",
+    "baslik": "Ford Focus MK1 Far Yıkama Fıskiyesi Kapağı",
+    "aciklama": "Ford Focus MK1 ksenon far yıkama fıskiyesi kapağıdır.\nEksik veya kırık orijinal kapağın yerine geçer.\nDayanıklı malzemeyle üretilir. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Uyum: Ford Focus 1. nesil (model üretim yılları 1998-2007)\nYaklaşık dış ölçüler: 66 × 39 × 25 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th7216404-1.jpg",
@@ -616307,7 +617349,18 @@
         "marka": "Ford",
         "model": "Focus"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "ford-escape-govde-klips-sokme-aleti",
@@ -642091,7 +643144,7 @@
       "Flex"
     ],
     "baslik": "Ford Flex Dış Kaplama Klipsi",
-    "aciklama": "Ford Flex arka bagaj kapağı dış kaplamasını gövdeye sabitleyen klipstir.\nSol taraf için tasarlanmıştır, sağ taraf için ayna simetriği alınabilir.\nMevcut montaj noktasına doğrudan takılır.\n- Uyum: Ford Flex; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 50 × 18 × 16 mm.",
+    "aciklama": "Ford Flex arka bagaj kapağı dış kaplamasını gövdeye sabitleyen klipstir.\nFiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\nMevcut montaj noktasına doğrudan takılır.\n- Uyum: Ford Flex; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 50 × 18 × 16 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th3696229-1.jpg",
@@ -642105,7 +643158,18 @@
         "marka": "Ford",
         "model": "Flex"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "ford-fiesta-mk6-havalandirma-kanatciklari",
@@ -644617,8 +645681,8 @@
       "Ford",
       "Transit"
     ],
-    "baslik": "Ford Transit Cam Perdesi Bağlantı Mafsalı (Sağ)",
-    "aciklama": "Ford Transit ve benzeri modellerde cam güneşlik/perde sistemi için bağlantı mafsalıdır, sağ taraf içindir.\nSol taraf için ayna alınarak üretilebilir.\nMevcut perde çıtasına doğrudan takılır.\n- Model dosyası: 1 dosya, 1 parça (25 × 23,5 × 8,1 mm)\n- Uyum: Ford Transit; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 25 × 24 × 8 mm.",
+    "baslik": "Ford Transit Cam Perdesi Bağlantı Mafsalı",
+    "aciklama": "Ford Transit ve benzeri modellerde cam güneşlik/perde sistemi için bağlantı mafsalıdır.\nFiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\nMevcut perde çıtasına doğrudan takılır.\n- Model dosyası: 1 dosya, 1 parça (25 × 23,5 × 8,1 mm)\n- Uyum: Ford Transit; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 25 × 24 × 8 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th5999022-1.jpg",
@@ -644638,7 +645702,18 @@
         "marka": "Ford",
         "model": "Transit"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "ford-fiesta-mk6-fren-yakit-hatti-klipsi",
@@ -650537,7 +651612,7 @@
       "Focus ST"
     ],
     "baslik": "Ford Focus ST/RS A Sütunu Performans Cihazı Montu",
-    "aciklama": "Ford Focus ST ve RS A sütununa (ön cam kenarı) takılan performans göstergesi montudur.\nSol ve sağ direksiyon araçlar için uyarlanmış farklı sürümleri bulunur.\nKapı lastiği altına sıkışarak sabit, ayarlanabilir bir konum sunar.\n- Model dosyası: 1 dosya, 1 parça (98,8 × 87,9 × 33,7 mm)\n- Uyum: Ford Focus ST/RS; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 99 × 88 × 34 mm.",
+    "aciklama": "Ford Focus ST ve RS A sütununa (ön cam kenarı) takılan performans göstergesi montudur.\nFiyat 1 adet içindir; sipariş verirken direksiyon yönünü (Sol / Sağ) seçin.\nKapı lastiği altına sıkışarak sabit, ayarlanabilir bir konum sunar.\n- Model dosyası: 1 dosya, 1 parça (98,8 × 87,9 × 33,7 mm)\n- Uyum: Ford Focus ST/RS; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 99 × 88 × 34 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th3922404-1.jpg",
@@ -650559,7 +651634,18 @@
         "marka": "Ford",
         "model": "Focus ST"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Direksiyon"
   },
   {
     "id": "ford-f150-2004-2008-konsol-organizeri",
@@ -659859,7 +660945,7 @@
       "555C"
     ],
     "baslik": "Ford 555C Backhoe Ön Pencere Kolu",
-    "aciklama": "Ford 555C iş makinesinin sağ ön penceresinde kullanılan kilit kolu/mandalıdır.\nSol taraf için ayna simetriği alınarak kullanılabilir.\nOrijinal mekanizmaya doğrudan alternatif bir servis parçasıdır.\n- Model dosyası: 1 dosya, 2 parça (180,2 × 57,1 × 52,3 mm; 75 × 28,2 × 28,2 mm)\n- Uyum: Ford 555C kazıcı yükleyici; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 180 × 77 × 62 mm.",
+    "aciklama": "Ford 555C iş makinesinin ön penceresinde kullanılan kilit kolu/mandalıdır.\nFiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\nOrijinal mekanizmaya doğrudan alternatif bir servis parçasıdır.\n- Model dosyası: 1 dosya, 2 parça (180,2 × 57,1 × 52,3 mm; 75 × 28,2 × 28,2 mm)\n- Uyum: Ford 555C kazıcı yükleyici; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 180 × 77 × 62 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr334572-1.jpg",
@@ -659878,7 +660964,18 @@
         "marka": "Ford",
         "model": "555C"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "f150-transponder-anahtar-kapak-kilidi",
@@ -721068,7 +722165,7 @@
       "K100"
     ],
     "baslik": "Sinyal Anahtarı Düğmesi (BMW K100 Uyumlu)",
-    "aciklama": "BMW K100 gidon sinyal anahtarının kırılan düğme parçasının yedeğidir.\n- Depoya çarpma sonucu kırılan orijinal düğmenin yerine takılır.\n- Sağ ve sol taraf için ayna alınarak kullanılabilir.\n- Siparişe göre özel tasarım üretimle hazırlanır.\nYaklaşık dış ölçüler: 27 × 25 × 13 mm.",
+    "aciklama": "BMW K100 gidon sinyal anahtarının kırılan düğme parçasının yedeğidir.\n- Depoya çarpma sonucu kırılan orijinal düğmenin yerine takılır.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Siparişe göre özel tasarım üretimle hazırlanır.\nYaklaşık dış ölçüler: 27 × 25 × 13 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th3240741-1.jpg",
@@ -721085,7 +722182,18 @@
         "marka": "BMW",
         "model": "K100"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "bmw-i3-uyumlu-ikaz-ucgeni-tutucusu",
@@ -722657,7 +723765,7 @@
       "R1200GS"
     ],
     "baslik": "LED Sis Farı Mesnedi (BMW R1200GS LC K50 Uyumlu)",
-    "aciklama": "BMW R1200GS LC K50 üzerine LED sis farı monte etmek için mesnettir.\n- Sol taraf için tasarlanmıştır, sağ taraf için ayna alınabilir.\n- Kararlılık için sağlam yapıda üretilir.\n- Siparişe göre özel tasarım üretimle hazırlanır.\nYaklaşık dış ölçüler: 100 × 43 × 34 mm.",
+    "aciklama": "BMW R1200GS LC K50 üzerine LED sis farı monte etmek için mesnettir.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Kararlılık için sağlam yapıda üretilir.\n- Siparişe göre özel tasarım üretimle hazırlanır.\nYaklaşık dış ölçüler: 100 × 43 × 34 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th3804369-1.jpg",
@@ -722673,7 +723781,18 @@
         "marka": "BMW",
         "model": "R1200GS"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "bmw-e46-uyumlu-sis-fari-izgarasi",
@@ -726327,7 +727446,7 @@
       "E36"
     ],
     "baslik": "Arka Cam Köşe Parçası (BMW E36 4 Kapı Uyumlu)",
-    "aciklama": "BMW E36 sedan arka cam rayındaki düşen köşe parçasının yedeğidir.\n- Raya geçmeli takılır, yapıştırıcı gerektirmez.\n- Sağ ve sol için aynalanarak kullanılır.\n- Siparişe göre özel tasarım üretimle hazırlanır.\n- Model dosyası: 1 dosya, 1 parça (31 × 31 × 9,4 mm)\n- Uyum: BMW E36 (model üretim yılları 1990-2000)\nYaklaşık dış ölçüler: 31 × 31 × 9 mm.",
+    "aciklama": "BMW E36 sedan arka cam rayındaki düşen köşe parçasının yedeğidir.\n- Raya geçmeli takılır, yapıştırıcı gerektirmez.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Siparişe göre özel tasarım üretimle hazırlanır.\n- Model dosyası: 1 dosya, 1 parça (31 × 31 × 9,4 mm)\n- Uyum: BMW E36 (model üretim yılları 1990-2000)\nYaklaşık dış ölçüler: 31 × 31 × 9 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th4921982-1.jpg",
@@ -726343,7 +727462,18 @@
         "marka": "BMW",
         "model": "E36"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "bmw-e92-uyumlu-kabloszu-sarj-yuvasi",
@@ -727483,7 +728613,7 @@
       "R1200GS"
     ],
     "baslik": "LED Sis Farı Montaj Braketi (BMW R1200GS K25 Uyumlu)",
-    "aciklama": "BMW R1200GS K25'e LED spot/sis farı bağlayan brakettir.\n- Sol taraf içindir; sağ için aynalanarak üretilir.\n- Dayanıklı üretilir.\n- Siparişe göre özel tasarım üretimle hazırlanır.\nYaklaşık dış ölçüler: 226 × 68 × 22 mm.",
+    "aciklama": "BMW R1200GS K25'e LED spot/sis farı bağlayan brakettir.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Dayanıklı üretilir.\n- Siparişe göre özel tasarım üretimle hazırlanır.\nYaklaşık dış ölçüler: 226 × 68 × 22 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/th3608741-1.jpg",
@@ -727503,7 +728633,18 @@
         "marka": "BMW",
         "model": "R1200GS"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "bmw-f10-uyumlu-qi-adaptor-plakasi",
@@ -732814,7 +733955,7 @@
       "Z4"
     ],
     "baslik": "Havalandırma Izgarası Yön Dili (BMW Z4 ve Benzeri Uyumlu)",
-    "aciklama": "Havalandırma ızgarası kanatlarını yönlendirmeye yarayan yedek dildir.\n- Kırılan orijinal yön dilinin yerine takılır.\n- Orta / sağ / sol ızgara konumları için varyantlıdır; BMW Z4 için tasarlanmış olup birçok modele uyar.\n- Olduğu gibi üretilir; siparişe göre özel tasarım üretimle hazırlanır.",
+    "aciklama": "Havalandırma ızgarası kanatlarını yönlendirmeye yarayan yedek dildir.\n- Kırılan orijinal yön dilinin yerine takılır.\n- BMW Z4 için tasarlanmış olup birçok modele uyar. Fiyat 1 adet içindir; sipariş verirken ızgara konumunu (Sol / Orta / Sağ) seçin.\n- Olduğu gibi üretilir; siparişe göre özel tasarım üretimle hazırlanır.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/mw1719835-1.jpg",
@@ -732831,7 +733972,22 @@
         "marka": "BMW",
         "model": "Z4"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Orta",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Konum"
   },
   {
     "id": "bmw-m20-uyumlu-180-derece-hortum-dirsegi-16mm",
@@ -734376,8 +735532,8 @@
       "BMW",
       "F650GS"
     ],
-    "baslik": "Far Anahtarı İç Klipsi Sol (BMW F650 GS 2004 Uyumlu)",
-    "aciklama": "BMW F650 GS (2004; 2007'ye kadar benzer) sol far anahtarının iç mekanizma klipsidir.\n- Orijinal parçadan birebir kopyalanmıştır.\n- Sağ taraf için aynalanmış üretim yapılabilir (sipariş notunda belirtin).\n- Siparişe göre özel tasarım üretimle hazırlanır.",
+    "baslik": "Far Anahtarı İç Klipsi (BMW F650 GS 2004 Uyumlu)",
+    "aciklama": "BMW F650 GS (2004; 2007'ye kadar benzer) far anahtarının iç mekanizma klipsidir.\n- Orijinal parçadan birebir kopyalanmıştır.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Siparişe göre özel tasarım üretimle hazırlanır.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/mw2028353-1.jpg"
@@ -734388,7 +735544,18 @@
         "marka": "BMW",
         "model": "F650GS"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "bmw-f800-uyumlu-far-modifikasyon-cercevesi",
@@ -774155,7 +775322,7 @@
       "Navara"
     ],
     "baslik": "Nissan Frontier Navara Gen 2 Üst Trim Parçası",
-    "aciklama": "Nissan Frontier Navara Gen 2 için üst trim parçası. Kapı hattına uyumlu, sağ ve sol yön seçeneğiyle özel üretilir.\n- Araca uygun dış trim parçasıdır.\n- Montajı mevcut yuvasına göre yapılır.\n- Sağ ve sol yön varyantları görülebilir.\n- Model dosyası: 2 dosya, 2 parça (2 adet 161,7 × 35,6 × 27,1 mm)\n- Uyum: Nissan Frontier (kaynakta 2005-2020 model yılları belirtilir); Nissan Navara (kaynakta 2006-2015 model yılları belirtilir)\nYaklaşık dış ölçüler: 162 × 36 × 27 mm.",
+    "aciklama": "Nissan Frontier Navara Gen 2 için üst trim parçası. Kapı hattına uyumlu olarak özel üretilir.\n- Araca uygun dış trim parçasıdır.\n- Montajı mevcut yuvasına göre yapılır.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: 2 dosya, 2 parça (2 adet 161,7 × 35,6 × 27,1 mm)\n- Uyum: Nissan Frontier (kaynakta 2005-2020 model yılları belirtilir); Nissan Navara (kaynakta 2006-2015 model yılları belirtilir)\nYaklaşık dış ölçüler: 162 × 36 × 27 mm.",
     "fiyat": "675 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/nissan-frontier-navara-gen-2-st-trim-par-as-1.jpg",
@@ -774175,7 +775342,18 @@
         "marka": "Nissan",
         "model": "Navara"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "nissan-gt-r-r34-arka-stop-seti",
@@ -873701,7 +874879,7 @@
       "BMW"
     ],
     "baslik": "BMW F32 3 Serisi Ön Tampon Far Yıkama Kapağı",
-    "aciklama": "BMW F32 3 Serisi aracınızın ön tamponunda bulunan far yıkama sistemi için özel tasarım üretim kapak. Kayıp veya hasarlı orijinal parçalarınızın yerine estetik bir çözüm sunar.\n\n- Aracınızın ön tamponu ile tam uyumlu yapı.\n- Far yıkama mekanizmasını dış etkenlerden korur.\n- Montajı kolaydır, boyanabilir yüzeye sahiptir.\n- İhtiyaca göre sağ veya sol taraf için tercih edilebilir.",
+    "aciklama": "BMW F32 3 Serisi aracınızın ön tamponunda bulunan far yıkama sistemi için özel tasarım üretim kapak. Kayıp veya hasarlı orijinal parçalarınızın yerine estetik bir çözüm sunar.\n\n- Aracınızın ön tamponu ile tam uyumlu yapı.\n- Far yıkama mekanizmasını dış etkenlerden korur.\n- Montajı kolaydır, boyanabilir yüzeye sahiptir.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.",
     "fiyat": "1200 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/bmw-f32-3-serisi-n-tampon-far-y-kama-kapa-1.jpg",
@@ -873714,7 +874892,18 @@
       {
         "marka": "BMW"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "audi-q5-n-tampon-far-y-kama-kapa",
@@ -909535,7 +910724,7 @@
       "A6"
     ],
     "baslik": "Audi C5 (A6 4.2) Far Bağlantı Braketi — 8D0 947 453 / 454",
-    "aciklama": "Audi C5 (A6 / allroad, özellikle 4.2) farlarının kırılan bağlantı/tutucu braketlerinin özel üretim yedeği. Yıllanmış plastik far kulakları kırıldığında far gövdede oynar; bu braketler farı yeniden sağlam ve doğru konumda tutar. Diğer bazı modellere de uyabilir.\n\nSağ ve sol için ayrı parça üretilir:\n• 8D0 947 453 — Sağ / yolcu tarafı\n• 8D0 947 454 — Sol / sürücü tarafı\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir. Sipariş ederken hangi tarafı istediğinizi belirtin.\n- Model dosyası: sağ taraf için 2 alternatif sürüm, her sürüm 1 parça (sürüm 1: 56,9 × 27,6 × 10,9 mm; sürüm 2: 56,9 × 27,6 × 10,9 mm) + sol taraf için 2 alternatif sürüm, her sürüm 1 parça (sürüm 1: 56,9 × 27,6 × 10,9 mm; sürüm 2: 56,9 × 27,6 × 10,9 mm); siparişte sürüm belirtin\n- Uyum: Audi A6 (C5) (model üretim yılları 1997-2005)\n\nYaklaşık dış ölçüler: 57 × 28 × 11 mm.",
+    "aciklama": "Audi C5 (A6 / allroad, özellikle 4.2) farlarının kırılan bağlantı/tutucu braketlerinin özel üretim yedeği. Yıllanmış plastik far kulakları kırıldığında far gövdede oynar; bu braketler farı yeniden sağlam ve doğru konumda tutar. Diğer bazı modellere de uyabilir.\n\nSağ ve sol için ayrı parça üretilir:\n• 8D0 947 453 — Sağ / yolcu tarafı\n• 8D0 947 454 — Sol / sürücü tarafı\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: sağ taraf için 2 alternatif sürüm, her sürüm 1 parça (sürüm 1: 56,9 × 27,6 × 10,9 mm; sürüm 2: 56,9 × 27,6 × 10,9 mm) + sol taraf için 2 alternatif sürüm, her sürüm 1 parça (sürüm 1: 56,9 × 27,6 × 10,9 mm; sürüm 2: 56,9 × 27,6 × 10,9 mm); siparişte sürüm belirtin\n- Uyum: Audi A6 (C5) (model üretim yılları 1997-2005)\n\nYaklaşık dış ölçüler: 57 × 28 × 11 mm.",
     "fiyat": "975 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/audi-c5-far-braketi-8d0-947-453-454-1.jpg",
@@ -909554,7 +910743,18 @@
         "marka": "Audi",
         "model": "A6"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "audi-27t-bipipe-tutucu",
@@ -910096,8 +911296,8 @@
       "Audi",
       "A3"
     ],
-    "baslik": "Audi A3 Bagaj Rafı (Şapka) Tutucu Mesnedi — Sağ",
-    "aciklama": "Audi A3 arka bagaj rafını (şapka/parcel shelf) yanından tutan sağ taraf mesnedin özel üretim yedeği. Kırılan orijinal küçük plastik parça yüzünden rafın bir ucu boşta kalır ve tıkırdar; bu mesnet rafı yeniden yerine sabitler.\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir. (Sağ taraf içindir; sol taraf da gerekiyorsa belirtin.)\n- Model dosyası: 1 dosya, 1 parça (64 × 45,7 × 22,5 mm)\n- Uyum: Audi A3; üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 64 × 46 × 22 mm.",
+    "baslik": "Audi A3 Bagaj Rafı (Şapka) Tutucu Mesnedi",
+    "aciklama": "Audi A3 arka bagaj rafını (şapka/parcel shelf) yanından tutan mesnedin özel üretim yedeği. Kırılan orijinal küçük plastik parça yüzünden rafın bir ucu boşta kalır ve tıkırdar; bu mesnet rafı yeniden yerine sabitler.\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n- Model dosyası: 1 dosya, 1 parça (64 × 45,7 × 22,5 mm)\n- Uyum: Audi A3; üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 64 × 46 × 22 mm.",
     "fiyat": "675 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/audi-a3-bagaj-rafi-tutucu-mesnet-sag-1.jpg",
@@ -910116,7 +911316,18 @@
         "marka": "Audi",
         "model": "A3"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "audi-a3-havalandirma-telefon-tutucu-bilyali-mesnet",
@@ -911670,7 +912881,7 @@
       "Audi"
     ],
     "baslik": "Audi B5 S4 Ön Kapı Hoparlör Adaptör Braketi (Bose)",
-    "aciklama": "Audi B5 S4 (Bose sistemli) ön kapı hoparlörünü değiştirmek isteyenler için özel üretim adaptör braketi. Orijinal Bose hoparlörler standart hoparlör kabul etmeyen özel bir montaj sistemi kullanır; bu adaptör, standart montajlı satış sonrası (aftermarket) bir hoparlörü (ör. 100 mm / 4 inç BLAM 100 RS) fabrika yuvasına takmanızı sağlar.\n\nBu model ön SOL kapı içindir; sağ taraf için model aynalanarak üretilir. Kapı kartına değen yüzeydeki kanal, tıkırtıyı önlemek için TPU (esnek) conta içindir (silikon/reçineyle de doldurulabilir). Dayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n\nYaklaşık dış çap: ~130 mm (100 mm / 4 inç hoparlörler için).",
+    "aciklama": "Audi B5 S4 (Bose sistemli) ön kapı hoparlörünü değiştirmek isteyenler için özel üretim adaptör braketi. Orijinal Bose hoparlörler standart hoparlör kabul etmeyen özel bir montaj sistemi kullanır; bu adaptör, standart montajlı satış sonrası (aftermarket) bir hoparlörü (ör. 100 mm / 4 inç BLAM 100 RS) fabrika yuvasına takmanızı sağlar.\n\nFiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Kapı kartına değen yüzeydeki kanal, tıkırtıyı önlemek için TPU (esnek) conta içindir (silikon/reçineyle de doldurulabilir). Dayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n\nYaklaşık dış çap: ~130 mm (100 mm / 4 inç hoparlörler için).",
     "fiyat": "1105 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/audi-b5-s4-on-hoparlor-adaptor-braketi-1.jpg",
@@ -911686,7 +912897,18 @@
       {
         "marka": "Audi"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "audi-a1-gen1-mmi-telefon-tutucu-mesnet",
@@ -913032,7 +914254,7 @@
       "Audi"
     ],
     "baslik": "Audi B5 S4 Far Braketi Pimi (İç Alt Tutucu)",
-    "aciklama": "Audi B5 S4 far kutusunun iç-alt kısmındaki pim/tutucu braketinin özel üretim yedeği. Kırılan orijinal braketin yerine geçer; farın gövdeye sağlam oturmasını sağlar.\n\nYerine yapıştırılarak monte edilir. Model sağ taraf içindir; sol taraf için aynalanarak üretilir.\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n- Model dosyası: 1 dosya, 1 parça (43,5 × 32 × 29,4 mm)\n- Uyum: Audi A4 (B5) (model üretim yılları 1994-2001)\n\nYaklaşık dış ölçüler: 43 × 32 × 29 mm.",
+    "aciklama": "Audi B5 S4 far kutusunun iç-alt kısmındaki pim/tutucu braketinin özel üretim yedeği. Kırılan orijinal braketin yerine geçer; farın gövdeye sağlam oturmasını sağlar.\n\nYerine yapıştırılarak monte edilir. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n- Model dosyası: 1 dosya, 1 parça (43,5 × 32 × 29,4 mm)\n- Uyum: Audi A4 (B5) (model üretim yılları 1994-2001)\n\nYaklaşık dış ölçüler: 43 × 32 × 29 mm.",
     "fiyat": "1200 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/audi-b5-s4-far-braketi-pimi-1.jpg"
@@ -913046,7 +914268,18 @@
       {
         "marka": "Audi"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "audi-b5-s4-vites-topuzu-burcu",
@@ -916955,7 +918188,7 @@
       "Astra"
     ],
     "baslik": "Opel Astra H Far Yıkama Fıskiye Kapağı - Sağ-Sol 13143155",
-    "aciklama": "Opel Astra H'de ön tamponda far yıkama fıskiyesinin (headlight washer) üzerini kapatan küçük plastik kapak. Farlar yıkanırken fıskiye dışarı çıkar, işi bitince bu kapak fıskiyenin önünü kapatıp gövdeyle aynı hizada durur. Orijinali kırıldığında, klipsleri koptuğunda ya da kaybolduğunda tamponda boşluk kalır ve görüntü bozulur. Bu kapak takılınca tampon fabrika görünümüne kavuşur. Hem sağ hem sol için üretilir; almadan önce hangi taraf olduğunu belirtin. Orijinal parça numarası: 13143155. Uyumlu araç: Opel Astra H (2004-2014). Dayanıklı malzeme ile özel olarak üretilir, ölçüleri doğrulanmıştır; Üretim sonrası araç rengine boyanabilir.",
+    "aciklama": "Opel Astra H'de ön tamponda far yıkama fıskiyesinin (headlight washer) üzerini kapatan küçük plastik kapak. Farlar yıkanırken fıskiye dışarı çıkar, işi bitince bu kapak fıskiyenin önünü kapatıp gövdeyle aynı hizada durur. Orijinali kırıldığında, klipsleri koptuğunda ya da kaybolduğunda tamponda boşluk kalır ve görüntü bozulur. Bu kapak takılınca tampon fabrika görünümüne kavuşur. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Orijinal parça numarası: 13143155. Uyumlu araç: Opel Astra H (2004-2014). Dayanıklı malzeme ile özel olarak üretilir, ölçüleri doğrulanmıştır; Üretim sonrası araç rengine boyanabilir.",
     "fiyat": "1800 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/opel-astra-h-far-yikama-fiskiye-kapagi-13143155-1.jpg",
@@ -916971,7 +918204,18 @@
         "marka": "Opel",
         "model": "Astra"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "audi-q7-tekerlek-kemeri-molding-citasi-4l0853727",
@@ -917132,7 +918376,7 @@
       "S60"
     ],
     "baslik": "Volvo S60 / V60 Far Tutucu Braketi / Far Ayağı - 31294521",
-    "aciklama": "Volvo S60 ve V60'ta farı (far grubunu) gövdeye sabitleyen uzun plastik tutucu braket / far ayağı. Bu parça sık kırılan bir yerdir; kırıldığında far oynar, titrer, yanlış hizalanır ve muayenede/gece kullanımda sorun çıkarır. Tüm farı değiştirmek yerine sadece bu braketi takmak yeterlidir. Braketteki metal yaylı klipsler eski parçanızdan sökülüp yenisine takılır. Orijinal parça numaraları: 31294521, 89093258. Almadan önce eski braketinizle biçim, delik ve klips konumlarını karşılaştırın; sağ mı sol mu olduğunu belirtin. Uyumlu araçlar: Volvo S60, V60. Dayanıklı cam elyaf takviyeli (PA6+GF / PA12+GF) malzeme ile özel olarak üretilir; ölçüleri doğrulanmış ve test edilmiştir.",
+    "aciklama": "Volvo S60 ve V60'ta farı (far grubunu) gövdeye sabitleyen uzun plastik tutucu braket / far ayağı. Bu parça sık kırılan bir yerdir; kırıldığında far oynar, titrer, yanlış hizalanır ve muayenede/gece kullanımda sorun çıkarır. Tüm farı değiştirmek yerine sadece bu braketi takmak yeterlidir. Braketteki metal yaylı klipsler eski parçanızdan sökülüp yenisine takılır. Orijinal parça numaraları: 31294521, 89093258. Almadan önce eski braketinizle biçim, delik ve klips konumlarını karşılaştırın. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Uyumlu araçlar: Volvo S60, V60. Dayanıklı cam elyaf takviyeli (PA6+GF / PA12+GF) malzeme ile özel olarak üretilir; ölçüleri doğrulanmış ve test edilmiştir.",
     "fiyat": "1500 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/volvo-s60-v60-far-tutucu-braketi-31294521-1.jpg",
@@ -917148,7 +918392,18 @@
         "marka": "Volvo",
         "model": "S60"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "nissan-primera-p12-kapi-kilit-aktuator-kolu-4515509",
@@ -919021,7 +920276,7 @@
       "Audi"
     ],
     "baslik": "Audi RS6 Ön Tampon Sis Farı Izgara Çerçevesi (Sağ/Sol)",
-    "aciklama": "Audi RS6 (2013-2018) ön tamponda sis farı bölgesindeki petek (honeycomb) ızgara çerçevesi. Kırılan/kaybolan orijinal çerçevenin birebir yedeğidir; klipsleriyle tampona oturur. Sağ ve sol taraf için üretilir, tampon rengine boyanabilir. Ölçüleri birebir doğrulanmış, dayanıklı malzeme ile özel olarak üretilir.",
+    "aciklama": "Audi RS6 (2013-2018) ön tamponda sis farı bölgesindeki petek (honeycomb) ızgara çerçevesi. Kırılan/kaybolan orijinal çerçevenin birebir yedeğidir; klipsleriyle tampona oturur. Tampon rengine boyanabilir. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Ölçüleri birebir doğrulanmış, dayanıklı malzeme ile özel olarak üretilir.",
     "fiyat": "1800 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/audi-rs6-sis-far-cercevesi-1.jpg",
@@ -919033,7 +920288,18 @@
       {
         "marka": "Audi"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "audi-a6-c5-far-yikama-kapagi-sag-4b0955276d",
@@ -919149,7 +920415,7 @@
       "Skoda"
     ],
     "baslik": "Skoda Octavia II Far Yıkama Fıskiye Kapağı (Sağ/Sol) 1Z0955109/110",
-    "aciklama": "Skoda Octavia II (1Z, 2004-2009) ön tamponda far yıkama fıskiyesini kapatan plastik kapak. Fıskiye çalışmadığında dışarıdan görünmez, tampon rengine boyanabilir. Sağ (1Z0 955 110) ve sol (1Z0 955 109) taraf için üretilir. Kaybolan/kırılan orijinal kapağın birebir yedeğidir. Dayanıklı malzeme ile özel olarak üretilir.",
+    "aciklama": "Skoda Octavia II (1Z, 2004-2009) ön tamponda far yıkama fıskiyesini kapatan plastik kapak. Fıskiye çalışmadığında dışarıdan görünmez, tampon rengine boyanabilir. Parça numaraları: Sağ 1Z0 955 110, Sol 1Z0 955 109. Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin. Kaybolan/kırılan orijinal kapağın birebir yedeğidir. Dayanıklı malzeme ile özel olarak üretilir.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/skoda-octavia-far-yikama-kapagi-1z0955109-1.jpg",
@@ -919161,7 +920427,18 @@
       {
         "marka": "Skoda"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "toyota-avensis-tourer-parcel-shelf-pivot-stopper",
@@ -922062,13 +923339,24 @@
       "Espace"
     ],
     "baslik": "Renault Espace MK2 İç Kapı Kolu Grubu (EspaceGrip)",
-    "aciklama": "Renault Espace (MK2) ön/arka iç kapı kolu grubunun yeniden üretimi (EspaceGrip serisi). Kırılan veya aşınan orijinal iç kapı kolu yerine geçer.\n- Mevcut kapı iç trimine uyumlu montaj delikleri.\n- Kapıyı içeriden açma kolu mekanizmasına uygun mil yuvası.\n- Sol veya sağ taraf (ayrı versiyon) için kullanılır.",
+    "aciklama": "Renault Espace (MK2) ön/arka iç kapı kolu grubunun yeniden üretimi (EspaceGrip serisi). Kırılan veya aşınan orijinal iç kapı kolu yerine geçer.\n- Mevcut kapı iç trimine uyumlu montaj delikleri.\n- Kapıyı içeriden açma kolu mekanizmasına uygun mil yuvası.\n- Fiyat 1 adet içindir; sipariş verirken tarafı (Sol / Sağ) seçin.",
     "fiyat": "600 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3despacegrip-door-handle-renault-espace-mk2-1.png",
       "https://media.pruvo3d.com/urunler/c3despacegrip-door-handle-renault-espace-mk2-2.png"
     ],
-    "altkategori": "Kapı ve Cam"
+    "altkategori": "Kapı ve Cam",
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "c3d-alfa-romeo-159-kaput-ici-kolu-v2",
