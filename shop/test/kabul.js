@@ -1945,17 +1945,40 @@ async function test19DurumMakinesi() {
       gecmis.some((k, i) => k.d !== bekGecmis[i] || !k.z)) {
     hatalar.push("D1/gecmis: " + JSON.stringify(s).slice(0, 200));
   }
-  // her durum -> iptal (ikinci taze siparis uzerinde: bekliyor -> iptal)
+  // her durum -> iptal (ikinci taze siparis uzerinde: bekliyor -> iptal).
+  // Iptal SEBEP ister (yonet.js IPTAL_SEBEPLERI): sebepsiz ya da kume disi sebep 400 doner
+  // ve satir DEGISMEZ; gecerli sebep gecmisin son kaydina "s" olarak yazilir.
   const c2 = await baslatIstek([{ id: "test-urun-100", malzeme: "PLA", renk: "Siyah", adet: 1 }]);
   const no2 = (c2.govde || {}).no;
-  const g8 = await yonetIstek("POST", "/durum", { siparis_no: no2, durum: "iptal" });
-  const s2 = d1Sorgu("SELECT durum FROM siparisler WHERE siparis_no = '" + no2 + "'")[0] || {};
+  const g8a = await yonetIstek("POST", "/durum", { siparis_no: no2, durum: "iptal" });
+  if (g8a.kod !== 400 || (g8a.govde || {}).hata !== "iptal-sebebi-gerekli") {
+    hatalar.push("sebepsiz iptal: " + g8a.kod + "/" + (g8a.govde || {}).hata);
+  }
+  const g8b = await yonetIstek("POST", "/durum",
+    { siparis_no: no2, durum: "iptal", sebep: "kume-disi-sebep" });
+  if (g8b.kod !== 400 || (g8b.govde || {}).hata !== "bilinmeyen-iptal-sebebi") {
+    hatalar.push("kume disi sebeple iptal: " + g8b.kod + "/" + (g8b.govde || {}).hata);
+  }
+  const s2a = d1Sorgu("SELECT durum FROM siparisler WHERE siparis_no = '" + no2 + "'")[0] || {};
+  if (s2a.durum !== "bekliyor") { hatalar.push("reddedilen iptal satiri degistirdi: " + s2a.durum); }
+  const g8 = await yonetIstek("POST", "/durum",
+    { siparis_no: no2, durum: "iptal", sebep: "musteri-vazgecti" });
+  const s2 = d1Sorgu("SELECT durum, durum_gecmisi FROM siparisler WHERE siparis_no = '" +
+    no2 + "'")[0] || {};
+  let gecmis2 = [];
+  try { gecmis2 = JSON.parse(s2.durum_gecmisi || "[]"); } catch (e) { gecmis2 = []; }
+  const sonKayit = gecmis2[gecmis2.length - 1] || {};
   if (g8.kod !== 200 || s2.durum !== "iptal") {
     hatalar.push("bekliyor->iptal: " + g8.kod + "/" + s2.durum);
   }
-  // iptal -> iptal reddedilir
+  if (sonKayit.d !== "iptal" || sonKayit.s !== "musteri-vazgecti") {
+    hatalar.push("iptal sebebi gecmise yazilmadi: " + JSON.stringify(sonKayit));
+  }
+  // iptal -> iptal reddedilir (gecis karari sebep kontrolunden ONCE gelir)
   const g9 = await yonetIstek("POST", "/durum", { siparis_no: no2, durum: "iptal" });
-  if (g9.kod !== 400) { hatalar.push("iptal->iptal: " + g9.kod + " (400 olmali)"); }
+  if (g9.kod !== 400 || (g9.govde || {}).hata !== "gecersiz-gecis") {
+    hatalar.push("iptal->iptal: " + g9.kod + "/" + (g9.govde || {}).hata + " (400 gecersiz-gecis olmali)");
+  }
   rapor("19 durum makinesi", hatalar.length === 0,
     "izinli zincir havale-bekliyor->odendi->uretimde OK; kargolandi /durum'dan RED; " +
     "izinsiz/bilinmeyen RED; gecmis=" + JSON.stringify(gecmis) +
@@ -2034,11 +2057,13 @@ async function test21EpostaTetigi() {
   }
   if (musteriE) {
     const h = musteriE.html || "";
-    // dokum: 75 PLA = 75,00; kargo 0 ("Bedava" satiri) -> toplam 75,00; KDV 12,50; adres; siparis no; WhatsApp
-    for (const bekleP of [no, "75,00 TL", "Bedava", "12,50 TL",
-                          MUSTERI.adres, "wa.me/905451386526"]) {
+    // dokum: 75 PLA = 75,00; kargo 0 ("Bedava" satiri) -> toplam 75,00; KDV 12,50; adres; siparis no
+    for (const bekleP of [no, "75,00 TL", "Bedava", "12,50 TL", MUSTERI.adres]) {
       if (!h.includes(bekleP)) { hatalar.push("onay e-postasinda eksik: " + bekleP); }
     }
+    // WhatsApp kapanis satiri e-posta cercevesinden CIKARILDI (eposta.js, 14 Eki karari):
+    // geri gelirse KIRMIZI.
+    if (/wa\.me\//.test(h)) { hatalar.push("onay e-postasinda wa.me bagi geri geldi"); }
     if (/3D\s*bask/i.test(h)) { hatalar.push("e-postada '3D baski' gecti (yasak ifade)"); }
     if ((musteriE.from || "") !== "PRUVO <siparis@pruvo3d.com>") {
       hatalar.push("gonderen: " + musteriE.from);
@@ -2483,6 +2508,13 @@ function test6SirTaramasi() {
         // kabul testinin kendi sahte anahtarlari (test-... on eki) de degil.
         if (/\.dev\.vars\.example/.test(satir) || /sandbox-X+/.test(satir)) { continue; }
         if (/(YONET_ANAHTAR|RESEND_API_KEY|IC_DERLE_ANAHTAR)["' ]*[:=]["' ]*test-/.test(satir)) { continue; }
+        // Kardes test dosyalarinin sahte degerleri (yonet-test-..., uydurma-...) de sizinti
+        // degil. Muafiyet DAR: yalniz shop/test/ altinda ve yalniz bu iki on ekle; ayni
+        // dosyaya gercek bir anahtar yazilirsa on ek tutmaz, satir yine KIRMIZI yanar.
+        if (/^shop\/test\//.test(satir) &&
+            /(YONET_ANAHTAR|RESEND_API_KEY|IC_DERLE_ANAHTAR)["' ]*[:=]["' ]*(yonet-test-|uydurma-)/.test(satir)) {
+          continue;
+        }
         bulunan.push(ad + ": " + satir.slice(0, 90));
       }
     } else if (g.status > 1) {
