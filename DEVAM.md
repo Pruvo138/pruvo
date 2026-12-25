@@ -6,6 +6,11 @@
 
 - 🔴🔴🔴 **Okan 20 Eki 20:2x:** Okan'a "bas/tıkla/onayla" YOK, işi bitir, son çare pencere, cevap ≤2 cümle (hafıza `okan-emri-is-biter-pencere-son-care-20-eki`). **Okan kalıcı izni 14:2x:** çip dalı SERİT B yeşil → sormadan merge.
 
+## 25 Ara 09:3x — AÇILIŞ FİYATI kodu hazır, dalda (`kral/acilis-fiyati-25ara` @ `8a8297bc`), MAIN'DE DEĞİL · BU BLOK ESAS kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
+- **Ne değişti:** ürün sayfası ve telefondaki alt şerit "720,00 TL" + altında "450,00 TL'den başlayan" yazar; önerilen zaten en düşükse tek satır; malzeme + renk seçilince yalnız tahsil edilecek tutar. Kart, besleme, yapılandırılmış veri, sepet, tahsilat dokunulmadı. **Etki: 42.380 üründen 39.823'ü iki sayı, 2.395'i tek sayı.** kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
+- **Aynı dalda:** boylu ürün testi CI'da 34-39 dk sürüyordu, yerelde 51 sn'ye indi (kapsam aynı, 315/315); main'e inince yayın süresi kısalır, CI ölçümü o gün yapılır. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
+- **SIRADAKİ:** (1) uzak test `51740360557` success + `serit-b-uc-kapisi.py` rc 0; (2) 🔴 ayrı süreçle çürütme (çipten `isci.sh sonnet`) YAPILMADI, onsuz merge YOK; (3) prova aralığı BaBa'dan (istendi); (4) merge + itiş 26 Ara 03:59'dan ÖNCE YOK, önce origin/main alınır (yerel main TeKiN'in 3 commit'i geride); (5) canlı ölçüm + sayı ArTisT'e. Dala commit atılırsa uzak test yeniden. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
+
 ## 24 Ara 18:5x — 53 ürün + telefonda kare görsel CANLIDA (main `942cc3ad`) · BU BLOK ESAS, aşağıdaki 15:4x "SIRADAKİ 1/2" KAPANDI kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
 - ✅ **53 ürün görseli (`a7602d7b`):** yayın `51586342225` 7/7, atlanan 0; değişen 54 sayfanın 54'ü canlıda doğru görselle, delik cümlesi birebir; D1 42.380 birebir. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
 - ✅ **Telefonda ürün görseli (`942cc3ad`, yayın `51612563204` 7/7, atlanan 0):** 375 px'te 335×800 → 335×335, başlık 1523 → 1058 px, kart 4:3; 3 sayfada ölçüldü, masaüstü 513×513. Uzak test `51599509700` 22/22, uç kapısı rc 0, prova 59/0. Bağımsız çürütme ayrı ajanla yapılmadı (ana oturumda kapalı), dalı yazmayan halef ölçerek yaptı. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
