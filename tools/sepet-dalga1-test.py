@@ -484,8 +484,12 @@ def main():
         kontrol(bool(re.search(r"@media\(max-width:420px\)\{\s*\.serit-fiyat\{font-size:15px\}\s*\.serit-sepet\{[^}]*max-width:60%", css))
                 and css.count("@media(max-width:420px){") == 1,
                 "V-K2b dar ekranda (<=420px) fiyat yazisi kuculur + buton daralir (tek seviye @media)")
-        kontrol("'den başlayan" in build_metin and 'fiyatEl.textContent = ozet.fiyatMetni + "\'den başlayan";' in build_metin.replace("{{", "{").replace("}}", "}"),
-                "V-K2c '…'den başlayan' mantigi ve fiyat degeri DEGISMEDI")
+        # 24 Ara 2026: ek artik ONERILEN tutara degil YALNIZ en dusuk tutara eklenir (davranis
+        # olcumu: sepet-secim-kapisi.py bolum e). Burada kaynak kablosu civilenir.
+        kontrol("fiyatEl.textContent = ozet.fiyatMetni;" in build_metin
+                and "ozet.fiyatMetni + " not in build_metin
+                and "enAz.fiyatMetni + PRUVO_SECENEK.BASLAYAN_SONEK" in build_metin,
+                "V-K2c '…'den başlayan' eki YALNIZ en dusuk tutara eklenir, one cikan tutar eksiz")
 
         # ---------------------------------------------------------------- MUTANTLAR
         print("\nMUTANTLAR (bellekte uretilir, gecici KOPYAYA yazilir; canli dosyaya ASLA)")

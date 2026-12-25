@@ -229,6 +229,35 @@ BILEREK_DEGISEN = (
      "YENI: eksik listesine urunun varyant satir adi girer"),
     ('hataGoster("Sepete eklemek için " + (boySec.getAttribute("data-ad") || "boy") + " seçin.");',
      "YENI: uyari metni urunun varyant satir adiyla"),
+    # 2026-12-24 — ACILIS FIYATI (isletme karari): "'den baslayan" eki ONERILEN malzemenin
+    # tutarina yapisiyordu (720 TL onerilen, 450 TL en dusuk urunde "720'den baslayan").
+    # Artik ek YALNIZ en dusuk tutarin yaninda; one cikan tutar eksiz. Varliga-tasima kaybi
+    # DEGIL. 🔴 IDDIA TASINDI: tools/sepet-secim-kapisi.py bolum (e) — uretilen sayfanin kendi
+    # JS'i alti adimda olculur; mutasyon kaniti ayni dosyada M9..M14.
+    ('fiyatEl.textContent = ozet.fiyatMetni + "\'den başlayan";',
+     "ESKI: ek, secili/onerilen malzemenin tutarina ekleniyordu"),
+    ("if(KART_SECIM && (!seciliMalzeme || !seciliRenk) && ozet.birimKurus != null){",
+     "ESKI: ekin kosulu; ayni kosul artik enAz satirinda"),
+    ('var enDusukEl=document.getElementById("opsiyonEnDusuk")',
+     "YENI: en dusuk tutar satiri dugumleri (sayfa + alt serit)"),
+    ("function enDusukOzet(satir){",
+     "YENI: en ucuz malzemeli ozetin basi (malzeme cip tutarlarindan bulunur)"),
+    ('var _ck = parseInt(_cl[e].getAttribute("data-kurus"),10);',
+     "YENI: en ucuz cipin aranmasi"),
+    ("if(!_ad){ return null; }", "YENI: cip/tutar yoksa ek de satir da yok"),
+    ("var _es = {}; for(var _a in satir){", "YENI: sepet satirinin kopyasi (asli degismez)"),
+    ('_es.malzeme = _ad; _es.renk = "";', "YENI: kopya en ucuz malzemeye cekilir"),
+    ("return PRUVO_SECENEK.satirOzeti(URUN, _es); }",
+     "YENI: tutar tek formulden (satirOzeti) gelir"),
+    ("var enAz = (KART_SECIM &&", "YENI: secim tamamlanana dek en dusuk tutar hesaplanir"),
+    ("var enAzMetni = (enAz &&", "YENI: ek yalniz en dusuk tutara eklenir"),
+    ("var tekSayi = !!enAzMetni", "YENI: iki tutar ayniysa tek satir"),
+    ("if(tekSayi){", "YENI: tek satir kolu"),
+    ("fiyatEl.textContent = enAzMetni;", "YENI: tek satirda en dusuk tutar + ek"),
+    ('if(enDusukEl){ enDusukEl.textContent = tekSayi ? "" : enAzMetni;',
+     "YENI: ikinci satirin metni ve gorunurlugu"),
+    ("if(seritEnDusuk){ seritEnDusuk.textContent =",
+     "YENI: alt serit ikinci satiri sayfadan AYNALAR (ikinci hesap yok)"),
 )
 
 # TAM SATIR eslesmeli girisler. NEDEN AYRI: yukaridaki liste ALT DIZE arar; ayirt edici
@@ -719,6 +748,12 @@ BILEREK_DEGISEN_CSS = (
          "    \n\n\n"          # (22 Ara K2: uc satirlik yorum build'de silinir, bos satirlar kalir)
          "    .serit-fiyat{flex:1 1 auto;min-width:0;font-size:17px;font-weight:800;\n"
          "      color:var(--navy);line-height:1.2;overflow-wrap:anywhere}\n"
+         # 24 Ara 2026: seridin ikinci satiri (en dusuk tutar + ek)
+         "    .serit-fiyatlar{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}\n"
+         "    .serit-en-dusuk{font-size:12.5px;font-weight:600;color:var(--gray-text);"
+         "line-height:1.25;\n"
+         "      overflow-wrap:anywhere}\n"
+         "    .serit-en-dusuk[hidden]{display:none}\n"
          "    .serit-sepet{flex:none;display:inline-flex;align-items:center;"
          "justify-content:center;\n"
          "      gap:8px;min-height:44px;padding:10px 16px;border:none;"
@@ -745,6 +780,13 @@ BILEREK_DEGISEN_CSS = (
          "    .serit-label{white-space:normal;text-align:center;line-height:1.2}\n"
          "  }\n",
      "alt serit <=420 px kademesi, saf eklenti (nobetci: sepet-dalga1-test.py V-K2b)"),
+    # 2026-12-24 — ACILIS FIYATI: panelde ikinci fiyat satiri (en dusuk tutar + "'den
+    # baslayan"). `min-height` yeri AYIRIR: metni JS yazinca sayfa kaymaz. Saf eklenti.
+    # Iddia tools/sepet-secim-kapisi.py bolum (e) + M9..M14 mutantlarinda olculur.
+    ("", "  .opsiyon-en-dusuk{font-size:14px;font-weight:600;color:var(--gray-text);"
+         "line-height:1.5;min-height:21px}\n"
+         "  .opsiyon-en-dusuk[hidden]{display:none}\n",
+     "urun sayfasinin en dusuk tutar satiri, saf eklenti (nobetci: sepet-secim-kapisi.py e)"),
     # 2026-10-19 — "Diğer" renk kutusunun notu ("En fazla 4 renk yazılabilir."): not
     # kutunun ardinda durur, kutu gizliyken (`style` display:none) kardes secici gizler.
     # Iddia tools/filament-test.py TEST 17'de fail-closed olculur (not + gizli-kutu CSS).

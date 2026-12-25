@@ -28,6 +28,8 @@ KAPININ IDDIASI (uc ayak, hepsi KOSULARAK olculur):
   (d) SUNUCU   — c1'in localStorage'a YAZDIGI satir, shop worker'in sunucu fiyat kolundan
                  (SECENEK.satirOzeti, /fiyat ile AYNI fonksiyon) gecirilir; istemcinin
                  gosterdigi kurus ile SUNUCUNUN hesapladigi kurus BIREBIR esit olmali.
+  (e) ACILIS FIYATI — "…'den baslayan" eki YALNIZ en dusuk tutarin yaninda; one cikan sayi
+                 onerilen malzemenin tutari, eksiz. Sayfa ve alt serit, alti adimda olculur.
 
 NE IDDIA EDILMEZ (beyan edilen kor noktalar — sessiz yesil yasak):
   * Gorsel yerlesim/piksel mesafesi. Kapi DOM SIRASINI olcer; CSS ile geri cevrilebilecek
@@ -237,7 +239,8 @@ El.prototype.addEventListener = function (tur, f) {
 };
 El.prototype.removeEventListener = function () {};
 El.prototype.tetikle = function (tur) {
-  for (const f of (this._dinleyici[tur] || [])) { f.call(this, { type: tur }); }
+  for (const f of (this._dinleyici[tur] || [])) {
+    f.call(this, { type: tur, target: this, stopPropagation() {}, preventDefault() {} }); }
 };
 El.prototype.click = function () { this.tetikle("click"); };
 El.prototype._tumu = function (out) {
@@ -248,8 +251,12 @@ El.prototype._tumu = function (out) {
 function eslesir(el, sec) {
   /* Cok dar bir secici motoru: ".a", ".a.b", "tag", virgullu liste. */
   for (const parca of sec.split(",")) {
-    const s = parca.trim();
-    if (!s) { continue; }
+    const ham = parca.trim();
+    if (!ham) { continue; }
+    /* ".fil-cip[data-kurus]": oznitelik VARLIGI olculur (sayfa JS'i cip tutarini boyle arar). */
+    const ozler = [...ham.matchAll(/\[([-\w]+)\]/g)].map((x) => x[1]);
+    if (!ozler.every((o) => el.getAttribute(o) !== null)) { continue; }
+    const s = ham.replace(/\[[-\w]+\]/g, "");
     const siniflar = s.split(".").filter(Boolean);
     const etiket = s.startsWith(".") ? null : siniflar.shift();
     if (etiket && el.tagName !== etiket.toUpperCase()) { continue; }
@@ -420,6 +427,30 @@ sonuc.konfiguratorVar = !!ctx.PRUVO_KONFIGUR;
 sonuc.konfigurGecerli = ctx.PRUVO_KONFIGUR && ctx.PRUVO_KONFIGUR.hazir
   ? !!ctx.PRUVO_KONFIGUR.gecerliMi() : null;
 
+/* (e) ACILIS FIYATI — dort dugumun metni ve gorunurlugu, her adimda. Adimlar bitince adet ve
+   malzeme ACILIS haline doner; asagidaki c1..c3 olcumleri degismemis sayfada kosar. */
+function fiyatDurumu() {
+  const oku = (id) => {
+    const el = belge.getElementById(id);
+    return el ? { metin: String(el.textContent || ""), gizli: !!el.hidden } : null;
+  };
+  return { ana: oku("opsiyonFiyat"), enDusuk: oku("opsiyonEnDusuk"),
+           serit: oku("seritFiyat"), seritEnDusuk: oku("seritEnDusuk") };
+}
+sonuc.fiyat = { acilis: fiyatDurumu() };
+if (ctx.URUN_KART_SECIM && cipler && adet) {
+  adet.value = "2"; adet.tetikle("change"); sonuc.fiyat.adet2 = fiyatDurumu();
+  adet.value = "1"; adet.tetikle("change");
+  const tutarli = cipler.querySelectorAll(".fil-cip[data-kurus]")
+    .sort((a, b) => a.getAttribute("data-kurus") - b.getAttribute("data-kurus"));
+  const ilkCip = cipler.querySelectorAll(".fil-cip.secili")[0];
+  if (tutarli.length && ilkCip) {
+    tutarli[0].click(); sonuc.fiyat.ucuz = fiyatDurumu();
+    tutarli[tutarli.length - 1].click(); sonuc.fiyat.pahali = fiyatDurumu();
+    ilkCip.click(); sonuc.fiyat.geri = fiyatDurumu();
+  }
+}
+
 /* c1 — HIC SECIM YAPMADAN tikla */
 if (cart) { cart.click(); }
 sonuc.adimlar.c1 = { sepet: sepet(), hata: hataDurumu() };
@@ -430,7 +461,7 @@ let c1b = null;
 if (ctx.URUN_KART_SECIM && renkler && (sonuc.adimlar.c1.sepet || []).length === 0) {
   const ilkR = renkler.querySelectorAll(".renk-btn")
     .find((e) => e.getAttribute("data-renk") !== "Diğer");
-  if (ilkR) { ilkR.click(); }
+  if (ilkR) { ilkR.click(); sonuc.fiyat.secili = fiyatDurumu(); }
   if (cart) { cart.click(); }
   c1b = { sepet: sepet(), hata: hataDurumu(),
           renk: ilkR ? ilkR.getAttribute("data-renk") : null };
@@ -480,7 +511,9 @@ try {
   sonuc.urun = ctx.URUN || null;
 } catch (e) { sonuc.istemciHata = String(e && e.message); }
 
-process.stdout.write(JSON.stringify(sonuc));
+/* Olcumler ESZAMANLI bitti. Sayfanin 5 sn'lik gec yukleme zamanlayicisi sureci acik tutar ve
+   her kosum bosa beklerdi (25 Ara: 153 boylu urunde CI adimi 39 dk). Cikti YAZILINCA cik. */
+process.stdout.write(JSON.stringify(sonuc), () => process.exit(0));
 """
 
 
@@ -685,6 +718,80 @@ def bolum_d(gecici, olcumler):
             % (liste_kurus, build.vitrin_kurus(urun)))
 
 
+# ------------------------------------------------------------------ (e) ACILIS FIYATI
+# Iki sinif: onerilen malzeme en ucuzdan PAHALI (iki sayi) ve onerilen ZATEN en ucuz (tek sayi).
+ACILIS_FIKSTURLERI = [
+    {"id": "bmw-kaput-a-ma-kolu", "ad": "onerilen > en dusuk", "iki_sayi": True},
+    {"id": "kart-destesi-kutusu", "ad": "onerilen = en dusuk", "iki_sayi": False},
+]
+
+
+def bolum_e(gecici):
+    """🔴 KURAL (24 Ara): "…'den baslayan" eki YALNIZ urunun en dusuk tutarinin yaninda durur;
+    one cikan sayi secili/onerilen malzemenin tutaridir ve EKSIZDIR. Beklenen tutarlar
+    ureteçten (ilan_kurus / en_dusuk_kurus / en_yuksek_kurus), gorunen metinler sayfanin
+    KENDI JS'inden gelir — iki kaynak ayri, kendini aynalama yok."""
+    print("\n(e) ACILIS FIYATI — ek yalniz en dusuk tutarin yaninda (sayfa + alt serit)")
+    sayfalar, hata = sayfalari_uret(gecici, fiksturler=ACILIS_FIKSTURLERI)
+    if sayfalar is None:
+        olculemedi("acilis fiyati: " + hata)
+        return
+    ix = {p["id"]: p for p in _urunler()}
+    ek = build.BASLAYAN_SONEK
+
+    def tl(kurus):
+        return build.taban_fiyat_metni(kurus / 100.0)
+
+    for fx in ACILIS_FIKSTURLERI:
+        pid, ad = fx["id"], fx["ad"]
+        ilan, dusuk = build.ilan_kurus(ix[pid]), build.en_dusuk_kurus(ix[pid])
+        tavan = build.en_yuksek_kurus(ix[pid])
+        # Fikstur sinifini YITIRIRSE (oneri/veri degisti) sessiz yesil yok: olculemedi.
+        if None in (ilan, dusuk, tavan) or (ilan > dusuk) != fx["iki_sayi"] or tavan <= dusuk:
+            olculemedi("%s: fikstur sinifini yitirdi (ilan=%s en dusuk=%s tavan=%s)"
+                       % (pid, ilan, dusuk, tavan))
+            continue
+        with open(sayfalar[pid], encoding="utf-8") as f:
+            html = f.read()
+        m = re.search(r'<div class="opsiyon-en-dusuk" id="opsiyonEnDusuk"( hidden)?>(.*?)</div>',
+                      html, re.S)
+        kontrol(bool(m) and m.group(2) == "" and bool(m.group(1)) != fx["iki_sayi"],
+                "%s: e0 — sunucu ikinci satiri BOS basar, yalniz tek sayida gizli (%r)"
+                % (ad, m.group(0) if m else None))
+        veri, hata = node_kos(gecici, sayfalar[pid])
+        if veri is None:
+            olculemedi("%s: %s" % (ad, hata))
+            continue
+        olcum = veri.get("fiyat") or {}
+
+        def bekle(kod, adim, one_cikan, en_az, aciklama):
+            """en_az=None: secim tamam, ikinci satir ve ek YOK."""
+            if en_az is None:
+                ana, alt = tl(one_cikan), ""
+            elif en_az == one_cikan:
+                ana, alt = tl(one_cikan) + ek, ""
+            else:
+                ana, alt = tl(one_cikan), tl(en_az) + ek
+            bek = {"ana": {"metin": ana, "gizli": False},
+                   "enDusuk": {"metin": alt, "gizli": not alt},
+                   "serit": {"metin": ana, "gizli": False},
+                   "seritEnDusuk": {"metin": alt, "gizli": not alt}}
+            kontrol(olcum.get(adim) == bek, "%s: %s — %s: %r + %r%s"
+                    % (ad, kod, aciklama, ana, alt,
+                       "" if olcum.get(adim) == bek else " | OLCULEN %r" % olcum.get(adim)))
+
+        bekle("e1", "acilis", ilan, dusuk, "acilis")
+        bekle("e2", "adet2", 2 * ilan, 2 * dusuk, "adet 2 (ayni carpan)")
+        bekle("e3", "ucuz", dusuk, dusuk, "en ucuz malzeme, renk yok")
+        bekle("e4", "pahali", tavan, dusuk, "en pahali malzeme, renk yok")
+        bekle("e5", "geri", ilan, dusuk, "onerilene donus")
+        bekle("e6", "secili", ilan, None, "malzeme + renk secili")
+        if fx["iki_sayi"]:
+            kontrol(veri.get("istemciKurus") == ilan,
+                    "%s: e7 — ekleme aninda GORUNEN tutar = sepete yazilan tutar (%s = %s)"
+                    % (ad, ilan, veri.get("istemciKurus")))
+
+
 # ------------------------------------------------------------------ mutasyon
 # (kod, aciklama, hedef dosya, eski, yeni, beklenen_rc)
 MUTANTLAR = [
@@ -712,6 +819,20 @@ MUTANTLAR = [
     ("M5", "on-secim FIYAT FARKLI malzemeye cevrildi (sessiz zam)", "tools/build.py",
      'VARSAYILAN_MALZEME = _js_bos_satir_varsayilani(_SEC_JS, "malzeme")',
      'VARSAYILAN_MALZEME = "PETG"', 1),
+    ("M9", "ek yeniden ONERILEN tutara yapisti (24 Ara kusuru)", "tools/build.py",
+     "fiyatEl.textContent = ozet.fiyatMetni;",
+     'fiyatEl.textContent = ozet.fiyatMetni + (enAzMetni ? PRUVO_SECENEK.BASLAYAN_SONEK : "");', 1),
+    ("M10", "en dusuk tutar satiri HIC yazilmiyor", "tools/build.py",
+     'enDusukEl.textContent = tekSayi ? "" : enAzMetni;', 'enDusukEl.textContent = "";', 1),
+    ("M11", "ek, secim tamamlaninca da kaliyor", "tools/build.py",
+     "var enAz = (KART_SECIM && (!seciliMalzeme || !seciliRenk) && ", "var enAz = (KART_SECIM && ", 1),
+    ("M12", "alt serit en dusuk tutari gostermiyor", "tools/build.py",
+     'seritEnDusuk.textContent = enDusukEl ? enDusukEl.textContent : "";',
+     'seritEnDusuk.textContent = "";', 1),
+    ("M13", "ek EN PAHALI malzemenin tutarina yapisti", "tools/build.py",
+     "(_az === null || _ck < _az)", "(_az === null || _ck > _az)", 1),
+    ("M14", "iki sayi ayniyken ikinci satir yine basiliyor", "tools/build.py",
+     "var tekSayi = !!enAzMetni && enAz.birimKurus === ozet.birimKurus;", "var tekSayi = false;", 1),
     ("M6", "KONTROL: davranisi degistirmeyen yeniden adlandirma", "tools/build.py",
      "def _fil_cipleri(p, secili=None):", "def _fil_cipleri(p, secili_ad=None):", 0),
 ]
@@ -752,7 +873,7 @@ def _uygula(yol, ciftler):
 
 def mutasyon():
     print("\n" + "=" * 70)
-    print("MUTASYON NOBETI — kapi OLU mu? (yedi kirmizi + bir KONTROL yesil)")
+    print("MUTASYON NOBETI — kapi OLU mu? (%d kirmizi + bir KONTROL yesil)" % (len(MUTANTLAR) - 1))
     kendi = os.path.abspath(__file__)
     sapan = []
     print("\n%-4s %-56s %-9s %-9s %s" % ("KOD", "MUTANT", "BEKLENEN", "OLCULEN", "SONUC"))
@@ -804,6 +925,7 @@ def main():
         bolum_b()
         olcumler = bolum_c(gecici, sayfalar)
         bolum_d(gecici, olcumler)
+        bolum_e(gecici)
     finally:
         shutil.rmtree(gecici, ignore_errors=True)
 

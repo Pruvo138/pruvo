@@ -19,7 +19,7 @@ Surucu repoda durur ki hukum her SHA'da yeniden uretilebilsin.
      "kapi kirmizi yandi" der ama HANGI iddianin yandigini soylemez: alakasiz bir cokme de
      rc=1'dir ve mutant sahte-oldurulmus gorunur. Her mutant kendi `iz` dizesini bekler.
 
-MUTANTLAR (alti OLDURUCU + bir KONTROL):
+MUTANTLAR (dokuz OLDURUCU + bir KONTROL):
   M-A  kart metni duz "X TL"ye doner ("…'den baslayan" eki dusuruldu)      -> KIRMIZI
   M-B  markup tabani KART yerine URUN SAYFASI tutarindan turer             -> KIRMIZI
   M-B2 markup tabani kartla AYRI ayristirma kuralina (price_number) doner  -> KIRMIZI
@@ -27,6 +27,8 @@ MUTANTLAR (alti OLDURUCU + bir KONTROL):
   M-C2 urun sayfasi tutari AYRISTIRILAMAZ bicime duser (olculemedi kolu)   -> KIRMIZI (rc=2)
   M-D  aralik tavani EN PAHALI malzeme yerine onerilen malzemeden turer    -> KIRMIZI
   M-E  ISTEMCI kart tabani `onSecimMalzeme`den turer (curutucunun bozmasi) -> KIRMIZI
+  M-F  en dusuk tutar satirinin acilis gorunurlugu TERS basilir            -> KIRMIZI
+  M-G  en dusuk tutar EN PAHALI malzemeden turer (kart tabanindan ayrisir) -> KIRMIZI
   M-K  KONTROL: davranisi degistirmeyen yeniden yazim                      -> YESIL
 
 M-E secenekler.js'i hedefler; `mk.kopya_kok` yalniz `tools/`u KOPYALAR, kokun geri kalani
@@ -100,6 +102,17 @@ MUTANTLAR = [
      r"return _birimKurus\(urun, vitrinMalzeme\(urun, ref\)\);",
      lambda s: s.replace("vitrinMalzeme(urun, ref)", "onSecimMalzeme(urun, ref)"),
      True, "KART TUTARI (istemci vitrinBirimKurus == ureteç vitrin_kurus)"),
+    # 24 Ara — ACILIS FIYATI: ikinci satirin (#opsiyonEnDusuk) gorunurlugu ve tutari.
+    ("M-F", "en dusuk tutar satirinin acilis gorunurlugu TERS basildi",
+     "build", "en_dusuk_satiri_html",
+     r'% \(" hidden" if dusuk == ilan_kurus\(p\) else ""\)\)',
+     lambda s: s.replace("dusuk == ilan_kurus(p)", "dusuk != ilan_kurus(p)"),
+     True, "en dusuk tutar satiri beklenen halde degil"),
+    ("M-G", "en dusuk tutar EN PAHALI malzemeden turedi",
+     "build", "en_dusuk_kurus",
+     r"return min\(adaylar\) if adaylar else None",
+     lambda s: s.replace("min(adaylar)", "max(adaylar)"),
+     True, "en dusuk tutar KART tutarindan ayrisiyor"),
     ("M-K", "KONTROL: davranisi degistirmeyen yeniden yazim",
      "build", "malzeme_aralikli_mi",
      r'if p\.get\("kategori"\) not in FONKSIYONEL_KATEGORILER:',
