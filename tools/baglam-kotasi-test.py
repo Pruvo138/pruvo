@@ -419,8 +419,9 @@ def main():
         beklenen = "\n%s = %s\n" % (ad, "{:_}".format(deger))
         iddia("0-%s kaynakta TAM olarak civilenen deger" % ad,
               kaynak.count(beklenen) == 1, "aranan=%r" % beklenen)
-    iddia("0-TUR kaynakta tur sinirina ait SABIT YOK (Okan 26 Ara)",
-          "\nRED_TUR" not in kaynak and "\nUYARI_TUR" not in kaynak, "RED_TUR/UYARI_TUR duruyor")
+    iddia("0-TUR tur sinirinin degeri YOK ve hicbir kosul tur sayisina bakmiyor (Okan 26 Ara)",
+          kaynak.count("\nRED_TUR = UYARI_TUR = None\n") == 1
+          and "tur >" not in kaynak, "tur ekseni duruyor")
 
     kok = tempfile.mkdtemp(prefix="baglam-kotasi-kt-")
     tmp = tempfile.mkdtemp(prefix="baglam-mutant-")

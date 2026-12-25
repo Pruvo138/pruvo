@@ -54,10 +54,13 @@ import sys
 #    500/450K'da kalmisti. TEK ESIK duzeni (Emir 2) AYNEN korunur: UYARI == RED.
 #    Bu dosyayi 9 evin settings.json'u cagirir -> tek degisiklik dokuzunu birden kapatir.
 # 🔴 Emir 4 (26 Ara 2026, birebir): "tur sinirini kapindan ve CLAUDE.md'den kaldir
-#    jeton sinirini 600yap". Tur ekseni SILINDI (sabiti de yok); tek sinir 600K jeton.
+#    jeton sinirini 600yap". Tur ekseni SILINDI; tek sinir 600K jeton.
 #    TEK ESIK duzeni (Emir 2) korunur: UYARI == RED.
 UYARI_JETON = 600_000
 RED_JETON = 600_000
+# SINIR DEGIL, HICBIR KOSUL OKUMAZ: bu dosyayi modul olarak yukleyen ev sarmalayicilari
+# iki ADIN varligini sart kosar; ad silinirse o evlerin kapisi sessizce devre disi kalir.
+RED_TUR = UYARI_TUR = None
 MEKANIK_WRITE = 15          # kod/test dosyasina Write sayisi
 
 # Kod/test sayilan uzantilar (mekanik kol). Defter/kutu/markdown BURADA DEGIL:
