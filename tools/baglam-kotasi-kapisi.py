@@ -8,10 +8,10 @@ NEDEN VAR — OLCULDU, TAHMIN DEGIL (BaBa filo olcumu, her evin son transkripti)
   Her tur TUM baglami yeniden faturalar -> uzun oturum katlanarak pahalilasir ve
   mimar "bir sey daha bakayim" diyerek kapanisi ERTELER.
 
-NE YAPAR (iki esik, iki ayri kol):
-  UYARI  (>=700 tur VEYA >=500K): kol DURUYOR ama ERISILMEZ — Okan 6 Eyl "ayri esik
+NE YAPAR (TEK EKSEN: baglam jetonu; tur sayisi HUKUM VERMEZ, yalniz basilir):
+  UYARI  (>=600K): kol DURUYOR ama ERISILMEZ — Okan 6 Eyl "ayri esik
          istemiyorum" dedi, esik RED ile AYNI noktaya cekildi; ayrintisi ESIKLER blogunda.
-  RED    (>=700 tur VEYA >=500K): YALNIZ KAPANIS-SINIFI arac gecer; gerisi RED
+  RED    (>=600K): YALNIZ KAPANIS-SINIFI arac gecer; gerisi RED
          "ONCE kapanis + /clear". Kapanis sinifi = defteri/kutuyu yazmak, commit/push
          etmek, okuma/olcme (grep/ls/git status) ve oz-devir (ToolSearch ·
          send_message · kendi oturumuna clear_session; Okan onayi 7 Eki) — yani oturumu KAPATMAYA yarayan
@@ -25,8 +25,8 @@ NE YAPAR (iki esik, iki ayri kol):
 
 🔴 OLCUM EKSENI TEK: baglam boyu = SON asistan mesajinin `usage` toplamidir
   (input + cache_read + cache_creation). "Toplam uretilen jeton" DEGIL — faturalanan
-  sey her turda yeniden gonderilen BAGLAMDIR. Tur sayisi ayri eksendir; ikisi VEYA
-  ile baglanir cunku biri digerini yakalamaz (kisa turlu-buyuk baglam ve tersi).
+  sey her turda yeniden gonderilen BAGLAMDIR. Tur sayisi 26 Ara 2026 Okan emriyle
+  sinir olmaktan CIKTI: olculur, RED metninde bilgi olarak basilir, karara girmez.
 """
 import json
 import os
@@ -37,26 +37,27 @@ import sys
 # 🔴 Emir 1 (birebir): "baglam kapisi tur 500, 450K olarak yeniden duzenle".
 # 🔴 Emir 2 (ayni gun, DUZELTME — birebir): "uyariyi da 500'e cek, ayri esik
 #    istemiyorum". Bu emir, ilk turda kapinin tasarim mesafesinden TURETILEN
-#    UYARI=450/300K sayilarini IPTAL eder. Dort sabit artik AYNI noktadadir.
+#    UYARI=450/300K sayilarini IPTAL eder. Sabitler artik AYNI noktadadir.
 #
 # 🔴 SONUC — UYARI KOLU ERISILMEZ, VE BU BILEREK BOYLE (olculdu, sessiz degil):
 #    asagidaki main() akisinda RED dali (L~171) ONCE yakalar ve HER iki yolda da
-#    `sys.exit(0)` eder. Uyari daline ancak `tur < RED_TUR AND baglam < RED_JETON`
-#    ile gelinir; UYARI == RED oldugu icin `tur >= UYARI_TUR or baglam >= UYARI_JETON`
+#    `sys.exit(0)` eder. Uyari daline ancak `baglam < RED_JETON`
+#    ile gelinir; UYARI == RED oldugu icin `baglam >= UYARI_JETON`
 #    o kumede TANIMI GEREGI False'tur -> uyari satiri HICBIR girdide basilmaz.
 #    Kol SILINMEDI cunku emir "uyariyi 500'e cek" dedi, "uyariyi kaldir" DEMEDI:
 #    sabitler ayrilir ayrilmaz kol yeniden CALISIR. Bu, `baglam-kotasi-test.py`
-#    [4] vakasinda OLCULUR (hicbir fikstur uyari basmaz) ve M6/M7 mutantlari
+#    [4] vakasinda OLCULUR (hicbir fikstur uyari basmaz) ve M6 mutanti
 #    sabitleri ayirinca uyari GERI GELIR — yani kol olu degil, ERISILMEZ.
 # 🔴 Emir 3 (21 Eyl 2026, birebir): "RED_TUR 700 · RED_JETON 500K — bunu tum evlere
 #    yap, sadece FaR icin yapmissin." FaR 19 Eyl'de kendi kopyasina almisti
 #    (faralya/tools/baglam-kotasi-kancasi.py, commit 7952439); PRUVO kapisi o gun
 #    500/450K'da kalmisti. TEK ESIK duzeni (Emir 2) AYNEN korunur: UYARI == RED.
 #    Bu dosyayi 9 evin settings.json'u cagirir -> tek degisiklik dokuzunu birden kapatir.
-UYARI_TUR = 700
-UYARI_JETON = 500_000
-RED_TUR = 700
-RED_JETON = 500_000
+# 🔴 Emir 4 (26 Ara 2026, birebir): "tur sinirini kapindan ve CLAUDE.md'den kaldir
+#    jeton sinirini 600yap". Tur ekseni SILINDI (sabiti de yok); tek sinir 600K jeton.
+#    TEK ESIK duzeni (Emir 2) korunur: UYARI == RED.
+UYARI_JETON = 600_000
+RED_JETON = 600_000
 MEKANIK_WRITE = 15          # kod/test dosyasina Write sayisi
 
 # Kod/test sayilan uzantilar (mekanik kol). Defter/kutu/markdown BURADA DEGIL:
@@ -204,27 +205,27 @@ def main():
                  % (kod_write, MEKANIK_WRITE, tur, baglam // 1000))
 
     # ── RED KOLU: yalniz kapanis sinifi gecer ────────────────────────────────────
-    if tur >= RED_TUR or baglam >= RED_JETON:
+    if baglam >= RED_JETON:
         if not kapanis_sinifi_mi(arac, girdi):
-            deny("BAGLAM KOTASI — RED: oturum tur=%d (tavan %d) · baglam=%dK "
-                 "(tavan %dK). Her tur TUM baglami yeniden faturaliyor. ONCE KAPANIS "
+            deny("BAGLAM KOTASI — RED: oturum baglam=%dK "
+                 "(tavan %dK) · tur=%d (yalniz bilgi). Her tur TUM baglami yeniden faturaliyor. ONCE KAPANIS "
                  "SONRA /clear: sayili kapanisi deftere+kutuya yaz, commit+push et, "
                  "oturumu kapat. Bu esikte YALNIZ kapanis-sinifi arac gecer "
                  "(oz-devir: ToolSearch · send_message · clear_session self) "
                  "(defter/kutu Write · git commit/push · okuma-olcme)."
-                 % (tur, RED_TUR, baglam // 1000, RED_JETON // 1000))
+                 % (baglam // 1000, RED_JETON // 1000, tur))
         sys.exit(0)
 
     # ── UYARI KOLU: ERISILMEZ (UYARI == RED, Okan 6 Eyl "ayri esik istemiyorum").
-    # Buraya ancak `tur < RED_TUR AND baglam < RED_JETON` ile gelinir; esikler esit
+    # Buraya ancak `baglam < RED_JETON` ile gelinir; esikler esit
     # oldugu icin asagidaki kosul o kumede TANIMI GEREGI False. Kol SILINMEDI:
-    # sabitler ayrilir ayrilmaz calisir (M6/M7 mutantlari bunu OLCER).
-    if tur >= UYARI_TUR or baglam >= UYARI_JETON:
-        print("BAGLAM KOTASI — UYARI: tur=%d (uyari %d, red %d) · baglam=%dK "
-              "(uyari %dK, red %dK). Kapanisi PLANLA: kalan isi bitir, deftere+kutuya "
+    # sabitler ayrilir ayrilmaz calisir (M6 mutanti bunu OLCER).
+    if baglam >= UYARI_JETON:
+        print("BAGLAM KOTASI — UYARI: baglam=%dK "
+              "(uyari %dK, red %dK) · tur=%d (yalniz bilgi). Kapanisi PLANLA: kalan isi bitir, deftere+kutuya "
               "sayiyla yaz, /clear."
-              % (tur, UYARI_TUR, RED_TUR, baglam // 1000,
-                 UYARI_JETON // 1000, RED_JETON // 1000), file=sys.stderr)
+              % (baglam // 1000,
+                 UYARI_JETON // 1000, RED_JETON // 1000, tur), file=sys.stderr)
 
     sys.exit(0)
 
