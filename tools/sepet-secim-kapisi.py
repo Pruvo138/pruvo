@@ -512,8 +512,10 @@ try {
 } catch (e) { sonuc.istemciHata = String(e && e.message); }
 
 /* Olcumler ESZAMANLI bitti. Sayfanin 5 sn'lik gec yukleme zamanlayicisi sureci acik tutar ve
-   her kosum bosa beklerdi (25 Ara: 153 boylu urunde CI adimi 39 dk). Cikti YAZILINCA cik. */
-process.stdout.write(JSON.stringify(sonuc), () => process.exit(0));
+   her kosum bosa beklerdi (25 Ara: 153 boylu urunde CI adimi 39 dk). Cikti YAZILINCA cik.
+   Asagidaki cikti satiri ga4-olay-kapisi.py KOSUCU_SON_CAPA'dir, BIREBIR kalir: cikis ayri satir. */
+process.stdout.write(JSON.stringify(sonuc));
+process.stdout.write("", () => process.exit(0));
 """
 
 
