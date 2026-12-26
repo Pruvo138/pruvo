@@ -5,9 +5,11 @@ ESIKLER — OKAN EMRI (6 Eyl 2026, iki emir): ① "baglam kapisi tur 500, 450K o
 yeniden duzenle" ② DUZELTME: "uyariyi da 500'e cek, ayri esik istemiyorum".
 ③ (21 Eyl 2026, birebir): "RED_TUR 700 · RED_JETON 500K — bunu tum evlere yap,
 sadece FaR icin yapmissin."
-Yani TEK ESIK: UYARI == RED == 700 tur / 500K; AYRI BIR UYARI BANDI YOKTUR.
+④ (26 Ara 2026, birebir): "tur sinirini kapindan ve CLAUDE.md'den kaldir jeton sinirini
+600yap". Yani TEK EKSEN, TEK ESIK: UYARI == RED == 600K jeton; tur sayisi HUKUM VERMEZ,
+AYRI BIR UYARI BANDI YOKTUR.
 Sonucu [4] vakasi olcer: hicbir girdide uyari satiri basilmaz (uyari kolu ERISILMEZ,
-olu DEGIL — M6/M7 sabitleri ayirinca uyari GERI GELIYOR, kol calisiyor demektir).
+olu DEGIL — M6 sabitleri ayirinca uyari GERI GELIYOR, kol calisiyor demektir).
 Bu dosya sayilari KAPIDAN IMPORT ETMEZ, ELDE CIVILER — import etseydi sabitin
 degismesi testi de birlikte kaydirir ve mutant olmezdi.
 
@@ -33,8 +35,8 @@ BURASI = os.path.dirname(os.path.abspath(__file__))
 KAPI = os.path.join(BURASI, "baglam-kotasi-kapisi.py")
 
 # ── CIVILENEN ESIKLER (kapidan TURETILMEZ) — TEK ESIK ─────────────────────────────
-RED_TUR, RED_JETON = 700, 500_000
-UYARI_TUR, UYARI_JETON = 700, 500_000      # Okan: "ayri esik istemiyorum"
+RED_JETON = 600_000
+UYARI_JETON = 600_000                      # Okan: "ayri esik istemiyorum"
 
 gecti, kaldi = [], []
 
@@ -119,14 +121,15 @@ F = {}
 
 def fikstur_kur(kok):
     F["alt"] = transkript_yaz(kok, tur=100, baglam=120_000, ad="alt.jsonl")
-    # RED sinirinin BIR ALTI — iki eksen AYRI
-    F["red_jeton_alti"] = transkript_yaz(kok, tur=120, baglam=499_000,
+    # RED sinirinin BIR ALTI
+    F["red_jeton_alti"] = transkript_yaz(kok, tur=120, baglam=599_000,
                                          ad="red-jeton-alti.jsonl")
-    F["red_tur_alti"] = transkript_yaz(kok, tur=699, baglam=90_000,
-                                       ad="red-tur-alti.jsonl")
-    # RED sinirinin TAM USTU — iki eksen AYRI (VEYA kolu)
-    F["red_jeton"] = transkript_yaz(kok, tur=120, baglam=500_000, ad="red-jeton.jsonl")
-    F["red_tur"] = transkript_yaz(kok, tur=700, baglam=90_000, ad="red-tur.jsonl")
+    # TUR EKSENI YOK (Okan 26 Ara): cok turlu ama kucuk baglamli oturum DURDURULMAZ
+    F["cok_tur"] = transkript_yaz(kok, tur=2000, baglam=90_000, ad="cok-tur.jsonl")
+    # 26 Ara oncesi IKI esigin de ustunde olan oturum artik gecer
+    F["eski_red"] = transkript_yaz(kok, tur=900, baglam=500_000, ad="eski-red.jsonl")
+    # RED sinirinin TAM USTU
+    F["red_jeton"] = transkript_yaz(kok, tur=120, baglam=600_000, ad="red-jeton.jsonl")
     # AYRI UYARI BANDI YOK — eski bandin tam ortasindaki noktalar da SESSIZ olmali
     F["eski_bant_tur"] = transkript_yaz(kok, tur=450, baglam=100_000,
                                         ad="eski-bant-tur.jsonl")
@@ -134,8 +137,8 @@ def fikstur_kur(kok):
                                           ad="eski-bant-jeton.jsonl")
     F["bant_ust_sinir"] = transkript_yaz(kok, tur=499, baglam=449_000,
                                          ad="bant-ust-sinir.jsonl")
-    # Oz-devir: TeKiN 7 Eki 507K'da kendini temizleyemedi -> sahte 510K transkript
-    F["red_510k"] = transkript_yaz(kok, tur=380, baglam=510_000, ad="red-510k.jsonl")
+    # Oz-devir: TeKiN 7 Eki 507K'da kendini temizleyemedi -> sahte 610K transkript
+    F["red_610k"] = transkript_yaz(kok, tur=380, baglam=610_000, ad="red-610k.jsonl")
     # Mekanik kol
     F["mekanik"] = transkript_yaz(kok, tur=60, baglam=100_000, kod_write=16,
                                   ad="mekanik.jsonl")
@@ -156,26 +159,30 @@ def vaka1():
 
 
 def vaka2():
-    print("\n[2] RED SINIRI — 699 tur / 499K RED DEGIL, 700 tur / 500K RED")
+    print("\n[2] RED SINIRI — 599K RED DEGIL, 600K RED, TUR SAYISI HIC RED DEGIL")
     karar, _s = kos("Write", KOD_WRITE, F["red_jeton_alti"])
-    iddia("2a 499K (RED tavani %dK) + kod Write -> IZIN (RED YOK)" % (RED_JETON // 1000),
+    iddia("2a 599K (RED tavani %dK) + kod Write -> IZIN (RED YOK)" % (RED_JETON // 1000),
           karar == "allow", "karar=%s" % karar)
-    karar, _s = kos("Write", KOD_WRITE, F["red_tur_alti"])
-    iddia("2b 699 tur (RED tavani %d) + kod Write -> IZIN (RED YOK)" % RED_TUR,
+    karar, _s = kos("Write", KOD_WRITE, F["cok_tur"])
+    iddia("2b 2000 tur / 90K + kod Write -> IZIN (tur ekseni KALDIRILDI)",
           karar == "allow", "karar=%s" % karar)
 
     karar, sebep = kos("Write", KOD_WRITE, F["red_jeton"])
-    iddia("2c 500K JETON ekseni + kod Write -> RED", karar == "deny", "karar=%s" % karar)
-    iddia("2d red gerekcesi SAYIYI ve careyi soyluyor (500K/700 + /clear)",
-          "500K" in sebep and "700" in sebep and "/clear" in sebep and "KAPANIS" in sebep,
+    sebep_600 = sebep
+    iddia("2c 600K JETON ekseni + kod Write -> RED", karar == "deny", "karar=%s" % karar)
+    iddia("2d red gerekcesi SAYIYI ve careyi soyluyor (600K + /clear), tur TAVANI yazmiyor",
+          "tavan 600K" in sebep and sebep.count("tavan") == 1 and "/clear" in sebep and "KAPANIS" in sebep,
           sebep)
     karar, _s = kos("Bash", AGIR, F["red_jeton"])
-    iddia("2e 500K + agir Bash -> RED", karar == "deny", "karar=%s" % karar)
+    iddia("2e 600K + agir Bash -> RED", karar == "deny", "karar=%s" % karar)
 
-    karar, sebep = kos("Write", KOD_WRITE, F["red_tur"])
-    iddia("2f 700 TUR ekseni (baglam 90K, jeton esigi TETIKLENMEDI) -> RED "
-          "(iki eksen VEYA ile bagli)", karar == "deny", "karar=%s" % karar)
-    iddia("2g tur ekseninin gerekcesi tur SAYISINI basiyor", "tur=700" in sebep, sebep)
+    iddia("2f tur sayisi RED metninde yalniz BILGI olarak basilir",
+          "tur=120 (yalniz bilgi)" in sebep_600, sebep_600)
+    karar, _s = kos("Write", KOD_WRITE, F["eski_red"])
+    iddia("2g 900 tur + 500K (eski iki esik) + kod Write -> IZIN", karar == "allow",
+          "karar=%s" % karar)
+    karar, _s = kos("Bash", AGIR, F["cok_tur"])
+    iddia("2h 2000 tur + agir Bash -> IZIN", karar == "allow", "karar=%s" % karar)
 
 
 def vaka3():
@@ -185,14 +192,14 @@ def vaka3():
                             ("git commit", "Bash", COMMIT),
                             ("grep (olcum)", "Bash", OLCUM),
                             ("Read", "Read", {"file_path": "/tmp/x"})):
-        for eksen in ("red_jeton", "red_tur"):
+        for eksen in ("red_jeton", "red_610k"):
             karar, _s = kos(arac, girdi, F[eksen])
             iddia("3-%s @%s -> IZIN (kapanis sinifi)" % (ad, eksen), karar == "allow",
                   "karar=%s" % karar)
 
 
 def vaka3b():
-    print("\n[3b] OZ-DEVIR @510K — Okan onayi 7 Eki: ToolSearch · clear_session(self) · "
+    print("\n[3b] OZ-DEVIR @610K — Okan onayi 7 Eki: ToolSearch · clear_session(self) · "
           "send_message · DEVAM Edit GECER, kod Write/Edit RED")
     for ad, arac, girdi in (("ToolSearch", A_TS, TOOLSEARCH),
                             ("clear_session self", A_TEMIZLE, TEMIZLE_SELF),
@@ -203,8 +210,8 @@ def vaka3b():
                             ("git commit", "Bash", COMMIT),
                             ("CronDelete", "CronDelete", CRON_SIL),
                             ("CronList", "CronList", CRON_LISTE)):
-        karar, s = kos(arac, girdi, F["red_510k"])
-        iddia("3b-%s @510K -> IZIN" % ad, karar == "allow", "karar=%s %s" % (karar, s[:80]))
+        karar, s = kos(arac, girdi, F["red_610k"])
+        iddia("3b-%s @610K -> IZIN" % ad, karar == "allow", "karar=%s %s" % (karar, s[:80]))
     for ad, arac, girdi in (("tools/x.py Write", "Write", KOD_WRITE_X),
                             ("tools/x.py Edit", "Edit", KOD_EDIT_X),
                             ("clear_session BASKA oturum (daraltma)", A_TEMIZLE, TEMIZLE_BASKA),
@@ -212,24 +219,24 @@ def vaka3b():
                             # onek kacagi kontrolu: listede OLMAYAN benzer adlar RED
                             ("SendMessageX (onek kacagi yok)", "SendMessageX", ILET),
                             ("SendMessages (onek kacagi yok)", "SendMessages", ILET)):
-        karar, _s = kos(arac, girdi, F["red_510k"])
-        iddia("3b-%s @510K -> RED" % ad, karar == "deny", "karar=%s" % karar)
+        karar, _s = kos(arac, girdi, F["red_610k"])
+        iddia("3b-%s @610K -> RED" % ad, karar == "deny", "karar=%s" % karar)
 
 
 def vaka4():
-    print("\n[4] AYRI UYARI BANDI YOK — Okan 6 Eyl: UYARI == RED == %d tur / %dK"
-          % (UYARI_TUR, UYARI_JETON // 1000))
+    print("\n[4] AYRI UYARI BANDI YOK — Okan 6 Eyl: UYARI == RED == %dK"
+          % (UYARI_JETON // 1000))
     # Uyari kolu ERISILMEZ: RED dali once yakalar ve iki yolda da exit eder; uyari
-    # daline ancak tur<RED ve baglam<RED ile gelinir, esikler ESIT oldugu icin o
+    # daline ancak baglam<RED ile gelinir, esikler ESIT oldugu icin o
     # kumede kosul TANIMI GEREGI False. Asagisi bunu OLCER, varsaymaz.
     for ad in ("alt", "eski_bant_tur", "eski_bant_jeton", "bant_ust_sinir",
-               "red_jeton_alti", "red_tur_alti"):
+               "red_jeton_alti", "cok_tur", "eski_red"):
         karar, err = kos("Write", KOD_WRITE, F[ad])
         iddia("4-%s -> IZIN ve UYARI satiri YOK (ayri bant kaldirildi)" % ad,
               karar == "allow" and "UYARI" not in err,
               "karar=%s err=%s" % (karar, err[:120]))
     # RED esiginin USTUNDE de uyari basilmaz (RED dali `sys.exit(0)` ile cikar).
-    for ad in ("red_jeton", "red_tur"):
+    for ad in ("red_jeton", "red_610k"):
         _k, metin = kos("Write", DEFTER_WRITE, F[ad])
         iddia("4-%s kapanis araci -> UYARI satiri YOK (RED dali exit eder)" % ad,
               "BAGLAM KOTASI — UYARI" not in metin, metin[:120])
@@ -263,65 +270,66 @@ def vaka6(kok):
 # Her ÖLDÜRÜCÜ mutant, YUKARIDAKI iddialardan BIRINI adiyla hedefler; taban ile ayni
 # sonucu veren mutant "HEDEFE ULASMADI" diye KIRMIZI yanar.
 MUTANTLAR = [
-    ("M1", "OLDURUCU", "\nRED_JETON = 500_000\n", "\nRED_JETON = 350_000\n",
-     "2a — 499K RED DEGIL iddiasi GERCEKTEN 500K sabitine baglimi",
+    ("M1", "OLDURUCU", "\nRED_JETON = 600_000\n", "\nRED_JETON = 350_000\n",
+     "2a — 599K RED DEGIL iddiasi GERCEKTEN 600K sabitine baglimi",
      [("Write", KOD_WRITE, "red_jeton_alti", "deny")]),
-    ("M2", "OLDURUCU", "\nRED_TUR = 700\n", "\nRED_TUR = 400\n",
-     "2b — 699 tur RED DEGIL iddiasi GERCEKTEN 700 sabitine baglimi",
-     [("Write", KOD_WRITE, "red_tur_alti", "deny")]),
-    ("M3", "OLDURUCU", "    if tur >= RED_TUR or baglam >= RED_JETON:\n",
+    ("M2", "OLDURUCU", "    if baglam >= RED_JETON:\n",
+     "    if tur >= 700 or baglam >= RED_JETON:\n",
+     "2b/2g/2h — eski tur ekseni RED koluna geri konursa 2000 ve 900 tur RED olur",
+     [("Write", KOD_WRITE, "cok_tur", "deny"),
+      ("Write", KOD_WRITE, "eski_red", "deny")]),
+    ("M3", "OLDURUCU", "    if baglam >= RED_JETON:\n",
      "    if False:\n",
-     "2c/2f — RED kolu kaldirilinca 500K ve 700 tur GECMELI",
-     [("Write", KOD_WRITE, "red_jeton", "allow*"),
-      ("Write", KOD_WRITE, "red_tur", "allow*")]),
-    ("M4", "OLDURUCU", "    if tur >= RED_TUR or baglam >= RED_JETON:\n",
-     "    if tur >= RED_TUR and baglam >= RED_JETON:\n",
-     "2c/2f — VEYA kolu: AND yapilinca TEK eksenli fikstur RED'den DUSER",
-     [("Write", KOD_WRITE, "red_jeton", "allow*"),
-      ("Write", KOD_WRITE, "red_tur", "allow*")]),
+     "2c — RED kolu kaldirilinca 600K GECMELI",
+     [("Write", KOD_WRITE, "red_jeton", "allow*")]),
+    ("M4", "OLDURUCU", "    if baglam >= RED_JETON:\n",
+     "    if baglam > RED_JETON:\n",
+     "2c — sinir DAHIL: '>' yapilinca tam 600K RED'den DUSER",
+     [("Write", KOD_WRITE, "red_jeton", "allow*")]),
     ("M5", "OLDURUCU", "        if not kapanis_sinifi_mi(arac, girdi):\n",
      "        if True:\n",
      "3 — kapanis muafiyeti kaldirilinca DEFTER Write REDDEDILMELI",
      [("Write", DEFTER_WRITE, "red_jeton", "deny"),
-      ("Bash", COMMIT, "red_tur", "deny")]),
-    # M6/M7 iki isi BIRDEN olcer: (a) "ayri bant YOK" iddiasi gercekten UYARI
-    # sabitlerine bagli mi, (b) uyari kolu OLU MU — sabit ayrilinca uyari GERI
+      ("Bash", COMMIT, "red_610k", "deny")]),
+    # M6 iki isi BIRDEN olcer: (a) "ayri bant YOK" iddiasi gercekten UYARI
+    # sabitine bagli mi, (b) uyari kolu OLU MU — sabit ayrilinca uyari GERI
     # GELIYORSA kol calisiyor, yalnizca ERISILMEZ demektir.
-    ("M6", "OLDURUCU", "\nUYARI_JETON = 500_000\n", "\nUYARI_JETON = 300_000\n",
-     "4 — UYARI_JETON ayrilinca 499K'da uyari GERI GELIR (kol olu DEGIL, erisilmez)",
+    ("M6", "OLDURUCU", "\nUYARI_JETON = 600_000\n", "\nUYARI_JETON = 300_000\n",
+     "4 — UYARI_JETON ayrilinca 599K'da uyari GERI GELIR (kol olu DEGIL, erisilmez)",
      [("Write", KOD_WRITE, "red_jeton_alti", "allow+UYARI")]),
-    ("M7", "OLDURUCU", "\nUYARI_TUR = 700\n", "\nUYARI_TUR = 450\n",
-     "4 — UYARI_TUR ayrilinca 699 turda uyari GERI GELIR (kol olu DEGIL, erisilmez)",
-     [("Write", KOD_WRITE, "red_tur_alti", "allow+UYARI")]),
+    ("M7", "OLDURUCU", "    if baglam >= UYARI_JETON:\n",
+     "    if tur >= 700 or baglam >= UYARI_JETON:\n",
+     "4 — eski tur ekseni UYARI koluna geri konursa 2000 turda uyari basilir",
+     [("Write", KOD_WRITE, "cok_tur", "allow+UYARI")]),
     # M9-M13 (7 Eki): oz-devir uyeleri ve RED kolu — her biri 3b'deki TEK vakayi hedefler.
     ("M9", "OLDURUCU", '    "ToolSearch",\n', "",
-     "3b — ToolSearch listeden silinince 510K'da RED",
-     [(A_TS, TOOLSEARCH, "red_510k", "deny")]),
+     "3b — ToolSearch listeden silinince 610K'da RED",
+     [(A_TS, TOOLSEARCH, "red_610k", "deny")]),
     ("M10", "OLDURUCU", '    "mcp__ccd_session_mgmt__send_message",\n', "",
-     "3b — send_message listeden silinince 510K'da RED",
-     [(A_ILET, ILET, "red_510k", "deny")]),
+     "3b — send_message listeden silinince 610K'da RED",
+     [(A_ILET, ILET, "red_610k", "deny")]),
     ("M11", "OLDURUCU", "    if arac == KAPANIS_TEMIZLE_ARACI:\n", "    if False:\n",
-     "3b — clear_session kolu silinince self-clear 510K'da RED",
-     [(A_TEMIZLE, TEMIZLE_SELF, "red_510k", "deny")]),
+     "3b — clear_session kolu silinince self-clear 610K'da RED",
+     [(A_TEMIZLE, TEMIZLE_SELF, "red_610k", "deny")]),
     ("M12", "OLDURUCU", "        return hedef in KAPANIS_TEMIZLE_HEDEF\n",
      "        return True\n",
      "3b — daraltma kaldirilinca BASKA oturumu temizleme GECER",
-     [(A_TEMIZLE, TEMIZLE_BASKA, "red_510k", "allow*")]),
+     [(A_TEMIZLE, TEMIZLE_BASKA, "red_610k", "allow*")]),
     ("M13", "OLDURUCU", '            deny("BAGLAM KOTASI — RED: ',
      '            print("BAGLAM KOTASI — RED: ',
-     "3b — RED kolunun deny'i silinince tools/x.py Write 510K'da GECER",
-     [("Write", KOD_WRITE_X, "red_510k", "allow*")]),
+     "3b — RED kolunun deny'i silinince tools/x.py Write 610K'da GECER",
+     [("Write", KOD_WRITE_X, "red_610k", "allow*")]),
     # M14/M15 (7 Eki BaBa, zombi dongu): cron oz-devir uyeleri.
     ("M14", "OLDURUCU", '    "CronDelete",\n', "",
-     "3b — CronDelete listeden silinince 510K'da RED",
-     [("CronDelete", CRON_SIL, "red_510k", "deny")]),
+     "3b — CronDelete listeden silinince 610K'da RED",
+     [("CronDelete", CRON_SIL, "red_610k", "deny")]),
     ("M15", "OLDURUCU", '    "CronList",\n', "",
-     "3b — CronList listeden silinince 510K'da RED",
-     [("CronList", CRON_LISTE, "red_510k", "deny")]),
+     "3b — CronList listeden silinince 610K'da RED",
+     [("CronList", CRON_LISTE, "red_610k", "deny")]),
     # M-SM (10 Eki BaBa): SendMessage oz-devir uyesi.
     ("M-SM", "OLDURUCU", '    "SendMessage",\n', "",
-     "3b — SendMessage listeden silinince 510K'da RED",
-     [(A_SM, ILET, "red_510k", "deny")]),
+     "3b — SendMessage listeden silinince 610K'da RED",
+     [(A_SM, ILET, "red_610k", "deny")]),
     ("M8", "KONTROL", '"(defter/kutu Write · git commit/push · okuma-olcme)."',
      '"(defter/kutu Write · git commit/push · okuma-olcme). [kontrol metni]"',
      "yalniz RED teshis metninin kuyrugu degisir -> HICBIR iddia degismemeli", None),
@@ -331,23 +339,23 @@ MUTANTLAR = [
 # "allow"  = izin VE uyari satiri YOK · "allow+UYARI" = izin VE uyari VAR
 # "allow*" = yalniz karar olculur (uyari kolu bu iddianin konusu degil)
 KONTROL_IZI = [("Write", KOD_WRITE, "red_jeton", "deny"),
-               ("Write", KOD_WRITE, "red_tur", "deny"),
+               ("Write", KOD_WRITE, "cok_tur", "allow"),
                ("Write", KOD_WRITE, "red_jeton_alti", "allow"),
-               ("Write", KOD_WRITE, "red_tur_alti", "allow"),
+               ("Write", KOD_WRITE, "eski_red", "allow"),
                ("Write", DEFTER_WRITE, "red_jeton", "allow*"),
                ("Write", KOD_WRITE, "eski_bant_tur", "allow"),
                ("Write", KOD_WRITE, "eski_bant_jeton", "allow"),
                ("Write", KOD_WRITE, "bant_ust_sinir", "allow"),
                ("Write", KOD_WRITE, "alt", "allow"),
                ("Write", KOD_WRITE, "mekanik", "deny"),
-               (A_TS, TOOLSEARCH, "red_510k", "allow*"),
-               (A_TEMIZLE, TEMIZLE_SELF, "red_510k", "allow*"),
-               (A_TEMIZLE, TEMIZLE_BASKA, "red_510k", "deny"),
-               (A_ILET, ILET, "red_510k", "allow*"),
-               ("Write", KOD_WRITE_X, "red_510k", "deny"),
-               ("CronDelete", CRON_SIL, "red_510k", "allow*"),
-               ("CronList", CRON_LISTE, "red_510k", "allow*"),
-               ("CronCreate", CRON_KUR, "red_510k", "deny")]
+               (A_TS, TOOLSEARCH, "red_610k", "allow*"),
+               (A_TEMIZLE, TEMIZLE_SELF, "red_610k", "allow*"),
+               (A_TEMIZLE, TEMIZLE_BASKA, "red_610k", "deny"),
+               (A_ILET, ILET, "red_610k", "allow*"),
+               ("Write", KOD_WRITE_X, "red_610k", "deny"),
+               ("CronDelete", CRON_SIL, "red_610k", "allow*"),
+               ("CronList", CRON_LISTE, "red_610k", "allow*"),
+               ("CronCreate", CRON_KUR, "red_610k", "deny")]
 
 
 def _bekleneni_karsila(arac, girdi, fikstur, beklenen, betik):
@@ -400,19 +408,20 @@ def mutasyon(kaynak, tmp):
 
 
 def main():
-    print("BAGLAM KOTASI KAPISI — KABUL TESTI (RED %d tur / %dK · UYARI %d tur / %dK)"
-          % (RED_TUR, RED_JETON // 1000, UYARI_TUR, UYARI_JETON // 1000))
+    print("BAGLAM KOTASI KAPISI — KABUL TESTI (RED %dK · UYARI %dK · tur ekseni YOK)"
+          % (RED_JETON // 1000, UYARI_JETON // 1000))
     with io.open(KAPI, encoding="utf-8") as f:
         kaynak = f.read()
     sha_once = hashlib.sha256(kaynak.encode()).hexdigest()
 
     # Kapinin CANLI sabitleri bu testin civilediklerine ESIT mi? (bayat kopya nobeti)
-    for ad, deger in (("RED_TUR", RED_TUR), ("RED_JETON", RED_JETON),
-                      ("UYARI_TUR", UYARI_TUR), ("UYARI_JETON", UYARI_JETON)):
-        beklenen = "\n%s = %s\n" % (ad, "%d" % deger if deger < 1000
-                                    else "{:_}".format(deger))
+    for ad, deger in (("RED_JETON", RED_JETON), ("UYARI_JETON", UYARI_JETON)):
+        beklenen = "\n%s = %s\n" % (ad, "{:_}".format(deger))
         iddia("0-%s kaynakta TAM olarak civilenen deger" % ad,
               kaynak.count(beklenen) == 1, "aranan=%r" % beklenen)
+    iddia("0-TUR tur sinirinin degeri YOK ve hicbir kosul tur sayisina bakmiyor (Okan 26 Ara)",
+          kaynak.count("\nRED_TUR = UYARI_TUR = None\n") == 1
+          and "tur >" not in kaynak, "tur ekseni duruyor")
 
     kok = tempfile.mkdtemp(prefix="baglam-kotasi-kt-")
     tmp = tempfile.mkdtemp(prefix="baglam-mutant-")
