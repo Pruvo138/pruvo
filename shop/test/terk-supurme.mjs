@@ -26,7 +26,7 @@
  * IKI KOVALIYDI ve iyzico CEVAP VERDIGI halde (`status:"failure"` + dolu `errorCode`) hukum
  * fail-closed 'altyapi-hatasi' kovasina dusuyordu (canli olcum: 5/5 `ulasilamadi`, dagilim
  * 5122x3 / 10057 / 10054, `degisen=0`). Uc yeni eksen:
- *   (k) KESIN-BAS.  : KAPALI kumedeki kod (5122/10054/10057) -> 'iptal' + {"s":"terk"}
+ *   (k) KESIN-BAS.  : KAPALI kumedeki kod (iyzico.js IYZICO_KESIN_BASARISIZ) -> 'iptal' + {"s":"terk"}
  *   (q) EMNIYET     : 🔴 kume DISINDA kalan HER SEY fail-closed — bilinmeyen kod, bos kod,
  *                     taninmayan `status`, `det` yoklugu. Kor iptal YASAK; islerin kalbi bu.
  *   (r) IKINCI TUK. : `/donus` (canli musteri yolu) da AYNI yuklemi kullanir — kesin-basarisiz
