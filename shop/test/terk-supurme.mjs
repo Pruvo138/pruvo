@@ -806,8 +806,8 @@ console.log("\n--- 8) (p) GIZLILIK: hata logunda kisisel kolon / atif kimligi / 
 // (canli olcum: 5/5 `ulasilamadi`, dagilim 5122x3 / 10057 / 10054, `degisen=0`).
 // Burada UCUNCU SINIF ADIYLA olculur: KAPALI kumedeki kod -> 'iptal' + {"s":"terk"}.
 
-console.log("\n--- 9) (k) KESIN-BASARISIZ kod -> 'iptal' (kapali kumenin UC uyesi) ---");
-for (const kod of ["5122", "10054", "10057"]) {
+console.log("\n--- 9) (k) KESIN-BASARISIZ kod -> 'iptal' (kapali kumenin BES uyesi) ---");
+for (const kod of ["5122", "10005", "10054", "10057", "10225"]) {
   const no = "PR-TEST-KESIN-" + kod;
   const satirlar = [satirYap(no, "bekliyor", 30)];
   const o = ortamKur(satirlar, () => DETAY.kesinBasarisiz(kod));
@@ -996,7 +996,7 @@ async function donusKos(no, det) {
   return { satir: satirlar[0], o };
 }
 
-for (const kod of ["5122", "10054", "10057"]) {
+for (const kod of ["5122", "10005", "10054", "10057", "10225"]) {
   const { satir, o } = await donusKos("PR-TEST-DONUS-KESIN-" + kod, DETAY.kesinBasarisiz(kod));
   ol("r", kod + ": /donus KESIN-BASARISIZ -> durum 'basarisiz'", satir.durum === "basarisiz",
     "durum=" + satir.durum);
@@ -1068,6 +1068,15 @@ console.log("\n--- 12) (k) KAPALI KUME + TEK YUKLEM: tek kaynak ---");
     IYZ.kesinBasarisizMi({ status: "failure", errorCode: "9999" }) === false &&
     IYZ.kesinBasarisizMi({ status: "failure", errorCode: "" }) === false &&
     IYZ.kesinBasarisizMi({ status: "failure" }) === false);
+  // UYELIK TAM LISTE: uye eklemek/cikarmak BILINCLI karar olsun. 10202 (genel hata) ve 10219
+  // (banka zaman asimi) iyzico belgesinde kart reddi DEGILDIR -> sonuc BILINMIYOR, uye OLAMAZ.
+  ol("k", "kume TAM OLARAK bes uye (5122, 10005, 10054, 10057, 10225)",
+    JSON.stringify([...IYZ.IYZICO_KESIN_BASARISIZ].sort()) ===
+    JSON.stringify(["10005", "10054", "10057", "10225", "5122"]),
+    JSON.stringify(IYZ.IYZICO_KESIN_BASARISIZ));
+  ol("q", "yuklem: 10202 (genel hata) ve 10219 (zaman asimi) -> false (sonuc BILINMIYOR)",
+    IYZ.kesinBasarisizMi({ status: "failure", errorCode: "10202" }) === false &&
+    IYZ.kesinBasarisizMi({ status: "failure", errorCode: "10219" }) === false);
   // Kume KAPALI: "YOK" sozlesme degeri uye OLAMAZ (bos kod kor iptale donusurdu).
   ol("q", "kume 'YOK' sozlesme degerini ICERMEZ",
     IYZ.IYZICO_KESIN_BASARISIZ.indexOf("YOK") < 0,
