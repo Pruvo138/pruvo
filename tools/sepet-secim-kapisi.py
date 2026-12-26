@@ -354,6 +354,11 @@ const belge = {
   addEventListener() {}, removeEventListener() {}, readyState: "complete", cookie: "",
 };
 let alertMetni = null;
+/* SAYFA SAATI 50 KAT HIZLI: 5 sn'lik gec yukleme zamanlayicisi her kosumu 5 sn bekletiyordu
+   (25 Ara: 153 boylu urunde CI adimi 39 dk). Butun sureler AYNI oranda kisalir -> geri
+   cagrilarin sirasi degismez ve HEPSI kosar. */
+const SAAT_HIZI = 50;
+const sayfaZamanlayici = (f, ms, ...a) => setTimeout(f, (Number(ms) || 0) / SAAT_HIZI, ...a);
 const ctx = {
   document: belge,
   location: { hash: "", search: "", pathname: "/urun/x/", href: "https://pruvo3d.com/urun/x/",
@@ -368,7 +373,7 @@ const ctx = {
   console: { log() {}, warn() {}, error() {}, info() {}, debug() {} },
   alert(m) { alertMetni = String(m); },
   confirm: () => true, navigator: { userAgent: "node" },
-  URLSearchParams, URL, setTimeout, clearTimeout, setInterval, clearInterval,
+  URLSearchParams, URL, setTimeout: sayfaZamanlayici, clearTimeout, setInterval, clearInterval,
   Math, JSON, Date, encodeURIComponent, decodeURIComponent, Promise,
   addEventListener() {}, removeEventListener() {}, scrollTo() {}, scrollY: 0,
   innerHeight: 800, innerWidth: 1280,
@@ -427,8 +432,10 @@ sonuc.konfiguratorVar = !!ctx.PRUVO_KONFIGUR;
 sonuc.konfigurGecerli = ctx.PRUVO_KONFIGUR && ctx.PRUVO_KONFIGUR.hazir
   ? !!ctx.PRUVO_KONFIGUR.gecerliMi() : null;
 
-/* (e) ACILIS FIYATI — dort dugumun metni ve gorunurlugu, her adimda. Adimlar bitince adet ve
-   malzeme ACILIS haline doner; asagidaki c1..c3 olcumleri degismemis sayfada kosar. */
+/* (e) ACILIS FIYATI — dort dugumun metni ve gorunurlugu, her adimda. Bu adimlar ciplere
+   TIKLAR; c1 ise EL DEGMEMIS sayfayi olcer. Ikisi ayni kosumda OLAMAZ: fiyat adimlari yalniz
+   PRUVO_FIYAT_OLC=1 kosumunda (bolum_e) calisir, oteki kosumlarda sayfaya hic dokunulmaz. */
+const FIYAT_OLC = process.env.PRUVO_FIYAT_OLC === "1";
 function fiyatDurumu() {
   const oku = (id) => {
     const el = belge.getElementById(id);
@@ -437,8 +444,8 @@ function fiyatDurumu() {
   return { ana: oku("opsiyonFiyat"), enDusuk: oku("opsiyonEnDusuk"),
            serit: oku("seritFiyat"), seritEnDusuk: oku("seritEnDusuk") };
 }
-sonuc.fiyat = { acilis: fiyatDurumu() };
-if (ctx.URUN_KART_SECIM && cipler && adet) {
+if (FIYAT_OLC) { sonuc.fiyat = { acilis: fiyatDurumu() }; }
+if (FIYAT_OLC && ctx.URUN_KART_SECIM && cipler && adet) {
   adet.value = "2"; adet.tetikle("change"); sonuc.fiyat.adet2 = fiyatDurumu();
   adet.value = "1"; adet.tetikle("change");
   const tutarli = cipler.querySelectorAll(".fil-cip[data-kurus]")
@@ -461,7 +468,7 @@ let c1b = null;
 if (ctx.URUN_KART_SECIM && renkler && (sonuc.adimlar.c1.sepet || []).length === 0) {
   const ilkR = renkler.querySelectorAll(".renk-btn")
     .find((e) => e.getAttribute("data-renk") !== "Diğer");
-  if (ilkR) { ilkR.click(); sonuc.fiyat.secili = fiyatDurumu(); }
+  if (ilkR) { ilkR.click(); if (FIYAT_OLC) { sonuc.fiyat.secili = fiyatDurumu(); } }
   if (cart) { cart.click(); }
   c1b = { sepet: sepet(), hata: hataDurumu(),
           renk: ilkR ? ilkR.getAttribute("data-renk") : null };
@@ -511,11 +518,10 @@ try {
   sonuc.urun = ctx.URUN || null;
 } catch (e) { sonuc.istemciHata = String(e && e.message); }
 
-/* Olcumler ESZAMANLI bitti. Sayfanin 5 sn'lik gec yukleme zamanlayicisi sureci acik tutar ve
-   her kosum bosa beklerdi (25 Ara: 153 boylu urunde CI adimi 39 dk). Cikti YAZILINCA cik.
-   Asagidaki cikti satiri ga4-olay-kapisi.py KOSUCU_SON_CAPA'dir, BIREBIR kalir: cikis ayri satir. */
+/* Surec burada ZORLA KAPATILMAZ: sayfanin bekleyen zamanlayicilari kosar, iclerinden biri
+   patlarsa node sifirdan farkli kodla duser ve kosum OLCULEMEDI olur (hata yutulmaz).
+   Asagidaki cikti satiri ga4-olay-kapisi.py KOSUCU_SON_CAPA'dir, BIREBIR kalir. */
 process.stdout.write(JSON.stringify(sonuc));
-process.stdout.write("", () => process.exit(0));
 """
 
 
@@ -523,14 +529,16 @@ def _node():
     return shutil.which("node")
 
 
-def node_kos(gecici, sayfa_yolu):
+def node_kos(gecici, sayfa_yolu, ek_ortam=None):
+    """`ek_ortam` yalniz BU kosuma gecer (os.environ degismez, sonraki olcume sizmaz)."""
     node = _node()
     if not node:
         return None, "node bulunamadi"
     runner = os.path.join(gecici, "sepet-kosucu.js")
     with open(runner, "w", encoding="utf-8") as f:
         f.write(NODE_RUNNER)
-    r = subprocess.run([node, runner, ROOT, sayfa_yolu], capture_output=True, text=True)
+    r = subprocess.run([node, runner, ROOT, sayfa_yolu], capture_output=True, text=True,
+                       env=dict(os.environ, **(ek_ortam or {})))
     if r.returncode != 0 or not r.stdout.strip():
         return None, "kosucu dustu (rc=%s): %s" % (r.returncode, (r.stderr or "")[-800:])
     try:
@@ -760,7 +768,7 @@ def bolum_e(gecici):
         kontrol(bool(m) and m.group(2) == "" and bool(m.group(1)) != fx["iki_sayi"],
                 "%s: e0 — sunucu ikinci satiri BOS basar, yalniz tek sayida gizli (%r)"
                 % (ad, m.group(0) if m else None))
-        veri, hata = node_kos(gecici, sayfalar[pid])
+        veri, hata = node_kos(gecici, sayfalar[pid], {"PRUVO_FIYAT_OLC": "1"})
         if veri is None:
             olculemedi("%s: %s" % (ad, hata))
             continue
@@ -792,6 +800,22 @@ def bolum_e(gecici):
             kontrol(veri.get("istemciKurus") == ilan,
                     "%s: e7 — ekleme aninda GORUNEN tutar = sepete yazilan tutar (%s = %s)"
                     % (ad, ilan, veri.get("istemciKurus")))
+        # e8 — en PAHALI boy secili: one cikan sayi boy farkini tasir, "'den baslayan" ise
+        # urunun en dusuk tutarinda (farksiz boy) KALIR.
+        boylar = ix[pid].get("boy_secenekleri") or []
+        if boylar:
+            boy = max(boylar, key=lambda b: b.get("fark_tl") or 0)
+            fark = int(round((boy.get("fark_tl") or 0) * 100))
+            if fark <= 0 or min((b.get("fark_tl") or 0) for b in boylar) != 0:
+                olculemedi("%s: boy fiksturu sinifini yitirdi (en buyuk fark %s)" % (pid, fark))
+                continue
+            veri, hata = node_kos(gecici, sayfalar[pid],
+                                  {"PRUVO_FIYAT_OLC": "1", "PRUVO_BOY_ETIKET": boy["etiket"]})
+            if veri is None:
+                olculemedi("%s (boy %s): %s" % (ad, boy["etiket"], hata))
+                continue
+            olcum = veri.get("fiyat") or {}
+            bekle("e8", "acilis", ilan + fark, dusuk, "en pahali boy (%s) secili" % boy["etiket"])
 
 
 # ------------------------------------------------------------------ mutasyon
@@ -835,6 +859,14 @@ MUTANTLAR = [
      "(_az === null || _ck < _az)", "(_az === null || _ck > _az)", 1),
     ("M14", "iki sayi ayniyken ikinci satir yine basiliyor", "tools/build.py",
      "var tekSayi = !!enAzMetni && enAz.birimKurus === ozet.birimKurus;", "var tekSayi = false;", 1),
+    ("M15", "cipe HIC dokunulmadiysa sepete YANLIS malzeme yaziliyor", "tools/build.py",
+     '        seciliMalzeme = this.getAttribute("data-malzeme") || "";',
+     '        seciliMalzeme = this.getAttribute("data-malzeme") || ""; window.__dok = 1;', 1),
+    ("M16", "gecikmeli geri cagri PATLIYOR (hata yutulmaz -> OLCULEMEDI)", "tools/build.py",
+     '    setTimeout(function(){{ el.classList.remove("titre", "hata-vurgu", "hata"); }}, 500);',
+     '    setTimeout(function(){{ el.classList.yokBoyleBirSey(); }}, 500);', 2),
+    ("M17", "en dusuk tutar secili boyun farkini tasiyor", "tools/build.py",
+     '_es.renk_ozel = ""; _es.boy_etiket = null;', '_es.renk_ozel = "";', 1),
     ("M6", "KONTROL: davranisi degistirmeyen yeniden adlandirma", "tools/build.py",
      "def _fil_cipleri(p, secili=None):", "def _fil_cipleri(p, secili_ad=None):", 0),
 ]
@@ -842,6 +874,12 @@ M6_EK = [
     ('        if secili is not None and f["ad"] == secili:',
      '        if secili_ad is not None and f["ad"] == secili_ad:'),
 ]
+M15_EK = [
+    ("    var satir = currentSatir();\n    var anahtar = PRUVO_SECENEK.satirAnahtari(satir);\n    var i=-1;",
+     '    var satir = currentSatir(); if(KART_SECIM && !window.__dok){{ satir.malzeme = "PLA"; }}\n'
+     "    var anahtar = PRUVO_SECENEK.satirAnahtari(satir);\n    var i=-1;"),
+]
+MUTANT_EKLERI = {"M6": M6_EK, "M15": M15_EK}
 # Mutasyona ugrayabilen KOK dosyalari GERCEK KOPYA olur; kalan her sey symlink kalir
 # (gercek depo dosyasina DOKUNULMAZ — symlink uzerinden yazmak kaynagi bozardi).
 MUTASYON_KOK_DOSYALARI = ("konfigur.js", "index.html", "secenekler.js")
@@ -880,7 +918,7 @@ def mutasyon():
     sapan = []
     print("\n%-4s %-56s %-9s %-9s %s" % ("KOD", "MUTANT", "BEKLENEN", "OLCULEN", "SONUC"))
     for kod, aciklama, dosya, eski, yeni, beklenen in MUTANTLAR:
-        ciftler = [(eski, yeni)] + (M6_EK if kod == "M6" else [])
+        ciftler = [(eski, yeni)] + MUTANT_EKLERI.get(kod, [])
         tmp = _gecici_kok()
         try:
             ok, capa = _uygula(os.path.join(tmp, *dosya.split("/")), ciftler)
