@@ -1019,7 +1019,7 @@ async function donus(request, env, ctx) {
   }
 
   // Retrieve CEVAP VERDI ve odeme basarili degil (or. kart reddi) -> gercek 'basarisiz'.
-  // 🔴 K358: iyzico'nun KESIN-BASARISIZ kodlari (5122/10054/10057) da BU kola akar — eskiden
+  // 🔴 K358: iyzico'nun KESIN-BASARISIZ kodlari (iyzico.js kapali kumesi) da BU kola akar — eskiden
   // 'incele' + Telegram'a dusuyorlardi. Kart reddi INSAN INCELEMESI GEREKTIRMEZ (para ortada
   // degil, iyzico bunu kendisi beyan etti); o kol yalnizca gurultu uretiyordu. Telegram
   // BILEREK gitmez. Gercek altyapi hatasi ve `uyusmazlik` kollari AYNEN durur.

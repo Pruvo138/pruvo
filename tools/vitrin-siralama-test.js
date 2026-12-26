@@ -985,6 +985,8 @@ async function main() {
 
   // ---- 14: CANLI KATALOG — UCTAN UCA (gercek urunler.json -> gercek build.py -> gercek
   // index.html). Veri durumuna DEGIL, ziyaretcinin gordugu SIRAYA bakar.
+  // 26 Ara 2026: ana sayfa artik "En Son Urettiklerimiz" listesidir (iddia 15). Blok duzeni
+  // YEDEK yoldur: ozet `uretilen` kesitini tasimiyorsa (bayat onbellek) calisir, burada oyle olculur.
   {
     const h = [];
     const yol = path.join(KOK, "urunler.json");
@@ -994,7 +996,9 @@ async function main() {
     } else {
       const b = ozetBuild(yol);
       const urunler = JSON.parse(fs.readFileSync(yol, "utf8"));
-      const s = await sayfaKur({ urunler, ozet: b.ozet, seed: 20260731 });
+      const yedekOzet = Object.assign({}, b.ozet);
+      delete yedekOzet.uretilen;
+      const s = await sayfaKur({ urunler, ozet: yedekOzet, seed: 20260731 });
       const g = await genislet(s, ON_TOPLAM);
       h.push.apply(h, denetA(g.kartlar));
       h.push.apply(h, denetH(g.kartlar));
@@ -1009,7 +1013,51 @@ async function main() {
         " | ozet " + b.bayt + " bayt | sapma.yetersiz=" +
         (b.ozet.vitrin ? b.ozet.vitrin.yetersiz : "?");
     }
-    rapor("14 CANLI uctan uca: gercek katalogda blok duzeni + rastgelelik", h, bilgi);
+    rapor("14 CANLI uctan uca (yedek yol): gercek katalogda blok duzeni + rastgelelik", h, bilgi);
+  }
+
+  // ---- 15: ANA SAYFA LISTESI = FIILEN URETTIKLERIMIZ, EN YENI BASTA (26 Ara 2026).
+  // Beklenen sira burada urunler.json + uretilenler.json'dan AYRICA kurulur (build.py'den
+  // OKUNMAZ): listede yazmayan siparis gorselli urun = yeni teslim = en basta.
+  {
+    const urunler = JSON.parse(fs.readFileSync(path.join(KOK, "urunler.json"), "utf8"));
+    const sira = JSON.parse(fs.readFileSync(path.join(KOK, "tools", "uretilenler.json"), "utf8")).sira;
+    const uretildi = (p) => (p.gorseller || []).some((g) => String(g).indexOf("-siparis-") !== -1);
+    const bekle15 = (liste) => {
+      const uye = liste.filter(uretildi).map((p) => p.id);
+      return uye.filter((id) => sira.indexOf(id) === -1)
+        .concat(sira.filter((id) => uye.indexOf(id) !== -1));
+    };
+    // Yeni teslim: siparis gorseli KATALOGUN SONUNDAKI, sirada yazmayan bir urune eklenir.
+    const yeni = JSON.parse(JSON.stringify(urunler));
+    const son = yeni.filter((p) => !uretildi(p)).pop();
+    son.gorseller = ["https://media.pruvo3d.com/urunler/" + son.id + "-siparis-1.jpg"]
+      .concat(son.gorseller || []);
+    // Silinen urun: siradaki ilk kimlik katalogdan kalkar -> sessizce atlanir, liste kaymaz.
+    const silinmis = urunler.filter((p) => p.id !== sira[0]);
+    const dizin = fs.mkdtempSync(path.join(os.tmpdir(), "uretilen-"));
+    try {
+      for (const [ad, liste] of [["a katalog", urunler], ["b yeni teslim en basta", yeni],
+        ["c silinen urun atlanir", silinmis]]) {
+        const h = [];
+        const yol = path.join(dizin, "u.json");
+        fs.writeFileSync(yol, JSON.stringify(liste));
+        const ozet = ozetBuild(yol).ozet;
+        const bek = bekle15(liste);
+        if (bek.length < 2) { h.push("OLCULEMEDI: uretilen urun " + bek.length); }
+        if (ad[0] === "b" && bek[0] !== son.id) { h.push("OLCULEMEDI: yeni teslim fiksturu kurulamadi"); }
+        for (const seed of [1, 20260731]) {
+          const s = await sayfaKur({ urunler: liste, ozet, seed });
+          h.push.apply(h, denetD(s.kartlar, bek));
+          if (s.baslik !== "En Son Ürettiklerimiz") { h.push("baslik '" + s.baslik + "'"); }
+          if (s.sayimMetni !== "") { h.push("sayac '" + s.sayimMetni + "' (bos olmali)"); }
+          if (s.dahaVar) { h.push("'Daha fazla goster' butonu var"); }
+        }
+        rapor("15" + ad + ": liste = urettiklerimiz, en yeni basta, karismaz", h, bek.length + " kart");
+      }
+    } finally {
+      fs.rmSync(dizin, { recursive: true, force: true });
+    }
   }
 
   console.log("\nSONUC: " + gecen + " gecti, " + kalan + " kaldi");
