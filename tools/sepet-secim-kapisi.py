@@ -537,8 +537,11 @@ def node_kos(gecici, sayfa_yolu, ek_ortam=None):
     runner = os.path.join(gecici, "sepet-kosucu.js")
     with open(runner, "w", encoding="utf-8") as f:
         f.write(NODE_RUNNER)
+    # Disaridan gelen fiyat bayragi DUSURULUR: c1 el degmemis sayfayi olcmek zorunda.
+    ortam = {k: v for k, v in os.environ.items() if k != "PRUVO_FIYAT_OLC"}
+    ortam.update(ek_ortam or {})
     r = subprocess.run([node, runner, ROOT, sayfa_yolu], capture_output=True, text=True,
-                       env=dict(os.environ, **(ek_ortam or {})))
+                       env=ortam)
     if r.returncode != 0 or not r.stdout.strip():
         return None, "kosucu dustu (rc=%s): %s" % (r.returncode, (r.stderr or "")[-800:])
     try:
@@ -732,7 +735,8 @@ def bolum_d(gecici, olcumler):
 # Iki sinif: onerilen malzeme en ucuzdan PAHALI (iki sayi) ve onerilen ZATEN en ucuz (tek sayi).
 ACILIS_FIKSTURLERI = [
     {"id": "bmw-kaput-a-ma-kolu", "ad": "onerilen > en dusuk", "iki_sayi": True},
-    {"id": "kart-destesi-kutusu", "ad": "onerilen = en dusuk", "iki_sayi": False},
+    {"id": "kart-destesi-kutusu", "ad": "onerilen = en dusuk", "iki_sayi": False,
+     "boylu": True},
 ]
 
 
@@ -803,6 +807,8 @@ def bolum_e(gecici):
         # e8 — en PAHALI boy secili: one cikan sayi boy farkini tasir, "'den baslayan" ise
         # urunun en dusuk tutarinda (farksiz boy) KALIR.
         boylar = ix[pid].get("boy_secenekleri") or []
+        if fx.get("boylu") and not boylar:
+            olculemedi("%s: boy fiksturu boy secenegini yitirdi, e8 kosmadi" % pid)
         if boylar:
             boy = max(boylar, key=lambda b: b.get("fark_tl") or 0)
             fark = int(round((boy.get("fark_tl") or 0) * 100))
@@ -867,6 +873,9 @@ MUTANTLAR = [
      '    setTimeout(function(){{ el.classList.yokBoyleBirSey(); }}, 500);', 2),
     ("M17", "en dusuk tutar secili boyun farkini tasiyor", "tools/build.py",
      '_es.renk_ozel = ""; _es.boy_etiket = null;', '_es.renk_ozel = "";', 1),
+    ("M18", "boy fiksturu boyunu yitirdi (e8 sessizce atlanmaz -> OLCULEMEDI)",
+     "tools/sepet-secim-kapisi.py",
+     'boylar = ix[pid].get("boy_secenekleri") or []', "boylar = []", 2),
     ("M6", "KONTROL: davranisi degistirmeyen yeniden adlandirma", "tools/build.py",
      "def _fil_cipleri(p, secili=None):", "def _fil_cipleri(p, secili_ad=None):", 0),
 ]
