@@ -1,0 +1,116 @@
+# DAL PROVASI (UZAK) — merge oncesi yayin denemesi, verilen commit'te uzak kosucuda kosar.
+#
+# NE KOSAR: tools/dal-deploy-prova.py. Arac, denenecek agacin KENDI deploy.yml'inden
+# `serit-a2` + `serit-a3` (kabul bolumu) adimlarini TURETIR ve o agacta kosar. Adim
+# listesi burada YAZILMAZ, ikinci kopya yoktur.
+#
+# NEDEN AYRI DOSYA: deploy.yml dalda elle tetiklenemez. Onun `pages` sirasi ref'ten
+# bagimsizdir ve tek bekleyen tutar; dalda acilan kosum main'in bekleyen yayinini IPTAL
+# eder (18 Eyl 2026'da olculdu).
+#
+# SINIRLAR: yalniz elle tetik · yalniz okuma izni · sir yok · yayin adimi yok. Sira
+# anahtari kosum basinadir, hicbir kosum digerini beklemez ya da iptal etmez.
+#
+# KULLANIM (uc = TAM 40 haneli commit kimligi, itilmis olmali):
+#   gh workflow run dal-provasi.yml -f uc=<40 haneli kimlik>
+# HUKUM SATIRI: `UZAK_PROVA=YESIL uc=<uc> kosulan=<n> kosulmadi=<n>` — bu satir yoksa
+# deneme YESIL SAYILMAZ.
+
+name: Dal provasi (uzak)
+run-name: "Dal provasi ${{ inputs.uc }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      uc:
+        description: "Denenecek commit (40 haneli tam kimlik; dal adi KABUL EDILMEZ)"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dal-provasi-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      UC: ${{ inputs.uc }}
+    steps:
+      # Girdi komut metnine GOMULMEZ, yalniz ortam degiskeninden okunur. Dal adi kabul
+      # edilmez: dal kosum sirasinda ilerlerse hangi commit'in olculdugu belirsiz kalirdi.
+      - name: Uc bicimi (40 haneli tam commit kimligi)
+        shell: bash
+        run: |
+          if [[ ! "$UC" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "UZAK_PROVA=OLCULEMEDI sebep=uc-bicimi"
+            exit 1
+          fi
+
+      # Olcu araci main'den gelir: denenen dal kendi olcusunu degistiremez.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: arac
+          persist-credentials: false
+          sparse-checkout: tools/dal-deploy-prova.py
+          sparse-checkout-cone-mode: false
+
+      # Tam gecmis: denenen adimlar gecmisi okur (deploy.yml ile ayni derinlik).
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.uc }}
+          path: uc
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Cekilen uc verilen uc mu
+        shell: bash
+        run: |
+          cekilen="$(git -C uc rev-parse HEAD)"
+          echo "VERILEN_UC=$UC"
+          echo "CEKILEN_UC=$cekilen"
+          [ "$cekilen" = "$UC" ]
+
+      # Kurulum deploy.yml'deki `serit-a2` / `serit-a3` kurulumuyla aynidir.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python bagimliliklari (boto3, pyyaml)
+        run: pip install boto3 pyyaml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # `shell: bash` ZORUNLU: varsayilan kabukta `pipefail` yoktur, `tee` aracin cikis
+      # kodunu yutar ve kirmizi deneme YESIL biterdi.
+      - name: Denemeyi kos
+        shell: bash
+        run: python3 arac/tools/dal-deploy-prova.py uc | tee prova.txt
+
+      # Cikis kodu tek basina yetmez: az adim kosan ya da olculemeyen deneme yesil sayilmaz.
+      - name: Hukum (adim sayisi, olculemeyen, kirmizi)
+        shell: bash
+        env:
+          ASGARI_ADIM: "59"
+        run: |
+          [ "$(grep -c '^DAL_PROVA=' prova.txt)" = "1" ]
+          satir="$(grep '^DAL_PROVA=' prova.txt)"
+          echo "$satir"
+          desen='^DAL_PROVA=YESIL kosulan=([0-9]+) kirmizi=0 olculemedi=0 kosulmadi=([0-9]+)$'
+          if [[ ! "$satir" =~ $desen ]]; then
+            echo "UZAK_PROVA=KIRMIZI uc=$UC sebep=hukum-satiri"
+            exit 1
+          fi
+          kosulan="${BASH_REMATCH[1]}"
+          kosulmadi="${BASH_REMATCH[2]}"
+          if (( kosulan < ASGARI_ADIM )); then
+            echo "UZAK_PROVA=OLCULEMEDI uc=$UC sebep=az-adim kosulan=$kosulan asgari=$ASGARI_ADIM"
+            exit 1
+          fi
+          grep 'HAL=KOSULMADI' prova.txt || true
+          echo "UZAK_PROVA=YESIL uc=$UC kosulan=$kosulan kosulmadi=$kosulmadi"
