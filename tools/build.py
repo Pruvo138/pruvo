@@ -5433,7 +5433,8 @@ def ozet_temsil_ac(ozet):
     if not alanlar:                      # v1: kartlar zaten sözlük
         return {"parametrik": list(ozet.get("parametrik") or []),
                 "bloklar": {k: list(v) for k, v in (ozet.get("bloklar") or {}).items()},
-                "yeni": list(ozet.get("yeni") or []), "cozulemeyen": []}
+                "yeni": list(ozet.get("yeni") or []),
+                "uretilen": list(ozet.get("uretilen") or []), "cozulemeyen": []}
     k_alanlar = ozet.get("konfigurAlanlari")          # v4 değilse None -> dokunulmaz
     k_degerler = ozet.get("konfigurDegerleri") or []
     ac = lambda k: ozet_karti_ac(k, alanlar, onek, k_alanlar, k_degerler)
@@ -5463,6 +5464,7 @@ def ozet_temsil_ac(ozet):
     else:
         yeni = [ac(k) for k in (ozet.get("yeni") or [])]
     return {"parametrik": parametrik, "bloklar": bloklar, "yeni": yeni,
+            "uretilen": [ac(k) for k in (ozet.get("uretilen") or [])],
             "cozulemeyen": cozulemeyen}
 
 
@@ -5645,6 +5647,28 @@ def _index_vitrin_kurali():
     return bloklar
 
 
+URETILENLER_YOLU = os.path.join(ROOT, "tools", "uretilenler.json")
+_URETILEN_GORSEL = re.compile(r"-siparis-")
+
+
+def uretilen_urunler(products, sira=None):
+    """Ana sayfa "En Son Urettiklerimiz" listesi (26 Ara 2026): FIILEN uretip teslim ettigimiz
+    urunler, EN YENI uretim en basta.
+
+    Uyelik veriden TURETILIR: galerisinde siparis gorseli (`-siparis-`) olan urun listededir.
+    Sira `tools/uretilenler.json`'dan gelir; orada yazmayan uye YENI teslimdir ve en basa gecer
+    (dosya guncellenmese de kural bozulmaz). Dosyadaki kimlik katalogdan silinmisse atlanir."""
+    if sira is None:
+        with open(URETILENLER_YOLU, encoding="utf-8") as f:
+            sira = json.load(f)["sira"]
+    if len(set(sira)) != len(sira):
+        raise SystemExit("tools/uretilenler.json: ayni kimlik iki kez yazilmis")
+    konum = {pid: i for i, pid in enumerate(sira)}
+    uyeler = [p for p in products
+              if any(_URETILEN_GORSEL.search(str(g)) for g in (p.get("gorseller") or []))]
+    return sorted(uyeler, key=lambda p: konum.get(p.get("id"), -1))
+
+
 def render_ozet(products, temsil_surum=None):
     """ozet.json'u kayıpsız kart temsiliyle üretir; arama/vitrin havuzlarını kırpmaz.
 
@@ -5691,6 +5715,7 @@ def render_ozet(products, temsil_surum=None):
         havuz_n0[kat] = len(tam_havuzlar[kat])
 
     yeni_kartlar = [kart_ozeti(p) for p in products[:OZET_YENI]]
+    uretilen_kartlar = [kart_ozeti(p) for p in uretilen_urunler(products)]
 
     def _uret(havuz_boyut):
         """Verilen havuz adetleriyle ozet sözlüğünü (ve JSON metnini) kurar."""
@@ -5726,11 +5751,12 @@ def render_ozet(products, temsil_surum=None):
         if surum >= 4:
             k_sozluk = ozet_konfigur_sozlugu(
                 parametrik_kartlar + [k for liste in bloklar.values() for k in liste]
-                + yeni_kartlar)
+                + yeni_kartlar + uretilen_kartlar)
         sik = lambda k: ozet_karti_sikistir(k, onek, k_sozluk)
         s_parametrik = [sik(k) for k in parametrik_kartlar]
         s_bloklar = {kat: [sik(k) for k in kartlar] for kat, kartlar in bloklar.items()}
         s_yeni = [sik(k) for k in yeni_kartlar]
+        s_uretilen = [sik(k) for k in uretilen_kartlar]
         if surum >= 3:
             # REFERANS YALNIZ GEÇERLİ ANAHTARDA (`_ref_gecerli`: boş olmayan dize; istemci
             # ile ORTAK yüklem). Geçersiz/patolojik id taşıyan kart KISALTILMAZ, tele TAM
@@ -5756,6 +5782,10 @@ def render_ozet(products, temsil_surum=None):
         ozet["markalar"] = markalar
         # Sarı vitrin havuzu = Jeneratör bloğunun havuzu: parametrik ürünlerin TAMAMI.
         ozet["parametrik"] = s_parametrik
+        # Ana sayfa listesi: SIRALI (en yeni uretim basta), istemci KARISTIRMAZ. Uretilen urun
+        # yoksa anahtar HIC yazilmaz (istemci eski vitrine duser).
+        if s_uretilen:
+            ozet["uretilen"] = s_uretilen
         # Blok havuzları (Marin, Otomobil, ...). Sıra istemcide kurulur.
         ozet["bloklar"] = s_bloklar
         # KARIŞIK kuyruk + Worker'a ulaşılamazsa yedek arama havuzu: katalogun ham başı
@@ -5787,6 +5817,8 @@ def render_ozet(products, temsil_surum=None):
                if "konfigurAlanlari" in ozet else None)
         _temsil_konum_capasi(s_parametrik, parametrik_kartlar,
                              OZET_KART_ALANLARI, onek, "parametrik", _kb)
+        _temsil_konum_capasi(s_uretilen, uretilen_kartlar,
+                             OZET_KART_ALANLARI, onek, "uretilen", _kb)
         for _kat, _tel in s_bloklar.items():
             _temsil_konum_capasi(_tel, bloklar.get(_kat, []),
                                  OZET_KART_ALANLARI, onek, "bloklar/%s" % _kat, _kb)
@@ -5814,7 +5846,8 @@ def render_ozet(products, temsil_surum=None):
                              % ", ".join(map(str, geri["cozulemeyen"][:3])))
         if (geri["parametrik"] != beklenen["parametrik"]
                 or geri["bloklar"] != beklenen["bloklar"]
-                or geri["yeni"] != beklenen["yeni"]):
+                or geri["yeni"] != beklenen["yeni"]
+                or geri["uretilen"] != uretilen_kartlar):
             raise SystemExit("ozet.json temsili KAYIPLI — geri acilan kartlar kart_ozeti "
                              "ciktisiyla ayrisiyor (v%d sikistirma bozuk)." % surum)
         return json.dumps(ozet, ensure_ascii=False, separators=(",", ":")), yetersiz, blok_sapma
