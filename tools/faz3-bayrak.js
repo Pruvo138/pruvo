@@ -573,11 +573,35 @@ function havuzunUyelikKolunuEnCokGerektirenMarkasi(api, havuz) {
     kontrol("ana sayfada kart cizildi ve olcuye ozel rozetli kart YOK",
       k.length > 0 && !k.some(rozetliMi),
       "kart=" + k.length + " rozetli=" + k.filter(rozetliMi).length);
-    kontrol("toplam urun sayisi ozet.json'dan (" + ozetVeri.toplam + ")",
-      kayit.resultCount.textContent === ozetVeri.toplam + " ürün", kayit.resultCount.textContent);
+    // 26 Ara 2026: ana sayfa listesi = urettiklerimiz (ozet.uretilen), sayac BOS.
+    kontrol("ana sayfa listesi ozet.uretilen kesitinden, sayac yazilmaz",
+      (ozetVeri.uretilen || []).length > 0 && k.length === ozetVeri.uretilen.length &&
+      kayit.resultCount.textContent === "",
+      "kart=" + k.length + " uretilen=" + (ozetVeri.uretilen || []).length + " sayac='" + kayit.resultCount.textContent + "'");
     kontrol("vitrin + ilk sayfa kart cizildi", k.length > 4, "kart sayisi: " + k.length);
     kontrol("edge kartinda da buton YOK (kart sade)", !k.find((c) => kartButonu(c)));
 
+    kontrol('ana sayfa listesinde "Daha fazla goster" butonu YOK (liste tamdir)', !kayit.loadMoreWrap.children[0]);
+  }
+
+  // ── TEST 6b: YEDEK YOL — ozet `uretilen` kesitini tasimiyorsa eski vitrin aynen calisir ──
+  console.log("\nTEST 6b — bayrak ACIK, ozet.uretilen YOK: eski vitrin + 'Daha fazla' yerel genisler");
+  {
+    const yedekHam = JSON.parse(JSON.stringify(ozetHam));
+    delete yedekHam.uretilen;
+    const { ag, kayit, hatalar } = sayfaKos({
+      bayrak: true,
+      fetchStub: (url) => {
+        if (url.indexOf("ozet.json") !== -1) return yanit(yedekHam);
+        if (url.indexOf("/katalog") !== -1) return yanit({ toplam: ozetVeri.toplam, sayfa: 2, sayfaBoyu: 24, sonSayfa: 300, urunler: ozetVeri.yeni.slice(24, 48) });
+        return yanit({ hata: "beklenmedik: " + url }, false);
+      },
+    });
+    await bekle(80);
+    await bekleKosul(() => kartlar(kayit).length > 4);
+    kontrol("konsol hatasi yok (yedek)", hatalar.length === 0, hatalar.join(" | "));
+    kontrol("toplam urun sayisi ozet.json'dan (" + ozetVeri.toplam + ")",
+      kayit.resultCount.textContent === ozetVeri.toplam + " ürün", kayit.resultCount.textContent);
     // İlk "Daha fazla" özet havuzundaki hazır 48 karta kadar yerel genişler; ağ gerekmez.
     const dahaFazla = kayit.loadMoreWrap.children[0];
     kontrol('"Daha fazla goster" butonu var', !!dahaFazla);

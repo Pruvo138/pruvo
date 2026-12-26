@@ -1168,7 +1168,7 @@ setTimeout(L,5000);})();
     <span class="brand-label">Model:</span>
     <div class="brand-chips" id="modelChips"></div>
   </div>
-  <div class="section-title" id="sectionTitle">Tüm Ürünler</div>
+  <div class="section-title" id="sectionTitle">En Son Ürettiklerimiz</div>
   <div class="result-count" id="resultCount"></div>
   <div class="edge-durum" id="edgeDurum" style="display:none"></div>
   <div class="grid" id="grid"></div>
@@ -4746,8 +4746,16 @@ setTimeout(L,5000);})();
                      activeBrand === "Tümü" && activeAlt === "Tümü" &&
                      activeModel === "Tümü";
     var cizilecek, toplam, dahaVar;
+    // ANA SAYFA LİSTESİ (26 Ara 2026): bütün katalog yerine FİİLEN ÜRETTİĞİMİZ ürünler,
+    // en yeni üretim en başta. Sıra özetten HAZIR gelir, burada KARIŞTIRILMAZ. Özet bu
+    // kesiti taşımıyorsa (bayat önbellek / özet inmedi) eski vitrin akışına düşülür.
+    var uretilen = (anaGorunum && OZET && OZET.uretilen) || [];
 
-    if(EDGE_KATALOG){
+    if(uretilen.length){
+      cizilecek = kartBellegeAl(uretilen);
+      toplam = uretilen.length;
+      dahaVar = false;
+    }else if(EDGE_KATALOG){
       toplam = edgeToplam;
       if(anaGorunum){
         // ANA VİTRİN: sıra istemcide kurulur (blok düzeni + seed'li rastgelelik), gösterim
@@ -4807,9 +4815,11 @@ setTimeout(L,5000);})();
       title.textContent = '"' + query.trim() + '" araması';
     }else{
       title.textContent = (activeCat === "Tümü")
-        ? "Tüm Ürünler" : aktifKategoriEtiketi() + " Ürünleri";
+        ? (uretilen.length ? "En Son Ürettiklerimiz" : "Tüm Ürünler")
+        : aktifKategoriEtiketi() + " Ürünleri";
     }
-    count.textContent = toplam + " ürün";
+    // Üretilenler listesinde sayı YAZILMAZ: "17 ürün" katalogun tamamı sanılırdı.
+    count.textContent = uretilen.length ? "" : toplam + " ürün";
     renderEdgeDurum();
 
     grid.innerHTML = "";
@@ -4991,6 +5001,7 @@ setTimeout(L,5000);})();
       return out;
     }
     d.parametrik = (d.parametrik || []).map(kartAc);
+    d.uretilen = (d.uretilen || []).map(kartAc);
     Object.keys(d.bloklar || {}).forEach(function(kat){
       d.bloklar[kat] = (d.bloklar[kat] || []).map(kartAc);
     });

@@ -5418,7 +5418,7 @@
   {
     "id": "olcuye-ozel-saksi-vazo",
     "silinme_ts": "2026-12-22T00:58:28Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "5a1a27410e617de8a49f9044bd3bf4e1676ba9a72f9e070df351071b515f04e6",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5426,7 +5426,7 @@
   {
     "id": "olcuye-ozel-cerceve",
     "silinme_ts": "2026-12-22T00:58:37Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "2f1130e052229c855a0ebab54e81a300d983b5205a349f4de3148f5c8edaeae0",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5434,7 +5434,7 @@
   {
     "id": "olcuye-ozel-toka",
     "silinme_ts": "2026-12-22T00:58:38Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "a0f583226adcb279a124260041ca615df08a8e4dd28187b2515881f46c6534a1",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5442,7 +5442,7 @@
   {
     "id": "olcuye-ozel-hortum-adaptoru",
     "silinme_ts": "2026-12-22T00:58:39Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "8a49e8edb478f189d5f8077e533a309d48ebd094410deb21529f51123e516966",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5450,7 +5450,7 @@
   {
     "id": "olcuye-ozel-kutu-organizer",
     "silinme_ts": "2026-12-22T00:58:40Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "94f1e8cf62386840de374b68adcef81ebf6853735ba4f8fd508180f2d3ace3b2",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5458,7 +5458,7 @@
   {
     "id": "olcuye-ozel-vidali-kavanoz-tapa",
     "silinme_ts": "2026-12-22T00:58:41Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "d8c2d9feff2c54c282a709a0e5b16a6aa965b6ea485c94d62957428721e8138d",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5466,7 +5466,7 @@
   {
     "id": "kisiye-ozel-jeton-cip-madalyon",
     "silinme_ts": "2026-12-22T00:58:42Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "cf17a3e7051c8629ffbeac48685ec347615e685ac8218c1728246ee603c201fb",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5474,7 +5474,7 @@
   {
     "id": "olcuye-ozel-damga-kase",
     "silinme_ts": "2026-12-22T00:58:43Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "3648938ff462debe80d77da1a228ba1dc49d48a583b660f78faa2d9d291d5a5f",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5482,7 +5482,7 @@
   {
     "id": "olcuye-ozel-cetvel",
     "silinme_ts": "2026-12-22T00:58:44Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "ede824e42b0d7f3ec2c5757e7e2648bb3bed5038c288d5619a4f4742a837a9b7",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5490,7 +5490,7 @@
   {
     "id": "olcuye-ozel-vida-civata-somun-pul",
     "silinme_ts": "2026-12-22T00:58:45Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "a6b8d1e13e01b3bd4e6a677469d40c447a830df50b6c319dbd24cf4c1c7f8615",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5498,7 +5498,7 @@
   {
     "id": "olcuye-ozel-rulman",
     "silinme_ts": "2026-12-22T00:58:47Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "9924fca72a543170a5cccc89a25a01785f5aa888e510198aeae483b5961dd2f5",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5506,7 +5506,7 @@
   {
     "id": "olcuye-ozel-triger-kayisi",
     "silinme_ts": "2026-12-22T00:58:48Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "145d0ef32ffe954c9ac4d949ed874808aa5075e2cde386581f73ab858c8acf54",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5514,7 +5514,7 @@
   {
     "id": "olcuye-ozel-triger-kasnagi",
     "silinme_ts": "2026-12-22T00:58:50Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "314ee6e2e5dbba69e05a50a10dcb8c7f4783fbedbb99b6afb51b2c56a48d4905",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5522,7 +5522,7 @@
   {
     "id": "olcuye-ozel-montaj-braketi",
     "silinme_ts": "2026-12-22T00:58:51Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "dd1dbebf5c2dc5d6f174f868baf9b1d2381e8ddb9b2ea4d7f441a36b85d0ff7d",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5530,7 +5530,7 @@
   {
     "id": "olcuye-ozel-baglanti-konektor",
     "silinme_ts": "2026-12-22T00:58:52Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "6305b111bc49dcd02f5211a8e32a6155e59063b65433178728efa363de442240",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5538,7 +5538,7 @@
   {
     "id": "olcuye-ozel-yay-dalga-flexure",
     "silinme_ts": "2026-12-22T00:58:54Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "2c51aee7432884eaff379fd1561c29c1050c0533c5cdaaa0ebb41e21e77a1076",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5546,7 +5546,7 @@
   {
     "id": "olcuye-ozel-petek-delikli-panel",
     "silinme_ts": "2026-12-22T00:58:55Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "478a70cfbcc4df8a099d87bb2f9e0e86f8e896a6660b9c768c1f81c6f48938c7",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5554,7 +5554,7 @@
   {
     "id": "olcuye-ozel-huni",
     "silinme_ts": "2026-12-22T00:58:57Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "1a12df4680983cff9bb691689a2bd9ad8fa84b6dcd4f873fbfbd80c6e3622b84",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5562,7 +5562,7 @@
   {
     "id": "olcuye-ozel-izgara-menfez-kapak",
     "silinme_ts": "2026-12-22T00:58:58Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "deb7fb5c4e0daefc062044005420ec38c9cd1674ade863b30b14231013cc9010",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5570,7 +5570,7 @@
   {
     "id": "olcuye-ozel-pervane-fan-cark",
     "silinme_ts": "2026-12-22T00:59:00Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "b58fe044e36e2127d787ab720ff16c667f7a346d6899109c1c5edb28d8c808a7",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5578,7 +5578,7 @@
   {
     "id": "olcuye-ozel-profil-beam",
     "silinme_ts": "2026-12-22T00:59:01Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "4cd5ff5532688e8418ed98e00d47bb128729ae7e2380c705f046d4a37716edc0",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5586,7 +5586,7 @@
   {
     "id": "olcuye-ozel-ramp-sim-takoz",
     "silinme_ts": "2026-12-22T00:59:03Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "b339b228e8346282a3311b8038bdc0352381ec3f91caa5ceac4663baee6e6c35",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5594,7 +5594,7 @@
   {
     "id": "olcuye-ozel-oring-conta",
     "silinme_ts": "2026-12-22T00:59:04Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "ad0c0e4752a13fe928af24b2675a8ac20ba0d7498290c7682bf1347cf1f59780",
     "yazan": "duzelt.py",
     "kuyruk_id": null
@@ -5602,8 +5602,16 @@
   {
     "id": "ozel-disli-kramayer-uretimi",
     "silinme_ts": "2026-12-22T00:59:06Z",
-    "silme_commit": null,
+    "silme_commit": "3dd39e60b2beebe7c4fc6c1bc6ef232dcb677e0d",
     "govde_sha256": "d8ac9e2154831a173d2a001b46fd8ea7965dffb9370895c746a8420b2b99bd54",
+    "yazan": "duzelt.py",
+    "kuyruk_id": null
+  },
+  {
+    "id": "citroen-berlingo-modutop-tavan-kilidi",
+    "silinme_ts": "2026-12-26T11:46:48Z",
+    "silme_commit": null,
+    "govde_sha256": "dfe7bc597bb97b0c88284f544544e50929b1f68041977986a23abffbffac8339",
     "yazan": "duzelt.py",
     "kuyruk_id": null
   }

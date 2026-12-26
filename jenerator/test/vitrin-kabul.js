@@ -340,7 +340,7 @@ async function sayfaKur(ayar) {
     fetch(url) {
       const ham = String(url);
       istekler.push(ham);
-      if (ham === "ozet.json" || ham.indexOf("ozet.json") === 0) { return Promise.resolve(cevap(OZET)); }
+      if (ham === "ozet.json" || ham.indexOf("ozet.json") === 0) { return Promise.resolve(cevap(ayar.ozet || OZET)); }
       // bayrak KAPALI yolu (acilisYerel) da calisabilsin — geri donus yolu test edilebilir kalsin
       if (ham.indexOf("urunler.json") === 0) { return Promise.resolve(cevap(URUNLER)); }
       if (ham.indexOf(EDGE_UC) === 0) {
@@ -641,7 +641,11 @@ const ON_BLOK_KATEGORI = "Marin";
  */
 async function test6Vitrin() {
   const hatalar = [];
-  const ilk = await sayfaKur({ tabanHarita: TABAN, seed: VITRIN_SEEDLER[0] });
+  /* 26 Ara 2026: ana sayfa "En Son Urettiklerimiz" listesidir (kapisi: tools/vitrin-siralama-test.js
+     iddia 15). Blok duzeni yalniz YEDEK yolda kosar: ozet `uretilen` kesitini tasimadiginda. */
+  const YEDEK_OZET = Object.assign({}, OZET);
+  delete YEDEK_OZET.uretilen;
+  const ilk = await sayfaKur({ tabanHarita: TABAN, seed: VITRIN_SEEDLER[0], ozet: YEDEK_OZET });
   const vitrin = ilk.pencere().PRUVO_VITRIN;
   const ilkKartlar = ilk.kartlar();
   const undefinedId = ilkKartlar.filter((card) => {
@@ -710,7 +714,7 @@ async function test6Vitrin() {
   const bakilan = Math.min(adet, PAGE_SIZE);
   if (!(bakilan >= 1)) { hatalar.push("olculecek slot yok (adet=" + adet + ", PAGE_SIZE=" + PAGE_SIZE + ")"); }
   for (const s of VITRIN_SEEDLER) {
-    const sayfa = await sayfaKur({ tabanHarita: TABAN, seed: s });
+    const sayfa = await sayfaKur({ tabanHarita: TABAN, seed: s, ozet: YEDEK_OZET });
     const kartlar = sayfa.kartlar();
     /* Ilk boyama PAGE_SIZE kartla sinirli; on blok bundan GENIS olabilir (kalan slotlar "Daha
        fazla" ile gelir). Olculen: ilk boyamada GORUNEN on blok slotlarinin TAMAMI. */

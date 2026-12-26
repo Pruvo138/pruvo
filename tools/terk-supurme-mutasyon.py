@@ -189,18 +189,37 @@ MUTANTLAR = [
     ),
     (
         "MK2_KUME_BOS",
-        "KUME BOSALTILIR: 5122/10054/10057 artik uye degil -> ucuncu sinif kaybolur, "
+        "KUME BOSALTILIR: bes kodun hicbiri artik uye degil -> ucuncu sinif kaybolur, "
         "her sey eski iki kovali hale doner",
         "  \"5122\",   // token'a ait odeme kaydi HIC YOK -> musteri sayfayi kapatti, "
         "para ortada degil\n"
+        "  \"10005\",  // islem onaylanmadi (DO_NOT_HONOUR) -> banka karti REDDETTI, tahsilat yok\n"
         "  \"10054\",  // son kullanma tarihi hatali -> kart REDDEDILDI, tahsilat yok\n"
-        "  \"10057\",  // kart sahibi bu islemi yapamaz -> kart REDDEDILDI, tahsilat yok\n",
+        "  \"10057\",  // kart sahibi bu islemi yapamaz -> kart REDDEDILDI, tahsilat yok\n"
+        "  \"10225\",  // kisitli kart (RESTRICTED_CARD) -> banka karti REDDETTI, tahsilat yok\n",
         "  /* MUTANT: kume bosaltildi */\n",
         # (k) HEDEF: 5122/10054/10057 artik 'iptal' olmaz. (r) /donus'ta da 'basarisiz'
         # yerine 'incele'+Telegram'a doner. (p) gizlilik kolunun KESIN-BASARISIZ vakasi
         # (token maskesi + PII damgasi) olculecek kolu bulamaz — kume bosalinca o kol YOK.
         # (q) YASAR ve bu MK1'in TERSI kanittir: fail-closed davranis kume bosken de korunur.
         ["k", "p", "r"],
+        IYZICO_BAGIL,
+    ),
+    (
+        "MK5_BANKA_REDDI_DUSER",
+        "10225 kumeden DUSER: bankanin reddettigi kart yeniden 'incele' + bosuna EYLEM "
+        "uyarisi uretir (26 Ara 2026 canli vakasi)",
+        "  \"10225\",  // kisitli kart (RESTRICTED_CARD) -> banka karti REDDETTI, tahsilat yok\n",
+        "  /* MUTANT: 10225 dusuruldu */\n",
+        ["k", "r"],
+        IYZICO_BAGIL,
+    ),
+    (
+        "MK6_GENEL_HATA_KESIN",
+        "🔴 10202 (genel hata) KESIN sayilir: sonucu BILINMEYEN odeme iptal edilir",
+        "  \"10225\",  // kisitli kart",
+        "  \"10202\", \"10225\",  // kisitli kart",
+        ["k", "q"],
         IYZICO_BAGIL,
     ),
     (

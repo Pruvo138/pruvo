@@ -87,11 +87,20 @@ export function hataKodu(det) {
  *           kaydi HIC YOK = musteri odeme sayfasini kapatmis. Para ortada DEGIL.
  *   10054 — "Son kullanma tarihi hatali": kart reddi, tahsilat OLMADI.
  *   10057 — "Kart sahibi bu islemi yapamaz": kart reddi, tahsilat OLMADI.
+ *   10005 — "Islem onaylanmadi" (DO_NOT_HONOUR) ve
+ *   10225 — "Kisitli kart" (RESTRICTED_CARD): 26 Ara 2026 eklendi. iyzico hata kodu belgesi
+ *           ikisini de kart/kart bankasi kaynakli red sayar. Canli olcum 23-25 Ara: bu iki
+ *           kodla donen 5 siparisin 5'i iyzico panelinde "Basarisiz" (tahsilat YOK); hepsi
+ *           bosuna 'incele'ye dustu. D1'de odeme kimliginin BOS olmasi kanit DEGILDIR:
+ *           cevap hatasi kolu o sutunu hic yazmaz.
+ * BILEREK DISARIDA: 10202 (genel hata) · 10219 (banka zaman asimi) — sonuc BILINMIYOR.
  */
 export const IYZICO_KESIN_BASARISIZ = Object.freeze([
   "5122",   // token'a ait odeme kaydi HIC YOK -> musteri sayfayi kapatti, para ortada degil
+  "10005",  // islem onaylanmadi (DO_NOT_HONOUR) -> banka karti REDDETTI, tahsilat yok
   "10054",  // son kullanma tarihi hatali -> kart REDDEDILDI, tahsilat yok
   "10057",  // kart sahibi bu islemi yapamaz -> kart REDDEDILDI, tahsilat yok
+  "10225",  // kisitli kart (RESTRICTED_CARD) -> banka karti REDDETTI, tahsilat yok
 ]);
 
 /**
