@@ -1034,9 +1034,11 @@ def main():
 
         # ---- 12 (d) secimle fiyat KATSAYILI guncellenir (JS wiring + kuruş matematigi)
         h12 = []
-        if 'fiyatEl.textContent = ozet.fiyatMetni + "' not in fs and \
-           "fiyatEl.textContent = ozet.fiyatMetni +" not in fs:
-            h12.append("secimsiz 'baslayan' fiyat JS dali yok")
+        # 24 Ara 2026: "baslayan" eki yalniz EN DUSUK tutara eklenir; one cikan tutar eksizdir.
+        if "enAz.fiyatMetni + PRUVO_SECENEK.BASLAYAN_SONEK" not in fs:
+            h12.append("secimsiz 'baslayan' (en dusuk tutar) JS dali yok")
+        if "ozet.fiyatMetni + " in fs:
+            h12.append("ek yeniden SECILI/ONERILEN tutara yapismis")
         if "fiyatEl.textContent = ozet.fiyatMetni;" not in fs:
             h12.append("secili kesin fiyat JS dali yok")
         # secenekler.js kuruş matematigi: PETG (+%30) PLA tabanindan farkli olmali

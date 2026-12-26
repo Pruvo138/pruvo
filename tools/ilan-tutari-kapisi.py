@@ -192,6 +192,9 @@ def bolum_1(gecici, urunler):
 # ═══════════════════════════════════════════════ (2) TAM KAPSAM — uretilen HER sayfa
 _LD_RE = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 _GORUNUR_RE = re.compile(r'id="opsiyonFiyat"[^>]*>(.*?)</div>', re.S)
+_EN_DUSUK_RE = re.compile(r'<div class="opsiyon-en-dusuk" id="opsiyonEnDusuk"([^>]*)>(.*?)</div>', re.S)
+# Acilista iki sayi (onerilen > en dusuk) / tek sayi gosteren urunler — yayin kanitinin sayimi.
+ACILIS_SAYIMI = {"iki sayi": set(), "tek sayi": set()}
 _TUTAR_RE = re.compile(r"([0-9][0-9.]*),([0-9]{2})\s*TL")
 
 
@@ -319,6 +322,25 @@ def _sayfa_bulgusu(p, html):
             ihlal.append("%s: URUN SAYFASI tutari onerilen malzemeden turemedi "
                          "(%s vs %s krs)" % (pid, gor, ilan))
 
+    # --- C2. IKINCI SATIR (#opsiyonEnDusuk, 24 Ara): "…'den baslayan" eki urun sayfasinda YALNIZ
+    #         en dusuk tutarin yaninda durur. Satir aralikli urunde TAM 1 kez, govdesi BOS (metni
+    #         JS yazar), onerilen tutar en dusukse gizli; aralik disinda HIC yok. Tutari KARTIN
+    #         yazdigi tabanla AYNI olmali (musteri iki farkli "baslangic" gormesin).
+    satirlar = _EN_DUSUK_RE.findall(html)
+    if not aralikli:
+        if satirlar:
+            ihlal.append("%s: aralik-disi urunde en dusuk tutar satiri basilmis" % pid)
+    else:
+        dusuk = build.en_dusuk_kurus(p)
+        if dusuk != kart_k:
+            ihlal.append("%s: en dusuk tutar KART tutarindan ayrisiyor (%s vs %s krs)"
+                         % (pid, dusuk, kart_k))
+        iki_sayi = dusuk != build.ilan_kurus(p)
+        if satirlar != [("" if iki_sayi else " hidden", "")]:
+            ihlal.append("%s: en dusuk tutar satiri beklenen halde degil (%r; iki sayi=%s)"
+                         % (pid, satirlar, iki_sayi))
+        ACILIS_SAYIMI["iki sayi" if iki_sayi else "tek sayi"].add(pid)
+
     # --- D. KART METNI: ek ne eksik ne fazla
     ham = (p.get("fiyat") or "").strip()
     if ham:
@@ -364,6 +386,10 @@ def bolum_2(gecici, urunler, ozet_modu):
     print("     sinif dagilimi: " + " · ".join(
         "%s=%d" % (k, v) for k, v in sorted(sinif_sayaci.items(), key=lambda x: -x[1])))
 
+    print("     acilis fiyati: " + " · ".join(
+        "%s=%d" % (k, len(v)) for k, v in ACILIS_SAYIMI.items()))
+    kontrol(ACILIS_SAYIMI["iki sayi"] and ACILIS_SAYIMI["tek sayi"],
+            "acilis fiyati olcumu AYIRT EDICI — iki sinif da katalogda var")
     kontrol(sinif_sayaci.get("aralikli", 0) > 0,
             "olcum AYIRT EDICI — %d sayfada aralik iddiasi GERCEKTEN kosuldu"
             % sinif_sayaci.get("aralikli", 0))

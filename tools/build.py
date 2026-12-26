@@ -1444,6 +1444,20 @@ def malzeme_aralikli_mi(p):
     return en_pahali_malzeme_farki() > 0
 
 
+def en_dusuk_kurus(p):
+    """Urunun SAYFADA SECILEBILEN en ucuz malzemeyle olusan BIRIM tutari (kurus) ya da None.
+
+    Urun sayfasindaki ikinci fiyat satirinin (#opsiyonEnDusuk) ILK GORUNURLUGU buradan
+    cikar: onerilen tutar zaten en dusukse satir acilista gizlidir. Metni sayfa JS'i yazar
+    ve ayni malzemeyi cip tutarlarindan (data-kurus) bulur; ikinci formul yazilmaz."""
+    if not malzeme_aralikli_mi(p):
+        return None
+    adaylar = [k for k in (_birim_kurus(p, m) for m in FILAMENT_SIRA
+                           if malzeme_kategori_uygun_mu(m, p.get("kategori")))
+               if k is not None]
+    return min(adaylar) if adaylar else None
+
+
 def en_yuksek_kurus(p):
     """Urunun EN PAHALI malzemeyle olusan BIRIM tutari (kurus) ya da None.
 
@@ -2582,7 +2596,8 @@ GUVEN_SERIT_HTML = (
 # yazilan tutar sessizce ayrisirdi (bu depoda olculmus sinif: [[ikiz-tanim-sessiz-ayrisma]]).
 SATIN_SERIT_HTML = (
     '<div class="satin-serit" id="satinSerit" hidden>'
-    '<span class="serit-fiyat" id="seritFiyat"></span>'
+    '<span class="serit-fiyatlar"><span class="serit-fiyat" id="seritFiyat"></span>'
+    '<span class="serit-en-dusuk" id="seritEnDusuk" hidden></span></span>'
     '<button type="button" class="serit-sepet" id="seritSepet">' + CART_ICON +
     '<span class="serit-label">Sepete Ekle</span></button>'
     '</div>')
@@ -2687,6 +2702,8 @@ PAGE_CSS = """
   .adet-kutu input::-webkit-outer-spin-button,
   .adet-kutu input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   .opsiyon-fiyat{font-size:19px;font-weight:800;color:var(--navy);margin-top:10px}
+  .opsiyon-en-dusuk{font-size:14px;font-weight:600;color:var(--gray-text);line-height:1.5;min-height:21px}
+  .opsiyon-en-dusuk[hidden]{display:none}
   /* Eylem butonları (madde 7 + CTA dengesi 11 Ağu): ETİKETLİ "Sepete Ekle" (birincil)
      + yazısız WhatsApp ikonu (ikincil; kanal KALIR). Buton HER genişlikte METNE göre
      büzüşür: denge tabanı KALKTI, dengeyi kısa hap etiketi tutar (cta-denge-kapisi.py). */
@@ -2910,6 +2927,10 @@ PAGE_CSS = """
        kuculur ve buton daralir; fiyat metni ve "'den baslayan" mantigi DEGISMEZ. */
     .serit-fiyat{flex:1 1 auto;min-width:0;font-size:17px;font-weight:800;
       color:var(--navy);line-height:1.2;overflow-wrap:anywhere}
+    .serit-fiyatlar{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+    .serit-en-dusuk{font-size:12.5px;font-weight:600;color:var(--gray-text);line-height:1.25;
+      overflow-wrap:anywhere}
+    .serit-en-dusuk[hidden]{display:none}
     .serit-sepet{flex:none;display:inline-flex;align-items:center;justify-content:center;
       gap:8px;min-height:44px;padding:10px 16px;border:none;border-radius:9px;
       background:var(--navy);color:#fff;font-size:15px;font-weight:700;
@@ -3277,12 +3298,27 @@ def kargo_bant_ekle(html_metni):
     return html_metni.replace("\n<header>", "\n" + snippet + "\n<header>", 1)
 
 
-def fiyat_satiri(eski_html, ic_html):
+def fiyat_satiri(eski_html, ic_html, alt_html=""):
     """Eski fiyat VARSA guncel fiyatla yan yana tek satir; YOKSA fiyat blogu bugunku gibi
-    TEK BASINA basilir. Her iki durumda fiyatin altina ucretsiz kargo seridi eklenir."""
+    TEK BASINA basilir. Her iki durumda fiyatin altina ucretsiz kargo seridi eklenir.
+    `alt_html` (en dusuk tutar satiri) fiyat ile kargo seridinin ARASINA girer."""
     if not eski_html:
-        return ic_html + KARGO_SERIT_HTML
-    return '<div class="fiyat-satiri">%s%s</div>' % (eski_html, ic_html) + KARGO_SERIT_HTML
+        return ic_html + alt_html + KARGO_SERIT_HTML
+    return '<div class="fiyat-satiri">%s%s</div>' % (eski_html, ic_html) + alt_html + KARGO_SERIT_HTML
+
+
+def en_dusuk_satiri_html(p):
+    """Urun sayfasinin IKINCI fiyat satiri (#opsiyonEnDusuk): "en dusuk tutar + ek".
+
+    🔴 KURAL (24 Ara): "…'den baslayan" eki YALNIZ urunun en dusuk tutarinin yaninda durur;
+    one cikan sayi onerilen malzemenin tutaridir ve EKSIZDIR. Govde BOS basilir, metni sayfa
+    JS'i yazar (oneri notu / cip tutari ile ayni kural: urun basina degisen gorunur metin
+    sunucudan basilmaz). Onerilen zaten en dusukse satir acilista `hidden` gelir."""
+    dusuk = en_dusuk_kurus(p)
+    if dusuk is None:
+        return ""
+    return ('<div class="opsiyon-en-dusuk" id="opsiyonEnDusuk"%s></div>'
+            % (" hidden" if dusuk == ilan_kurus(p) else ""))
 
 
 def feed_id(pid):
@@ -3602,6 +3638,7 @@ function pv(el,src){{
   var adetEksi=document.getElementById("adetEksi");
   var adetArti=document.getElementById("adetArti");
   var fiyatEl=document.getElementById("opsiyonFiyat");
+  var enDusukEl=document.getElementById("opsiyonEnDusuk"), seritEnDusuk=document.getElementById("seritEnDusuk");
   /* SATIN ALMA SERIDI (P2) — dar ekranda gorunur alanin altinda duran fiyat+CTA seridi.
      🔴 IKINCI KAYNAK ACILMAZ: fiyat metni sayfanin KENDI fiyat dugumunden AYNALANIR
      (panelli sayfada #opsiyonFiyat, panelsiz sayfada .price), buton tiklamasi da
@@ -3689,6 +3726,15 @@ function pv(el,src){{
     if(URUN_SEMA && window.PRUVO_KONF && PRUVO_KONF.hazir()){{ PRUVO_KONF.satiraYaz(s); }}{konf_satir_hook}
     return s;
   }}
+  /* EN DUSUK TUTAR (24 Ara): sayfada SATILAN cipler icinde en ucuz malzemeyle AYNI satirin
+     ozeti. Malzeme cip tutarlarindan bulunur, tutar yine satirOzeti'nden gelir (ikinci formul
+     YOK; adet carpani one cikan tutarla ayni). Cip/tutar yoksa null -> satir ve ek basilmaz. */
+  function enDusukOzet(satir){{ var _cl = cipler ? cipler.querySelectorAll(".fil-cip[data-kurus]") : [], _az = null, _ad = "";
+    for(var e=0;e<_cl.length;e++){{ var _ck = parseInt(_cl[e].getAttribute("data-kurus"),10); if(_ck > 0 && (_az === null || _ck < _az)){{ _az = _ck; _ad = _cl[e].getAttribute("data-malzeme") || ""; }} }}
+    if(!_ad){{ return null; }}
+    var _es = {{}}; for(var _a in satir){{ _es[_a] = satir[_a]; }}
+    _es.malzeme = _ad; _es.renk = ""; _es.renk_ozel = ""; _es.boy_etiket = null;
+    return PRUVO_SECENEK.satirOzeti(URUN, _es); }}
   /* Adet kutusu: aralik disi deger (elle yazilan 0/500) secenekler.js kuralina cekilir —
      Worker da AYNI araligi dogrular, aralik disi istegi reddeder. */
   function adetYaz(v){{
@@ -3748,13 +3794,19 @@ function pv(el,src){{
     /* Konfigüratörlü sayfada fiyat alanını konfigüratör yönetir (kuruşlu canlı hesap,
        taban fiyat yoksa "—"); geçersiz ölçüde sepete ekleme kilitlenir. */
     if(fiyatEl && !URUN_SEMA{konf_fiyat_kosul}){{
-      /* Kart-secim: malzeme+renk seçilene kadar fiyat taban (PLA) "…'den başlayan";
-         ikisi de seçilince kesin katsayılı/renkli fiyat gösterilir. */
-      if(KART_SECIM && (!seciliMalzeme || !seciliRenk) && ozet.birimKurus != null){{
-        fiyatEl.textContent = ozet.fiyatMetni + "'den başlayan";
+      /* 🔴 "…'den başlayan" YALNIZ EN DUSUK tutarin yaninda durur (24 Ara). One cikan sayi
+         secili/onerilen malzemenin tutaridir, EKSIZ. Malzeme+renk secilene kadar en dusuk
+         tutar ikinci satirda yazar; iki sayi AYNIYSA tek satir kalir ve ek ona eklenir.
+         Ikisi de secilince yalniz tahsil edilecek tutar gorunur. */
+      var enAz = (KART_SECIM && (!seciliMalzeme || !seciliRenk) && ozet.birimKurus != null) ? enDusukOzet(satir) : null;
+      var enAzMetni = (enAz && enAz.birimKurus != null) ? enAz.fiyatMetni + PRUVO_SECENEK.BASLAYAN_SONEK : "";
+      var tekSayi = !!enAzMetni && enAz.birimKurus === ozet.birimKurus;
+      if(tekSayi){{
+        fiyatEl.textContent = enAzMetni;
       }} else {{
         fiyatEl.textContent = ozet.fiyatMetni;
       }}
+      if(enDusukEl){{ enDusukEl.textContent = tekSayi ? "" : enAzMetni; enDusukEl.hidden = !enDusukEl.textContent; }}
     }}
     if(URUN_SEMA && window.PRUVO_KONF && PRUVO_KONF.hazir()){{
       PRUVO_KONF.tazele();
@@ -3776,6 +3828,7 @@ function pv(el,src){{
        HESAPLAMAZ. Fiyat metni bos gelirse serit fiyati da bos kalir (uydurma tutar
        basmaz), buton durumu/kilidi #cartBtn'den birebir kopyalanir. */
     if(seritFiyat && fiyatKaynak){{ seritFiyat.textContent = fiyatKaynak.textContent; }}
+    if(seritEnDusuk){{ seritEnDusuk.textContent = enDusukEl ? enDusukEl.textContent : ""; seritEnDusuk.hidden = !seritEnDusuk.textContent; }}
     if(seritSepet){{ var sD = has ? "Sepette ✓ — Sepete git" : "Sepete Ekle";
       seritSepet.classList.toggle("added", has); seritSepet.classList.toggle("kilitli", !!btn.disabled); seritSepet.disabled = !!btn.disabled;
       seritSepet.setAttribute("aria-label", sD); seritSepet.setAttribute("title", sD);
@@ -4418,7 +4471,8 @@ def render_product(p, all_products, chip_map=None):
     elif fonksiyonel and not parametrik:
         # Kart-secim (Okan, 16 Tem): malzeme dropdown YOK — malzeme aşağıdaki filament
         # KARTLARINDAN seçilir. Burada yalnız Renk + Adet + fiyat kalır. Önden seçili
-        # malzeme yok; fiyat, seçim yapılana kadar "…'den başlayan" (taban PLA) gösterir.
+        # malzeme önerilendir ve tutarı eksiz yazılır; "…'den başlayan" yalnız en düşük
+        # tutarın satırında (#opsiyonEnDusuk) durur.
         boy_html = _boy_select_html(boy_secenekleri, boy_etiketi)
         # JS öncesi/JS'siz görünüm: fiyatlı üründe taban "…'den başlayan" (JS kuruşlu tazeler).
         # 🔴 ÖN-SEÇİM AÇIKKEN "başlayan" YOK: malzeme+renk zaten seçilidir, JS ilk render'da
@@ -4450,7 +4504,8 @@ def render_product(p, all_products, chip_map=None):
                     IKON_BUTONLAR_HTML % esc(pid)),
                 fiyat_blok=fiyat_satiri(
                     eski_html,
-                    '<div class="opsiyon-fiyat" id="opsiyonFiyat">%s</div>' % baslangic_fiyat))
+                    '<div class="opsiyon-fiyat" id="opsiyonFiyat">%s</div>' % baslangic_fiyat,
+                    en_dusuk_satiri_html(p)))
         price_html = ""
     elif fonksiyonel:
         # Parametrik ama şemasız (bugün böyle ürün YOK — 18/18 şemalı) fonksiyonel ürün için
