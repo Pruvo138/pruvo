@@ -66,6 +66,9 @@ URUN_YONLENDIRMELERI = [
     ("peugeot-107-ve-citroen-c1-sa-arka-far-tutucu-klips",
      "peugeot-107-ve-citroen-c1-arka-sol-far-tutucu-klips",
      "Sag/Sol tek urunde birlesti (boy_secenekleri Sol/Sag); eski Sag adresi bu urune"),
+    ("citroen-berlingo-modutop-tavan-kilidi",
+     "citroen-berlingo-peugeot-partner-modutop-tavan-kutusu-kilidi",
+     "ayni sag/sol kilit cifti iki sayfadaydi; set urununde birlesti (26 Ara 2026)"),
 ]
 
 
