@@ -86,6 +86,27 @@ const ODEME_DURUMLARI = ["bekliyor", "basarisiz", "havale-bekliyor", "incele", "
 // donmek YALAN URETMEZ; yanlis ilerletmeyi geri alir.
 const ODENDI_GERI_ALMA = ["uretimde", "kargolandi", "tamamlandi"];
 
+/**
+ * 🔴 TEK KAYNAK — DOGRULANMIS BIR ODEME bu satirda hangi duruma yazilir? (27 Ara 2026)
+ * Saftir. iyzico ayni token'i birden cok kez geri gonderebilir (geri tusu, yenileme,
+ * iyzico tekrari); odemesi ZATEN ISLENMIS siparis bu yolla geri DONMEZ.
+ *   null      : odeme zaten islenmis -> satira DOKUNMA (bildirim/olcum/e-posta da yok).
+ *   s.durum   : siparis odeme islenmeden operasyona alinmis -> odemeyi kaydet, durum AYNI.
+ *   'odendi'  : odeme ilk kez geliyor. Otomatik iptal edilmis siparis de buradadir: para
+ *               geldiyse GORUNUR olmali.
+ * "Islenmis" kaniti gecmisteki 'odendi' kaydidir. Iz kodundan eski satirlarda gecmis bostur,
+ * orada odeme kimligi konusur; 'incele'de KONUSMAZ, cunku tutarsizlik kolu da kimlik yazar.
+ */
+export function odemeKapanisDurumu(s) {
+  if (s.durum === "odendi") { return null; }
+  let g = [];
+  try { g = JSON.parse(s.durum_gecmisi) || []; } catch (e) { g = []; }
+  if (Array.isArray(g) && g.some((k) => k && k.d === "odendi")) { return null; }
+  const operasyonda = ODENDI_GERI_ALMA.includes(s.durum);
+  if ((operasyonda || s.durum === "iptal") && s.iyzico_odeme_id) { return null; }
+  return operasyonda ? s.durum : "odendi";
+}
+
 // 🔴 TEK KAYNAK — iptal sebebi kumesi (22 Eki 2026). Panel bu kumenin AYNI kopyasini
 // `/liste` govdesinde alir ve OLDUGU GIBI basar; elle yazilmis ikinci liste YOKTUR
 // (izinli_gecisler deseni, bkz. [[ayni-alan-iki-hukum-biri-sessiz]]).

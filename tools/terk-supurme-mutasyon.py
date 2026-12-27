@@ -47,12 +47,14 @@ IYZICO_BAGIL = os.path.join("shop", "src", "iyzico.js")
 # sabiti (TERK_ESIK_SAAT/TERK_KAYNAK_DURUM/TERK_SEBEP) index.js'ten BURAYA tasindi;
 # index.js onlari `import` eder, RE-EXPORT ETMEZ. M3_ESIK'in capasi da bu dosyadadir.
 TERK_SABIT_BAGIL = os.path.join("shop", "src", "terk-sabit.js")
+# 27 Ara 2026: odemeKapanisDurumu() (MT1-MT5) burada yasar.
+YONET_BAGIL = os.path.join("shop", "src", "yonet.js")
 TEST_BAGIL = os.path.join("shop", "test", "terk-supurme.mjs")
 
 # 🔴 MUTASYONA ACIK TUM DOSYALAR. Capa tazeligi ve "calisma agaci degismedi" kontrolu
 # BUNUN uzerinden doner; tek dosyaya bakan bir kontrol, ikinci dosyaya sizan mutanti
 # GORMEZDI ([[tuketici-yazilirken-tum-okuyucular-sayilir]]).
-MUTASYON_DOSYALARI = (HEDEF_BAGIL, IYZICO_BAGIL, TERK_SABIT_BAGIL)
+MUTASYON_DOSYALARI = (HEDEF_BAGIL, IYZICO_BAGIL, TERK_SABIT_BAGIL, YONET_BAGIL)
 
 # Capa 0 kez bulundugunda "nereye gitti" sorusunu cevaplamak icin taranan agac. 12 Eyl
 # 2026'da olculdu: sabit dosya degistirince batarya yalnizca "0 kez geciyor" diyebildi,
@@ -62,7 +64,7 @@ CAPA_ARAMA_AGACI = os.path.join("shop", "src")
 
 # k/q/r: K358 (31 Agu 2026) — kesin-basarisiz UCUNCU SINIF (pozitif), kume DISINDA kalan
 # her seyin FAIL-CLOSED kalmasi (emniyet cekirdegi), ve IKINCI TUKETICI `/donus`.
-TUM_IDDIALAR = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "n", "p", "q", "r", "s"]
+TUM_IDDIALAR = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "n", "p", "q", "r", "s", "t", "u"]
 
 # (kimlik, aciklama, eski_metin, yeni_metin, oldurmesi_gerekenler, hedef_dosya)
 # `yasamasi gerekenler` TURETILIR: TUM_IDDIALAR - oldurmesi_gerekenler. Ikinci bir elle
@@ -108,13 +110,75 @@ MUTANTLAR = [
     ),
     (
         "M4_IDEM",
-        "'odendi' CAS kosulu (durum <> 'odendi') KALKAR -> supurme + callback ayni satirda "
-        "Purchase'i IKI KEZ sayar",
-        '    "UPDATE siparisler SET durum = \'odendi\', iyzico_odeme_id = ?, '
-        'durum_gecmisi = ?" +\n    " WHERE token = ? AND durum <> \'odendi\'"',
-        '    "UPDATE siparisler SET durum = \'odendi\', iyzico_odeme_id = ?, '
-        'durum_gecmisi = ?" +\n    " WHERE token = ?"',
-        ["h"],
+        "'odendi' yazmasinin CAS kosulu (okunan durum) KALKAR -> arada odenip uretime alinan "
+        "siparis geri doner, gecmis ezilir, Purchase IKI KEZ sayilir",
+        '      " WHERE token = ? AND durum = ?"\n    ).bind(hedef,',
+        '      " WHERE token = ?"\n    ).bind(hedef,',
+        ["t"],
+    ),
+    # ---------------------------------------------------------------- 27 Ara 2026
+    # TEKRAR GELEN ODEME YANITI. MT1-MT3 "odemesi islenmis" kanitlarini AYRI AYRI kaldirir
+    # (biri digerini golgelemesin), MT4-MT6 para kurtarmayi, MT7-MT8 tutarsizlik kolunu.
+    (
+        "MT1_IZ",
+        "gecmisteki 'odendi' kaydi kanit SAYILMAZ -> islenmis siparis yeniden islenir",
+        'g.some((k) => k && k.d === "odendi")) { return null; }',
+        'g.some((k) => k && k.d === "odendi")) { /* MUTANT */ }',
+        ["t"],
+        YONET_BAGIL,
+    ),
+    (
+        "MT2_KIMLIK",
+        "odeme kimligi kanit SAYILMAZ -> iz kodundan ESKI islenmis siparis geri doner",
+        '=== "iptal") && s.iyzico_odeme_id) { return null; }',
+        '=== "iptal") && false) { return null; }',
+        ["t"],
+        YONET_BAGIL,
+    ),
+    (
+        "MT3_ODENDI",
+        "'odendi' durumu kanit SAYILMAZ -> izsiz eski 'odendi' satiri ikinci kez bildirilir",
+        '  if (s.durum === "odendi") { return null; }',
+        '  /* MUTANT: odendi kapisi dusuruldu */',
+        ["t"],
+        YONET_BAGIL,
+    ),
+    (
+        "MT4_IPTAL_PARA",
+        "🔴 otomatik iptal edilmis siparise gelen GERCEK odeme sessizce atlanir (para kaybolur)",
+        '=== "iptal") && s.iyzico_odeme_id) { return null; }',
+        '=== "iptal") && (s.iyzico_odeme_id || s.durum === "iptal")) { return null; }',
+        ["u"],
+        YONET_BAGIL,
+    ),
+    (
+        "MT5_OPERASYON",
+        "odeme islenmeden uretime alinmis siparis ilk odemede 'odendi'ye geri cekilir",
+        '  return operasyonda ? s.durum : "odendi";',
+        '  return "odendi";',
+        ["u"],
+        YONET_BAGIL,
+    ),
+    (
+        "MT6_TAZE_OKUMA",
+        "🔴 CAS kaybedilince satir yeniden OKUNMAZ -> yarisa dusen gercek odeme kaybolur",
+        "    if (!degisti) {\n      satir = await",
+        "    if (!degisti) { break;\n      satir = await",
+        ["u"],
+    ),
+    (
+        "MT7_TUTARSIZ_KAPI",
+        "tutarsizlik kolu karar sormaz -> uretimdeki/iptal siparis 'incele'ye cekilir",
+        '    if (odemeKapanisDurumu(siparis) === "odendi") {',
+        '    if (true) {  /* MUTANT */',
+        ["t"],
+    ),
+    (
+        "MT8_TUTARSIZ_CAS",
+        "tutarsizlik yazmasinin CAS kosulu KALKAR -> arada uretime alinan siparis 'incele' olur",
+        "iyzico_odeme_id = ? WHERE token = ? AND durum = ?\"",
+        "iyzico_odeme_id = ? WHERE token = ?\"",
+        ["t"],
     ),
     # ---------------------------------------------------------------- K356 (31 Agu 2026)
     # Neden-logu kolu (n) + gizlilik kolu (p). Dordu de "kol GERCEKTEN isiriyor mu"yu ayri

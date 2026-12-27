@@ -79,8 +79,8 @@
  *  - kapi TARANAN_DOSYALAR'dan ".env" cikarilinca -> 4 KIRMIZI (21l/21m/21p/21r).
  *  - ".env.local" cikarilinca -> 3 KIRMIZI (21n/21o/21r); ikisi birden -> 6 KIRMIZI.
  *  - index.js kart UPDATE'inden "durum_gecmisi = ?" silinince -> 6 KIRMIZI (26a/26b/26c/26e/26j/26k).
- *  - ayni UPDATE'ten CAS ("AND durum <> 'odendi'") silinince -> 3 KIRMIZI (26d/26e/26f;
- *    26f cift Purchase'i yakalar — koruma zayiflamasi sessiz kalmaz).
+ *  - ayni UPDATE'ten CAS ("AND durum = ?") silinince -> 1 KIRMIZI (26d); tekrar islemeyi asil
+ *    durduran odemeKapanisDurumu + yaris vakalari shop/test/terk-supurme.mjs (t)/(u)'da olculur.
  *  - yaris penceresi kapatilinca (okumalar sirlanir) -> 24f + 24b KIRMIZI. (Mandal esigini
  *    2->1 yapmak DAVRANIS KORUYUCUDUR: pencere yine acilir, CAS silinince 24c/24d yine
  *    kirmizi yanar — olculdu, "yakalanmadi" sanilmasin.)
@@ -857,7 +857,7 @@ async function kartAkisiKostur(secenek) {
   // Sahte D1: SELECT token ile satiri verir; UPDATE'ler SQL'in KENDISINE gore islenir.
   //
   // ⚠️ SQL'i TAKLIT EDER, KISALTMAZ (mutasyon duyarliligi): WHERE kosulu (`durum = 'bekliyor'`
-  // / `durum <> 'odendi'`) ve SET'teki `kolon = ?` sirasi kaynaktan OKUNUR. Kaynaktan CAS
+  // / `durum = ?`) ve SET'teki `kolon = ?` sirasi kaynaktan OKUNUR. Kaynaktan CAS
   // kosulu kalkarsa burada da kalkar (idempotens testi kirmizi yanar); `durum_gecmisi = ?`
   // kalkarsa iz HIC yazilmaz (olcum izi testi kirmizi yanar). Her basarili yazma iz birakir
   // -> "ayni UPDATE icinde mi, ayri tur mu?" sorusu OLCULEBILIR.
@@ -869,7 +869,7 @@ async function kartAkisiKostur(secenek) {
           return {
             async first() { return arg[0] === TOKEN ? { ...satir } : null; },
             async run() {
-              const m = /SET durum = '([a-z-]+)'/.exec(sql);
+              const m = /SET durum = (?:'([a-z-]+)'|\?)/.exec(sql);
               if (!m) { return { meta: { changes: 0 } }; }
               // SET'teki "kolon = ?" sirasi -> bind argumanlarinin anlami.
               const setKismi = sql.slice(sql.indexOf(" SET "), sql.indexOf(" WHERE "));
@@ -879,12 +879,12 @@ async function kartAkisiKostur(secenek) {
               if (arg[kolonlar.length] !== TOKEN) { return { meta: { changes: 0 } }; }
               // WHERE'deki durum kosulu (CAS) — SQL'de ne yaziyorsa O uygulanir.
               const esit = /AND durum = '([a-z-]+)'/.exec(sql);
-              const farkli = /AND durum <> '([a-z-]+)'/.exec(sql);
+              const bagli = /AND durum = \?/.test(sql);
               if (esit && satir.durum !== esit[1]) { return { meta: { changes: 0 } }; }
-              if (farkli && satir.durum === farkli[1]) { return { meta: { changes: 0 } }; }
-              satir.durum = m[1];
+              if (bagli && satir.durum !== arg[kolonlar.length + 1]) { return { meta: { changes: 0 } }; }
+              if (m[1]) { satir.durum = m[1]; }
               for (const k of kolonlar) { satir[k] = deger[k]; }
-              guncellemeler.push({ sql: sql, durum: m[1], kolonlar: kolonlar, deger: deger });
+              guncellemeler.push({ sql: sql, durum: satir.durum, kolonlar: kolonlar, deger: deger });
               return { meta: { changes: 1 } };
             },
           };
@@ -1219,9 +1219,9 @@ async function test26() {
     odendiYazimlari[0].kolonlar.indexOf("durum_gecmisi") >= 0 &&
     odendiYazimlari[0].kolonlar.indexOf("iyzico_odeme_id") >= 0,
     JSON.stringify(iyi.guncellemeler.map((u) => ({ d: u.durum, k: u.kolonlar }))));
-  ol("26d UPDATE hala CAS (durum <> 'odendi') — koruma zayiflamadi",
+  ol("26d UPDATE hala CAS (okunan durum aranir) — koruma zayiflamadi",
     odendiYazimlari.length === 1 &&
-    odendiYazimlari[0].sql.indexOf("durum <> 'odendi'") >= 0, JSON.stringify(odendiYazimlari));
+    odendiYazimlari[0].sql.indexOf("WHERE token = ? AND durum = ?") >= 0, JSON.stringify(odendiYazimlari));
 
   // (e) IDEMPOTENS: ayni token 2. kez -> changes=0 -> TEK iz, TEK Purchase.
   await iyi.tekrar();
