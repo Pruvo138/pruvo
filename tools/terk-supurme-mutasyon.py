@@ -114,11 +114,13 @@ MUTANTLAR = [
         "siparis geri doner, gecmis ezilir, Purchase IKI KEZ sayilir",
         '      " WHERE token = ? AND durum = ?"\n    ).bind(hedef,',
         '      " WHERE token = ?"\n    ).bind(hedef,',
-        ["t"],
+        # (u) da olur: bayat gecmis yazilinca aradaki kayit EZILIR (yaris vakasi).
+        ["t", "u"],
     ),
     # ---------------------------------------------------------------- 27 Ara 2026
     # TEKRAR GELEN ODEME YANITI. MT1-MT3 "odemesi islenmis" kanitlarini AYRI AYRI kaldirir
-    # (biri digerini golgelemesin), MT4-MT6 para kurtarmayi, MT7-MT8 tutarsizlik kolunu.
+    # (biri digerini golgelemesin), MT4-MT6 para kurtarmayi, MT7-MT8 tutarsizlik kolunu,
+    # MT9-MT10 olcum biletini, MT11 yaristaki gecmis kaydini.
     (
         "MT1_IZ",
         "gecmisteki 'odendi' kaydi kanit SAYILMAZ -> islenmis siparis yeniden islenir",
@@ -179,6 +181,27 @@ MUTANTLAR = [
         "iyzico_odeme_id = ? WHERE token = ? AND durum = ?\"",
         "iyzico_odeme_id = ? WHERE token = ?\"",
         ["t"],
+    ),
+    (
+        "MT9_BILET_SIZAR",
+        "yazma INMEDIGI halde bilet donus adresine konur -> tarayici mukerrer olcum dener",
+        'bilet: degisti ? bilet : ""',
+        'bilet: bilet',
+        ["t"],
+    ),
+    (
+        "MT10_BILET_OLU",
+        "operasyonda kalan siparise de bilet verilir -> dogrulama onu reddeder (olu bilet)",
+        'bilet = hedef === "odendi" ? biletUret() : "";',
+        'bilet = biletUret();',
+        ["u"],
+    ),
+    (
+        "MT11_BAYAT_GECMIS",
+        "yeniden denemede ILK okunan gecmis yazilir -> aradaki kayit ezilir",
+        "gecmiseEkle(satir.durum_gecmisi, \"odendi\",",
+        "gecmiseEkle(siparis.durum_gecmisi, \"odendi\",",
+        ["u"],
     ),
     # ---------------------------------------------------------------- K356 (31 Agu 2026)
     # Neden-logu kolu (n) + gizlilik kolu (p). Dordu de "kol GERCEKTEN isiriyor mu"yu ayri

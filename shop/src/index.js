@@ -1090,7 +1090,7 @@ async function donus(request, env, ctx) {
  *              iyzico "failure" beyan etti ve kod KAPALI kumede.)
  *   det     : iyzico retrieve cevabi (altyapi hatasinda null/failure govdesi olabilir)
  *   degisti : YALNIZ hal="odendi" — bu cagri gecisi GERCEKTEN yapti mi (CAS changes>0)
- *   bilet   : YALNIZ degisti=true — tarayici Purchase bileti; aksi halde ""
+ *   bilet   : YALNIZ degisti=true VE satir 'odendi' oldu — tarayici Purchase bileti; aksi halde ""
  */
 export async function odemeHukmu(env, ctx, token, siparis, secenek) {
   const s = secenek || {};
@@ -1193,15 +1193,17 @@ export async function odemeHukmu(env, ctx, token, siparis, secenek) {
   // HANGI DURUMA: odemeKapanisDurumu() (yonet.js) — odemesi zaten islenmis siparise DOKUNULMAZ.
   // CAS: yazma ancak durum OKUDUGUMUZ haldeyse iner. Arada degistiyse satir TAZE okunur ve
   // karar yeniden verilir: gercek odeme kaybolmaz, operatorun gecmis kaydi ezilmez.
-  const pikselBileti = biletUret();
   let degisti = false;
+  let bilet = "";
   let satir = siparis;
   for (let deneme = 0; satir && !degisti; deneme++) {
     const hedef = odemeKapanisDurumu(satir);
     if (!hedef) { break; }
     if (deneme === 5) { throw new Error("odeme kapanisi yazilamadi: " + siparis.siparis_no); }
+    // Bilet yalniz 'odendi' satirinda dogrulanir (biletDogrula); operasyonda kalan satira VERILMEZ.
+    bilet = hedef === "odendi" ? biletUret() : "";
     const yeniGecmis = gecmiseEkle(satir.durum_gecmisi, "odendi",
-      { olcumDenendi: true, pikselBileti: pikselBileti });
+      { olcumDenendi: true, pikselBileti: bilet });
     const g = await env.KATALOG.prepare(
       "UPDATE siparisler SET durum = ?, iyzico_odeme_id = ?, durum_gecmisi = ?" +
       " WHERE token = ? AND durum = ?"
@@ -1248,7 +1250,7 @@ export async function odemeHukmu(env, ctx, token, siparis, secenek) {
   // kapanmisti" demektir (ayni token 2. kez / geri tusu / yenileme / cron ile callback'in
   // YARISI): sunucu CAPI olayini da TEKRARLAMADI, tarayici da TEKRARLAMAMALI. Bilet D1'e
   // inmediginden zaten dogrulanamazdi; disari vermemek gereksiz bir uc cagrisini da onler.
-  return { hal: "odendi", det: det, degisti: degisti, bilet: degisti ? pikselBileti : "" };
+  return { hal: "odendi", det: det, degisti: degisti, bilet: degisti ? bilet : "" };
 }
 
 // ------------------------------------------------ terk edilmis 'bekliyor' supurmesi (cron)

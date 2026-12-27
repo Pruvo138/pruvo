@@ -54,7 +54,7 @@
  *   M2 KOR    : fail-closed dusurulur, retrieve hatasinda IPTAL edilir -> (d) OLUR
  *   M3 ESIK   : TERK_ESIK_SAAT 0'a duser (yeni satirlari da yakar)   -> (a) OLUR
  *   M4 IDEM   : 'odendi' yazmasinin CAS kosulu (okunan durum) kalkar -> (t) OLUR
- *   MT1-MT8   : tekrar gelen odeme yaniti kollari AYRI AYRI kalkar   -> (t) ya da (u) OLUR
+ *   MT1-MT11  : tekrar gelen odeme yaniti kollari AYRI AYRI kalkar   -> (t) ya da (u) OLUR
  *   K0 KONTROL: ilgisiz kol (tur tavani sayisi) degisir              -> HICBIRI OLMEZ
  *
  * CIKIS KODU: 0 yesil · 1 kirmizi iddia · 3 OLCULEMEDI (modul yuklenemedi).
@@ -583,7 +583,7 @@ console.log("\n--- 3) YARIS: /donus callback'i ile supurme AYNI satirda ---");
   ol("h", "ters sira: Purchase yine BIR KEZ (Meta 1)", o.metaSayisi() === 1,
     "meta=" + o.metaSayisi());
   ol("h", "ters sira: gec kalan callback bilet VERMEZ (idempotent donus)",
-    String(cevap.headers.get("Location") || "").indexOf("bilet=") < 0,
+    String(cevap.headers.get("Location") || "").indexOf("&b=") < 0,
     String(cevap.headers.get("Location") || ""));
 }
 
@@ -1181,6 +1181,7 @@ console.log("\n--- 14) (t)/(u) TEKRAR GELEN ODEME YANITI: kapanmis siparis geri 
   }
   // Yalniz siparis bildirimi sayilir (e-posta sirri yok -> ayrica "e-posta hatasi" satiri duser).
   const siparisBildirimi = (r) => r.tg.split("YENI SIPARIS (odendi)").length - 1;
+  const biletli = (r) => r.yer.indexOf("&b=") >= 0;
   const odendiSay = (satir) => gecmisKayitlari(satir).filter((k) => k.d === "odendi").length;
 
   // (t) IZLI: gecmiste 'odendi' kaydi var, odeme kimligi BOS (iki kanit AYRI olculur).
@@ -1194,7 +1195,7 @@ console.log("\n--- 14) (t)/(u) TEKRAR GELEN ODEME YANITI: kapanmis siparis geri 
         JSON.stringify(r.satir) === JSON.stringify(r.once),
         JSON.stringify([r.satir.durum, r.satir.durum_gecmisi, r.satir.iyzico_odeme_id]));
       ol("t", durum + "/" + ad + ": bildirim ve Purchase TEKRARLANMADI, bilet yok",
-        o0(r) && r.yer.indexOf("bilet=") < 0, "tg=" + r.o.telegramSayisi() + " p=" + r.o.purchaseSayisi());
+        o0(r) && !biletli(r), "tg=" + r.o.telegramSayisi() + " p=" + r.o.purchaseSayisi());
 
       const u = await tekrarKos(durum, ek, DETAY.tutarsiz);
       ol("t", durum + "/" + ad + ": tutarsiz yanit durumu 'incele'ye CEKMEDI",
@@ -1218,10 +1219,10 @@ console.log("\n--- 14) (t)/(u) TEKRAR GELEN ODEME YANITI: kapanmis siparis geri 
   for (const [durum, ek] of [["bekliyor", {}], ["incele", {}], ["incele", { iyzico_odeme_id: "PAY-X" }],
                              ["basarisiz", {}], ["iptal", { durum_gecmisi: TERK_GECMIS }]]) {
     const r = await tekrarKos(durum, ek);
-    ol("u", durum + " + ilk gercek odeme -> 'odendi', bildirim ve Purchase BIR KEZ",
+    ol("u", durum + " + ilk gercek odeme -> 'odendi', bildirim ve Purchase BIR KEZ, bilet VAR",
       r.satir.durum === "odendi" && odendiSay(r.satir) === 1 &&
       r.satir.iyzico_odeme_id === "PAY-PR-TEST-TEKRAR" &&
-      siparisBildirimi(r) === 1 && r.o.metaSayisi() === 1, JSON.stringify(r.satir.durum));
+      siparisBildirimi(r) === 1 && r.o.metaSayisi() === 1 && biletli(r), JSON.stringify([r.satir.durum, r.yer]));
   }
   {
     const r = await tekrarKos("iptal", { durum_gecmisi: TERK_GECMIS }, DETAY.tutarsiz);
@@ -1231,10 +1232,10 @@ console.log("\n--- 14) (t)/(u) TEKRAR GELEN ODEME YANITI: kapanmis siparis geri 
   // Operator odeme islenmeden uretime almis: odeme KAYDEDILIR, durum GERI CEKILMEZ.
   for (const durum of ["uretimde", "kargolandi", "tamamlandi"]) {
     const r = await tekrarKos(durum, {});
-    ol("u", durum + " + ilk gercek odeme -> durum AYNI, odeme kaydedildi, bildirim BIR KEZ",
+    ol("u", durum + " + ilk gercek odeme -> durum AYNI, odeme kaydedildi, bildirim BIR KEZ, bilet YOK",
       r.satir.durum === durum && r.satir.iyzico_odeme_id === "PAY-PR-TEST-TEKRAR" &&
-      odendiSay(r.satir) === 1 && siparisBildirimi(r) === 1 && r.o.metaSayisi() === 1,
-      JSON.stringify([r.satir.durum, r.satir.iyzico_odeme_id]));
+      odendiSay(r.satir) === 1 && siparisBildirimi(r) === 1 && r.o.metaSayisi() === 1 && !biletli(r),
+      JSON.stringify([r.satir.durum, r.satir.iyzico_odeme_id, r.yer]));
   }
 
   // YARIS: satir okunduktan SONRA, yazmadan ONCE durum degisti.
@@ -1243,14 +1244,17 @@ console.log("\n--- 14) (t)/(u) TEKRAR GELEN ODEME YANITI: kapanmis siparis geri 
       s.durum = "uretimde"; s.iyzico_odeme_id = "PAY-ILK";
       s.durum_gecmisi = JSON.stringify([ODENDI_IZI, { d: "uretimde", z: "2026-08-30T11:00:00.000Z" }]);
     });
-    ol("t", "yaris: arada odenip uretime alinan siparis geri donmedi, gecmis EZILMEDI",
-      r.satir.durum === "uretimde" && gecmisKayitlari(r.satir).length === 2 && o0(r),
+    ol("t", "yaris: arada odenip uretime alinan siparis geri donmedi, gecmis EZILMEDI, bilet YOK",
+      r.satir.durum === "uretimde" && gecmisKayitlari(r.satir).length === 2 && o0(r) && !biletli(r),
       JSON.stringify([r.satir.durum, r.satir.durum_gecmisi]));
   }
   {
-    const r = await tekrarKos("bekliyor", {}, null, (s) => { s.durum = "basarisiz"; });
-    ol("u", "yaris: arada 'basarisiz' olan satira gelen gercek odeme KAYBOLMADI",
-      r.satir.durum === "odendi" && odendiSay(r.satir) === 1 && r.o.metaSayisi() === 1, r.satir.durum);
+    const r = await tekrarKos("bekliyor", {}, null, (s) => {
+      s.durum = "basarisiz"; s.durum_gecmisi = JSON.stringify([{ d: "basarisiz", z: "2026-08-30T11:00:00.000Z" }]);
+    });
+    ol("u", "yaris: arada 'basarisiz' olan satira gelen gercek odeme KAYBOLMADI, aradaki gecmis kaydi KORUNDU",
+      r.satir.durum === "odendi" && gecmisKayitlari(r.satir).map((k) => k.d).join() === "basarisiz,odendi" && r.o.metaSayisi() === 1,
+      r.satir.durum_gecmisi);
   }
   {
     const r = await tekrarKos("bekliyor", {}, DETAY.tutarsiz, (s) => { s.durum = "uretimde"; });
