@@ -36,7 +36,7 @@ import { konfigurHesapla, d1Coz } from "./konfigur.js";
 import { KONFIGURLAR } from "./konfigurlar.js";
 import { konfigurBeklenirMi } from "./konfigur-beklenen.js";
 import { golgeKalem, golgeLogSatiri } from "./konfigur-golge.js";
-import { yonet, gecmiseEkle } from "./yonet.js";
+import { yonet, gecmiseEkle, odemeKapanisDurumu } from "./yonet.js";
 import { uretimVekil, VEKIL_ONEK } from "./uretim-vekil.js";
 // Siparis numarasi ureteci TEK KAYNAK (ortak modulde; 1 Agu 2026'da WhatsApp siparis ucu
 // icin ayrildi, uc 6 Eki 2026'da emekli — modul yine tek kaynak).
@@ -979,8 +979,8 @@ async function donus(request, env, ctx) {
 
   // Uydurma token: bizde kaydi yok -> siparis OLUSMAZ, 4xx (kabul testi 2).
   const siparis = await env.KATALOG.prepare(
-    "SELECT siparis_no, durum, durum_gecmisi, tutar_kurus, kargo_kurus, kdv_kurus, urunler, atif," +
-    " musteri_ad, musteri_tel, musteri_eposta, musteri_adres, musteri_notu" +
+    "SELECT siparis_no, durum, durum_gecmisi, iyzico_odeme_id, tutar_kurus, kargo_kurus, kdv_kurus," +
+    " urunler, atif, musteri_ad, musteri_tel, musteri_eposta, musteri_adres, musteri_notu" +
     " FROM siparisler WHERE token = ?"
   ).bind(token).first();
   if (!siparis) return json({ hata: "bilinmeyen-token" }, 404, env);
@@ -1003,7 +1003,7 @@ async function donus(request, env, ctx) {
   // ALTYAPI HATASI: retrieve CEVAP VEREMEDI -> odemenin gercek durumu BILINMIYOR.
   // 'basarisiz' yazmak parasi cekilmis musteriyi sessizce dusurur; 'incele' + yuksek sesli
   // bildirim. Otomatik onay YOK. Sonraki gecerli callback'te retrieve duzelirse 'odendi'ye
-  // ilerleyebilir (asagidaki UPDATE'ler durum <> 'odendi' kosuluyla calisir).
+  // ilerleyebilir (odemeKapanisDurumu 'incele'yi kapanmis saymaz).
   if (h.hal === "altyapi-hatasi") {
     await env.KATALOG.prepare(
       "UPDATE siparisler SET durum = 'incele' WHERE token = ? AND durum = 'bekliyor'"
@@ -1031,18 +1031,24 @@ async function donus(request, env, ctx) {
   }
 
   // Odeme iyzico'da BASARILI ama bizim kayitla uyusmuyor: otomatik onaylanmaz,
-  // insan incelemesine dusurulur + yuksek sesle bildirilir.
+  // insan incelemesine dusurulur + yuksek sesle bildirilir. Odemesi zaten islenmis ya da
+  // operasyondaki siparisin durumu CEKILMEZ; uyari yine gider.
   if (h.hal === "uyusmazlik") {
     const beklenenTahsilat = siparis.tutar_kurus + (siparis.kargo_kurus || 0);
-    await env.KATALOG.prepare(
-      "UPDATE siparisler SET durum = 'incele', iyzico_odeme_id = ? WHERE token = ? AND durum <> 'odendi'"
-    ).bind(String(det.paymentId || ""), token).run();
+    let inceleYazildi = false;
+    if (odemeKapanisDurumu(siparis) === "odendi") {
+      const gu = await env.KATALOG.prepare(
+        "UPDATE siparisler SET durum = 'incele', iyzico_odeme_id = ? WHERE token = ? AND durum = ?"
+      ).bind(String(det.paymentId || ""), token, siparis.durum).run();
+      inceleYazildi = !!(gu.meta && gu.meta.changes > 0);
+    }
     ctx.waitUntil(okanaBildir(env, telegram, "EYLEM", "Ödeme TUTARSIZLIĞI — " + siparis.siparis_no,
       "⚠️ PRUVO shop TUTARSIZLIK — " + siparis.siparis_no +
       "\niyzico paidPrice: " + det.paidPrice + " / bizim: " + kurusTL(beklenenTahsilat) +
       " (urun " + kurusTL(siparis.tutar_kurus) + " + kargo " + kurusTL(siparis.kargo_kurus || 0) + ")" +
       "\nconversationId: " + det.conversationId + "\nToken: " + token.slice(0, 12) + "…" +
-      "\nSiparis 'incele' durumunda, elle bak.",
+      (inceleYazildi ? "\nSiparis 'incele' durumunda, elle bak."
+        : "\nSiparis durumu degismedi (" + siparis.durum + "), elle bak."),
       "tutarsizlik:" + siparis.siparis_no));
     // Musteri iyzico'dan donerken TARAYICIDADIR: ham 409 JSON gostermek yerine siteye
     // yonlendir (retrieve-altyapi-hatasi kolu ile AYNI desen — ikisi de 'incele' durumu).
@@ -1084,7 +1090,7 @@ async function donus(request, env, ctx) {
  *              iyzico "failure" beyan etti ve kod KAPALI kumede.)
  *   det     : iyzico retrieve cevabi (altyapi hatasinda null/failure govdesi olabilir)
  *   degisti : YALNIZ hal="odendi" — bu cagri gecisi GERCEKTEN yapti mi (CAS changes>0)
- *   bilet   : YALNIZ degisti=true — tarayici Purchase bileti; aksi halde ""
+ *   bilet   : YALNIZ degisti=true VE satir 'odendi' oldu — tarayici Purchase bileti; aksi halde ""
  */
 export async function odemeHukmu(env, ctx, token, siparis, secenek) {
   const s = secenek || {};
@@ -1094,7 +1100,7 @@ export async function odemeHukmu(env, ctx, token, siparis, secenek) {
   // 16 Tem): retrieve CEVAP VEREMEDIYSE odemenin gercek durumu BILINMIYOR — 'basarisiz' yazmak
   // parasi cekilmis musteriyi sessizce dusurur. 'incele' + yuksek sesli bildirim; otomatik
   // onay YOK. Sonraki gecerli callback'te retrieve duzelirse 'odendi'ye ilerleyebilir
-  // (asagidaki UPDATE'ler durum <> 'odendi' kosuluyla calisir).
+  // (odemeKapanisDurumu 'incele'yi kapanmis saymaz).
   if (!det || det.status !== "success") {
     // 🔴 K358 (31 Agu 2026) — UCUNCU SINIF: "KESIN BASARISIZ". Bu kapi IKI KOVALIYDI ve
     // iyzico CEVAP VERDIGI halde (`status:"failure"` + KAPALI kumede bir `errorCode`) hukum
@@ -1183,15 +1189,34 @@ export async function odemeHukmu(env, ctx, token, siparis, secenek) {
   // TARAYICI PURCHASE BILETI: tek kullanimlik, tahmin edilemez. Ayni atomik UPDATE icinde
   // durum_gecmisi'ne yazilir; yani D1'e YALNIZ gercek 'odendi' gecisiyle birlikte iner.
   // changes=0 (ayni token 2. kez) halinde HIC yazilmaz -> asagida URL'ye de KONMAZ.
-  const pikselBileti = biletUret();
-  const yeniGecmis = gecmiseEkle(siparis.durum_gecmisi, "odendi",
-    { olcumDenendi: true, pikselBileti: pikselBileti });
-  const g = await env.KATALOG.prepare(
-    "UPDATE siparisler SET durum = 'odendi', iyzico_odeme_id = ?, durum_gecmisi = ?" +
-    " WHERE token = ? AND durum <> 'odendi'"
-  ).bind(String(det.paymentId || ""), yeniGecmis, token).run();
+  //
+  // HANGI DURUMA: odemeKapanisDurumu() (yonet.js) — odemesi zaten islenmis siparise DOKUNULMAZ.
+  // CAS: yazma ancak durum OKUDUGUMUZ haldeyse iner. Arada degistiyse satir TAZE okunur ve
+  // karar yeniden verilir: gercek odeme kaybolmaz, operatorun gecmis kaydi ezilmez.
+  let degisti = false;
+  let bilet = "";
+  let satir = siparis;
+  for (let deneme = 0; satir && !degisti; deneme++) {
+    const hedef = odemeKapanisDurumu(satir);
+    if (!hedef) { break; }
+    if (deneme === 5) { throw new Error("odeme kapanisi yazilamadi: " + siparis.siparis_no); }
+    // Bilet yalniz 'odendi' satirinda dogrulanir (biletDogrula); operasyonda kalan satira VERILMEZ.
+    bilet = hedef === "odendi" ? biletUret() : "";
+    const yeniGecmis = gecmiseEkle(satir.durum_gecmisi, "odendi",
+      { olcumDenendi: true, pikselBileti: bilet });
+    const g = await env.KATALOG.prepare(
+      "UPDATE siparisler SET durum = ?, iyzico_odeme_id = ?, durum_gecmisi = ?" +
+      " WHERE token = ? AND durum = ?"
+    ).bind(hedef, String(det.paymentId || ""), yeniGecmis, token, satir.durum).run();
+    degisti = !!(g.meta && g.meta.changes > 0);
+    if (!degisti) {
+      satir = await env.KATALOG.prepare(
+        "SELECT durum, durum_gecmisi, iyzico_odeme_id FROM siparisler WHERE token = ?"
+      ).bind(token).first();
+    }
+  }
 
-  if (g.meta && g.meta.changes > 0) {
+  if (degisti) {
     ctx.waitUntil(telegram(env, siparisMesaji(siparis, det)));
     // REKLAM ROI OLCUMU (reklam-roi-sistemi.md Faz 0): iyzico DOGRULAMASI OK dondu ve siparis
     // ILK KEZ 'odendi'ye gecti (idempotent: ayni token 2. kez changes=0 -> olay da tekrarlanmaz)
@@ -1225,8 +1250,7 @@ export async function odemeHukmu(env, ctx, token, siparis, secenek) {
   // kapanmisti" demektir (ayni token 2. kez / geri tusu / yenileme / cron ile callback'in
   // YARISI): sunucu CAPI olayini da TEKRARLAMADI, tarayici da TEKRARLAMAMALI. Bilet D1'e
   // inmediginden zaten dogrulanamazdi; disari vermemek gereksiz bir uc cagrisini da onler.
-  const degisti = !!(g.meta && g.meta.changes > 0);
-  return { hal: "odendi", det: det, degisti: degisti, bilet: degisti ? pikselBileti : "" };
+  return { hal: "odendi", det: det, degisti: degisti, bilet: degisti ? bilet : "" };
 }
 
 // ------------------------------------------------ terk edilmis 'bekliyor' supurmesi (cron)
