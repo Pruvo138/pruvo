@@ -205,6 +205,10 @@ def main():
              [('    print("KAYNAK_TASARIMCI sonuc=%s" % sonuc)\n',
                '    print("KAYNAK_TASARIMCI sonuc=%s deger=%s" % (sonuc, deger))\n')],
              {"t-gizlilik"}),
+            ("M-c", "defter izni korunmaz (0600 -> varsayilan)",
+             [("            os.chmod(tmp, os.stat(path).st_mode & 0o777)\n",
+               "            pass\n")],
+             {"izin"}),
         ]
         for kod, ad, degisim, beklenen in damga_mutantlari:
             print("\n%s — %s" % (kod, ad))
