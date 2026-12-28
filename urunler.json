@@ -1,5 +1,852 @@
 [
   {
+    "id": "volvo-s60-sport-kit-arka-cekme-halkasi-kapagi-39894855",
+    "kategori": "Otomobil",
+    "marka": [
+      "Volvo",
+      "S60"
+    ],
+    "uyum": [
+      {
+        "marka": "Volvo",
+        "model": "S60"
+      }
+    ],
+    "baslik": "Volvo S60 / S60 R Sport Kit Arka Çekme Halkası Kapağı (39894855)",
+    "aciklama": "Volvo S60 ve S60 R'nin P2 kasasında Sport Kit arka tamponundaki çekme halkası yuvasını kapatır; 39894855 parça numarası esas alınmıştır. Yalnız Sport Kit tampona göredir ve parça aynen üretilir. İç yüzündeki halkaya kablo bağıyla emniyet ipi bağlanabilir; tek parça verilir.",
+    "fiyat": "525 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/mw3298511-1.jpg",
+      "https://media.pruvo3d.com/urunler/mw3298511-2.jpg"
+    ],
+    "tavsiyeFilament": [
+      "PETG"
+    ],
+    "lisans": {
+      "tur": "CC BY-ND 4.0",
+      "tasarimci": "shiann_builds"
+    }
+  },
+  {
+    "id": "volkswagen-t3-silecek-kolu-cam-suyu-fiskiyesi-tutucusu",
+    "kategori": "Otomobil",
+    "marka": [
+      "Volkswagen",
+      "T3"
+    ],
+    "uyum": [
+      {
+        "marka": "Volkswagen",
+        "model": "T3"
+      }
+    ],
+    "baslik": "Volkswagen Transporter T3 Silecek Kolu Cam Suyu Fıskiyesi Tutucusu (1979-1986)",
+    "aciklama": "VW Transporter T3'ün silecek koluna Mercedes Sprinter tipi cam suyu fıskiyesi (3398699161) takmayı sağlar. Fabrika fıskiyelerinde püskürtme ayarı sorunu yaşanan 1979-1986 model araçlar içindir. Yalnız tutucu verilir; fıskiye, hortum ve silecek kolu dahil değildir. Silecek boyu (20 veya 21 inç) siparişte seçilir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr891611-1.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "Marcin Kozlowski"
+    },
+    "boy_secenekleri": [
+      {
+        "etiket": "20 inç",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "21 inç",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Silecek boyu"
+  },
+  {
+    "id": "tesla-model-s-pandizot-tutucusu-esnek-pimli",
+    "kategori": "Otomobil",
+    "marka": [
+      "Tesla",
+      "Model S"
+    ],
+    "uyum": [
+      {
+        "marka": "Tesla",
+        "model": "Model S"
+      }
+    ],
+    "baslik": "Tesla Model S (2021 Öncesi) Pandizot Tutucusu ve Esnek Pim Seti",
+    "aciklama": "2021 öncesi Tesla Model S'te pandizot alttan zorlandığında kırılan tutucu tırnaklarının yerine takılır. Set, ince kapağıyla bir tutucu gövde ve çıkarılabilir 2 esnek pimden oluşur. Aşırı yük bindiğinde ilk kopan parça pimlerdir ve kolayca değiştirilebilir. Vidalar ve pandizot dahil değildir.",
+    "fiyat": "525 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr875221-1.jpg",
+      "https://media.pruvo3d.com/urunler/pr875221-2.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "Kusenklempner"
+    }
+  },
+  {
+    "id": "tesla-model-3-ic-sicaklik-sensoru-kapagi-anahtar-yuvali",
+    "kategori": "Otomobil",
+    "marka": [
+      "Tesla",
+      "Model 3"
+    ],
+    "uyum": [
+      {
+        "marka": "Tesla",
+        "model": "Model 3"
+      }
+    ],
+    "baslik": "Tesla Model 3 İç Sıcaklık Sensörü Kapağı (Açma-Kapama Düğmesi Yuvalı)",
+    "aciklama": "Tesla Model 3'te ekranın altındaki iç sıcaklık sensörünü örten kapağın yerine takılır ve ilave bir açma-kapama düğmesi için hazır yuva sunar; böylece araçtaki kapağı delmeye gerek kalmaz. Kapak alt ve üst klipsiyle verilir. Düğme ve bükme kalıbı dahil değildir.",
+    "fiyat": "525 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr899043-1.jpg"
+    ]
+  },
+  {
+    "id": "suzuki-samurai-ic-dikiz-aynasi-ara-parcasi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Suzuki",
+      "Samurai"
+    ],
+    "uyum": [
+      {
+        "marka": "Suzuki",
+        "model": "Samurai"
+      }
+    ],
+    "baslik": "Suzuki Samurai İç Dikiz Aynası Ara Parçası",
+    "aciklama": "Suzuki Samurai'de iç dikiz aynasının bağlantısında kullanılan ara parçanın yerine delme veya kesme gerektirmeden takılır. Dış ölçüsü 14 × 14 × 8,3 mm'dir. 1986 model Samurai'ye göre tasarlanmıştır; pazar ve yıla göre değişebileceği için takmadan önce eski parçanızla karşılaştırın. Tek adet verilir; fotoğraftaki diğer parçalar, ayna ve vida dahil değildir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1843764-1-v2.jpg",
+      "https://media.pruvo3d.com/urunler/pr1843764-2.jpg"
+    ],
+    "tavsiyeFilament": [
+      "PETG"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "malkam03"
+    }
+  },
+  {
+    "id": "suzuki-samurai-gosterge-arkasi-civata-basligi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Suzuki",
+      "Samurai"
+    ],
+    "uyum": [
+      {
+        "marka": "Suzuki",
+        "model": "Samurai"
+      }
+    ],
+    "baslik": "Suzuki Samurai Gösterge Paneli Arkası Cıvata Başlığı",
+    "aciklama": "Suzuki Samurai'de gösterge panelinin arkasındaki cıvatayı kapatan esnek başlığın yerine, cıvataya sıkı geçirilerek takılır. 1986 model Samurai'ye göre tasarlanmıştır; pazar ve yıla göre değişebileceği için takmadan önce kontrol edin. Tek adet verilir; fotoğraftaki fabrika parçası ve devre kartı dahil değildir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1894581-1.jpg"
+    ],
+    "tavsiyeFilament": [
+      "TPU"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "malkam03"
+    }
+  },
+  {
+    "id": "peugeot-5008-on-koltuk-alti-havalandirma-izgarasi-seti",
+    "kategori": "Otomobil",
+    "marka": [
+      "Peugeot",
+      "5008"
+    ],
+    "uyum": [
+      {
+        "marka": "Peugeot",
+        "model": "5008"
+      }
+    ],
+    "baslik": "Peugeot 5008 (2025+) Ön Koltuk Altı Havalandırma Izgarası (2'li Set)",
+    "aciklama": "2025 ve sonrası Peugeot 5008'de ön koltukların altındaki hava çıkışlarına sürtünmeli olarak geçer. Çıkışların içine döküntü girmesini önlemeye yardımcı olur. Set 2 ızgaradan oluşur.",
+    "fiyat": "750 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/mw3582290-1.jpg",
+      "https://media.pruvo3d.com/urunler/mw3582290-2.jpg",
+      "https://media.pruvo3d.com/urunler/mw3582290-3.jpg"
+    ],
+    "tavsiyeFilament": [
+      "PETG"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "Xeesy.Print"
+    }
+  },
+  {
+    "id": "nissan-titan-elektrikli-koltuk-sirtlik-dugmesi-87013-7s001",
+    "kategori": "Otomobil",
+    "marka": [
+      "Nissan",
+      "Titan"
+    ],
+    "uyum": [
+      {
+        "marka": "Nissan",
+        "model": "Titan"
+      }
+    ],
+    "baslik": "Nissan Titan (2004-2015) Elektrikli Koltuk Sırtlık Ayar Düğmesi (87013-7S001)",
+    "aciklama": "Nissan Titan 1. nesilde elektrikli koltuğun sırtlık ayar düğmesi kırıldığında veya kaybolduğunda yerine takılır; 87013-7S001 numarası esas alınmıştır. 2012 model Titan için tasarlanmıştır. Nissan Armada (2004-2015) ve Infiniti QX56'ya (2004-2010) da uyabileceği belirtilir, bu araçlarda doğrulanmamıştır. Tek düğme verilir; fotoğraftaki diğer koltuk düğmesi dahil değildir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1843846-1.jpg",
+      "https://media.pruvo3d.com/urunler/pr1843846-2.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "luisibalaz"
+    }
+  },
+  {
+    "id": "mazda-cx-5-bagaj-yan-trim-yukseltici-seti",
+    "kategori": "Otomobil",
+    "marka": [
+      "Mazda",
+      "CX-5"
+    ],
+    "uyum": [
+      {
+        "marka": "Mazda",
+        "model": "CX-5"
+      }
+    ],
+    "baslik": "Mazda CX-5 (2025) Bagaj Yan Trim Paneli Yükseltici Seti (45 mm)",
+    "aciklama": "2025 model Mazda CX-5'te bagajın iki yan trim panelini 45 mm yükselterek üst konumdaki bagaj tabanıyla aynı hizaya getirir. Set sağ ve sol 2 yükseltici ile 8 geçme parçadan oluşur; her yükseltici iki yarımın birleşmesiyle kurulur. Araçta delme veya kesme yapmadan mevcut yuvalara takılır. 2025 CX-5'te denenmiştir, 2026 kasasına uymaz; trim panelleri ve bagaj tabanı dahil değildir.",
+    "fiyat": "1500 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1929386-1.jpg",
+      "https://media.pruvo3d.com/urunler/pr1929386-2.jpg",
+      "https://media.pruvo3d.com/urunler/pr1929386-3.jpg"
+    ],
+    "tavsiyeFilament": [
+      "PETG"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "Cringemis"
+    }
+  },
+  {
+    "id": "lexus-lx470-3-sira-koltuk-taban-yuvasi-tapasi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Lexus",
+      "LX470"
+    ],
+    "uyum": [
+      {
+        "marka": "Lexus",
+        "model": "LX470"
+      }
+    ],
+    "baslik": "Lexus LX470 3. Sıra Koltuk Taban Yuvası Kapak Tapası",
+    "aciklama": "Lexus LX470'te üçüncü sıra koltuğun tabandaki bağlantı yuvasını kapatan tapadır. 2006 model LX470 için tasarlanmıştır; farklı yıllarda takmadan önce yuvayı karşılaştırın. Tek parça tapa olarak verilir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1787679-1.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "C3145"
+    }
+  },
+  {
+    "id": "lexus-gx460-sis-fari-braketi-seti",
+    "kategori": "Otomobil",
+    "marka": [
+      "Lexus",
+      "GX460"
+    ],
+    "uyum": [
+      {
+        "marka": "Lexus",
+        "model": "GX460"
+      }
+    ],
+    "baslik": "Lexus GX460 (2014-2023) Sis Farı Montaj Braketi Seti (Sağ + Sol)",
+    "aciklama": "2014-2023 Lexus GX460'ta Diode Dynamics SSC1 sis farlarını fabrika sis farı yuvasına monte etmek için kullanılır. Oval delikleri farın ayarlanmasına olanak verir. Set sağ ve sol olmak üzere 2 brakettir; sis farları, kablolar ve vidalar dahil değildir.",
+    "fiyat": "750 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1876986-1-v2.jpg",
+      "https://media.pruvo3d.com/urunler/pr1876986-2-v2.jpg"
+    ],
+    "tavsiyeFilament": [
+      "ASA"
+    ]
+  },
+  {
+    "id": "jeep-patriot-surucu-koltugu-yatirma-kolu-1rw94dk2ab",
+    "kategori": "Otomobil",
+    "marka": [
+      "Jeep",
+      "Patriot"
+    ],
+    "uyum": [
+      {
+        "marka": "Jeep",
+        "model": "Patriot"
+      }
+    ],
+    "baslik": "Jeep Patriot Sürücü Koltuğu Manuel Yatırma Kolu (1RW94DK2AB)",
+    "aciklama": "Jeep Patriot'ta sürücü koltuğunun sırtlığını yatıran manuel kolun yerine geçer; 1RW94DK2AB parça numarası esas alınmıştır. Kol, koltuktan çıkan dişli mile sıkı geçer. 2015 model Patriot'ta denenmiştir. Sürücü tarafı için tek adet verilir.",
+    "fiyat": "600 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr65850-1.jpg",
+      "https://media.pruvo3d.com/urunler/pr65850-2.jpg",
+      "https://media.pruvo3d.com/urunler/pr65850-3-v2.jpg"
+    ],
+    "tavsiyeFilament": [
+      "PETG"
+    ]
+  },
+  {
+    "id": "jeep-wrangler-jk-b-diregi-erisim-kapagi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Jeep",
+      "Wrangler"
+    ],
+    "uyum": [
+      {
+        "marka": "Jeep",
+        "model": "Wrangler"
+      }
+    ],
+    "baslik": "Jeep Wrangler JK/JKU 4 Kapı B Direği Erişim Kapağı (2007-2018)",
+    "aciklama": "4 kapılı Jeep Wrangler JK/JKU'da (2007-2018) arka kapı kablo bağlantısını örten B direği erişim kapağının yerine geçmeli olarak takılır. Kapıları söküp takarken kaybolan veya kırılan kapak içindir. Tek adet verilir; takmadan önce direğinizdeki açıklığın biçimini fotoğraftakiyle karşılaştırın.",
+    "fiyat": "525 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1468359-1.jpg"
+    ],
+    "tavsiyeFilament": [
+      "PETG",
+      "ASA"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "Austin Sponaugle"
+    }
+  },
+  {
+    "id": "jeep-wrangler-jl-arka-kurtarma-kancasi-halka-tutucusu",
+    "kategori": "Otomobil",
+    "marka": [
+      "Jeep",
+      "Wrangler"
+    ],
+    "uyum": [
+      {
+        "marka": "Jeep",
+        "model": "Wrangler"
+      }
+    ],
+    "baslik": "Jeep Wrangler JL (2018+) Arka Kurtarma Kancası Halka Tutucusu",
+    "aciklama": "2018 ve sonrası Jeep Wrangler JL'nin arka kurtarma kancasına takılan halkanın yerinden kayıp çıkmamasına yardımcı olan esnek tutucudur ve yalnız arka kanca içindir. Yük taşımaz; çekme ya da kurtarma parçası değildir. Tek adet verilir, kanca ve halat dahil değildir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr723893-1.jpg"
+    ],
+    "tavsiyeFilament": [
+      "TPU"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "MrCitizen"
+    }
+  },
+  {
+    "id": "jeep-cherokee-xj-kelebek-cam-mandal-mili-ve-somunu",
+    "kategori": "Otomobil",
+    "marka": [
+      "Jeep",
+      "Cherokee"
+    ],
+    "uyum": [
+      {
+        "marka": "Jeep",
+        "model": "Cherokee"
+      }
+    ],
+    "baslik": "Jeep Cherokee XJ Kelebek Cam Mandal Mili ve Somunu",
+    "aciklama": "Jeep Cherokee XJ'de kelebek cam mandalının mili kırılıp kullanılamaz hale geldiğinde mil ve somun olarak yerine takılır. Dişler standart olmadığı için somun mille birlikte verilir. Görselde mil görünür; somun da sete dahildir. Tabandaki sekiz biçimli oturma yüzeyi her camda aynı olmayabilir; takmadan önce kontrol edin. Mandal düğmesi ve cam dahil değildir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr490904-1.jpg"
+    ],
+    "tavsiyeFilament": [
+      "PETG",
+      "ASA"
+    ]
+  },
+  {
+    "id": "honda-cr-v-1-nesil-torpido-gozu-mentesesi-77515-sz3-a02",
+    "kategori": "Otomobil",
+    "marka": [
+      "Honda",
+      "CR-V"
+    ],
+    "uyum": [
+      {
+        "marka": "Honda",
+        "model": "CR-V"
+      }
+    ],
+    "baslik": "Honda CR-V (1997-2001) Torpido Gözü Menteşesi ve Bağlantı Parçası (77515-SZ3-A02)",
+    "aciklama": "Honda CR-V 1. nesilde (1997-2001) kırılan torpido gözü menteşe ve bağlantı parçasının yerine takılır; 77515-SZ3-A02 parça numarası esas alınmıştır. 2000 model CR-V'nin parçasından alınan ölçülerle tasarlanmıştır; farklı yıllarda takmadan önce eski parçanızla bağlantı noktalarını karşılaştırın. Tek parça verilir; pim ve vida dahil değildir, araçtaki donanım kullanılır.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1867444-1.jpg",
+      "https://media.pruvo3d.com/urunler/pr1867444-2.jpg",
+      "https://media.pruvo3d.com/urunler/pr1867444-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "Nick"
+    }
+  },
+  {
+    "id": "ford-thunderbird-1964-aku-sabitleme-takozu",
+    "kategori": "Otomobil",
+    "marka": [
+      "Ford",
+      "Thunderbird"
+    ],
+    "uyum": [
+      {
+        "marka": "Ford",
+        "model": "Thunderbird"
+      }
+    ],
+    "baslik": "Ford Thunderbird (1964) Akü Sabitleme Takozu",
+    "aciklama": "1964 Ford Thunderbird'de aküyü yerine bastıran sabitleme takozunun yerine takılır. Yeni akülerle fabrika takozu arasında kalan küçük boşluğu kapatacak şekilde biraz daha kalın tasarlanmıştır ve vida yuvası ayarlanabilir. Tek takoz verilir; akü ve vida dahil değildir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1857928-1-v2.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "TruTech"
+    }
+  },
+  {
+    "id": "ducati-860-900-plaka-tutucu-titresim-takozu-seti",
+    "kategori": "Motosiklet",
+    "marka": [
+      "Ducati",
+      "860 GT"
+    ],
+    "uyum": [
+      {
+        "marka": "Ducati",
+        "model": "860 GT"
+      }
+    ],
+    "baslik": "Ducati 860 / 900 GT, GTE, GTS Plaka Tutucu Titreşim Takozu (2'li)",
+    "aciklama": "Ducati 860 ve 900 GT, GTE, GTS modellerinde plaka tutucunun alt kısmındaki deliklere geçen küçük takozdur. Plakanın titreyip boyalı metal tutucuyu zedelemesini önlemeye yarar. Esnek yapıda 2 adet verilir; plaka tutucu ve plaka dahil değildir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1913174-1-v2.jpg"
+    ],
+    "tavsiyeFilament": [
+      "TPU"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "Moto_Garage"
+    }
+  },
+  {
+    "id": "dodge-dakota-cift-din-android-teyp-cercevesi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Dodge",
+      "Dakota"
+    ],
+    "uyum": [
+      {
+        "marka": "Dodge",
+        "model": "Dakota"
+      }
+    ],
+    "baslik": "Dodge Dakota (1987-1996) Çift DIN Android Teyp Çerçevesi",
+    "aciklama": "1987-1996 Dodge Dakota'nın konsolunda kaset teybin yerine Camecho marka Android ekranlı teyp takmak için kullanılır ve ekranı fabrika konsol çerçevesinin içinde ortalar. Tek parça çerçeve verilir. Teyp, kablolar ve vidalar dahil değildir.",
+    "fiyat": "750 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr789897-1.jpg",
+      "https://media.pruvo3d.com/urunler/pr789897-2.jpg"
+    ],
+    "tavsiyeFilament": [
+      "PETG"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "shr00mie"
+    }
+  },
+  {
+    "id": "dodge-dakota-orta-konsol-vida-yuvasi-parca-seti",
+    "kategori": "Otomobil",
+    "marka": [
+      "Dodge",
+      "Dakota"
+    ],
+    "uyum": [
+      {
+        "marka": "Dodge",
+        "model": "Dakota"
+      }
+    ],
+    "baslik": "Dodge Dakota (2001) Orta Konsol Kırık Vida Yuvası Parça Seti",
+    "aciklama": "2001 model düz vitesli Dodge Dakota'nın orta konsolunda kırılan vida yuvalarının yerine geçen 2 parçalık settir. Takmak için konsoldaki eski yuva kalıntılarının matkapla boşaltılması gerekir; parçalar istenirse yapıştırılabilir. Bu araçta denenmiştir, diğer 2. nesil Dakota'larda doğrulanmamıştır. Vidalar dahil değildir.",
+    "fiyat": "525 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1118082-1.jpg",
+      "https://media.pruvo3d.com/urunler/pr1118082-2.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "DrunkCircusBear"
+    }
+  },
+  {
+    "id": "dodge-d150-d250-far-ayar-parcasi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Dodge",
+      "D150",
+      "D250"
+    ],
+    "uyum": [
+      {
+        "marka": "Dodge",
+        "model": "D150"
+      },
+      {
+        "marka": "Dodge",
+        "model": "D250"
+      }
+    ],
+    "baslik": "Dodge D150 / D250 Pikap (1991-1993) Far Ayar Parçası",
+    "aciklama": "1991-1993 Dodge D150 ve D250 pikapların far ayar mekanizmasında kullanılan küçük parçanın yerine takılır. Esnek yapıdadır; önce bir kenarı yerine oturtulur, diğer kenarı tornavidayla itilerek geçirilir. Adet: 1.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1437776-1.jpg"
+    ],
+    "tavsiyeFilament": [
+      "TPU"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "THS"
+    }
+  },
+  {
+    "id": "chevrolet-suburban-orta-konsol-cift-bardaklik-eki",
+    "kategori": "Otomobil",
+    "marka": [
+      "Chevrolet",
+      "Suburban"
+    ],
+    "uyum": [
+      {
+        "marka": "Chevrolet",
+        "model": "Suburban"
+      }
+    ],
+    "baslik": "Chevrolet Suburban (2003) Orta Konsol Çift Bardaklık Eki",
+    "aciklama": "2003 model Chevrolet Suburban'ın orta konsolundaki sol göze oturur ve 2 bardaklık yeri ekler; sökme veya kesme gerektirmeden bastırılarak takılır. Aynı konsolu taşıyan 2003-2007 Tahoe, Silverado, Sierra ve Yukon'a da uyması beklenir, bu araçlarda doğrulanmamıştır. Tek parçadır; fotoğraftaki diğer eşyalar dahil değildir.",
+    "fiyat": "600 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1934572-1.jpg",
+      "https://media.pruvo3d.com/urunler/pr1934572-2.jpg"
+    ],
+    "tavsiyeFilament": [
+      "PETG"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "Buhsketti"
+    }
+  },
+  {
+    "id": "chevrolet-impala-on-kapi-hoparlor-braketi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Chevrolet",
+      "Impala"
+    ],
+    "uyum": [
+      {
+        "marka": "Chevrolet",
+        "model": "Impala"
+      }
+    ],
+    "baslik": "Chevrolet Impala (2000-2013) Ön Kapı 6,5 İnç Hoparlör Braketi",
+    "aciklama": "2000-2013 Chevrolet Impala'nın ön kapısına 6,5 inç hoparlör takmak için kullanılır. Aracın üstteki kapı vidasından sabitlenir, hoparlör kendi vidalarıyla brakete bağlanır. En büyük ölçüsü 205 mm'dir. Tek braket verilir; hoparlör ve vidalar dahil değildir.",
+    "fiyat": "810 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1721581-1.jpg"
+    ],
+    "tavsiyeFilament": [
+      "PETG"
+    ]
+  },
+  {
+    "id": "chevrolet-el-camino-kasa-ust-cita-klipsi-seti",
+    "kategori": "Otomobil",
+    "marka": [
+      "Chevrolet",
+      "El Camino"
+    ],
+    "uyum": [
+      {
+        "marka": "Chevrolet",
+        "model": "El Camino"
+      }
+    ],
+    "baslik": "Chevrolet El Camino (1973-1977) Kasa Üst Çıtası Klipsi (5'li Set)",
+    "aciklama": "1973-1977 Chevrolet El Camino'da arka cam üzerindeki krom çıtayı gövde saplamalarına tutturan klipslerin yerine sıkı geçirilerek takılır. Araç başına 5 klips gerekir; set 5 klipstir. Fotoğraftaki araç parçaları ve çıta dahil değildir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1758147-1.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "Nick C"
+    }
+  },
+  {
+    "id": "bmw-e60-arka-camurluk-yonlendirici-dudak-seti",
+    "kategori": "Otomobil",
+    "marka": [
+      "BMW",
+      "E60"
+    ],
+    "uyum": [
+      {
+        "marka": "BMW",
+        "model": "E60"
+      }
+    ],
+    "baslik": "BMW E60 Arka Çamurluk Yönlendirici Dudağı Seti (Sağ + Sol, 51717041626)",
+    "aciklama": "BMW 5 Serisi E60'ın arka çamurluk altındaki hava yönlendirici dudağının yerine takılır; 51717041626 parça numarası esas alınmıştır. Set sağ ve sol olmak üzere 2 parçadır ve parçalar esnek yapıdadır. Fotoğraftaki siyah eski parça ve bağlantı vidaları satışa dahil değildir.",
+    "fiyat": "750 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1938274-1.jpg",
+      "https://media.pruvo3d.com/urunler/pr1938274-2.jpg",
+      "https://media.pruvo3d.com/urunler/pr1938274-3.jpg"
+    ],
+    "tavsiyeFilament": [
+      "TPU"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "Ernesto Gallardo"
+    }
+  },
+  {
+    "id": "bmw-e28-hiz-gostergesi-burcu",
+    "kategori": "Otomobil",
+    "marka": [
+      "BMW",
+      "E28"
+    ],
+    "uyum": [
+      {
+        "marka": "BMW",
+        "model": "E28"
+      }
+    ],
+    "baslik": "BMW E28 Hız Göstergesi Burcu",
+    "aciklama": "BMW E28'in gösterge panelindeki hız göstergesi modülünde kullanılan ara burcun yerine takılır; hız göstergesinin parça numarası 62121377617'dir. İç çapı 6 mm, dış çapı 9 mm, yüksekliği 4 mm'dir ve esnek tek parçadır. Fotoğraftaki devre kartı ve siyah karşılaştırma parçası satışa dahil değildir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1800653-1.jpg",
+      "https://media.pruvo3d.com/urunler/pr1800653-2.jpg",
+      "https://media.pruvo3d.com/urunler/pr1800653-3.jpg"
+    ],
+    "tavsiyeFilament": [
+      "TPU"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "notyahc67"
+    }
+  },
+  {
+    "id": "bmw-rolanti-valfi-lastik-tutucusu-13411705564",
+    "kategori": "Otomobil",
+    "marka": [
+      "BMW",
+      "E28",
+      "E30",
+      "E34",
+      "E36",
+      "E39",
+      "E46"
+    ],
+    "uyum": [
+      {
+        "marka": "BMW",
+        "model": "E28"
+      },
+      {
+        "marka": "BMW",
+        "model": "E30"
+      },
+      {
+        "marka": "BMW",
+        "model": "E34"
+      },
+      {
+        "marka": "BMW",
+        "model": "E36"
+      },
+      {
+        "marka": "BMW",
+        "model": "E39"
+      },
+      {
+        "marka": "BMW",
+        "model": "E46"
+      }
+    ],
+    "baslik": "BMW E28 Rölanti Valfi Lastik Tutucusu (13411705564)",
+    "aciklama": "BMW'de rölanti valfini yerinde tutan lastik askının yerine takılır; 13411705564 parça numarası esas alınmıştır. Aynı parça E28, E30, E34, E36, E39 ve E46 kasalarda da kullanılır. Esnek yapıda tek adet verilir; fotoğraftaki siyah eski parça satışa dahil değildir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1811785-1.jpg",
+      "https://media.pruvo3d.com/urunler/pr1811785-2.jpg",
+      "https://media.pruvo3d.com/urunler/pr1811785-3.jpg"
+    ],
+    "tavsiyeFilament": [
+      "TPU"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "notyahc67"
+    }
+  },
+  {
+    "id": "bmw-e21-yan-ayna-ucgeni-kor-kapama-plakasi",
+    "kategori": "Otomobil",
+    "marka": [
+      "BMW",
+      "E21"
+    ],
+    "uyum": [
+      {
+        "marka": "BMW",
+        "model": "E21"
+      }
+    ],
+    "baslik": "BMW E21 Yan Ayna Üçgeni Kör Kapama Plakası",
+    "aciklama": "BMW E21'de yan ayna sökülüp yerine kapıya monte ayna kullanıldığında veya aynasız kullanımda ön kapıdaki ayna üçgenini kapatır. Fabrika ayna üçgeninin bağlantı noktalarına göre tasarlanmıştır. Tek plaka verilir; taraf siparişte seçilir. Gömme somunlar, vidalar ve sızdırmazlık silikonu dahil değildir.",
+    "fiyat": "525 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1894750-1.jpg",
+      "https://media.pruvo3d.com/urunler/pr1894750-2.jpg",
+      "https://media.pruvo3d.com/urunler/pr1894750-3.jpg"
+    ],
+    "tavsiyeFilament": [
+      "ASA"
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
+  },
+  {
+    "id": "bmw-e21-klasik-yuvarlak-ayna-montaj-plakasi",
+    "kategori": "Otomobil",
+    "marka": [
+      "BMW",
+      "E21"
+    ],
+    "uyum": [
+      {
+        "marka": "BMW",
+        "model": "E21"
+      }
+    ],
+    "baslik": "BMW E21 Klasik Yuvarlak Ayna Montaj Plakası",
+    "aciklama": "BMW E21'in ayna üçgenine klasik yuvarlak yan ayna takmak için kullanılır ve kapıdaki fabrika bağlantı noktalarına oturur. Tek plaka verilir; taraf siparişte seçilir. Ayna, vidalar, metal gömme somunlar ve sızdırmazlık silikonu dahil değildir.",
+    "fiyat": "600 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1894757-1.jpg",
+      "https://media.pruvo3d.com/urunler/pr1894757-2.jpg",
+      "https://media.pruvo3d.com/urunler/pr1894757-3.jpg"
+    ],
+    "tavsiyeFilament": [
+      "ASA"
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
+  },
+  {
+    "id": "audi-a2-arka-koltuk-lastik-takozu-8z0885331",
+    "kategori": "Otomobil",
+    "marka": [
+      "Audi",
+      "A2"
+    ],
+    "uyum": [
+      {
+        "marka": "Audi",
+        "model": "A2"
+      }
+    ],
+    "baslik": "Audi A2 Arka Koltuk Lastik Takozu (8Z0885331)",
+    "aciklama": "Audi A2'nin arka koltuk kilidinde aşınan lastik takozun yerine takılır; 8Z0885331 parça numarası esas alınmıştır. Takoz aşındığında koltuk kilidinde boşluk oluşur. Esnek yapıda tek adet verilir; fotoğraftaki gri eski parça satışa dahil değildir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/pr1903830-1.jpg",
+      "https://media.pruvo3d.com/urunler/pr1903830-2.jpg"
+    ],
+    "tavsiyeFilament": [
+      "TPU"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "Salad"
+    }
+  },
+  {
     "id": "opel-astra-f-koltuk-ayar-topuzu",
     "kategori": "Otomobil",
     "marka": [

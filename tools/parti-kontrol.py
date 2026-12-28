@@ -105,6 +105,20 @@ def _arama_modulu():
 
 _ARAMA = _arama_modulu()
 
+
+def _okan_muaf_modulu():
+    """tools/okan_muaf.py — Okan 28 Ara 2026 "Ölçüsüz ekle" adli listesinin TEK kaynagi."""
+    yol = os.path.join(_KOD_KOK, "tools", "okan_muaf.py")    # KOD (K420)
+    spec = importlib.util.spec_from_file_location("okan_muaf_parti_kontrol", yol)
+    if spec is None or spec.loader is None:
+        sys.exit("HATA: tools/okan_muaf.py yuklenemedi: " + yol)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+OLCUSUZ_MUAF = _okan_muaf_modulu().olcusuz_idler()
+
 MEDYA_ONEK = "https://media.pruvo3d.com/"
 
 # Gorsel zorunlulugundan DAR muafiyet beyani (urun kaydinda ACIK alan).
@@ -319,7 +333,8 @@ def _denetle_urun(urun, gosterim_id, kaynaklar):
 
     # 8. olcu (mm) ifadesi — olcu-muaf kaynaklarda (satin-alma + login-gated MakerWorld/
     #    Cults3D/MyMiniFactory) aranmaz; Printables/Thingiverse'te ZORUNLU.
-    if not _olcu_muaf(kaynaklar.get(gosterim_id)):
+    #    Tek istisna Okan'in 28 Ara 2026 "Ölçüsüz ekle" ADLI listesi (OLCUSUZ_MUAF).
+    if gosterim_id not in OLCUSUZ_MUAF and not _olcu_muaf(kaynaklar.get(gosterim_id)):
         if not _OLCU_RE.search(aciklama_str):
             bulgular.append("aciklamada olcu (mm) ifadesi yok")
 
@@ -692,6 +707,16 @@ def _oz_sinama():
         any("olcu (mm)" in b for b in bulgu(
             olcusuz, kaynaklar=kayit_cc, gid="olcusuz-urun")),
     ))
+    # Okan 28 Ara 2026 "Ölçüsüz ekle": YALNIZ adi listede gecen kimlik ve YALNIZ olcu ekseni
+    adli = sorted(OLCUSUZ_MUAF)[0]
+    kayit_adli = {adli: {"tur": "ucretsiz-cc", "link": "http://x"},
+                  adli + "-2": {"tur": "ucretsiz-cc", "link": "http://x"}}
+    kontroller.append(("adli olcusuz istisnasi gec", not any("olcu (mm)" in b for b in bulgu(
+        olcusuz, kaynaklar=kayit_adli, gid=adli))))
+    kontroller.append(("adli liste disi benzer kimlik olcu yakala", any(
+        "olcu (mm)" in b for b in bulgu(olcusuz, kaynaklar=kayit_adli, gid=adli + "-2"))))
+    kontroller.append(("adli kimligin fiyat kusuru yakala", any("fiyat" in b for b in bulgu(
+        dict(olcusuz, fiyat="elli"), kaynaklar=kayit_adli, gid=adli))))
     # kayit str/list bicimindeyse istisna UYGULANMAZ -> olcu yoklugu yakalanir
     kayit_str = {"olcusuz-urun": "https://ornek.test/model"}
     kontroller.append((

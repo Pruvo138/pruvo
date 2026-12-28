@@ -1700,18 +1700,23 @@ def okan_muaf_ayir(auto_sil, dedup, eskalasyon, muaf):
 # =============================================================================
 # orkestrator
 # =============================================================================
-def denetle(urunler, yeni_ids, head_ids, kaynaklar, muaf=None, gorselsiz_muaf=None):
+def denetle(urunler, yeni_ids, head_ids, kaynaklar, muaf=None, gorselsiz_muaf=None,
+            olcusuz_muaf=None):
     """Tum kapilari calistirip yapilandirilmis rapor sozlugu dondurur (saf; dosya yazmaz).
     muaf=None -> Okan 3 Ara adli muafiyet listesi dosyadan okunur.
-    gorselsiz_muaf=None -> Okan 3 Ara penceresinin dar gorselsiz listesi dosyadan okunur."""
+    gorselsiz_muaf=None -> Okan 3 Ara penceresinin dar gorselsiz listesi dosyadan okunur.
+    olcusuz_muaf=None -> Okan 28 Ara "Ölçüsüz ekle" listesi (YALNIZ olcu ekseni) okunur."""
     if muaf is None:
         muaf = okan_muaf_idleri()
     if gorselsiz_muaf is None:
         gorselsiz_muaf = _om.gorselsiz_idler()
+    if olcusuz_muaf is None:
+        olcusuz_muaf = _om.olcusuz_idler()
     yeni = [u for u in urunler if isinstance(u, dict) and u.get("id") in yeni_ids]
     auto_sil, eskalasyon, marka_kirli = [], [], []
     ihlal = []                                    # KAPI 7/8: BLOKLAR ama SILMEZ (duzeltilir)
     ifsa_muaf = []                                # KAPI 8: ESLESTI ama gerekceyle dusuruldu (iz)
+    olcu_muaf = []                                # KAPI 3: Okan 28 Ara adli muafiyeti (iz)
     haric = set()
     gerekce_map = {}
 
@@ -1765,7 +1770,10 @@ def denetle(urunler, yeni_ids, head_ids, kaynaklar, muaf=None, gorselsiz_muaf=No
             haric.add(uid); gerekce_map.setdefault(uid, g2)
         # 3 olcu (auto_sil)
         kapi, g = kapi_olcu(u, kayit)
-        if kapi:
+        if kapi and uid in olcusuz_muaf:
+            olcu_muaf.append({"id": uid, "kapi": kapi, "gerekce": g,
+                              "dayanak": _om.OLCUSUZ_DAYANAK})
+        elif kapi:
             auto_sil.append({"id": uid, "kapi": kapi, "gerekce": g})
             haric.add(uid); gerekce_map.setdefault(uid, g)
         # 2b logo eskalasyon — SADECE zaten auto_sil edilmediyse (gurultuyu kes)
@@ -1789,6 +1797,7 @@ def denetle(urunler, yeni_ids, head_ids, kaynaklar, muaf=None, gorselsiz_muaf=No
             gerekce_map.setdefault(sid, "dedup: '%s' ikizi (tut: %s)" % (d["baslik"], d["tut"]))
 
     auto_sil, dedup, dedup_sil, okan_muaf = okan_muaf_ayir(auto_sil, dedup, eskalasyon, muaf)
+    okan_muaf.extend(olcu_muaf)
     # Okan 3 Ara penceresi ("5'ini de yayinla"): YALNIZ `gorselsiz` ihlali, YALNIZ dar
     # listedeki kimlik icin ayrilir; fiyat/ifsa/ascii/feed/sema ihlali MUAF DEGIL.
     kalan_ihlal = []
