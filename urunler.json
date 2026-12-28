@@ -577181,7 +577181,7 @@
       "Mercedes"
     ],
     "baslik": "Mercedes X-Serisi W470 Kapı Açma Kolu",
-    "aciklama": "Mercedes X-Serisi W470 kapı açma kolu parçası. Kırılan veya kaybolan orijinalin yerine geçer, kapı açma hareketini yeniden düzgün aktarır. Orijinal parça ölçüleri esas alınarak hazırlanmıştır.\n- Mercedes X-Serisi W470 ile uyumludur.\n- Orijinal ölçülere birebir sadıktır.\n- Dayanıklı malzemeyle özel üretilir.",
+    "aciklama": "Mercedes X-Serisi W470 kapı açma kolu parçası. Kırılan veya kaybolan orijinalin yerine geçer, kapı açma hareketini yeniden düzgün aktarır. Orijinal parça ölçüleri esas alınarak hazırlanmıştır.\n- Mercedes X-Serisi W470 ile uyumludur.\n- Orijinal ölçülere birebir sadıktır.\n- Dayanıklı malzemeyle özel üretilir.\n- İç kapı açma koludur; sol ve sağ kapı için ayrı üretilir, taraf seçilmelidir.\n- Fiyat 1 adet içindir.\n- Parça krom kaplama değildir; fotoğraftaki parlak krom kol orijinal parçadır ve ürüne dahil değildir.",
     "fiyat": "1261 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dmercedes-x-class-w470-door-opening-handle-1.jpg",
@@ -577194,7 +577194,18 @@
       {
         "marka": "Mercedes"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "honda-civic-yan-kapi-citasi-2002-2006",
