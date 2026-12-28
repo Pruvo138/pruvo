@@ -410,12 +410,23 @@
       }
     ],
     "baslik": "Ford Transit (2016+) Sürme Cam Klima Hortumu Adaptörü",
-    "aciklama": "Ford Transit 2016 ve sonrası kabinlerde ön yan sürme cama takılır ve EcoFlow Wave 2 ve Wave 3 taşınabilir klimaların hortumları için geçiş sağlar. Araçta kalıcı değişiklik gerektirmeden takılıp sökülür. Fiyat tek taraf için 2 panelden oluşan takım içindir; siparişte sürücü ya da yolcu tarafını belirtin. Klima ve hortumlar dahil değildir.",
+    "aciklama": "Ford Transit 2016 ve sonrası kabinlerde ön yan sürme cama takılır ve EcoFlow Wave 2 ve Wave 3 taşınabilir klimaların hortumları için geçiş sağlar. Araçta kalıcı değişiklik gerektirmeden takılıp sökülür. Fiyat tek taraf için 2 panelden oluşan takım içindir; sürücü ya da yolcu tarafını seçin. Klima ve hortumlar dahil değildir.",
     "fiyat": "1500 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dford-transit-window-vent-adapter-for-ecoflow-wave-2-wave-3-2016-1.jpg",
       "https://media.pruvo3d.com/urunler/c3dford-transit-window-vent-adapter-for-ecoflow-wave-2-wave-3-2016-2.jpg"
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sürücü",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Yolcu",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "ford-ranger-klima-fan-aktuator-dislisi",
