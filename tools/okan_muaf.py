@@ -52,3 +52,15 @@ def gorselsiz_idler(yol=None):
         raise ValueError("gorselsiz_idler geri yukleme listesi DISINDA kimlik tasiyor: %s"
                          % sorted(disarida))
     return g
+
+
+OLCUSUZ_YOL = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                           "okan-olcusuz-28ara.json")
+OLCUSUZ_DAYANAK = "Okan 28 Ara 2026 emri: Ölçüsüz ekle (adli muafiyet)"
+
+
+def olcusuz_idler(yol=None):
+    """Okan 28 Ara 2026 ("Ölçüsüz ekle"): YALNIZ olcu satiri ekseninden muaf 28 kimlik.
+    3 Ara listesinden AYRI dosya: lisans/maket/dedup/ihlal eksenleri bu kimliklerde AYNEN
+    isler. Tuketiciler: denetim-kapisi (kapi 3 olcu) + parti-kontrol (madde 8)."""
+    return _liste(yol or OLCUSUZ_YOL, "idler", zorunlu=True)

@@ -91,6 +91,29 @@ def batarya(dk, al, yk=None):
     ol("S3 dar listedeki kimligin FIYAT ihlali MUAF DEGIL",
        any(i["id"] == "gs-fiyat" and i["kapi"] == "fiyat" for i in g1["ihlal"]), g1["ihlal"])
 
+    # ── denetim: olcu — Okan 28 Ara "Ölçüsüz ekle", DAR liste, YALNIZ olcu ekseni ──────
+    ou = [_urun("os-muaf", baslik="Burç"), _urun("os-disi", baslik="Tapa"),
+          _urun("os-fiyat", baslik="Kapak", fiyat="50 TL"), _urun("os-lisans", baslik="Mandal")]
+    for u in ou:
+        u["aciklama"] = u["aciklama"].replace(OLCU, "")
+    oy = {u["id"] for u in ou}
+    kayo = {u: {"tur": "ucretsiz-cc", "kaynak": "Printables", "lisans": "CC0",
+                "link": "https://www.printables.com/model/1-x"} for u in oy - {"os-lisans"}}
+    o0 = dk.denetle(ou, oy, set(), kayo, muaf=frozenset(), olcusuz_muaf=frozenset())
+    o0_ids = {a["id"] for a in o0["auto_sil"] if a["kapi"] == "olcu"}
+    ol("O0 ONCE-KIRMIZI: liste bosken 4/4 olcu auto_sil", o0_ids == oy, o0["auto_sil"])
+    o1 = dk.denetle(ou, oy, set(), kayo, muaf=frozenset(),
+                    olcusuz_muaf=frozenset({"os-muaf", "os-fiyat", "os-lisans"}))
+    ol("O1 listedeki os-muaf silinmez + okan_muaf'ta dayanakli GORUNUR",
+       "os-muaf" not in o1["_sil_ids"] and any(
+           a["id"] == "os-muaf" and a["kapi"] == "olcu" and "28 Ara" in a["dayanak"]
+           for a in o1["okan_muaf"]), o1["auto_sil"])
+    ol("O2 LISTE DISI os-disi aynen silme adayi", "os-disi" in o1["_sil_ids"], o1["_sil_ids"])
+    ol("O3 listedeki kimligin FIYAT ihlali MUAF DEGIL",
+       any(i["id"] == "os-fiyat" and i["kapi"] == "fiyat" for i in o1["ihlal"]), o1["ihlal"])
+    ol("O4 listedeki kimligin LISANS kusuru MUAF DEGIL (lisans kaydi yok -> silme adayi)",
+       "os-lisans" in o1["_sil_ids"], o1["_sil_ids"])
+
     # ── denetim: dedup — muaf yeni urun + katalogdaki MEVCUT ikiz -> hicbiri silinmez ──
     kay = {"muaf-d": {"tur": "satin-alma"}, "eski-e": {"tur": "satin-alma"},
            "yeni-f": {"tur": "satin-alma"}, "eski-g": {"tur": "satin-alma"}}
@@ -190,6 +213,11 @@ def gercek_liste():
     r.append(("G4 gorselsiz dar liste 3 kimlik, 614'un alt kumesi, penceresi adli",
               len(gsz) == 3 and gsz <= ids and "5ini de yayinla" in str(v.get("gorselsiz_dayanak")),
               sorted(gsz)))
+    ov = json.load(open(OM.OLCUSUZ_YOL, encoding="utf-8"))
+    oids = OM.olcusuz_idler()
+    r.append(("G6 olcusuz listesi 28 benzersiz kimlik, dayanagi Okan 28 Ara, 614'ten ayri",
+              len(oids) == 28 == len(ov["idler"]) and not (oids & ids)
+              and "Okan 28 Ara 2026" in str(ov.get("dayanak")), len(oids)))
     tmp = tempfile.mkdtemp(prefix="okan-muaf-g5-")
     try:
         y = os.path.join(tmp, "l.json")
@@ -268,8 +296,9 @@ def _m_gorselsiz_her_ihlal(dk, al):
     # dar listedeki kimligin TUM ihlallerini (fiyat dahil) yutan genis surum
     eski = dk.denetle
 
-    def genis(u, y, h, k, muaf=None, gorselsiz_muaf=None):
-        r = eski(u, y, h, k, muaf=muaf, gorselsiz_muaf=gorselsiz_muaf)
+    def genis(u, y, h, k, muaf=None, gorselsiz_muaf=None, olcusuz_muaf=None):
+        r = eski(u, y, h, k, muaf=muaf, gorselsiz_muaf=gorselsiz_muaf,
+                 olcusuz_muaf=olcusuz_muaf)
         if gorselsiz_muaf:
             r["ihlal"] = [i for i in r["ihlal"] if i["id"] not in gorselsiz_muaf]
         return r
@@ -281,14 +310,34 @@ def _m_gorselsiz_liste_disi(dk, al):
     # dar listeyi yok sayip 614'un tamamini gorselsiz muaf sayan surum
     eski = dk.denetle
 
-    def genis(u, y, h, k, muaf=None, gorselsiz_muaf=None):
-        return eski(u, y, h, k, muaf=muaf,
+    def genis(u, y, h, k, muaf=None, gorselsiz_muaf=None, olcusuz_muaf=None):
+        return eski(u, y, h, k, muaf=muaf, olcusuz_muaf=olcusuz_muaf,
                     gorselsiz_muaf=(muaf if gorselsiz_muaf is not None else None))
     dk.denetle = genis
     return lambda: setattr(dk, "denetle", eski)
 
 
-MUTANTLAR = (("M7 gorselsiz muafiyeti her ihlali yutar", _m_gorselsiz_her_ihlal),
+def _m_olcusuz_herkes(dk, al):
+    # olcu eksenini listeye bakmadan herkese kapatan surum
+    eski = dk.kapi_olcu
+    dk.kapi_olcu = lambda u, k: (None, "")
+    return lambda: setattr(dk, "kapi_olcu", eski)
+
+
+def _m_olcusuz_tum_silme(dk, al):
+    # olcusuz listesini 3 Ara listesi gibi TUM silme eksenlerine tasiran surum
+    eski = dk.denetle
+
+    def genis(u, y, h, k, muaf=None, gorselsiz_muaf=None, olcusuz_muaf=None):
+        return eski(u, y, h, k, muaf=frozenset(muaf or ()) | frozenset(olcusuz_muaf or ()),
+                    gorselsiz_muaf=gorselsiz_muaf, olcusuz_muaf=olcusuz_muaf)
+    dk.denetle = genis
+    return lambda: setattr(dk, "denetle", eski)
+
+
+MUTANTLAR = (("M9 olcu ekseni herkese kapanir", _m_olcusuz_herkes),
+             ("M10 olcusuz listesi tum silme eksenlerine tasar", _m_olcusuz_tum_silme),
+             ("M7 gorselsiz muafiyeti her ihlali yutar", _m_gorselsiz_her_ihlal),
              ("M8 gorselsiz muafiyeti dar liste disina tasar", _m_gorselsiz_liste_disi),
              ("M6 yil kapisi tabana bakmaz", _m_yil_taban_bakmaz),
              ("M1 denetim muafiyeti hic uygulanmaz", _m_hic_ayirma),
