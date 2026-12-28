@@ -28,12 +28,17 @@
     "kategori": "Otomobil",
     "marka": [
       "Opel",
-      "Astra"
+      "Astra",
+      "Zafira"
     ],
     "uyum": [
       {
         "marka": "Opel",
         "model": "Astra"
+      },
+      {
+        "marka": "Opel",
+        "model": "Zafira"
       }
     ],
     "baslik": "Opel Astra G / Zafira Yan Kaplama Klipsi",
@@ -299,8 +304,7 @@
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dplafonnier-peugeot-206-1.jpg",
-      "https://media.pruvo3d.com/urunler/c3dplafonnier-peugeot-206-2.jpg",
-      "https://media.pruvo3d.com/urunler/c3dplafonnier-peugeot-206-3.jpg"
+      "https://media.pruvo3d.com/urunler/c3dplafonnier-peugeot-206-2.jpg"
     ],
     "lisans": {
       "tur": "GPL",
@@ -321,7 +325,7 @@
       }
     ],
     "baslik": "Ford Mondeo Mk3 Far Yıkama Kapağı Seti Sağ-Sol (1S7113L018AE / 1S7113L019AE)",
-    "aciklama": "Ford Mondeo Mk3 (2000-2007) Sedan, Hatchback ve Station Wagon kasalarda ön tampondaki far yıkama kapaklarının yerine takılır. Set sağ ve sol olmak üzere 2 kapaktan oluşur. Sağ kapak 1S7113L018AE, sol kapak 1S7113L019AE parça numarasının karşılığıdır. Fotoğraftaki beyaz parça karşılaştırma örneğidir, sete dahil değildir.",
+    "aciklama": "Ford Mondeo Mk3 (2000-2007) Sedan, Hatchback ve Station Wagon kasalarda ön tampondaki far yıkama kapaklarının yerine takılır. Set sağ ve sol olmak üzere 2 kapaktan oluşur. Sağ kapak 1S7113L018AE, sol kapak 1S7113L019AE parça numarasının karşılığıdır. Fotoğraftaki beyaz parça karşılaştırma örneğidir, sete dahil değildir. Siparişte sağ ve sol taraf birlikte gönderilir.",
     "fiyat": "975 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dford-mondeo-mk3-2000-2007-front-bumper-headlight-washer-cover-right-left-se-1.jpg",
@@ -342,7 +346,7 @@
       }
     ],
     "baslik": "Ford Mondeo Mk4 Far Yıkama Kapağı Seti Sağ-Sol (7S7113L018AE / 7S7113L019AE)",
-    "aciklama": "Ford Mondeo Mk4 (2007-2011) Sedan, Hatchback ve Station Wagon kasalarda ön tampondaki far yıkama kapaklarının yerine takılır. Set sağ ve sol olmak üzere 2 kapaktan oluşur. Sağ kapak 7S7113L018AE, sol kapak 7S7113L019AE parça numarasının karşılığıdır. Fıskiye mekanizması sete dahil değildir.",
+    "aciklama": "Ford Mondeo Mk4 (2007-2011) Sedan, Hatchback ve Station Wagon kasalarda ön tampondaki far yıkama kapaklarının yerine takılır. Set sağ ve sol olmak üzere 2 kapaktan oluşur. Sağ kapak 7S7113L018AE, sol kapak 7S7113L019AE parça numarasının karşılığıdır. Fıskiye mekanizması sete dahil değildir. Fotoğraflarda aynı tarafın iki örneği yan yana görünür; siparişte sağ ve sol taraf birlikte gönderilir.",
     "fiyat": "975 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3dford-mondeo-mk4-2007-2011-front-bumper-headlight-washer-cover-right-left-se-1.jpg",
@@ -367,9 +371,7 @@
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3d2018-ford-explorer-center-console-profiled-trash-bin-1.jpg",
-      "https://media.pruvo3d.com/urunler/c3d2018-ford-explorer-center-console-profiled-trash-bin-2.jpg",
-      "https://media.pruvo3d.com/urunler/c3d2018-ford-explorer-center-console-profiled-trash-bin-3.jpg",
-      "https://media.pruvo3d.com/urunler/c3d2018-ford-explorer-center-console-profiled-trash-bin-4.jpg"
+      "https://media.pruvo3d.com/urunler/c3d2018-ford-explorer-center-console-profiled-trash-bin-2.jpg"
     ]
   },
   {
@@ -453,8 +455,7 @@
     "aciklama": "Ford Focus Mk3.5 1.5 TDCi'de motor üst kapağını yerinde tutan lastik takozun yerine takılır. Parçalanan ya da eskiyen takoz değiştirildiğinde kapak yeniden sabit oturur. Fiyat 1 adet takoz içindir.",
     "fiyat": "465 TL",
     "gorseller": [
-      "https://media.pruvo3d.com/urunler/c3dford-focus-mk3-5-1-5tdci-engine-cover-rubber-1.jpg",
-      "https://media.pruvo3d.com/urunler/c3dford-focus-mk3-5-1-5tdci-engine-cover-rubber-2.jpg"
+      "https://media.pruvo3d.com/urunler/c3dford-focus-mk3-5-1-5tdci-engine-cover-rubber-1.jpg"
     ]
   },
   {
@@ -471,7 +472,7 @@
       }
     ],
     "baslik": "Audi A4 B8 Ön Tampon Far Yıkama Kapağı ve Mekanizma Braketi Seti (8K0955275 / 8K0955276)",
-    "aciklama": "Audi A4 B8 (8K, 2007-2012) Sedan ve Avant kasalarda ön tampondaki far yıkama kapağı ile iç mekanizma braketinin yerine takılır. Set 4 parçadır: sağ ve sol kapak ile sağ ve sol braket; kapak ile braket geçmeli olarak birleşir. Parça numarası sol taraf için 8K0955275, sağ taraf için 8K0955276'dır. Fıskiye mekanizması ve hortumlar sete dahil değildir.",
+    "aciklama": "Audi A4 B8 (8K, 2007-2012) Sedan ve Avant kasalarda ön tampondaki far yıkama kapağı ile iç mekanizma braketinin yerine takılır. Set 4 parçadır: sağ ve sol kapak ile sağ ve sol braket; kapak ile braket geçmeli olarak birleşir. Parça numarası sol taraf için 8K0955275, sağ taraf için 8K0955276'dır. Fıskiye mekanizması ve hortumlar sete dahil değildir. Fotoğraflarda aynı tarafın iki örneği yan yana görünür; siparişte sağ ve sol taraf birlikte gönderilir.",
     "fiyat": "1157 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/c3daudi-a4-b8-8k-2007-2012-front-bumper-headlight-washer-cover-mechanism-brac-1.jpg",
