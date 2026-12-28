@@ -100,8 +100,8 @@
         "model": "Model 3"
       }
     ],
-    "baslik": "Tesla Model 3 İç Sıcaklık Sensörü Kapağı (Anahtar Yuvalı)",
-    "aciklama": "Tesla Model 3'te ekranın altındaki iç sıcaklık sensörünü örten kapağın yerine takılır ve ilave bir anahtar için hazır yuva sunar; böylece araçtaki kapağı delmeye gerek kalmaz. Kapak alt ve üst klipsiyle verilir. Anahtar ve bükme kalıbı dahil değildir.",
+    "baslik": "Tesla Model 3 İç Sıcaklık Sensörü Kapağı (Açma-Kapama Düğmesi Yuvalı)",
+    "aciklama": "Tesla Model 3'te ekranın altındaki iç sıcaklık sensörünü örten kapağın yerine takılır ve ilave bir açma-kapama düğmesi için hazır yuva sunar; böylece araçtaki kapağı delmeye gerek kalmaz. Kapak alt ve üst klipsiyle verilir. Düğme ve bükme kalıbı dahil değildir.",
     "fiyat": "525 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr899043-1.jpg"
@@ -124,7 +124,7 @@
     "aciklama": "Suzuki Samurai'de iç dikiz aynasının bağlantısında kullanılan ara parçanın yerine delme veya kesme gerektirmeden takılır. Dış ölçüsü 14 × 14 × 8,3 mm'dir. 1986 model Samurai'ye göre tasarlanmıştır; pazar ve yıla göre değişebileceği için takmadan önce eski parçanızla karşılaştırın. Tek adet verilir; fotoğraftaki diğer parçalar, ayna ve vida dahil değildir.",
     "fiyat": "450 TL",
     "gorseller": [
-      "https://media.pruvo3d.com/urunler/pr1843764-1.jpg",
+      "https://media.pruvo3d.com/urunler/pr1843764-1-v2.jpg",
       "https://media.pruvo3d.com/urunler/pr1843764-2.jpg"
     ],
     "tavsiyeFilament": [
@@ -205,7 +205,7 @@
       }
     ],
     "baslik": "Nissan Titan (2004-2015) Elektrikli Koltuk Sırtlık Ayar Düğmesi (87013-7S001)",
-    "aciklama": "Nissan Titan 1. nesilde elektrikli koltuğun sırtlık ayar düğmesi kırıldığında veya kaybolduğunda yerine takılır; 87013-7S001 numarası esas alınmıştır. 2012 model Titan için tasarlanmıştır. Aynı döneme ait Nissan Armada ve Infiniti QX56'ya da uyabileceği belirtilir, bu araçlarda doğrulanmamıştır. Tek düğme verilir; fotoğraftaki diğer koltuk düğmesi dahil değildir.",
+    "aciklama": "Nissan Titan 1. nesilde elektrikli koltuğun sırtlık ayar düğmesi kırıldığında veya kaybolduğunda yerine takılır; 87013-7S001 numarası esas alınmıştır. 2012 model Titan için tasarlanmıştır. Nissan Armada (2004-2015) ve Infiniti QX56'ya (2004-2010) da uyabileceği belirtilir, bu araçlarda doğrulanmamıştır. Tek düğme verilir; fotoğraftaki diğer koltuk düğmesi dahil değildir.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr1843846-1.jpg",
@@ -259,7 +259,7 @@
       }
     ],
     "baslik": "Lexus LX470 3. Sıra Koltuk Taban Yuvası Kapak Tapası",
-    "aciklama": "Lexus LX470'te üçüncü sıra koltuk söküldüğünde tabanda açık kalan bağlantı yuvasını kapatır. 2006 model LX470 için tasarlanmıştır; farklı yıllarda takmadan önce yuvayı karşılaştırın. Tek parça tapa olarak verilir.",
+    "aciklama": "Lexus LX470'te üçüncü sıra koltuğun tabandaki bağlantı yuvasını kapatan tapadır. 2006 model LX470 için tasarlanmıştır; farklı yıllarda takmadan önce yuvayı karşılaştırın. Tek parça tapa olarak verilir.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr1787679-1.jpg"
@@ -286,8 +286,8 @@
     "aciklama": "2014-2023 Lexus GX460'ta Diode Dynamics SSC1 sis farlarını fabrika sis farı yuvasına monte etmek için kullanılır. Oval delikleri farın ayarlanmasına olanak verir. Set sağ ve sol olmak üzere 2 brakettir; sis farları, kablolar ve vidalar dahil değildir.",
     "fiyat": "750 TL",
     "gorseller": [
-      "https://media.pruvo3d.com/urunler/pr1876986-1.jpg",
-      "https://media.pruvo3d.com/urunler/pr1876986-2.jpg"
+      "https://media.pruvo3d.com/urunler/pr1876986-1-v2.jpg",
+      "https://media.pruvo3d.com/urunler/pr1876986-2-v2.jpg"
     ],
     "tavsiyeFilament": [
       "ASA"
@@ -312,7 +312,7 @@
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr65850-1.jpg",
       "https://media.pruvo3d.com/urunler/pr65850-2.jpg",
-      "https://media.pruvo3d.com/urunler/pr65850-3.jpg"
+      "https://media.pruvo3d.com/urunler/pr65850-3-v2.jpg"
     ],
     "tavsiyeFilament": [
       "PETG"
@@ -387,7 +387,7 @@
       }
     ],
     "baslik": "Jeep Cherokee XJ Kelebek Cam Mandal Mili ve Somunu",
-    "aciklama": "Jeep Cherokee XJ'de kelebek cam mandalının mili kırılıp kullanılamaz hale geldiğinde mil ve somun olarak yerine takılır. Dişler standart olmadığı için somun mille birlikte verilir. Tabandaki sekiz biçimli oturma yüzeyi her camda aynı olmayabilir; takmadan önce kontrol edin. Mandal düğmesi ve cam dahil değildir.",
+    "aciklama": "Jeep Cherokee XJ'de kelebek cam mandalının mili kırılıp kullanılamaz hale geldiğinde mil ve somun olarak yerine takılır. Dişler standart olmadığı için somun mille birlikte verilir. Görselde mil görünür; somun da sete dahildir. Tabandaki sekiz biçimli oturma yüzeyi her camda aynı olmayabilir; takmadan önce kontrol edin. Mandal düğmesi ve cam dahil değildir.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/pr490904-1.jpg"
@@ -440,7 +440,7 @@
     "aciklama": "1964 Ford Thunderbird'de aküyü yerine bastıran sabitleme takozunun yerine takılır. Yeni akülerle fabrika takozu arasında kalan küçük boşluğu kapatacak şekilde biraz daha kalın tasarlanmıştır ve vida yuvası ayarlanabilir. Tek takoz verilir; akü ve vida dahil değildir.",
     "fiyat": "450 TL",
     "gorseller": [
-      "https://media.pruvo3d.com/urunler/pr1857928-1.jpg"
+      "https://media.pruvo3d.com/urunler/pr1857928-1-v2.jpg"
     ],
     "lisans": {
       "tur": "CC BY 4.0",
@@ -464,7 +464,7 @@
     "aciklama": "Ducati 860 ve 900 GT, GTE, GTS modellerinde plaka tutucunun alt kısmındaki deliklere geçen küçük takozdur. Plakanın titreyip boyalı metal tutucuyu zedelemesini önlemeye yarar. Esnek yapıda 2 adet verilir; plaka tutucu ve plaka dahil değildir.",
     "fiyat": "450 TL",
     "gorseller": [
-      "https://media.pruvo3d.com/urunler/pr1913174-1.jpg"
+      "https://media.pruvo3d.com/urunler/pr1913174-1-v2.jpg"
     ],
     "tavsiyeFilament": [
       "TPU"
@@ -664,7 +664,7 @@
     }
   },
   {
-    "id": "bmw-e28-hiz-gostergesi-burcu-62121377617",
+    "id": "bmw-e28-hiz-gostergesi-burcu",
     "kategori": "Otomobil",
     "marka": [
       "BMW",
@@ -676,7 +676,7 @@
         "model": "E28"
       }
     ],
-    "baslik": "BMW E28 Hız Göstergesi Burcu (62121377617)",
+    "baslik": "BMW E28 Hız Göstergesi Burcu",
     "aciklama": "BMW E28'in gösterge panelindeki hız göstergesi modülünde kullanılan ara burcun yerine takılır; hız göstergesinin parça numarası 62121377617'dir. İç çapı 6 mm, dış çapı 9 mm, yüksekliği 4 mm'dir ve esnek tek parçadır. Fotoğraftaki devre kartı ve siyah karşılaştırma parçası satışa dahil değildir.",
     "fiyat": "450 TL",
     "gorseller": [
