@@ -834703,9 +834703,18 @@
       "BMW"
     ],
     "baslik": "BMW EV Elektrikli Araç Şarj Aleti Duvar Askısı",
-    "aciklama": "BMW elektrikli araç şarj cihazınızı duvara güvenle sabitlemeniz için tasarlanmış özel üretim duvar askı aparatı.\nŞarj ünitesinin düzenli durmasını sağlar ve kablo karmaşasını önler.\nDuvara kolayca vidalanarak monte edilir.\nDayanıklı yapısıyla uzun ömürlü kullanım sunar.\n- Model dosyası: 2 dosya, 2 parça (106 × 44 × 15 mm; 80 × 30 × 10 mm)\n- Uyum: BMW; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 80 × 30 × 10 mm.",
+    "aciklama": "BMW elektrikli araç şarj cihazınızı duvara güvenle sabitlemeniz için tasarlanmış özel üretim duvar askı aparatı.\nŞarj ünitesinin düzenli durmasını sağlar ve kablo karmaşasını önler.\nDuvara kolayca vidalanarak monte edilir.\nDayanıklı yapısıyla uzun ömürlü kullanım sunar.\n- Model dosyası: 2 dosya, 2 parça (106 × 44 × 15 mm; 80 × 30 × 10 mm)\n- Kızak, şarj aletinin arkasındaki 67 mm aralıklı vida deliklerine bağlanır; siparişten önce kendi aletinizde bu aralığı ölçün.\n- Uyum: BMW; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 80 × 30 × 10 mm.",
     "fiyat": "525 TL",
     "gorseller": [
+      "https://media.pruvo3d.com/urunler/bmw-ev-elektrikli-ara-arj-aleti-duvar-ask-s-siparis-1.jpg",
+      "https://media.pruvo3d.com/urunler/bmw-ev-elektrikli-ara-arj-aleti-duvar-ask-s-siparis-2.jpg",
+      "https://media.pruvo3d.com/urunler/bmw-ev-elektrikli-ara-arj-aleti-duvar-ask-s-siparis-tema-1.jpg",
+      "https://media.pruvo3d.com/urunler/bmw-ev-elektrikli-ara-arj-aleti-duvar-ask-s-siparis-tema-2.jpg",
+      "https://media.pruvo3d.com/urunler/bmw-ev-elektrikli-ara-arj-aleti-duvar-ask-s-siparis-tema-3.jpg",
+      "https://media.pruvo3d.com/urunler/bmw-ev-elektrikli-ara-arj-aleti-duvar-ask-s-siparis-tema-4.jpg",
+      "https://media.pruvo3d.com/urunler/bmw-ev-elektrikli-ara-arj-aleti-duvar-ask-s-siparis-tema-5.jpg",
+      "https://media.pruvo3d.com/urunler/bmw-ev-elektrikli-ara-arj-aleti-duvar-ask-s-siparis-tema-6.jpg",
+      "https://media.pruvo3d.com/urunler/bmw-ev-elektrikli-ara-arj-aleti-duvar-ask-s-siparis-tema-7.jpg",
       "https://media.pruvo3d.com/urunler/bmw-ev-elektrikli-ara-arj-aleti-duvar-ask-s-1.jpg",
       "https://media.pruvo3d.com/urunler/bmw-ev-elektrikli-ara-arj-aleti-duvar-ask-s-2.jpg",
       "https://media.pruvo3d.com/urunler/bmw-ev-elektrikli-ara-arj-aleti-duvar-ask-s-3.jpg",
@@ -834723,7 +834732,11 @@
     ],
     "tavsiyeFilament": [
       "ABS"
-    ]
+    ],
+    "reel": {
+      "mp4": "https://media.pruvo3d.com/videolar/bmw-ev-elektrikli-ara-arj-aleti-duvar-ask-s-siparis-reel.mp4",
+      "poster": "https://media.pruvo3d.com/videolar/bmw-ev-elektrikli-ara-arj-aleti-duvar-ask-s-siparis-reel.jpg"
+    }
   },
   {
     "id": "bmw-e46-arka-k-ll-k-peltor-i-nterkom-braketi",
