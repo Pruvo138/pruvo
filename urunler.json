@@ -278377,7 +278377,10 @@
     "lisans": {
       "tasarimci": "spieletipper",
       "tur": "CC BY 4.0"
-    }
+    },
+    "tavsiyeFilament": [
+      "TPU"
+    ]
   },
   {
     "id": "audi-bardakl-k-p-kutusu-kapa",
