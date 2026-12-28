@@ -482,6 +482,32 @@
     ]
   },
   {
+    "id": "volkswagen-passat-b8-arka-klima-havalandirma-kanatcigi-3g0819203a",
+    "kategori": "Otomobil",
+    "marka": [
+      "Volkswagen",
+      "Passat",
+      "CC"
+    ],
+    "uyum": [
+      {
+        "marka": "Volkswagen",
+        "model": "Passat"
+      },
+      {
+        "marka": "Volkswagen",
+        "model": "CC"
+      }
+    ],
+    "baslik": "Volkswagen Passat B8 Arka Klima Havalandırma Kanatçığı (3G0819203A)",
+    "aciklama": "Volkswagen Passat B8 arka konsol klima havalandırmasının hava yönlendirme kanatçığıdır. 3G0819203A referanslı parça 2015-2024 Passat B8 ve 2018-2024 CC modelleri için hazırlanmıştır. Kırılan veya kaybolan kanatçığın yerine takılarak arka hava çıkışını tamamlar. Yalnız tek kanatçık özel üretilir; havalandırma ünitesi ürüne dahil değildir.",
+    "fiyat": "720 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dvolkswagen-passat-b8-rear-ac-air-vent-fin-3d-printable-stl-replacement-part-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dvolkswagen-passat-b8-rear-ac-air-vent-fin-3d-printable-stl-replacement-part-2.jpg"
+    ]
+  },
+  {
     "id": "c3dvolkswagen-polo-classic-gosterge-paneli-kor-kapak",
     "kategori": "Otomobil",
     "marka": [
