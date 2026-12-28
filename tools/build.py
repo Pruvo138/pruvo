@@ -1159,7 +1159,7 @@ def _js_sayisi(kaynak, ad):
 with open(SECENEKLER_JS, encoding="utf-8") as _f:
     _SEC_JS = _f.read()
 FILAMENT_FARK = _js_sabiti(_SEC_JS, "FILAMENT_FARK")
-# 🔴 TÜREYEN KATSAYI (14 Ağu): ABS = ASA. Sayı BURAYA ELLE YAZILMAZ — istemciyle AYNI
+# 🔴 TÜREYEN KATSAYI: ABS = ASA (14 Ağu), TPU = ASA (29 Ara). Sayı BURAYA ELLE YAZILMAZ — istemciyle AYNI
 # haritadan (secenekler.js FILAMENT_TUREME) AYNI türetme uygulanır. Elle yazsaydık ASA
 # değiştiği gün Python tarafı sessizce eski sayıda kalır, sayfada ilan edilen tutar ile
 # Worker'ın tahsil ettiği tutar ayrışırdı ([[ikiz-tanim-sessiz-ayrisma]]).

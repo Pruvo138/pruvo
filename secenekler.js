@@ -16,15 +16,15 @@
   // 16 Tem'de ABS ve Karbon katkılı satıştan kaldırılmıştı; 14 Ağu'da işletme kararıyla
   // ABS GERİ AÇILDI (fiyatta ASA ile birebir, aşağıdaki türeme). Karbon katkılı KAPALI KALIR
   // — o hâlâ WhatsApp özel talebidir.
-  var FILAMENT_FARK = { "PLA": 0, "PETG": 30, "ASA": 60, "TPU": 55 };
+  var FILAMENT_FARK = { "PLA": 0, "PETG": 30, "ASA": 60 };
 
-  /* 🔴 TÜREYEN KATSAYI (14 Ağu, işletme kararı): ABS fiyatta ASA ile BİREBİR aynıdır.
+  /* 🔴 TÜREYEN KATSAYI (işletme kararı): ABS (14 Ağu) ve TPU (29 Ara) fiyatta ASA ile BİREBİR aynıdır.
      Sayı ELLE YAZILMAZ — bu depoda "aynı değer iki yerde, biri sessizce ayrışır" ölçülmüş
      bir sınıftır ([[ikiz-tanim-sessiz-ayrisma]]). Tablo TEK KAYNAKTAN türetilir: ASA'nın
-     yüzdesi değişirse ABS kendiliğinden takip eder, ikinci bir sayı bakımı gerekmez.
+     yüzdesi değişirse ABS ve TPU kendiliğinden takip eder, ikinci bir sayı bakımı gerekmez.
      Sayfa üreteci AYNI haritayı okuyup AYNI türetmeyi uygular; harita
      JSON-ayrıştırılabilir düz bir nesnedir, iki dil aynı satırdan beslenir. */
-  var FILAMENT_TUREME = { "ABS": "ASA" };
+  var FILAMENT_TUREME = { "ABS": "ASA", "TPU": "ASA" };
   for (var _turAd in FILAMENT_TUREME) {
     if (Object.prototype.hasOwnProperty.call(FILAMENT_TUREME, _turAd)) {
       FILAMENT_FARK[_turAd] = FILAMENT_FARK[FILAMENT_TUREME[_turAd]];

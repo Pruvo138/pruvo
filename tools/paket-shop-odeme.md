@@ -15,7 +15,7 @@ sipariş kaydı + bildirim. WhatsApp/Ege kanalı aynen kalır (ikinci kapı).
 ## OKAN'IN KARARLARI (16 Tem)
 
 1. **Filament fiyatı katsayılı (Okan ONAYLI, 16 Tem — kesin değerler):** liste fiyatı = PLA
-   taban. `PLA 1.00 / PETG 1.30 / TPU 1.55 / ASA 1.60 / ABS 1.60 / Karbon katkılı 2.00`
+   taban. `PLA 1.00 / PETG 1.30 / TPU 1.60 / ASA 1.60 / ABS 1.60 / Karbon katkılı 2.00`
    (14 Ağu: ABS satışa geri açıldı ve fiyatta ASA ile BİREBİR — değeri `FILAMENT_TUREME`
    ile ASA'dan türer; ABS ev/ofis/dekor sınıfı kategorilerde seçilemez. Karbon KAPALI kalır).
    TEK yerde config; Okan sonradan değiştirebilir. (Önceki taslak 1.15/1.30 GEÇERSİZ.)

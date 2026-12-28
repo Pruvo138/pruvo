@@ -541,7 +541,7 @@ async function mockOku() {
 
 async function test1FiyatButunlugu() {
   // Istemci 1 TL'lik sahte tutar(lar) gonderir -> worker D1 fiyati x katsayi x adet hesaplar.
-  // TPU kalemi .5 SINIRINA denk gelir (850 x 1.55 = 1317,50): yuvarlama YOK, kurus korunur.
+  // TPU = ASA (29 Ara): 850 x 1.60 = 1360,00. Kusurat korunumu test 8'de (333 x 1.30).
   const toplamKurus = beklenenKurus("850 TL", "PETG", "Siyah", 2) +
     beklenenKurus("1.250 TL", "PLA", "Siyah", 1) +
     beklenenKurus("850 TL", "TPU", "Siyah", 1);
@@ -710,14 +710,14 @@ async function testMusteriNotu() {
  *  Beklenen degerler SPEC'ten SABIT yazilir (secenekler.js'ten TURETILMEZ): katsayi tablosu
  *  yanlis degistirilirse test bunu yakalamali, sessizce yeni degeri onaylamamali. */
 async function test8KatsayiDogrulugu() {
-  // Spec: 100 TL'lik urun -> PLA 100 / PETG 130 / TPU 155 / ASA 160.
+  // Spec: 100 TL'lik urun -> PLA 100 / PETG 130 / TPU 160 / ASA 160 (TPU = ASA, 29 Ara).
   // Karbon Katkili KALDIRILDI (Okan, 16 Tem — 1ca4aab): muhendislik malzemesi, WhatsApp
   // kanalindan gider; asagida REDDEDILDIGI ayrica sinanir.
   // 🔴 ABS (Okan, 14 Agu) GERI ACILDI ve fiyati ASA ile BIREBIR — ama KATEGORIYE BAGLI:
   // test-urun-100 "Ev" kategorisindedir ve ABS orada SUNULMAZ. Bu yuzden ABS bu SPEC
   // tablosuna GIRMEZ; asagida IKI eksende ayri ayri sinanir (haric kategoride RED,
   // dahil kategoride KABUL + ASA ile ayni tutar).
-  const SPEC = { "PLA": "100.00", "PETG": "130.00", "TPU": "155.00", "ASA": "160.00" };
+  const SPEC = { "PLA": "100.00", "PETG": "130.00", "TPU": "160.00", "ASA": "160.00" };
   const hatalar = [];
   const olculen = {};
   // NOT: katsayi URUN KALEMININ fiyatinda sinanir (basketItems[0].price) — init.price artik

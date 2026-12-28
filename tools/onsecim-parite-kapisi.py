@@ -379,8 +379,8 @@ def bolum_2_3(gecici, urunler):
     # mi. (Canli `build.FILAMENT_FARK` degil — kilitli tablo kullanilir, cunku spec
     # katsayi tablosunun KENDISINE dokunulmayacagini soyluyor; tablo ile kilitli referans
     # arasinda drift olabilir ve o kapinin isi degil.)
-    # KILITLI REFERANS: PLA 0 · PETG 30 · ABS 50 · TPU 55 · ASA 60 (Karbon site haric).
-    KILITLI_KATSAYI = {"PLA": 0, "PETG": 30, "ABS": 50, "TPU": 55, "ASA": 60}
+    # KILITLI REFERANS: PLA 0 · PETG 30 · ABS 50 · TPU 60 · ASA 60 (Karbon site haric).
+    KILITLI_KATSAYI = {"PLA": 0, "PETG": 30, "ABS": 50, "TPU": 60, "ASA": 60}
     print("\n(0.5) ETIKET <-> BEKLE TUTARLILIK — etiket metni yanlis malzemeye cozulmesin")
     for fx in FIKSTURLER:
         bek = fx.get("bekle")

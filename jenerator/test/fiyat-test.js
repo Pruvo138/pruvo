@@ -53,7 +53,7 @@ esit("kuruş metni 259,25", SECENEK.kurusMetni(25925), "259,25 TL");
 esit("filament katsayıları PLA/PETG/TPU/ASA",
      ["PLA", "PETG", "TPU", "ASA"].map(function (m) {
        return F(100, 1000, 1000, m, "Siyah");
-     }), [10000, 13000, 15500, 16000]);
+     }), [10000, 13000, 16000, 16000]);
 // Taban fiyat yoksa fiyat yok ("—" davranışının çekirdeği).
 esit("tabanFiyat null -> fiyat null", F(null, 1000, 1080, "ASA", "Diğer"), null);
 

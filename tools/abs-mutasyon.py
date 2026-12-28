@@ -139,9 +139,9 @@ def m_filamentler(gecici):
 # ---------------------------------------------------------------- donusumler
 def d_n1(s):
     """ABS katsayisi ELLE sabit; turetme haritasi bosaltilir."""
-    s = s.replace('var FILAMENT_TUREME = { "ABS": "ASA" };', "var FILAMENT_TUREME = {};")
-    return s.replace('var FILAMENT_FARK = { "PLA": 0, "PETG": 30, "ASA": 60, "TPU": 55 };',
-                     'var FILAMENT_FARK = { "PLA": 0, "PETG": 30, "ASA": 60, "TPU": 55, '
+    s = s.replace('var FILAMENT_TUREME = { "ABS": "ASA", "TPU": "ASA" };', 'var FILAMENT_TUREME = { "TPU": "ASA" };')
+    return s.replace('var FILAMENT_FARK = { "PLA": 0, "PETG": 30, "ASA": 60 };',
+                     'var FILAMENT_FARK = { "PLA": 0, "PETG": 30, "ASA": 60, '
                      '"ABS": 50 };')
 
 

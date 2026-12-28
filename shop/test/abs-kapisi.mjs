@@ -376,6 +376,11 @@ baslik("== 1) ABS katsayisi ASA'dan TURER (esitlik TEK BASINA yetmez) ==");
      " yapilinca ABS de " + YENI_ASA + " olur",
      S2.FILAMENT_FARK.ASA === YENI_ASA && S2.FILAMENT_FARK.ABS === YENI_ASA,
      "mutant ABS=" + S2.FILAMENT_FARK.ABS + " ASA=" + S2.FILAMENT_FARK.ASA);
+  ol("1.3b TPU de ASA'dan TURER: bugun esit, ASA " + YENI_ASA + " olunca TPU de " + YENI_ASA,
+     SECENEK.FILAMENT_FARK.TPU === SECENEK.FILAMENT_FARK.ASA &&
+     KOPRU.fark.TPU === KOPRU.fark.ASA && S2.FILAMENT_FARK.TPU === YENI_ASA,
+     "TPU=" + SECENEK.FILAMENT_FARK.TPU + " py TPU=" + KOPRU.fark.TPU +
+     " mutant TPU=" + S2.FILAMENT_FARK.TPU);
   // Kanonik modulu geri yukle (sonraki setler onu okur).
   globalThis.PRUVO_SECENEK = SECENEK;
 
