@@ -211,6 +211,8 @@ def _atomic_write(path, obj, **kw):
     kesen bir crash/kill orijinal dosyayi asla yarim/bozuk birakmaz."""
     tmp = path + ".tmp-" + str(os.getpid())
     with open(tmp, "w") as f:
+        if os.path.exists(path):   # hedefin izni korunur (gizli defter 0600 kalir)
+            os.chmod(tmp, os.stat(path).st_mode & 0o777)
         json.dump(obj, f, **kw)
     os.replace(tmp, path)
 

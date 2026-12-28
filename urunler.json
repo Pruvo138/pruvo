@@ -1,5 +1,524 @@
 [
   {
+    "id": "opel-astra-f-koltuk-ayar-topuzu",
+    "kategori": "Otomobil",
+    "marka": [
+      "Opel",
+      "Astra"
+    ],
+    "uyum": [
+      {
+        "marka": "Opel",
+        "model": "Astra"
+      }
+    ],
+    "baslik": "Opel Astra F Koltuk Ayar Topuzu",
+    "aciklama": "Opel Astra F'de (1992-1998) koltuk ayarı için çevrilen topuzun yerine takılır. Dilimli kenarı elle rahat kavranır, ortasında bağlantı deliği vardır. Tek parça olarak verilir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3d92-98-opel-astra-seat-adjustment-handle-1.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "mevlanatech"
+    }
+  },
+  {
+    "id": "opel-astra-g-zafira-yan-kaplama-klipsi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Opel",
+      "Astra",
+      "Zafira"
+    ],
+    "uyum": [
+      {
+        "marka": "Opel",
+        "model": "Astra"
+      },
+      {
+        "marka": "Opel",
+        "model": "Zafira"
+      }
+    ],
+    "baslik": "Opel Astra G / Zafira Yan Kaplama Klipsi",
+    "aciklama": "Opel Astra G ve Zafira'da yan kaplamayı gövdeye tutan klipsin yerine takılır. İki yanında kanallı ağızlar, üstünde çift tırnak bulunur. Fiyat 1 adet klips içindir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dside-board-clip-opel-astra-g-zafira-etc-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dside-board-clip-opel-astra-g-zafira-etc-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3dside-board-clip-opel-astra-g-zafira-etc-3.jpg"
+    ]
+  },
+  {
+    "id": "opel-astra-g-tavan-tutamagi-klipsi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Opel",
+      "Astra"
+    ],
+    "uyum": [
+      {
+        "marka": "Opel",
+        "model": "Astra"
+      }
+    ],
+    "baslik": "Opel Astra G Tavan Tutamağı Klipsi",
+    "aciklama": "Opel Astra G'de tavandaki tutunma kolunu sabitleyen klipsin yerine takılır. Bu klips kırıldığında tutamağın tamamını değiştirmeye gerek kalmaz. Fiyat 1 adet klips içindir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dopel-astra-g-interior-roof-grab-handle-clip-1.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "madscientistlab"
+    }
+  },
+  {
+    "id": "opel-astra-f-orta-havalandirma-52mm-gosterge-yuvasi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Opel",
+      "Astra"
+    ],
+    "uyum": [
+      {
+        "marka": "Opel",
+        "model": "Astra"
+      }
+    ],
+    "baslik": "Opel Astra F Orta Havalandırma 52 mm Gösterge Yuvası",
+    "aciklama": "Opel Astra F'de orta havalandırma ızgarasının yerine takılarak 52 mm çaplı ek göstergeye yuva sağlar. Yan yarıkları sayesinde klima ve kalorifer havası geçmeye devam eder. Kesme ya da delme gerektirmeden yerine oturacak şekilde tasarlanmıştır. Gösterge dahil değildir.",
+    "fiyat": "492 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dopel-astra-f-center-air-vent-52mm-gauge-pod-mount-1.jpg"
+    ]
+  },
+  {
+    "id": "bmw-e46-m3-on-camurluk-yan-trimi-sinyal-yuvali",
+    "kategori": "Otomobil",
+    "marka": [
+      "BMW",
+      "E46"
+    ],
+    "uyum": [
+      {
+        "marka": "BMW",
+        "model": "E46"
+      }
+    ],
+    "baslik": "BMW E46 M3 Ön Çamurluk Yan Trimi Seti, Sinyal Yuvalı",
+    "aciklama": "BMW E46 M3'te ön çamurluktaki yan kaplamanın yerine takılır ve yan sinyal için hazır yuva içerir. Set sağ ve sol taraf için birer trimden oluşur. Yüzeyi zımparalanıp boyanabilir ya da folyo kaplanabilir. Sinyal lambası sete dahil değildir.",
+    "fiyat": "675 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dmolduras-laterales-aleta-delantera-para-bmw-e46-m3-preparadas-para-intermitente-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dmolduras-laterales-aleta-delantera-para-bmw-e46-m3-preparadas-para-intermitente-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3dmolduras-laterales-aleta-delantera-para-bmw-e46-m3-preparadas-para-intermitente-3.jpg"
+    ]
+  },
+  {
+    "id": "bmw-e39-tampon-baglanti-tutucusu-kanalli",
+    "kategori": "Otomobil",
+    "marka": [
+      "BMW",
+      "E39"
+    ],
+    "uyum": [
+      {
+        "marka": "BMW",
+        "model": "E39"
+      }
+    ],
+    "baslik": "BMW E39 Tampon Bağlantı Tutucusu (Kanallı Profil)",
+    "aciklama": "BMW E39'da kırılan tampon bağlantı elemanının yerine takılır. İki yanında kanallı tutma ağızları, ortasında oluklu bir gövdesi ve küçük bağlantı delikleri vardır. Siparişten önce fotoğraftaki profili aracınızdaki parçayla karşılaştırın.",
+    "fiyat": "1040 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dbmw-e39-bumper-fastener-repair-kit-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dbmw-e39-bumper-fastener-repair-kit-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3dbmw-e39-bumper-fastener-repair-kit-3.jpg",
+      "https://media.pruvo3d.com/urunler/c3dbmw-e39-bumper-fastener-repair-kit-4.jpg"
+    ]
+  },
+  {
+    "id": "land-rover-defender-kapi-mentesesi-ortu-kapagi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Land Rover",
+      "Defender"
+    ],
+    "uyum": [
+      {
+        "marka": "Land Rover",
+        "model": "Defender"
+      }
+    ],
+    "baslik": "Land Rover Defender Eski Kasa Kapı Menteşesi Örtü Kapağı (Sağ-Sol)",
+    "aciklama": "Land Rover Defender eski kasada kapı menteşesinin üzerini örten kapaktır. Set sağ ve sol taraf için birer kapaktan oluşur. Menteşenin kendisi sete dahil değildir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3ddoor-hinge-cover-land-rover-defender-old-model-1.jpg"
+    ]
+  },
+  {
+    "id": "mercedes-sprinter-4x4-on-yan-sinyal-koruyucu",
+    "kategori": "Otomobil",
+    "marka": [
+      "Mercedes",
+      "Sprinter"
+    ],
+    "uyum": [
+      {
+        "marka": "Mercedes",
+        "model": "Sprinter"
+      }
+    ],
+    "baslik": "Mercedes Sprinter 4x4 Ön Yan Sinyal Koruyucu Kafes",
+    "aciklama": "Mercedes Sprinter 4x4'te ön yan sinyal lambasının üzerine geçen koruyucu kafestir. Sinyali dal ve çizikten korumaya yardımcı olur ve sinyalin kendi vidalarıyla takılır. Fiyat 1 adet koruyucu içindir; sinyal lambası dahil değildir.",
+    "fiyat": "2400 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dturn-signal-cover-for-mercedes-benz-sprinter-4x4-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dturn-signal-cover-for-mercedes-benz-sprinter-4x4-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3dturn-signal-cover-for-mercedes-benz-sprinter-4x4-3.jpg"
+    ]
+  },
+  {
+    "id": "renault-clio-iv-isofix-yuvasi-kapagi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Renault",
+      "Clio"
+    ],
+    "uyum": [
+      {
+        "marka": "Renault",
+        "model": "Clio"
+      }
+    ],
+    "baslik": "Renault Clio IV ISOFIX Yuvası Kapağı",
+    "aciklama": "Renault Clio IV'te kullanılmadığında açıkta kalan ISOFIX bağlantı yuvasını kapatır. Koltukta düzgün bir görünüm sağlayan görsel bir parçadır. Taşıyıcı ya da güvenlik parçası değildir, çocuk koltuğu bağlantısında görev almaz.",
+    "fiyat": "689 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3disofix-cover-compatible-with-renault-clio-iv-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3disofix-cover-compatible-with-renault-clio-iv-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3disofix-cover-compatible-with-renault-clio-iv-3.jpg"
+    ]
+  },
+  {
+    "id": "renault-clio-3-rs-camurluk-yan-izgarasi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Renault",
+      "Clio"
+    ],
+    "uyum": [
+      {
+        "marka": "Renault",
+        "model": "Clio"
+      }
+    ],
+    "baslik": "Renault Clio III RS Çamurluk Yan Izgarası",
+    "aciklama": "Renault Clio III RS'te çamurluktaki yan havalandırma ızgarasının yerine takılır. Kanatlı gövdesi uca doğru daralır ve çevresinde bağlantı kulakları bulunur. Fiyat 1 adet ızgara içindir; fotoğraftaki gümüş renkli parça karşılaştırma örneğidir. Siparişten önce ızgaranın yönünü aracınızdaki parçayla karşılaştırın.",
+    "fiyat": "2400 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dclio-3rs-wing-grill-grille-laterale-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dclio-3rs-wing-grill-grille-laterale-2.jpg"
+    ]
+  },
+  {
+    "id": "renault-clio-v-havalandirma-klipsli-koku-tutucu",
+    "kategori": "Otomobil",
+    "marka": [
+      "Renault",
+      "Clio"
+    ],
+    "uyum": [
+      {
+        "marka": "Renault",
+        "model": "Clio"
+      }
+    ],
+    "baslik": "Renault Clio V Havalandırma Klipsli Koku Tutucu",
+    "aciklama": "Renault Clio V (2019-2026) dikdörtgen havalandırma menfezinin yatay kanadına yaylı ağzıyla takılır. Yarıklı haznesine 26-28 mm'lik keçe ped ya da kokulu seramik taş konur ve hava akışı kokuyu kabine yayar. Koku pedi ve taş ürüne dahil değildir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dair-freshener-holder-for-renault-clio-v-2019-2026-air-vent-clip-1.jpg"
+    ]
+  },
+  {
+    "id": "renault-clio-v-havalandirma-klipsli-otopark-karti-tutucu",
+    "kategori": "Otomobil",
+    "marka": [
+      "Renault",
+      "Clio"
+    ],
+    "uyum": [
+      {
+        "marka": "Renault",
+        "model": "Clio"
+      }
+    ],
+    "baslik": "Renault Clio V Havalandırma Klipsli Otopark Kartı Tutucu",
+    "aciklama": "Renault Clio V (2019-2026) havalandırma menfezinin yatay kanadına yaylı ağzıyla takılır. Otopark fişini, geçiş kartını ya da kartviziti görünür ve elinizin altında tutar. Tek parçadır ve ek malzeme gerektirmez.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dparking-card-holder-for-renault-clio-v-2019-2026-air-vent-clip-1.jpg"
+    ]
+  },
+  {
+    "id": "renault-megane-3-kartsiz-giris-dugmesi-ic-parcasi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Renault",
+      "Megane"
+    ],
+    "uyum": [
+      {
+        "marka": "Renault",
+        "model": "Megane"
+      }
+    ],
+    "baslik": "Renault Megane III Kartsız Giriş Düğmesi İç Parçası",
+    "aciklama": "Renault Megane III (MK3) kartsız giriş sisteminin düğmesi içindeki plastik parçanın yerine takılır. Bu parçanın tırnakları zamanla kırıldığında kartsız giriş çalışmaz hale gelir. Fiyat yalnız plastik iç parça içindir; elektronik aksam dahil değildir.",
+    "fiyat": "750 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dmegane-3-mk3-keyless-push-button-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dmegane-3-mk3-keyless-push-button-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3dmegane-3-mk3-keyless-push-button-3.jpg"
+    ]
+  },
+  {
+    "id": "peugeot-206-tavan-lambasi-tutma-ayagi-seti",
+    "kategori": "Otomobil",
+    "marka": [
+      "Peugeot",
+      "206"
+    ],
+    "uyum": [
+      {
+        "marka": "Peugeot",
+        "model": "206"
+      }
+    ],
+    "baslik": "Peugeot 206 Tavan Lambası Tutma Ayağı Seti (2 Parça)",
+    "aciklama": "Peugeot 206'da tavan lambasını yerinde tutamayan kırık ayakların yerine takılır. Set 2 tutma ayağından oluşur. Fotoğraflardaki lamba çerçevesi ve ampul sete dahil değildir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dplafonnier-peugeot-206-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dplafonnier-peugeot-206-2.jpg"
+    ],
+    "lisans": {
+      "tur": "GPL",
+      "tasarimci": "OPS56"
+    }
+  },
+  {
+    "id": "ford-mondeo-mk3-far-yikama-kapagi-seti",
+    "kategori": "Otomobil",
+    "marka": [
+      "Ford",
+      "Mondeo"
+    ],
+    "uyum": [
+      {
+        "marka": "Ford",
+        "model": "Mondeo"
+      }
+    ],
+    "baslik": "Ford Mondeo Mk3 Far Yıkama Kapağı Seti Sağ-Sol (1S7113L018AE / 1S7113L019AE)",
+    "aciklama": "Ford Mondeo Mk3 (2000-2007) Sedan, Hatchback ve Station Wagon kasalarda ön tampondaki far yıkama kapaklarının yerine takılır. Set sağ ve sol olmak üzere 2 kapaktan oluşur. Sağ kapak 1S7113L018AE, sol kapak 1S7113L019AE parça numarasının karşılığıdır. Fotoğraftaki beyaz parça karşılaştırma örneğidir, sete dahil değildir. Siparişte sağ ve sol taraf birlikte gönderilir.",
+    "fiyat": "975 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dford-mondeo-mk3-2000-2007-front-bumper-headlight-washer-cover-right-left-se-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dford-mondeo-mk3-2000-2007-front-bumper-headlight-washer-cover-right-left-se-2.jpg"
+    ]
+  },
+  {
+    "id": "ford-mondeo-mk4-far-yikama-kapagi-seti",
+    "kategori": "Otomobil",
+    "marka": [
+      "Ford",
+      "Mondeo"
+    ],
+    "uyum": [
+      {
+        "marka": "Ford",
+        "model": "Mondeo"
+      }
+    ],
+    "baslik": "Ford Mondeo Mk4 Far Yıkama Kapağı Seti Sağ-Sol (7S7113L018AE / 7S7113L019AE)",
+    "aciklama": "Ford Mondeo Mk4 (2007-2011) Sedan, Hatchback ve Station Wagon kasalarda ön tampondaki far yıkama kapaklarının yerine takılır. Set sağ ve sol olmak üzere 2 kapaktan oluşur. Sağ kapak 7S7113L018AE, sol kapak 7S7113L019AE parça numarasının karşılığıdır. Fıskiye mekanizması sete dahil değildir. Fotoğraflarda aynı tarafın iki örneği yan yana görünür; siparişte sağ ve sol taraf birlikte gönderilir.",
+    "fiyat": "975 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dford-mondeo-mk4-2007-2011-front-bumper-headlight-washer-cover-right-left-se-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dford-mondeo-mk4-2007-2011-front-bumper-headlight-washer-cover-right-left-se-2.jpg"
+    ]
+  },
+  {
+    "id": "ford-explorer-2018-orta-konsol-profilli-cop-kutusu",
+    "kategori": "Otomobil",
+    "marka": [
+      "Ford",
+      "Explorer"
+    ],
+    "uyum": [
+      {
+        "marka": "Ford",
+        "model": "Explorer"
+      }
+    ],
+    "baslik": "Ford Explorer 2018 Orta Konsol İçi Profilli Çöp Kutusu",
+    "aciklama": "2018 Ford Explorer'da kol dayamanın altındaki orta konsol gözünün iç şekline oturan çöp kutusudur. Market poşeti kenarlarından sarılarak kullanılır ve poşet kolayca değiştirilir. Parmak delikleri sayesinde yukarı çekilip çıkarılır.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3d2018-ford-explorer-center-console-profiled-trash-bin-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3d2018-ford-explorer-center-console-profiled-trash-bin-2.jpg"
+    ]
+  },
+  {
+    "id": "ford-fiesta-mk4-sol-arka-ucgen-dis-trim-conta",
+    "kategori": "Otomobil",
+    "marka": [
+      "Ford",
+      "Fiesta"
+    ],
+    "uyum": [
+      {
+        "marka": "Ford",
+        "model": "Fiesta"
+      }
+    ],
+    "baslik": "Ford Fiesta Mk4 Sol Arka Kapı Üçgen Dış Trimi ve Contası",
+    "aciklama": "Ford Fiesta Mk4 (1995-2002) sol arka kapıdaki üçgen dış kaplamanın yerine takılır. Set bir bağlantı delikli, bir deliksiz olmak üzere iki kaplama seçeneği ile bir contadan oluşur. Yalnız sol taraf içindir.",
+    "fiyat": "750 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dford-fiesta-mk4-1995-2002-treugolnaya-nakladka-zadney-dveri-levaya-uplotn-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dford-fiesta-mk4-1995-2002-treugolnaya-nakladka-zadney-dveri-levaya-uplotn-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3dford-fiesta-mk4-1995-2002-treugolnaya-nakladka-zadney-dveri-levaya-uplotn-3.jpg"
+    ]
+  },
+  {
+    "id": "ford-transit-surme-cam-klima-hortumu-adaptoru",
+    "kategori": "Otomobil",
+    "marka": [
+      "Ford",
+      "Transit"
+    ],
+    "uyum": [
+      {
+        "marka": "Ford",
+        "model": "Transit"
+      }
+    ],
+    "baslik": "Ford Transit (2016+) Sürme Cam Klima Hortumu Adaptörü",
+    "aciklama": "Ford Transit 2016 ve sonrası kabinlerde ön yan sürme cama takılır ve EcoFlow Wave 2 ve Wave 3 taşınabilir klimaların hortumları için geçiş sağlar. Araçta kalıcı değişiklik gerektirmeden takılıp sökülür. Fiyat tek taraf için 2 panelden oluşan takım içindir; sürücü ya da yolcu tarafını seçin. Klima ve hortumlar dahil değildir.",
+    "fiyat": "1500 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dford-transit-window-vent-adapter-for-ecoflow-wave-2-wave-3-2016-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dford-transit-window-vent-adapter-for-ecoflow-wave-2-wave-3-2016-2.jpg"
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sürücü",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Yolcu",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
+  },
+  {
+    "id": "ford-ranger-klima-fan-aktuator-dislisi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Ford",
+      "Ranger"
+    ],
+    "uyum": [
+      {
+        "marka": "Ford",
+        "model": "Ranger"
+      }
+    ],
+    "baslik": "Ford Ranger Klima Fan Aktüatörü Dişlisi",
+    "aciklama": "Ford Ranger'da klima havalandırma aktüatörünün sık kırılan dişlisinin yerine takılır. Dişli çarkı ve kanallı milleri tek parçadır. Fiyat 1 adet dişli içindir; aktüatör motoru ve gövdesi dahil değildir. Siparişten önce fotoğraftaki dişliyi sökülen parçanızla karşılaştırın.",
+    "fiyat": "732 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3drepuesto-engranaje-rodamiento-dentado-ford-ranger-aa-aire-acondicionado-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3drepuesto-engranaje-rodamiento-dentado-ford-ranger-aa-aire-acondicionado-2.jpg"
+    ]
+  },
+  {
+    "id": "ford-focus-mk3-5-tdci-motor-ust-kapagi-takozu",
+    "kategori": "Otomobil",
+    "marka": [
+      "Ford",
+      "Focus"
+    ],
+    "uyum": [
+      {
+        "marka": "Ford",
+        "model": "Focus"
+      }
+    ],
+    "baslik": "Ford Focus Mk3.5 1.5 TDCi Motor Üst Kapağı Lastik Takozu",
+    "aciklama": "Ford Focus Mk3.5 1.5 TDCi'de motor üst kapağını yerinde tutan lastik takozun yerine takılır. Parçalanan ya da eskiyen takoz değiştirildiğinde kapak yeniden sabit oturur. Fiyat 1 adet takoz içindir.",
+    "fiyat": "465 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dford-focus-mk3-5-1-5tdci-engine-cover-rubber-1.jpg"
+    ]
+  },
+  {
+    "id": "audi-a4-b8-far-yikama-kapagi-braket-seti",
+    "kategori": "Otomobil",
+    "marka": [
+      "Audi",
+      "A4"
+    ],
+    "uyum": [
+      {
+        "marka": "Audi",
+        "model": "A4"
+      }
+    ],
+    "baslik": "Audi A4 B8 Ön Tampon Far Yıkama Kapağı ve Mekanizma Braketi Seti (8K0955275 / 8K0955276)",
+    "aciklama": "Audi A4 B8 (8K, 2007-2012) Sedan ve Avant kasalarda ön tampondaki far yıkama kapağı ile iç mekanizma braketinin yerine takılır. Set 4 parçadır: sağ ve sol kapak ile sağ ve sol braket; kapak ile braket geçmeli olarak birleşir. Parça numarası sol taraf için 8K0955275, sağ taraf için 8K0955276'dır. Fıskiye mekanizması ve hortumlar sete dahil değildir. Fotoğraflarda aynı tarafın iki örneği yan yana görünür; siparişte sağ ve sol taraf birlikte gönderilir.",
+    "fiyat": "1157 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3daudi-a4-b8-8k-2007-2012-front-bumper-headlight-washer-cover-mechanism-brac-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3daudi-a4-b8-8k-2007-2012-front-bumper-headlight-washer-cover-mechanism-brac-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3daudi-a4-b8-8k-2007-2012-front-bumper-headlight-washer-cover-mechanism-brac-3.jpg",
+      "https://media.pruvo3d.com/urunler/c3daudi-a4-b8-8k-2007-2012-front-bumper-headlight-washer-cover-mechanism-brac-4.jpg"
+    ]
+  },
+  {
+    "id": "volkswagen-passat-b8-arka-klima-havalandirma-kanatcigi-3g0819203a",
+    "kategori": "Otomobil",
+    "marka": [
+      "Volkswagen",
+      "Passat",
+      "CC"
+    ],
+    "uyum": [
+      {
+        "marka": "Volkswagen",
+        "model": "Passat"
+      },
+      {
+        "marka": "Volkswagen",
+        "model": "CC"
+      }
+    ],
+    "baslik": "Volkswagen Passat B8 Arka Klima Havalandırma Kanatçığı (3G0819203A)",
+    "aciklama": "Volkswagen Passat B8 arka konsol klima havalandırmasının hava yönlendirme kanatçığıdır. 3G0819203A referanslı parça 2015-2024 Passat B8 ve 2018-2024 CC modelleri için hazırlanmıştır. Kırılan veya kaybolan kanatçığın yerine takılarak arka hava çıkışını tamamlar. Yalnız tek kanatçık özel üretilir; havalandırma ünitesi ürüne dahil değildir.",
+    "fiyat": "720 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dvolkswagen-passat-b8-rear-ac-air-vent-fin-3d-printable-stl-replacement-part-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dvolkswagen-passat-b8-rear-ac-air-vent-fin-3d-printable-stl-replacement-part-2.jpg"
+    ]
+  },
+  {
     "id": "c3dvolkswagen-polo-classic-gosterge-paneli-kor-kapak",
     "kategori": "Otomobil",
     "marka": [
@@ -880039,8 +880558,8 @@
       "Mercedes",
       "Vito"
     ],
-    "baslik": "Mercedes Vito W638 Kalorifer Düğmesi Bağlantısı",
-    "aciklama": "Mercedes Vito W638 Kalorifer Düğmesi Bağlantısı özel üretim yedeği. Mercedes VITO için kalorifer/klima hava menfezi veya kanalına ait yedek parçadır. Kırılan/eskiyen orijinalin yerine geçer.\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n- Model dosyası: 1 dosya, 1 parça (77,7 × 14 × 9,5 mm)\n- Uyum: Mercedes Vito; üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 78 × 14 × 9 mm.",
+    "baslik": "Mercedes Vito W639 Kalorifer Düğmesi Bağlantısı",
+    "aciklama": "Mercedes Vito W639 Kalorifer Düğmesi Bağlantısı özel üretim yedeği. Hava yönü düğmesi ile kalorifer kutusu arasındaki bağlantı milidir. Kırılan/eskiyen orijinalin yerine geçer.\n\nDayanıklı malzemeyle üretilir; farklı renk seçenekleriyle üretilebilir.\n- Model dosyası: 1 dosya, 1 parça (77,7 × 14 × 9,5 mm)\n- Uyum: Mercedes Vito; üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 78 × 14 × 9 mm.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/mercedes-vito-w638-kalorifer-dugmesi-baglantisi-1.jpg"

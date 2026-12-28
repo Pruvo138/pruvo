@@ -1092,7 +1092,9 @@ function kolonArgIceriyorMu(insertArg, metin) {
                                        x.split("+").includes(metin));
 }
 function istekIceriyorMu(istekler, parca, metin) {
-  return (istekler || []).some((i) => i.url.includes(parca) && i.govde.includes(metin));
+  // Siparis numarasi AYIKLANIR: rastgele soneki aranan kelimeye esit cikabilir (set 11a).
+  return (istekler || []).some((i) => i.url.includes(parca) &&
+    i.govde.replace(/PR-\d{6}-\d{6}-[A-Z0-9]{3}/g, "").includes(metin));
 }
 
 async function fisIddialari(mod, epostaMod) {
@@ -1371,6 +1373,29 @@ baslik("== 11) FIS EKSENI — fiziksel siparis kaydi/e-postasi malzeme-renk BEYA
   }
 }
 }
+
+if (PARITE_KOS) {
+baslik("== 11a) SIPARIS NO SONEKI 'ASA' DUSERSE FIS EKSENI SAHTE YANMAZ ==");
+{
+  // Sonek 32 harften 3 rastgele karakterdir; 'ASA' = FIS_MALZEME cikabilir (28 Ara 2026, CI M16a).
+  // Math.random sonegi ZORLA 'ASA' yapar: iddia kalem ADINI olcmeli, siparis numarasini degil.
+  const epostaMod = await epostaYukle(YENI_DIZIN);
+  const asilRastgele = Math.random;
+  const istekOnce = ag.istekler.length;
+  const dizi = [0.5 / 32, 16.5 / 32, 0.5 / 32];   // ABC[0]='A', ABC[16]='S', ABC[0]='A'
+  let sira = 0, kalan = [];
+  Math.random = () => dizi[sira++ % dizi.length];
+  try { kalan = (await fisIddialari(YENI, epostaMod)).filter((i) => !i.ok); }
+  finally { Math.random = asilRastgele; }
+  const zorlanan = ag.istekler.slice(istekOnce)
+    .filter((i) => /PR-\d{6}-\d{6}-ASA/.test(i.govde)).length;
+  not("sonegi 'ASA' olan istek: " + zorlanan + " (>=1 olmali) — kalan iddia: " + kalan.length);
+  kalan.forEach((i) => ham.push("    ❌ " + i.ad + " (olculen: " + i.olculen + ")"));
+  if (zorlanan < 1 || kalan.length) { kirmizi += 1; ham.push("  ❌ KALDI — sonek carpismasi"); }
+  else { ham.push("  ✅ GECTI — 'ASA' sonekli siparis numarasi fis iddiasini yakmiyor"); }
+}
+}
+
 
 if (PARITE_KOS) {
 baslik("== 11b) BICIM EKSENI — iyzico kalem adi · D1 kolonlari · yonetim ekrani (KELIME DEGIL) ==");

@@ -17,6 +17,9 @@ CLAUDE-ARSIV.md
 .r2-silme-kuyrugu.json
 urun-kaynaklari.json
 .urun-kaynaklari.json
+# yarida kalan yazimin gecici kopyalari (defterin TAM icerigini tasir)
+.urun-kaynaklari.json.tmp-*
+/tmp-[0-9]*-*
 # stl-r2-yukle.py idempotens manifesti (anahtar -> sha1/boyut; yerel durum, commit'lenmez)
 .stl-r2-manifest.json
 # STL eslesmeyen dosya manifesti (yerel MUTLAK yollar + sha256 + R2 anahtarlari; yerel durum)

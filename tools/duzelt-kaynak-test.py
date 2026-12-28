@@ -470,6 +470,43 @@ def tasarimci_vakalari():
     VAKA[0] = "k"
 
 
+def izin_vakalari():
+    """Gizli defterin 0600 izni yazimda KORUNUR (28 Ara 2026: tmp + os.replace varsayilan
+    0644'e dusuruyordu). duzelt.py gercek cagriyla, kardes yazicilarin ayni adli
+    `_atomic_write` kopyalari islev govdesi cikarilip kosularak olculur."""
+    import ast
+    print("\nIZIN — gizli defterin dosya izni yazimda korunur")
+    VAKA[0] = "izin"
+    repo = sahte_repo(kaynaklar={"u-var": {"link": "https://x"}, "u-yok": {"link": "https://y"}})
+    try:
+        defter = os.path.join(repo, ".urun-kaynaklari.json")
+        os.chmod(defter, 0o600)
+        rc, out, err = cagir(repo, "--kaynak-damga", "u-yok", "--silindi", "izin vakasi")
+        kontrol(rc == 0 and "silindi" in _kaynak(repo)["u-yok"], "duzelt.py defteri YAZDI",
+                "rc=%d %s" % (rc, err[-200:]))
+        izin = os.stat(defter).st_mode & 0o777
+        kontrol(izin == 0o600, "duzelt.py sonrasi izin 0600", "olculen=%o" % izin)
+        for ad in ("urun-ekle.py", "cgt-ekle.py", "printables-ekle.py", "makerworld-ekle.py"):
+            yol = os.path.join(TOOLS, ad)
+            if not os.path.isfile(yol):      # mutasyon aynasi yalniz duzelt.py'yi tasir
+                print("  - %s bu agacta yok, olculmedi" % ad)
+                continue
+            with open(yol, encoding="utf-8") as f:
+                govde = [n for n in ast.parse(f.read()).body
+                         if isinstance(n, ast.FunctionDef) and n.name == "_atomic_write"]
+            kontrol(len(govde) == 1, "%s: tek _atomic_write" % ad, "adet=%d" % len(govde))
+            alan = {"os": os, "json": json}
+            exec(compile(ast.Module(body=govde, type_ignores=[]), yol, "exec"), alan)
+            os.chmod(defter, 0o600)
+            alan["_atomic_write"](defter, {"u-var": {"link": ad}})
+            izin = os.stat(defter).st_mode & 0o777
+            kontrol(izin == 0o600 and _kaynak(repo)["u-var"]["link"] == ad,
+                    "%s: yazdi ve izin 0600" % ad, "olculen=%o" % izin)
+    finally:
+        temizle(repo)
+        VAKA[0] = "k"
+
+
 def main():
     print("K171 — --kaynak-durum / --kaynak-temizle kabul testi (sahte repo)\n")
 
@@ -640,6 +677,7 @@ def main():
     damga_vakalari()
     damga_kaldir_vakalari()
     tasarimci_vakalari()
+    izin_vakalari()
 
     print("\n" + ("-" * 78))
     print("KIRMIZI_VAKA=%s" % ",".join(sorted(KIRMIZI_VAKA)))
