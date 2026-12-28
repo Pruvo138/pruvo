@@ -51,9 +51,10 @@ const VITRIN_YOL = path.join(KOK, "jenerator", "test", "vitrin-kabul.js");
 //
 // KAPSAM: SINIF KAPISI — yalniz `|| [null]` / `|| []` semantik sinifinin
 // driftini yakalar. Spec'in "scope = boş dizi yokluk sayilsin" hükmü budur;
-// boy_secenekleri / eski_fiyat / tur kosullu alanlari KAPSAM DISI (her biri
-// ayri bir sinif kapisi; bu testin isi degil). Birebir karsilastirma yalniz
-// bu 7 vakada `gorsel` ve `marka` icin tutulur.
+// KOSULLU ALANLAR (28 Ara 2026, K01-K06): `boy_etiketi` build.py kartina 17 Ara eklendi,
+// edgeKart kopyasina eklenmedi; tasiyan ilk urun ana listeye girdigi gun yayin durdu.
+// Kosullu alanlarin VARLIGI bu yuzden burada, urun DOGMADAN olculur (eski_fiyat haric:
+// Worker kartinda bilerek YOK).
 const ORNEKLER = [
   // ---- gorseller ekseni (ASIL odak) ----
   { kod: "G01", not: "gorseller:[] (kok: bu vaka kirmizi yakti)",
@@ -75,6 +76,15 @@ const ORNEKLER = [
     p: { id: "m01", gorseller: ["x.jpg"], marka: [] } },
   { kod: "M02", not: "marka alani YOK (zaten hizali ama taranir)",
     p: { id: "m02", gorseller: ["x.jpg"] } },
+  // ---- kosullu alanlar (tasiyan / tasimayan) ----
+  { kod: "K01", not: "tur fiziksel", p: { id: "k01", tur: "fiziksel" } },
+  { kod: "K02", not: "tur baska deger -> alan HIC yazilmaz", p: { id: "k02", tur: "baska" } },
+  { kod: "K03", not: "tavsiyeFilament", p: { id: "k03", tavsiyeFilament: ["ASA"] } },
+  { kod: "K04", not: "konfigur", p: { id: "k04", konfigur: { sema: "x" } } },
+  { kod: "K05", not: "boy_secenekleri, etiketsiz",
+    p: { id: "k05", boy_secenekleri: [{ etiket: "Sol", fark_tl: 0 }] } },
+  { kod: "K06", not: "boy_secenekleri + boy_etiketi",
+    p: { id: "k06", boy_secenekleri: [{ etiket: "Sol", fark_tl: 0 }], boy_etiketi: "Taraf" } },
 ];
 
 // --------------------------------------------------------------------------- Python
@@ -331,7 +341,7 @@ async function main() {
   const gercekOk = rapor("1 ikiz: build.py kart_ozeti == vitrin-kabul.js edgeKart",
     gercekHatalar.length === 0,
     gercekHatalar.length === 0
-      ? ORNEKLER.length + " vaka birebir (gorseller:[] / YOK / null / tek / cok, marka:[] / YOK)"
+      ? ORNEKLER.length + " vaka birebir (gorseller 5 · marka 2 · kosullu alan 6)"
       : gercekHatalar.slice(0, 3).join(" ; "));
 
   // (5) MUTANT kanit — eski (|| [null]) formunu uretip AYNI kume uzerinde

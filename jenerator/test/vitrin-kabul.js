@@ -272,6 +272,8 @@ function edgeKart(p) {
   // kart_ozeti ile ayni kural — deger tasimayan urunde alan HIC yazilmaz, tasiyanda
   // BIREBIR kopyalanir. Bu satir duserse tools/edge-kart-kapisi.py KIRMIZI yanar (drift).
   if (p.boy_secenekleri) { kart.boy_secenekleri = p.boy_secenekleri; }
+  // VARYANT SATIR ADI (17 Ara): sepet ozeti "Taraf: Sol" yazar; build.py ile ayni kosul.
+  if (p.boy_etiketi) { kart.boy_etiketi = p.boy_etiketi; }
   return kart;
 }
 
