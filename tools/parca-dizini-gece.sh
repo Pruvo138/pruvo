@@ -26,8 +26,9 @@ OLGUN_DK="${PARCA_GECE_OLGUN_DK:-60}"
 # koseli parantez: desen kendi komut satirini eslemez (grep/pgrep klasik tuzagi)
 DESEN="${PARCA_GECE_PGREP_DESEN:-[Pp]ython.*parca_dizin_topla[.]py}"
 SURE_SAAT="${PARCA_GECE_SURE_SAAT:-3}"
-# Cults3D gunluk ~500 istek: gece en fazla 300, gunduze ~200 kalir (WDM ekleme isi, 21 Ara)
-CU_BUTCE="${PARCA_GECE_CU_BUTCE:-300}"
+# Cults3D gunluk hakki ~300 istek (28 Ara 2026: 300 gece + 7 gunduz istekte sinir geldi):
+# gece en fazla 150, gunduz ekleme isine ~150 kalir
+CU_BUTCE="${PARCA_GECE_CU_BUTCE:-150}"
 YUKLEYICI="$KOK/tools/parca-dizini.py"
 TOPLAYICI="$HASAT/olcum/parca_dizin_topla.py"
 TERIMLER="$HASAT/kalibrasyon/parca-dizin-terimler.txt"
