@@ -770250,6 +770250,16 @@
     "aciklama": "Suzuki Samurai SJ413 için özel tasarım üretilen orta konsol. Araç içi düzeni toparlamak ve bardaklık ile saklama alanı sunmak için kullanılır.\n- Araca uyumlu iç konsol çözümü\n- Bardaklık ve eşya gözü içerir\n- Montaj noktalarıyla sabitlenir\n- Özel siparişle üretilir\n- Model dosyası: 1 dosya, 2 parça (228,6 × 160 × 83,2 mm; 160 × 101,7 × 82,9 mm)\n- Uyum: Suzuki Samurai SJ413; üretim yılı doğrulanamadı\nYaklaşık dış ölçüler: 229 × 160 × 83 mm.\n- Montaj: konsol A ve B olmak üzere iki parçadır; parçalar yapıştırılarak birleştirilir, birleşik ölçü yaklaşık 330 × 160 × 83 mm'dir.",
     "fiyat": "1800 TL",
     "gorseller": [
+      "https://media.pruvo3d.com/urunler/suzuki-samurai-sj413-orta-konsol-siparis-1.jpg",
+      "https://media.pruvo3d.com/urunler/suzuki-samurai-sj413-orta-konsol-siparis-2.jpg",
+      "https://media.pruvo3d.com/urunler/suzuki-samurai-sj413-orta-konsol-siparis-3.jpg",
+      "https://media.pruvo3d.com/urunler/suzuki-samurai-sj413-orta-konsol-siparis-tema-1.jpg",
+      "https://media.pruvo3d.com/urunler/suzuki-samurai-sj413-orta-konsol-siparis-tema-2.jpg",
+      "https://media.pruvo3d.com/urunler/suzuki-samurai-sj413-orta-konsol-siparis-tema-3.jpg",
+      "https://media.pruvo3d.com/urunler/suzuki-samurai-sj413-orta-konsol-siparis-tema-4.jpg",
+      "https://media.pruvo3d.com/urunler/suzuki-samurai-sj413-orta-konsol-siparis-tema-5.jpg",
+      "https://media.pruvo3d.com/urunler/suzuki-samurai-sj413-orta-konsol-siparis-tema-6.jpg",
+      "https://media.pruvo3d.com/urunler/suzuki-samurai-sj413-orta-konsol-siparis-tema-7.jpg",
       "https://media.pruvo3d.com/urunler/suzuki-samurai-sj413-orta-konsol-1.jpg"
     ],
     "lisans": {
@@ -770266,7 +770276,11 @@
         "marka": "Suzuki",
         "model": "SJ413"
       }
-    ]
+    ],
+    "reel": {
+      "mp4": "https://media.pruvo3d.com/videolar/suzuki-samurai-sj413-orta-konsol-siparis-reel.mp4",
+      "poster": "https://media.pruvo3d.com/videolar/suzuki-samurai-sj413-orta-konsol-siparis-reel.jpg"
+    }
   },
   {
     "id": "suzuki-v-strom-dl1000-ya-filtresi-anahtar",
