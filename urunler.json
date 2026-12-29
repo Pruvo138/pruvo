@@ -1,5 +1,808 @@
 [
   {
+    "id": "peugeot-205-tavan-lambasi-tirnak-cercevesi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Peugeot",
+      "205"
+    ],
+    "uyum": [
+      {
+        "marka": "Peugeot",
+        "model": "205"
+      }
+    ],
+    "baslik": "Peugeot 205 İç Tavan Lambası Tırnak Çerçevesi",
+    "aciklama": "Peugeot 205 iç aydınlatma lambasında kırılan tavan tırnaklarının görevini üstlenen çerçevedir. Lambaya iki yandan bağlanır. Ön ve arkadaki dört bağlantısı kırık tırnak kalıntılarına geçer. Lamba dahil değildir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dpeugeot-205-anclaje-luz-interior-2.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "galvezuma",
+      "link": "https://cults3d.com/en/3d-model/tool/peugeot-205-anclaje-luz-interior"
+    }
+  },
+  {
+    "id": "jeep-wrangler-koltuk-alti-cekmece-kart-duzenleyici",
+    "kategori": "Otomobil",
+    "marka": [
+      "Jeep",
+      "Wrangler"
+    ],
+    "uyum": [
+      {
+        "marka": "Jeep",
+        "model": "Wrangler"
+      }
+    ],
+    "baslik": "Jeep Wrangler Koltuk Altı Kilitli Çekmece Kart Düzenleyici",
+    "aciklama": "Jeep Wrangler'da Bestop 42640-01 koltuk altı kilitli çekmecesinin içine bırakılan düzenleyicidir. Yıllık giriş kartlarını dik yuvalarda elinizin altında tutar. Yanlarında küçük eşya gözleri vardır. Çekmece, kilit ve kartlar dahil değildir.",
+    "fiyat": "600 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dcard-organizer-for-bestop-jeep-under-seat-lock-box-1-v2.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "guido66611x",
+      "link": "https://cults3d.com/en/3d-model/home/card-organizer-for-bestop-jeep-under-seat-lock-box"
+    }
+  },
+  {
+    "id": "jeep-wrangler-torpido-ustu-tablet-standi-2001",
+    "kategori": "Otomobil",
+    "marka": [
+      "Jeep",
+      "Wrangler"
+    ],
+    "uyum": [
+      {
+        "marka": "Jeep",
+        "model": "Wrangler"
+      }
+    ],
+    "baslik": "Jeep Wrangler (2001) Torpido Üstü Tablet Standı",
+    "aciklama": "2001 model Jeep Wrangler'da torpido üstündeki bozuk para gözüne oturur, ayakları havalandırma ızgarasına geçer. 2012 model Nexus 7 boyutundaki tableti 15 derece eğimle tutar. Yanlardaki durdurucular tabletin kaymasını önler. Tablet dahil değildir.",
+    "fiyat": "675 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3d01-97-06-jeep-wrangler-nexus-7-stand-2.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "jazzbassNick",
+      "link": "https://cults3d.com/en/3d-model/various/01-97-06-jeep-wrangler-nexus-7-stand"
+    }
+  },
+  {
+    "id": "jeep-wrangler-d-halka-ara-parcasi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Jeep",
+      "Wrangler"
+    ],
+    "uyum": [
+      {
+        "marka": "Jeep",
+        "model": "Wrangler"
+      }
+    ],
+    "baslik": "Jeep Wrangler D Halka Tıkırtı Önleyici Ara Parça",
+    "aciklama": "Jeep Wrangler'daki D tipi çeki halkalarının tıkırtısını kesen ara parçadır. İçi boş silindir yapısındadır. Fiyat bir adet içindir. D halka dahil değildir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dd-ring-spacer-1.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "brandonbriles",
+      "link": "https://cults3d.com/en/3d-model/various/d-ring-spacer"
+    }
+  },
+  {
+    "id": "mercedes-sprinter-w903-w904-orta-goz-bardaklik",
+    "kategori": "Otomobil",
+    "marka": [
+      "Mercedes",
+      "Sprinter"
+    ],
+    "uyum": [
+      {
+        "marka": "Mercedes",
+        "model": "Sprinter"
+      }
+    ],
+    "baslik": "Mercedes Sprinter W903 / W904 Orta Göz İkili Bardaklık",
+    "aciklama": "Mercedes Sprinter W903 / W904 orta konsoldaki boş göze oturan ikili bardaklıktır. İki vidayla sabitlenir. 60 mm göz küçük kutular, 70 mm göz 0,5 litrelik şişe ve kutular içindir; çap siparişte seçilir. Vidalar ve içecekler dahil değildir.",
+    "fiyat": "750 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dcupholder-mercedes-sprinter-w904-1.jpg"
+    ],
+    "boy_etiketi": "Göz çapı",
+    "boy_secenekleri": [
+      {
+        "etiket": "60 mm",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "70 mm",
+        "fark_tl": 0
+      }
+    ]
+  },
+  {
+    "id": "mercedes-sprinter-classic-menfez-bugu-yonlendirici",
+    "kategori": "Otomobil",
+    "marka": [
+      "Mercedes",
+      "Sprinter"
+    ],
+    "uyum": [
+      {
+        "marka": "Mercedes",
+        "model": "Sprinter"
+      }
+    ],
+    "baslik": "Mercedes Sprinter Classic Menfez Yan Cam Buğu Yönlendirici",
+    "aciklama": "Mercedes Sprinter Classic havalandırma menfezine takılan hava yönlendiricidir. Havayı yönlendirerek ön yan camların buğulanmasını önlemeye yardımcı olur. Fiyat bir adet içindir.",
+    "fiyat": "1050 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dvstavka-v-deflektor-obduva-mercedes-sprinet-classic-1.jpg"
+    ]
+  },
+  {
+    "id": "renault-clio-5-menfez-manyetik-telefon-tutucu",
+    "kategori": "Otomobil",
+    "marka": [
+      "Renault",
+      "Clio"
+    ],
+    "uyum": [
+      {
+        "marka": "Renault",
+        "model": "Clio"
+      }
+    ],
+    "baslik": "Renault Clio V (2019-2026) Havalandırma Izgarası Manyetik Telefon Tutucu",
+    "aciklama": "Renault Clio V (2019-2026) havalandırma ızgarasının yatay kanadına yaylı çeneyle tutunan manyetik telefon tutucudur. Arka yuvasına 20×3 mm N52 disk mıknatıs takılır. Telefonda metal plaka ya da MagSafe tipi kılıf gerekir. Mıknatıs ve metal plaka dahil değildir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dmagnetic-phone-mount-for-renault-clio-v-2019-2026-air-vent-clip-1.jpg"
+    ]
+  },
+  {
+    "id": "volvo-s60-v70-on-tampon-yan-braketi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Volvo",
+      "S60",
+      "V70"
+    ],
+    "uyum": [
+      {
+        "marka": "Volvo",
+        "model": "S60"
+      },
+      {
+        "marka": "Volvo",
+        "model": "V70"
+      }
+    ],
+    "baslik": "Volvo S60 / V70 Ön Tampon Yan Braketi (2001-2007)",
+    "aciklama": "Volvo S60 (2001-2007) ve V70 P26 (2001-2007) ön tamponunun yan bağlantı braketinin yerine takılır. Ayar vidası için tabanı bulunur. Sağ ya da sol taraf siparişte seçilir. Görselde soldaki fabrika parçası, sağdaki bu üründür.",
+    "fiyat": "1560 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dvolvo-s60-soporte-de-bumper-delantero-laterales-1.jpg"
+    ],
+    "boy_etiketi": "Taraf",
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ]
+  },
+  {
+    "id": "ford-fiesta-ic-kapi-kolu-d2bb-a23942",
+    "kategori": "Otomobil",
+    "marka": [
+      "Ford",
+      "Fiesta"
+    ],
+    "uyum": [
+      {
+        "marka": "Ford",
+        "model": "Fiesta"
+      }
+    ],
+    "baslik": "Ford Fiesta (2011-2017) İç Kapı Kolu (D2BB-A23942)",
+    "aciklama": "Ford Fiesta (2011-2017) iç kapı kolunun (D2BB-A23942) yerine takılır. Fabrika parçasının üç boyutlu taramasından hazırlanmıştır. Sağ ya da sol taraf siparişte seçilir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dford-fiesta-door-handle-2011-2017-interior-d2bb-a23942-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dford-fiesta-door-handle-2011-2017-interior-d2bb-a23942-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3dford-fiesta-door-handle-2011-2017-interior-d2bb-a23942-3.jpg"
+    ],
+    "boy_etiketi": "Taraf",
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ]
+  },
+  {
+    "id": "ford-courier-kapi-kilit-dugmesi-94fbi32k25baw",
+    "kategori": "Otomobil",
+    "marka": [
+      "Ford",
+      "Courier"
+    ],
+    "uyum": [
+      {
+        "marka": "Ford",
+        "model": "Courier"
+      }
+    ],
+    "baslik": "Ford Fiesta Courier (1995-2013) Kapı Kilit Düğmesi (94FBI32K25BAW)",
+    "aciklama": "Ford Fiesta Courier (1995-2013) modellerinde kapıdaki kilit düğmesinin (94FBI32K25BAW) yerine takılır. Fiyat bir adet içindir. Parça bu tasarımıyla aynen üretilir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dford-fiesta-courier-1995-to-2013-sill-lock-1.jpg"
+    ]
+  },
+  {
+    "id": "ford-mustang-1969-mach-1-krom-cita-klipsi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Ford",
+      "Mustang"
+    ],
+    "uyum": [
+      {
+        "marka": "Ford",
+        "model": "Mustang"
+      }
+    ],
+    "baslik": "Ford Mustang Mach 1 (1969) Kapı Altı Krom Çıta Klipsi",
+    "aciklama": "1969 Ford Mustang Mach 1'de kapıların altındaki krom çıtayı gövdeye tutan klipstir. Çıtanın iç kanalına oturur ve ortasındaki delikten sabitlenir. Fiyat bir adet klips içindir. Krom çıta dahil değildir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3d1969-mach-1-side-molding-clip-1.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "wmf",
+      "link": "https://cults3d.com/en/3d-model/various/1969-mach-1-side-molding-clip"
+    }
+  },
+  {
+    "id": "ford-ranger-t6-kasa-kabini-t-kolu",
+    "kategori": "Otomobil",
+    "marka": [
+      "Ford",
+      "Ranger"
+    ],
+    "uyum": [
+      {
+        "marka": "Ford",
+        "model": "Ranger"
+      }
+    ],
+    "baslik": "Ford Ranger T6 Kasa Kabini T Kolu",
+    "aciklama": "Ford Ranger T6 kasasındaki Aeroklas ticari kabinde kırılan açma kolunun yerine takılır. Set kol ve mil olmak üzere iki parçadır; 8 mm kare çubukla birbirine bağlanır. Kol takımında 4 mm ayar vidası deliği vardır. Kare çubuk ve vida dahil değildir.",
+    "fiyat": "675 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3daeroklas-canopy-t-handle-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3daeroklas-canopy-t-handle-2.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "Dieseldazzler05",
+      "link": "https://cults3d.com/en/3d-model/various/aeroklas-canopy-t-handle"
+    }
+  },
+  {
+    "id": "ford-transit-94-99-vites-kolu-yatak-burc",
+    "kategori": "Otomobil",
+    "marka": [
+      "Ford",
+      "Transit"
+    ],
+    "uyum": [
+      {
+        "marka": "Ford",
+        "model": "Transit"
+      }
+    ],
+    "baslik": "Ford Transit (1994-1999) Vites Kolu Yatak ve Burç Takımı",
+    "aciklama": "Ford Transit (1994-1999) vites kolu mekanizmasında aşınan parçaların yerine takılır. Set flanşlı yatak gövdesi ve dilimli burçtan oluşur. Vites kolu ve vidalar dahil değildir.",
+    "fiyat": "1314 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dreparacion-palanca-de-cambios-ford-transit-94-99-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dreparacion-palanca-de-cambios-ford-transit-94-99-2.jpg"
+    ]
+  },
+  {
+    "id": "volkswagen-beetle-tek-din-radyo-plakasi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Volkswagen",
+      "Beetle"
+    ],
+    "uyum": [
+      {
+        "marka": "Volkswagen",
+        "model": "Beetle"
+      }
+    ],
+    "baslik": "Volkswagen Beetle Klasik Tek DIN Radyo Plakası",
+    "aciklama": "Klasik Volkswagen Beetle'a modern tek DIN radyo takmak için ön panel plakasıdır. 1974 model sedan araç için tasarlanmıştır. Radyo dahil değildir.",
+    "fiyat": "480 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dclassic-beetle-single-din-plate-1.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "kennyz3d",
+      "link": "https://cults3d.com/en/3d-model/game/classic-beetle-single-din-plate"
+    }
+  },
+  {
+    "id": "volkswagen-golf-plus-sag-far-yikama-kapagi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Volkswagen",
+      "Golf"
+    ],
+    "uyum": [
+      {
+        "marka": "Volkswagen",
+        "model": "Golf"
+      }
+    ],
+    "baslik": "Volkswagen Golf Plus (2009 ve Sonrası) Sağ Far Yıkama Kapağı",
+    "aciklama": "2009 ve sonrası Volkswagen Golf Plus'ta sağ (yolcu) taraf far yıkama kapağının yerine takılır. Fabrika parçasının üç boyutlu taramasından hazırlanmıştır. Sol taraf dahil değildir. Parça bu tasarımıyla aynen üretilir.",
+    "fiyat": "1050 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dvolkswagen-golf-plus-2009-2014-headlight-washercap-1.jpg"
+    ]
+  },
+  {
+    "id": "volkswagen-beetle-torpido-gozu-gosterge-tutucu",
+    "kategori": "Otomobil",
+    "marka": [
+      "Volkswagen",
+      "Beetle"
+    ],
+    "uyum": [
+      {
+        "marka": "Volkswagen",
+        "model": "Beetle"
+      }
+    ],
+    "baslik": "Volkswagen Beetle Torpido Gözü Dörtlü Gösterge Tutucu (1967'ye Kadar)",
+    "aciklama": "1967'ye kadar üretilen Volkswagen Beetle'ın fabrika torpido gözüne oturan dört yuvalı gösterge tutucudur. Torpido gözünün yalnızca yarısını kullanır. Göstergeler dahil değildir. Parça bu tasarımıyla aynen üretilir.",
+    "fiyat": "1200 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dvw-beetle-gauge-holder-1.jpg"
+    ]
+  },
+  {
+    "id": "volkswagen-t4-kulluk-kapagi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Volkswagen",
+      "Transporter"
+    ],
+    "uyum": [
+      {
+        "marka": "Volkswagen",
+        "model": "Transporter"
+      }
+    ],
+    "baslik": "Volkswagen Transporter T4 Küllük Kapağı",
+    "aciklama": "Volkswagen Transporter T4'ün standart küllük kapağının yerine takılır. Ortasında dikdörtgen bir açıklığı, arkasında geçme tırnakları vardır. Küllük haznesi dahil değildir.",
+    "fiyat": "1560 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dvw-t4-ashtray-cover-commercial-license-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dvw-t4-ashtray-cover-commercial-license-2.jpg"
+    ]
+  },
+  {
+    "id": "volkswagen-t4-705858739-baglanti-parcasi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Volkswagen",
+      "Transporter"
+    ],
+    "uyum": [
+      {
+        "marka": "Volkswagen",
+        "model": "Transporter"
+      }
+    ],
+    "baslik": "Volkswagen Transporter T4 Bağlantı Parçası (705858739 / 705858740)",
+    "aciklama": "Volkswagen Transporter T4'te 705858739 ve 705858740 numaralı parçaların yerine takılır. İki vida yuvalı oval bir gövdesi vardır. Siparişten önce aracınızdaki parçanın numarasını karşılaştırın.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dvw-t4-replacement-bracket-1-v2.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY-SA 4.0",
+      "tasarimci": "DrayoDrax",
+      "link": "https://cults3d.com/en/3d-model/home/vw-t4-replacement-bracket"
+    }
+  },
+  {
+    "id": "volkswagen-passat-golf-jant-kapagi-164mm",
+    "kategori": "Otomobil",
+    "marka": [
+      "Volkswagen",
+      "Passat",
+      "Golf"
+    ],
+    "uyum": [
+      {
+        "marka": "Volkswagen",
+        "model": "Passat"
+      },
+      {
+        "marka": "Volkswagen",
+        "model": "Golf"
+      }
+    ],
+    "baslik": "Volkswagen Passat / Golf Jant Kapağı (Dış Çap 164 mm)",
+    "aciklama": "Volkswagen Passat ve Golf jantları için jant kapağıdır. Dış çapı 164 mm, janta oturma çapı 59 mm'dir. Ön yüzünde logo yoktur. Fiyat bir adet kapak içindir.",
+    "fiyat": "705 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dkolpak-na-diski-dlya-volkswagen-passat-golf-wheel-cover-for-volkswagen-passat-go-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dkolpak-na-diski-dlya-volkswagen-passat-golf-wheel-cover-for-volkswagen-passat-go-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3dkolpak-na-diski-dlya-volkswagen-passat-golf-wheel-cover-for-volkswagen-passat-go-3.jpg"
+    ]
+  },
+  {
+    "id": "volkswagen-passat-b7-far-yikama-kapagi-takimi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Volkswagen",
+      "Passat"
+    ],
+    "uyum": [
+      {
+        "marka": "Volkswagen",
+        "model": "Passat"
+      }
+    ],
+    "baslik": "Volkswagen Passat B7 Far Yıkama Kapağı Sağ-Sol Takım (3AA955109 / 3AA955110)",
+    "aciklama": "Volkswagen Passat B7 (2010-2015) ön tamponundaki far yıkama kapaklarının yerine takılır. Set sol (3AA955109) ve sağ (3AA955110) iki kapaktan oluşur; görsellerdeki gri parça fabrika parçasıdır. 2015 ve sonrası B8 kasaya uymaz. Parça bu tasarımıyla aynen üretilir.",
+    "fiyat": "1035 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dvw-passat-b7-magotan-2010-2015-headlight-washer-cover-left-right-oem-3-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dvw-passat-b7-magotan-2010-2015-headlight-washer-cover-left-right-oem-3-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3dvw-passat-b7-magotan-2010-2015-headlight-washer-cover-left-right-oem-3-3.jpg"
+    ]
+  },
+  {
+    "id": "volkswagen-passat-b6-far-yikama-kapagi-takimi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Volkswagen",
+      "Passat"
+    ],
+    "uyum": [
+      {
+        "marka": "Volkswagen",
+        "model": "Passat"
+      }
+    ],
+    "baslik": "Volkswagen Passat B6 Far Yıkama Kapağı Sağ-Sol Takım (3C0955110A / 3C0955109A)",
+    "aciklama": "Volkswagen Passat B6 (2005-2011) ön tamponundaki far yıkama kapaklarının yerine takılır. Set sağ (3C0955110A) ve sol (3C0955109A) iki kapaktan oluşur; görsellerde kapaklardan biri gösterilmektedir. Parça bu tasarımıyla aynen üretilir.",
+    "fiyat": "825 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dvw-passat-b6-2005-2011-front-bumper-headlight-washer-cover-right-left-set-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dvw-passat-b6-2005-2011-front-bumper-headlight-washer-cover-right-left-set-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3dvw-passat-b6-2005-2011-front-bumper-headlight-washer-cover-right-left-set-3.jpg"
+    ]
+  },
+  {
+    "id": "volkswagen-passat-b8-far-yikama-kapagi-takimi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Volkswagen",
+      "Passat"
+    ],
+    "uyum": [
+      {
+        "marka": "Volkswagen",
+        "model": "Passat"
+      }
+    ],
+    "baslik": "Volkswagen Passat B8 Far Yıkama Kapağı Sağ-Sol Takım (3G0807937 / 3G0807938)",
+    "aciklama": "Volkswagen Passat B8 (2015-2019) ön tamponundaki far yıkama kapaklarının yerine takılır. Set sağ (3G0807938) ve sol (3G0807937) iki kapaktan oluşur. Görselde kapaklardan biri gösterilmektedir. Parça bu tasarımıyla aynen üretilir.",
+    "fiyat": "720 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dvw-passat-b8-2015-2019-front-bumper-headlight-washer-cover-right-left-set-3.jpg"
+    ]
+  },
+  {
+    "id": "volkswagen-golf-6-esya-gozu-tepsisi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Volkswagen",
+      "Golf"
+    ],
+    "uyum": [
+      {
+        "marka": "Volkswagen",
+        "model": "Golf"
+      }
+    ],
+    "baslik": "Volkswagen Golf 6 Eşya Gözü Tepsisi (Bozuk Para Gözlü)",
+    "aciklama": "Volkswagen Golf 6 için bozuk para gözlü eşya gözü tepsisidir. Bir yanında bozuk paralar için yarıklı bölme bulunur. Görsellerdeki kumaş kaplama ve bozuk paralar dahil değildir.",
+    "fiyat": "600 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dseat-glove-for-golf-mk6-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dseat-glove-for-golf-mk6-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3dseat-glove-for-golf-mk6-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "Aleinux",
+      "link": "https://cults3d.com/en/3d-model/various/seat-glove-for-golf-mk6"
+    }
+  },
+  {
+    "id": "volkswagen-passat-cc-b7-saat-yuvasi-sarj-tutucu",
+    "kategori": "Otomobil",
+    "marka": [
+      "Volkswagen",
+      "Passat",
+      "CC"
+    ],
+    "uyum": [
+      {
+        "marka": "Volkswagen",
+        "model": "Passat"
+      },
+      {
+        "marka": "Volkswagen",
+        "model": "CC"
+      }
+    ],
+    "baslik": "Volkswagen Passat CC / B7 Orta Saat Yuvası Kablosuz Şarj Tutucu",
+    "aciklama": "Volkswagen CC ve Passat B7'de orta paneldeki saat çıkarılıp yerine takılan iki parçalı telefon tutucudur. MagSafe tipi kablosuz şarj ünitesini taşır; telefon yatay ya da dikey kullanılabilir. Hafif eğimli duruşu ekranı görmeyi kolaylaştırır. Telefon, şarj ünitesi, dişli insertler ve vidalar dahil değildir; parça bu tasarımıyla aynen üretilir.",
+    "fiyat": "1800 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dsoporte-cargador-magsafe-iphone-vw-b7-cc-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dsoporte-cargador-magsafe-iphone-vw-b7-cc-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3dsoporte-cargador-magsafe-iphone-vw-b7-cc-3.jpg"
+    ]
+  },
+  {
+    "id": "toyota-corolla-e210-menfez-koku-tutucu",
+    "kategori": "Otomobil",
+    "marka": [
+      "Toyota",
+      "Corolla"
+    ],
+    "uyum": [
+      {
+        "marka": "Toyota",
+        "model": "Corolla"
+      }
+    ],
+    "baslik": "Toyota Corolla E210 (2019-2026) Havalandırma Izgarası Koku Tutucu",
+    "aciklama": "Toyota Corolla E210 (2019-2026) havalandırma ızgarasının yatay kanadına yaylı çeneyle tutunan koku tutucudur. Altı yarıklı haznesinden hava geçer. Haznesine 26-28 mm keçe ped ya da kokulu taş konur. Koku pedi ve kokulu taş dahil değildir.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dair-freshener-holder-for-toyota-corolla-e210-2019-2026-air-vent-clip-1.jpg"
+    ]
+  },
+  {
+    "id": "toyota-land-cruiser-fj40-fj45-takometre-yuvasi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Toyota",
+      "Land Cruiser"
+    ],
+    "uyum": [
+      {
+        "marka": "Toyota",
+        "model": "Land Cruiser"
+      }
+    ],
+    "baslik": "Toyota Land Cruiser FJ40 / FJ45 Takometre Yuvası",
+    "aciklama": "Toyota Land Cruiser FJ40 ve FJ45 gösterge panelinde kırılan, çatlayan ya da kaybolan takometre yuvasının yerine takılır. Aynı yuva 40 serisinin BJ40, BJ41, BJ42, BJ44, BJ46 ve HJ47 modellerinde de kullanılmıştır. Gösterge dahil değildir. Parça bu tasarımıyla aynen üretilir.",
+    "fiyat": "1221 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dcarcasa-tacometro-toyota-land-cruiser-fj40-fj45-repuesto-1.jpg"
+    ]
+  },
+  {
+    "id": "toyota-land-cruiser-fj40-fj45-kulluk",
+    "kategori": "Otomobil",
+    "marka": [
+      "Toyota",
+      "Land Cruiser"
+    ],
+    "uyum": [
+      {
+        "marka": "Toyota",
+        "model": "Land Cruiser"
+      }
+    ],
+    "baslik": "Toyota Land Cruiser FJ40 / FJ45 Küllük",
+    "aciklama": "Toyota Land Cruiser FJ40 ve FJ45 gösterge panelindeki küllük yuvasına, araçta değişiklik yapmadan oturur ve pivotlu yapısıyla açılıp kapanır. Set gövde ve tutamak olmak üzere iki parçadır. Görselde gövde gösterilmektedir. Parça bu tasarımıyla aynen üretilir.",
+    "fiyat": "846 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dcenicero-repuesto-toyota-land-cruiser-fj40-fj45-1.jpg"
+    ]
+  },
+  {
+    "id": "toyota-corolla-e140-e150-far-yikama-kapagi-takimi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Toyota",
+      "Corolla"
+    ],
+    "uyum": [
+      {
+        "marka": "Toyota",
+        "model": "Corolla"
+      }
+    ],
+    "baslik": "Toyota Corolla E140 / E150 Far Yıkama Kapağı Sağ-Sol Takım (85044-12120 / 85045-12080)",
+    "aciklama": "Toyota Corolla E140 / E150 (2006-2010) ön tamponundaki far yıkama kapaklarının yerine takılır. Set sağ (85044-12120) ve sol (85045-12080) olmak üzere iki kapaktır; görsellerde kapaklardan biri gösterilmektedir. Parça bu tasarımıyla aynen üretilir.",
+    "fiyat": "825 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dtoyota-corolla-e140-e150-2006-2010-front-bumper-headlight-washer-cover-right-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dtoyota-corolla-e140-e150-2006-2010-front-bumper-headlight-washer-cover-right-2.jpg"
+    ]
+  },
+  {
+    "id": "toyota-mr2-w30-kaput-acma-kolu-cercevesi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Toyota",
+      "MR2"
+    ],
+    "uyum": [
+      {
+        "marka": "Toyota",
+        "model": "MR2"
+      }
+    ],
+    "baslik": "Toyota MR2 W30 Kaput Açma Kolu Çerçevesi (69365-17040)",
+    "aciklama": "Toyota MR2 W30 (Spyder / Roadster) iç mekânında kaput açma kolunu çevreleyen 69365-17040 numaralı çerçevenin yerine takılır. Anahtar yuvalı ve düz kapaklı olmak üzere iki sürümü vardır. Sürüm ve direksiyon tarafı siparişte seçilir. Görsellerde sağdan direksiyonlu araca göre olan parça gösterilmektedir.",
+    "fiyat": "1500 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dtoyota-mr2-hood-lock-control-69365-17040-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dtoyota-mr2-hood-lock-control-69365-17040-2.jpg"
+    ],
+    "boy_etiketi": "Sürüm",
+    "boy_secenekleri": [
+      {
+        "etiket": "Soldan direksiyon, anahtar yuvalı",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Soldan direksiyon, düz kapak",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağdan direksiyon, anahtar yuvalı",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağdan direksiyon, düz kapak",
+        "fark_tl": 0
+      }
+    ]
+  },
+  {
+    "id": "toyota-tacoma-bardaklik-tablet-tutucu",
+    "kategori": "Otomobil",
+    "marka": [
+      "Toyota",
+      "Tacoma"
+    ],
+    "uyum": [
+      {
+        "marka": "Toyota",
+        "model": "Tacoma"
+      }
+    ],
+    "baslik": "Toyota Tacoma 3. Nesil Ön Bardaklık Tablet Tutucu",
+    "aciklama": "3. nesil Toyota Tacoma'nın ön bardaklığındaki fabrika orta bölücüsünün yerine takılır. iPad mini 4 boyutundaki tableti yatay konumda tutar. Set bardaklık parçası ve eğik destek kolundan oluşur. Tablet dahil değildir.",
+    "fiyat": "600 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dtoyota-tacoma-ipad-cupholder-mount-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3dtoyota-tacoma-ipad-cupholder-mount-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3dtoyota-tacoma-ipad-cupholder-mount-3.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "PrefectPitch",
+      "link": "https://cults3d.com/en/3d-model/various/toyota-tacoma-ipad-cupholder-mount"
+    }
+  },
+  {
+    "id": "bmw-e46-cabrio-arka-koltuk-amfi-plakasi",
+    "kategori": "Otomobil",
+    "marka": [
+      "BMW",
+      "E46"
+    ],
+    "uyum": [
+      {
+        "marka": "BMW",
+        "model": "E46"
+      }
+    ],
+    "baslik": "BMW E46 M3 Cabrio Arka Koltuk İçi Amfi Montaj Plakası",
+    "aciklama": "BMW E46 M3 Cabrio'da arka koltuğun içine küçük boyutlu bir amfi yerleştirmek için taban plakasıdır. Plakadaki delikler koltuk içindeki mevcut cıvata deliklerine denk gelir. Amfi bu sayede bagajda yer kaplamadan koltuğun içinde durur. Amfi ve bağlantı vidaları dahil değildir.",
+    "fiyat": "600 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3de46-convertible-rear-seat-amplifier-mount-1.jpg"
+    ],
+    "lisans": {
+      "tur": "CC BY 4.0",
+      "tasarimci": "SoloTSi97",
+      "link": "https://cults3d.com/en/3d-model/game/e46-convertible-rear-seat-amplifier-mount"
+    }
+  },
+  {
+    "id": "bmw-e90-far-angel-eye-tasiyicisi",
+    "kategori": "Otomobil",
+    "marka": [
+      "BMW",
+      "E90"
+    ],
+    "uyum": [
+      {
+        "marka": "BMW",
+        "model": "E90"
+      }
+    ],
+    "baslik": "BMW E90 Far Angel Eye Taşıyıcı Parçası",
+    "aciklama": "BMW 3 Serisi E90 farında angel eye halka ışığının kırılan taşıyıcı parçasının yerine takılır. İki vida direği, yaylı tırnakları ve ortada iki yuvarlak yuvası vardır. Siparişten önce fotoğraftaki parçayı farınızdakiyle karşılaştırın.",
+    "fiyat": "1170 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3de90-headlight-repair-kit-angel-eye-1.jpg",
+      "https://media.pruvo3d.com/urunler/c3de90-headlight-repair-kit-angel-eye-2.jpg",
+      "https://media.pruvo3d.com/urunler/c3de90-headlight-repair-kit-angel-eye-3.jpg"
+    ]
+  },
+  {
+    "id": "opel-corsa-a-far-braketi",
+    "kategori": "Otomobil",
+    "marka": [
+      "Opel",
+      "Corsa"
+    ],
+    "uyum": [
+      {
+        "marka": "Opel",
+        "model": "Corsa"
+      }
+    ],
+    "baslik": "Opel Corsa A Far Braketi",
+    "aciklama": "Opel Corsa A'da far braketinin yerine takılmak üzere hazırlanmıştır. Alt tırnağı değiştirilmiş, gövdesi hafifçe kalınlaştırılmıştır. Fabrika parçasındaki kollar bu tasarımda yoktur. Parça bu tasarımıyla aynen üretilir; siparişten önce fotoğraftaki parçayı aracınızdakiyle karşılaştırın.",
+    "fiyat": "450 TL",
+    "gorseller": [
+      "https://media.pruvo3d.com/urunler/c3dopel-a-corsa-scheinwerferhalter-1.jpg"
+    ]
+  },
+  {
     "id": "volvo-s60-sport-kit-arka-cekme-halkasi-kapagi-39894855",
     "kategori": "Otomobil",
     "marka": [
