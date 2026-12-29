@@ -6,7 +6,7 @@ kataloga DOKUNMAZ (bellekteki sahte katalog + gecici dosya).
 IDDIALAR
   S1  300 alti -> 450 (1, 150, 299)
   S2  300-699 x1,5: 300->450 · 450->675 · 449->674 (673,5 yarim yukari) · 699->1049
-  S3  700-999 x1,3: 700->910 · 999->1299 (1298,7)
+  S3  700-999 x1,3, en az 1050: 700->1050 · 807->1050 (1049,1) · 808->1050 (1050,4) · 809->1052 · 999->1299
   S4  1000-2199 x1,2: 1000->1200 · 2199->2639 (2638,8)
   S5  2200 ve uzeri AYNI (2200, 5000)
   S6  parantezli ek korunur ("300 TL (30 cm)" -> "450 TL (30 cm)")
@@ -16,7 +16,7 @@ IDDIALAR
   S10 uygulanmamis katalogda islem dosyasi yazilir, cikis 0, katalog dosyasi BAYT-ESIT kalir
   S11 boya gore fiyatlanan urunde capa fiyatlari kuralla degisir, boylar/diger alanlar ayni; tek boy cifti es kalir
   S12 capali urun icin iki islem (fiyat + konfigur); kural sonrasi fiyat == capa-1 (uyumsuz 0)
-  M1-M6 mutantlar: capa kuralsiz · taban 400 · x1,5 yerine x1,4 · yuvarlama asagi · ek dusurulur · tekrar korumasi kapali
+  M1-M7 mutantlar: 1050 alt siniri kaldirilir · capa kuralsiz · taban 400 · x1,5 yerine x1,4 · yuvarlama asagi · ek dusurulur · tekrar korumasi kapali
 """
 
 import importlib.util
@@ -69,7 +69,8 @@ def vakalar():
     s.append(("S1", y(1) == "450 TL" and y(150) == "450 TL" and y(299) == "450 TL"))
     s.append(("S2", y(300) == "450 TL" and y(450) == "675 TL" and y(449) == "674 TL"
               and y(699) == "1049 TL"))
-    s.append(("S3", y(700) == "910 TL" and y(999) == "1299 TL"))
+    s.append(("S3", y(700) == "1050 TL" and y(807) == "1050 TL" and y(808) == "1050 TL"
+              and y(809) == "1052 TL" and y(999) == "1299 TL"))
     s.append(("S4", y(1000) == "1200 TL" and y(2199) == "2639 TL"))
     s.append(("S5", y(2200) == "2200 TL" and y(5000) == "5000 TL"))
     s.append(("S6", K.yeni_fiyat_metni("300 TL (30 cm)") == "450 TL (30 cm)"))
@@ -107,11 +108,12 @@ def alt_surec_vakalari():
 
 def mutantlar():
     asil = {"taban": K.TABAN_YENI, "dilim": K.DILIMLER, "tam": K.tam_tl, "re": K._FIYAT_RE,
-            "uyg": K.uygulanmis_mi}
+            "uyg": K.uygulanmis_mi, "ust": K.UST_TABAN}
 
     def geri():
         K.TABAN_YENI, K.DILIMLER, K.tam_tl = asil["taban"], asil["dilim"], asil["tam"]
         K._FIYAT_RE, K.uygulanmis_mi = asil["re"], asil["uyg"]
+        K.UST_TABAN = asil["ust"]
 
     def m1():
         K.TABAN_YENI = 400
@@ -152,7 +154,11 @@ def mutantlar():
 
     def m6():
         K.yeni_konfigur = lambda konfigur: None
-    return [("M6 capa fiyatlari kuralsiz kalir", m6, geri, "S12"),("M1 taban 400", m1, geri, "S1"), ("M2 x1,5 yerine x1,4", m2, geri, "S2"),
+
+    def m7():
+        K.UST_TABAN = 0
+    return [("M7 1050 alt siniri yok", m7, geri, "S3"),
+            ("M6 capa fiyatlari kuralsiz kalir", m6, geri, "S12"),("M1 taban 400", m1, geri, "S1"), ("M2 x1,5 yerine x1,4", m2, geri, "S2"),
             ("M3 yuvarlama asagi", m3, geri, "S2"), ("M4 parantezli ek dusurulur", m4, geri, "S6"),
             ("M5 tekrar korumasi kapali", m5, geri, "S9")]
 

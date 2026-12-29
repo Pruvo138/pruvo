@@ -9,7 +9,7 @@
 KURAL (22 Ara 2026 karari; katalogdaki `fiyat` = taban = PLA fiyati):
     300 TL'nin alti      -> 450 TL
     300 - 699 TL         -> x1,50
-    700 - 999 TL         -> x1,30
+    700 - 999 TL         -> x1,30, en az 1.050 TL (29 Ara 2026 karari; yalniz yeni eklenen urunde)
     1.000 - 2.199 TL     -> x1,20
     2.200 TL ve uzeri    -> ayni
 Sonuc en yakin tam TL'ye yuvarlanir, yarim yukari (699 -> 1.048,5 -> 1.049): katalog fiyat alani
@@ -45,6 +45,7 @@ DILIMLER = (            # (alt dahil, ust haric, ad, carpan ya da None = sabit T
     (2200, 10 ** 9, "2200+ ayni", Fraction(1, 1)),
 )
 TABAN_YENI = 450
+UST_ESIK, UST_TABAN = 700, 1050   # 700 TL ve uzeri eski tutar 1.050 TL altina inmez (29 Ara 2026)
 IZ_ESIGI = 300          # kural uygulanmis katalogda bu tutarin altinda fiyat kalmaz
 
 
@@ -61,7 +62,8 @@ def yeni_fiyat(eski):
     """Tam TL eski taban -> (dilim adi, yuvarlanmamis yeni fiyat Fraction)."""
     for alt, ust, ad, carpan in DILIMLER:
         if alt <= eski < ust:
-            return ad, (Fraction(TABAN_YENI) if carpan is None else eski * carpan)
+            yeni = Fraction(TABAN_YENI) if carpan is None else eski * carpan
+            return ad, (max(yeni, Fraction(UST_TABAN)) if eski >= UST_ESIK else yeni)
     raise ValueError(eski)
 
 
