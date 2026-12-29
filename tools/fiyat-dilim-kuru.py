@@ -10,8 +10,8 @@ KURAL (22 Ara 2026 karari; katalogdaki `fiyat` = taban = PLA fiyati):
     300 TL'nin alti      -> 450 TL
     300 - 699 TL         -> x1,50
     700 - 999 TL         -> x1,30, en az 1.050 TL (29 Ara 2026 karari; yalniz yeni eklenen urunde)
-    1.000 - 2.199 TL     -> x1,20
-    2.200 TL ve uzeri    -> ayni
+    1.000 - 2.199 TL     -> x1,20, en az 1.300 TL (ayni karar)
+    2.200 TL ve uzeri    -> ayni, en az 2.640 TL (ayni karar)
 Sonuc en yakin tam TL'ye yuvarlanir, yarim yukari (699 -> 1.048,5 -> 1.049): katalog fiyat alani
 tam TL tasir. Parantezli ek ("300 TL (30 cm)") korunur. Diger malzemeler tabana KATSAYIYLA
 baglidir (secenekler.js); taban degisince oran kendiliginden korunur — bu arac onlara dokunmaz.
@@ -45,7 +45,9 @@ DILIMLER = (            # (alt dahil, ust haric, ad, carpan ya da None = sabit T
     (2200, 10 ** 9, "2200+ ayni", Fraction(1, 1)),
 )
 TABAN_YENI = 450
-UST_ESIK, UST_TABAN = 700, 1050   # 700 TL ve uzeri eski tutar 1.050 TL altina inmez (29 Ara 2026)
+# (eski tutar bu esikte ya da ustundeyse, yeni fiyatin alt siniri): dilim gecisinde pahali parca ucuza
+# cikmasin (29 Ara 2026). Boya gore fiyatlanan urunun capalari da ayni sinirdan gecer.
+ALT_SINIRLAR = ((700, 1050), (1000, 1300), (2200, 2640))
 IZ_ESIGI = 300          # kural uygulanmis katalogda bu tutarin altinda fiyat kalmaz
 
 
@@ -63,7 +65,7 @@ def yeni_fiyat(eski):
     for alt, ust, ad, carpan in DILIMLER:
         if alt <= eski < ust:
             yeni = Fraction(TABAN_YENI) if carpan is None else eski * carpan
-            return ad, (max(yeni, Fraction(UST_TABAN)) if eski >= UST_ESIK else yeni)
+            return ad, max([yeni] + [Fraction(t) for esik, t in ALT_SINIRLAR if eski >= esik])
     raise ValueError(eski)
 
 

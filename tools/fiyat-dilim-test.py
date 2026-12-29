@@ -7,16 +7,17 @@ IDDIALAR
   S1  300 alti -> 450 (1, 150, 299)
   S2  300-699 x1,5: 300->450 · 450->675 · 449->674 (673,5 yarim yukari) · 699->1049
   S3  700-999 x1,3, en az 1050: 700->1050 · 807->1050 (1049,1) · 808->1050 (1050,4) · 809->1052 · 999->1299
-  S4  1000-2199 x1,2: 1000->1200 · 2199->2639 (2638,8)
-  S5  2200 ve uzeri AYNI (2200, 5000)
+  S4  1000-2199 x1,2, en az 1300: 1000->1300 · 1083->1300 (1299,6) · 1084->1301 · 2199->2639 (2638,8)
+  S5  2200 ve uzeri AYNI, en az 2640: 2200->2640 · 2640->2640 · 2641->2641 · 5000->5000
   S6  parantezli ek korunur ("300 TL (30 cm)" -> "450 TL (30 cm)")
   S7  bos / bicim disi fiyat -> None (islem uretilmez)
-  S8  islem listesi yalniz DEGISEN urunleri tasir (2200+ ve fiyatsiz yok), alan = fiyat
+  S8  islem listesi yalniz DEGISEN urunleri tasir (2640+ ve fiyatsiz yok), alan = fiyat
+  S13 pahali parca ucuza CIKMAZ: 1-6000 TL araliginda yeni fiyat hic dusmez
   S9  uygulanmis katalogda (300 alti yok) islem dosyasi URETILMEZ, cikis 3
   S10 uygulanmamis katalogda islem dosyasi yazilir, cikis 0, katalog dosyasi BAYT-ESIT kalir
   S11 boya gore fiyatlanan urunde capa fiyatlari kuralla degisir, boylar/diger alanlar ayni; tek boy cifti es kalir
   S12 capali urun icin iki islem (fiyat + konfigur); kural sonrasi fiyat == capa-1 (uyumsuz 0)
-  M1-M7 mutantlar: 1050 alt siniri kaldirilir · capa kuralsiz · taban 400 · x1,5 yerine x1,4 · yuvarlama asagi · ek dusurulur · tekrar korumasi kapali
+  M1-M9 mutantlar: 1050 / 1300 / 2640 alt siniri tek tek kaldirilir · capa kuralsiz · taban 400 · x1,5 yerine x1,4 · yuvarlama asagi · ek dusurulur · tekrar korumasi kapali
 """
 
 import importlib.util
@@ -39,7 +40,7 @@ def y(tl):
 
 
 KATALOG = [{"id": "a", "fiyat": "200 TL"}, {"id": "b", "fiyat": "450 TL"},
-           {"id": "c", "fiyat": "2500 TL"}, {"id": "d", "fiyat": ""},
+           {"id": "c", "fiyat": "2700 TL"}, {"id": "d", "fiyat": ""},
            {"id": "e", "fiyat": "300 TL (30 cm)"}, {"id": "f", "fiyat": "699 TL"}]
 UYGULANMIS = [{"id": "a", "fiyat": "450 TL"}, {"id": "b", "fiyat": "675 TL"},
               {"id": "c", "fiyat": "2500 TL"}, {"id": "d", "fiyat": ""}]
@@ -71,8 +72,12 @@ def vakalar():
               and y(699) == "1049 TL"))
     s.append(("S3", y(700) == "1050 TL" and y(807) == "1050 TL" and y(808) == "1050 TL"
               and y(809) == "1052 TL" and y(999) == "1299 TL"))
-    s.append(("S4", y(1000) == "1200 TL" and y(2199) == "2639 TL"))
-    s.append(("S5", y(2200) == "2200 TL" and y(5000) == "5000 TL"))
+    s.append(("S4", y(1000) == "1300 TL" and y(1083) == "1300 TL" and y(1084) == "1301 TL"
+              and y(2199) == "2639 TL"))
+    s.append(("S5", y(2200) == "2640 TL" and y(2640) == "2640 TL" and y(2641) == "2641 TL"
+              and y(5000) == "5000 TL"))
+    dizi = [K.tam_tl(K.yeni_fiyat(n)[1]) for n in range(1, 6001)]
+    s.append(("S13", all(a <= b for a, b in zip(dizi, dizi[1:]))))
     s.append(("S6", K.yeni_fiyat_metni("300 TL (30 cm)") == "450 TL (30 cm)"))
     s.append(("S7", K.yeni_fiyat_metni("") is None and K.yeni_fiyat_metni(None) is None
               and K.yeni_fiyat_metni("1.200 TL") is None and K.yeni_fiyat_metni("abc") is None))
@@ -84,9 +89,9 @@ def vakalar():
     kf = {"renkler": ["Siyah"], "fiyatModu": "dogrusal", "fiyatCapalari": [[60, 600], [250, 2500]]}
     tek = {"fiyatCapalari": [[104, 1040], [104, 1040]]}
     yk = K.yeni_konfigur(kf)
-    s.append(("S11", yk is not None and yk["fiyatCapalari"] == [[60, 900], [250, 2500]]
+    s.append(("S11", yk is not None and yk["fiyatCapalari"] == [[60, 900], [250, 2640]]
               and yk["renkler"] == ["Siyah"] and kf["fiyatCapalari"] == [[60, 600], [250, 2500]]
-              and K.yeni_konfigur(tek)["fiyatCapalari"] == [[104, 1248], [104, 1248]]
+              and K.yeni_konfigur(tek)["fiyatCapalari"] == [[104, 1300], [104, 1300]]
               and K.yeni_konfigur({"fiyatCapalari": [[220, 2200], [250, 2500]]}) is None
               and K.yeni_konfigur(None) is None and K.yeni_konfigur({"renkler": []}) is None))
     capali = [{"id": "k", "fiyat": "600 TL", "konfigur": kf}]
@@ -108,12 +113,12 @@ def alt_surec_vakalari():
 
 def mutantlar():
     asil = {"taban": K.TABAN_YENI, "dilim": K.DILIMLER, "tam": K.tam_tl, "re": K._FIYAT_RE,
-            "uyg": K.uygulanmis_mi, "ust": K.UST_TABAN}
+            "uyg": K.uygulanmis_mi, "alt": K.ALT_SINIRLAR}
 
     def geri():
         K.TABAN_YENI, K.DILIMLER, K.tam_tl = asil["taban"], asil["dilim"], asil["tam"]
         K._FIYAT_RE, K.uygulanmis_mi = asil["re"], asil["uyg"]
-        K.UST_TABAN = asil["ust"]
+        K.ALT_SINIRLAR = asil["alt"]
 
     def m1():
         K.TABAN_YENI = 400
@@ -155,9 +160,13 @@ def mutantlar():
     def m6():
         K.yeni_konfigur = lambda konfigur: None
 
-    def m7():
-        K.UST_TABAN = 0
-    return [("M7 1050 alt siniri yok", m7, geri, "S3"),
+    def sinirsiz(esik):
+        def uygula():
+            K.ALT_SINIRLAR = tuple(c for c in asil["alt"] if c[0] != esik)
+        return uygula
+    return [("M7 1050 alt siniri yok", sinirsiz(700), geri, "S3"),
+            ("M8 1300 alt siniri yok", sinirsiz(1000), geri, "S13"),
+            ("M9 2640 alt siniri yok", sinirsiz(2200), geri, "S13"),
             ("M6 capa fiyatlari kuralsiz kalir", m6, geri, "S12"),("M1 taban 400", m1, geri, "S1"), ("M2 x1,5 yerine x1,4", m2, geri, "S2"),
             ("M3 yuvarlama asagi", m3, geri, "S2"), ("M4 parantezli ek dusurulur", m4, geri, "S6"),
             ("M5 tekrar korumasi kapali", m5, geri, "S9")]

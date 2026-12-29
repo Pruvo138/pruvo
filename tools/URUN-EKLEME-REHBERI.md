@@ -260,7 +260,7 @@ kontrol et.
 | Büyük/çok parçalı set (ör. alt gövde plaka seti) | 975–1800 TL (boyuta göre) |
 
 PLA fiyatı en az 450 TL'dir. Tablo dışı tutarı eski ölçekte düşünüp çevir: 300 altı → 450 ·
-300–699 ×1,5 · 700–999 ×1,3 (en az 1.050) · 1.000–2.199 ×1,2 · 2.200+ aynı (tam TL; kuralın tek kaynağı
+300–699 ×1,5 · 700–999 ×1,3 (en az 1.050) · 1.000–2.199 ×1,2 (en az 1.300) · 2.200+ aynı (en az 2.640; tam TL; kuralın tek kaynağı
 `tools/fiyat-dilim-kuru.py`). Bu tablo zaten çevrilmiştir, ikinci kez çarpma.
 Emin değilsen benzer mevcut ürünlere bak, mantıklı bir değer seç; Okan'a fiyat SORMA. Sonda:
 "N ürün eklendi. ✅" + atlananları (NC/aksesuar/kopya) tek satır özetle.
