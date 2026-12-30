@@ -876269,10 +876269,11 @@
     "id": "vw-caddy-2015-arka-tampon-eki-demiri-kapa",
     "kategori": "Otomobil",
     "marka": [
-      "Volkswagen"
+      "Volkswagen",
+      "Caddy"
     ],
     "baslik": "VW Caddy 2015 Arka Tampon Çeki Demiri Kapağı",
-    "aciklama": "Volkswagen Caddy 2015 model araçlarınızın arka tamponunda bulunan çeki demiri girişini kapatmak için özel tasarım üretim yedek parça.\n\nEksik veya kaybolan orijinal kapağınızın yerine estetik ve tam uyumlu bir çözüm sunar.\n\nMontajı oldukça pratiktir; tırnaklı yapısı sayesinde yerine kolayca oturtulur ve güvenli bir şekilde sabitlenir.",
+    "aciklama": "Volkswagen Caddy 2015 model araçlarınızın arka tamponunda bulunan çeki demiri girişini kapatmak için özel tasarım üretim yedek parça.\n\nEksik veya kaybolan orijinal kapağınızın yerine estetik ve tam uyumlu bir çözüm sunar.\n\nMontajı oldukça pratiktir; tırnaklı yapısı sayesinde yerine kolayca oturtulur ve güvenli bir şekilde sabitlenir.\n\nYaklaşık dış ölçüler: kapak çapı 40 mm, kapak kalınlığı 3 mm, tırnaklarla birlikte derinlik 13 mm. Arkasında 3 tırnak, kenarında küçük bir çentik bulunur.",
     "fiyat": "450 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/vw-caddy-2015-arka-tampon-eki-demiri-kapa-1.jpg",
@@ -876282,7 +876283,8 @@
     "altkategori": "Bagaj ve Taşıma",
     "uyum": [
       {
-        "marka": "Volkswagen"
+        "marka": "Volkswagen",
+        "model": "Caddy"
       }
     ]
   },
