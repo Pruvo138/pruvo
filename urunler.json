@@ -754123,9 +754123,22 @@
       "Duster"
     ],
     "baslik": "Dacia Duster radyo düğmesi",
-    "aciklama": "Dacia Duster için radyo kontrol düğmesi, araç içi kullanımda pratik bir yedek parçadır.\n- Radyo/teyp üzerindeki kontrol hissini yenilemek için kullanılır.\n- Özel tasarım üretimle hazırlanır; uyumluluk için ölçü ve form önemlidir.\n- Montajı genelde doğrudan yerine oturtma şeklindedir.\nYaklaşık dış ölçüler: 28 × 28 × 16 mm.",
+    "aciklama": "Dacia Duster için radyo kontrol düğmesi, araç içi kullanımda pratik bir yedek parçadır.\n- Radyo/teyp üzerindeki kontrol hissini yenilemek için kullanılır.\n- Özel tasarım üretimle hazırlanır; uyumluluk için ölçü ve form önemlidir.\n- Montajı genelde doğrudan yerine oturtma şeklindedir.\n- Görsellerdeki düğme Renault Symbol 2016 için, 6 mm çaplı ve düz kesiği 4,5 mm olan mile göre hazırlanmıştır; sipariş verirken aracınızı ve radyonuzun mil ölçüsünü yazın.\nYaklaşık dış ölçüler: 28 × 28 × 16 mm.",
     "fiyat": "450 TL",
     "gorseller": [
+      "https://media.pruvo3d.com/urunler/dacia-duster-radyo-d-mesi-siparis-1.jpg",
+      "https://media.pruvo3d.com/urunler/dacia-duster-radyo-d-mesi-siparis-2.jpg",
+      "https://media.pruvo3d.com/urunler/dacia-duster-radyo-d-mesi-siparis-3.jpg",
+      "https://media.pruvo3d.com/urunler/dacia-duster-radyo-d-mesi-siparis-4.jpg",
+      "https://media.pruvo3d.com/urunler/dacia-duster-radyo-d-mesi-siparis-5.jpg",
+      "https://media.pruvo3d.com/urunler/dacia-duster-radyo-d-mesi-siparis-6.jpg",
+      "https://media.pruvo3d.com/urunler/dacia-duster-radyo-d-mesi-siparis-tema-1.jpg",
+      "https://media.pruvo3d.com/urunler/dacia-duster-radyo-d-mesi-siparis-tema-2.jpg",
+      "https://media.pruvo3d.com/urunler/dacia-duster-radyo-d-mesi-siparis-tema-3.jpg",
+      "https://media.pruvo3d.com/urunler/dacia-duster-radyo-d-mesi-siparis-tema-4.jpg",
+      "https://media.pruvo3d.com/urunler/dacia-duster-radyo-d-mesi-siparis-tema-5.jpg",
+      "https://media.pruvo3d.com/urunler/dacia-duster-radyo-d-mesi-siparis-tema-6.jpg",
+      "https://media.pruvo3d.com/urunler/dacia-duster-radyo-d-mesi-siparis-tema-7.jpg",
       "https://media.pruvo3d.com/urunler/pr1702216-1.jpg",
       "https://media.pruvo3d.com/urunler/pr1702216-2.jpg",
       "https://media.pruvo3d.com/urunler/pr1702216-3.jpg",
@@ -754137,7 +754150,11 @@
         "marka": "Dacia",
         "model": "Duster"
       }
-    ]
+    ],
+    "reel": {
+      "mp4": "https://media.pruvo3d.com/videolar/dacia-duster-radyo-d-mesi-siparis-reel.mp4",
+      "poster": "https://media.pruvo3d.com/videolar/dacia-duster-radyo-d-mesi-siparis-reel.jpg"
+    }
   },
   {
     "id": "dacia-silecek-motoru-kapak-kapa",
