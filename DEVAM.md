@@ -8,7 +8,10 @@
 
 ## 🔁 1 Oca 2027 00:5x — AÇILIŞ (yeni hesap, devirsiz geçiş) · BU BLOK ESAS kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
 - **DEVIRSIZ_TOPLAMA** oturum=`6e45621c` deftere_gecen=0 kesilen=0 (31 Ara 17:56'da "bekleyen iş yok" ile bitti). Jeton SAYILDI (108 ∧ 1), basan ZeN 00:34. KraL'ın zamanlanmış rutini 0.
-- **SIRADAKİ TEK İŞ:** `kral/bakim-1oca` @ `60de44d6` (ağaç `.claude/worktrees/bakim-1oca`) testler yeşilse main'e. (68) denetim kapısı `deal` türünü lisans kolundan muaf sayar: Vectra düğmesinde `auto_sil` 1 → 0; dal inene dek `denetim-kapisi.py --uygula` KOŞMA. (72) `drive-tahliye.py` görsel arşivini de boşaltır ve payın toplamını basar (`pay_mb=76`, eşik 2048); yerel kopya 4.390 → 2 MB, silinen 0. İlk denetim iki açık buldu (joker ad, sembolik bağ), `6d09df03` kapattı; ikinci denetim eski bir sessiz atlamayı buldu, `60de44d6` kapattı. Uzak prova `53048532888` · SERİT B `53048536235`.
+- **SIRADAKİ TEK İŞ:** SIPARIS-28 yayını `53057550339` bitince D1 (`d1-sync.py --durum`) + `parite-test.js 300`, sonra ArTisT'e haber.
+- **1 Oca ANA DALDA (`97572602`, uçlar `60de44d6`):** (68) denetim kapısı `deal` türünü lisans kolundan muaf sayar: Vectra düğmesinde `auto_sil` 1 → 0. (72) `drive-tahliye.py` görsel arşivini de boşaltır, payın toplamını basar (`pay_mb`, eşik 2048); yerel kopya 4.390 → 2 MB, silinen 0. İki bağımsız denetim üç açık buldu, üçü de kapandı. Uzak prova `53048532888` ve SERİT B `53048536235` yeşil; dal ve ağaç kaldırıldı.
+- **1 Oca İTİLDİ:** SIPARIS-28 ofis sandalyesi tekerlek stoperi (`f56ae287`, 13 yeni görsel + video, 525 TL, ana sayfada ilk; kaynakta dayanağı olmayan "kaymaz, zemini çizmez" cümlesi çıkarıldı).
+- **MOTOR ORANI (1 Oca):** haiku 0 · sonnet 3 (2 denetim, 1 medya yükleme; ayrıca 1 durdurulan) · opus = ana oturum · modelsiz 0.
 - **Yanlış alarm:** `ford-havalandirma-kapagi` "küçük ölçekli" sözü yüzünden maket kuralına takılıyor; maket DEĞİL, silinmez.
 - **26–27 Ara blokları** arşivde "1 Oca 2027 00:5x — DEFTER TASIMASI", sha256 `2de8dd9c`. Kalan küçükler: `UZAK-PROVA-KIRILGANLIK-26ARA` · `ilan-tutari-mutasyon.py` M-B2 + M-D · R2'de sahipsiz 8 Berlingo görseli · `filament-test.py` ≈15 dk, 1,6 GB: aralıksız koşma · ana sayfa sırası `tools/uretilenler.json`.
 - **28 Ara CANLIDA (21:40 sayıldı):** 23 yeni araç parçası 23/23 (42.402 ürün), Vito W639, SIPARIS-18/19/20 sayfaları; yayın `52350828657` 7/7, D1 0 fark. İlk yayın (`52344894209`) vitrin testinin kart kopyasında `boy_etiketi` eksik diye durdu → `217e9102`. Fiyat provasında rastgele sipariş soneki "ASA" sahte kırmızısı kapandı (`09b691e9`). Gizli defter yazıcıları dosya iznini korur.
@@ -23,7 +26,7 @@
 - **31 Ara CANLIDA:** SIPARIS-27 Raymarine C90w düğmesi (`e30ced07`, 13 görsel + video, 750 TL, ana sayfada ilk); yayın `52977434907` 7/7, D1 birebir, parite 300/300.
 - 🔴 **BMW E21 iki plakası:** kaynakta tek dosya var, Sol/Sağ aynalamaya dayanıyor → ilk siparişte tarafı ÜRETİMDEN ÖNCE teyit et.
 - **Sırada (MaCiT):** 29 Ara 07:37 sorgu işi (dal `macit/is3-cults-29ara`). Sipariş sayfası işi SIPARIS-20 itibarıyla ArTisT, yazım + itiş KraL.
-- **Ağaçlar:** yalnız `bakim-1oca` (1 Oca).
+- **Ağaçlar:** yok (1 Oca).
 - **Küçük borçlar:** `yonlendirmeler.py` satır 77-78 "liste girilene dek 404" yorumu (ilk bakım dalında) · `mimar-agent-jev-test` `GEREKCE_SABLON` AttributeError (14 Ara kaydı, yeniden ölç) · 23 Ara WhatsApp kaydı arşivde: Okan'ın sözü beklenir, dokunma. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
 - **Kalıcı dersler:** fiyat/kargo yayınında ÖNCE sayfalar, SONRA sepet/ödeme · main/`urun-kuyruk` itişi depoda olmayan ürün görselinde DURUR · bağlam kapısında `RED_TUR = UYARI_TUR = None` satırını SİLME · dal ağacından commit/itiş ortak kancayı dal sürümüne çevirir, ardından ana klasörden `python3 tools/kanca-kur.py --tazele`. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
 - **Eski bloklar (13–25 Ara, 209 satır):** arşivde "26 Ara 2026 12:1x — DEFTER TASIMASI", sha256 `3d0398d5`. kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
