@@ -279218,9 +279218,20 @@
       "Audi"
     ],
     "baslik": "Audi Bagaj Sızdırmazlık Contası Bağlantı Parçası",
-    "aciklama": "Audi bagaj kapağı sızdırmazlık contasının küçük bağlantı/gerdirme parçası; orijinali kırıldığında conta yerinde durmaz hâle gelir.\n- Model dosyası: 1 dosya, 1 parça (38 × 38 × 10 mm)\n- Uyum: Audi; üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 38 × 38 × 10 mm.",
+    "aciklama": "Audi bagaj kapağındaki yuvarlak kablo deliğine oturan kablo geçişli conta (tapa). Kablo eğik deliğinden geçer, kenarındaki kanal sacı kavrar.\n- Model dosyası: 1 dosya, 1 parça (38 × 38 × 10 mm)\n- Uyum: eski model Audi; Audi A4 (B5) üzerinde kullanılmıştır, diğer modeller ve üretim yılı doğrulanamadı\n\nYaklaşık dış ölçüler: 38 × 38 × 10 mm.",
     "fiyat": "450 TL",
     "gorseller": [
+      "https://media.pruvo3d.com/urunler/audi-bagaj-s-zd-rmazl-k-contas-ba-lant-par-as-siparis-1.jpg",
+      "https://media.pruvo3d.com/urunler/audi-bagaj-s-zd-rmazl-k-contas-ba-lant-par-as-siparis-2.jpg",
+      "https://media.pruvo3d.com/urunler/audi-bagaj-s-zd-rmazl-k-contas-ba-lant-par-as-siparis-3.jpg",
+      "https://media.pruvo3d.com/urunler/audi-bagaj-s-zd-rmazl-k-contas-ba-lant-par-as-siparis-4.jpg",
+      "https://media.pruvo3d.com/urunler/audi-bagaj-s-zd-rmazl-k-contas-ba-lant-par-as-siparis-tema-1.jpg",
+      "https://media.pruvo3d.com/urunler/audi-bagaj-s-zd-rmazl-k-contas-ba-lant-par-as-siparis-tema-2.jpg",
+      "https://media.pruvo3d.com/urunler/audi-bagaj-s-zd-rmazl-k-contas-ba-lant-par-as-siparis-tema-3.jpg",
+      "https://media.pruvo3d.com/urunler/audi-bagaj-s-zd-rmazl-k-contas-ba-lant-par-as-siparis-tema-4.jpg",
+      "https://media.pruvo3d.com/urunler/audi-bagaj-s-zd-rmazl-k-contas-ba-lant-par-as-siparis-tema-5.jpg",
+      "https://media.pruvo3d.com/urunler/audi-bagaj-s-zd-rmazl-k-contas-ba-lant-par-as-siparis-tema-6.jpg",
+      "https://media.pruvo3d.com/urunler/audi-bagaj-s-zd-rmazl-k-contas-ba-lant-par-as-siparis-tema-7.jpg",
       "https://media.pruvo3d.com/urunler/th5397289-1.jpg"
     ],
     "lisans": {
@@ -279229,7 +279240,11 @@
     },
     "tavsiyeFilament": [
       "TPU"
-    ]
+    ],
+    "reel": {
+      "mp4": "https://media.pruvo3d.com/videolar/audi-bagaj-s-zd-rmazl-k-contas-ba-lant-par-as-siparis-reel.mp4",
+      "poster": "https://media.pruvo3d.com/videolar/audi-bagaj-s-zd-rmazl-k-contas-ba-lant-par-as-siparis-reel.jpg"
+    }
   },
   {
     "id": "audi-bardakl-k-p-kutusu-kapa",
