@@ -22,11 +22,13 @@ Vakalar:
   Y12 pay_mb baglamanin TAMAMINI sayar; kok disi dosya evict'e GITMEZ
   Y13 pay tavani asilinca kokler bos olsa da KIRMIZI rc=1
   Y14 arsiv yolundaki sembolik bag kok SAYILMAZ
+  Y15 okunamayan alt dizin sessizce atlanmaz -> OSError (main OLCULEMEDI basar)
 Mutantlar (izole kopyada, kaynak DEGISMEZ): M1 tavan karsilastirmasi ters -> Y3 KIRMIZI ·
   M2 yuklendi kontrolu atlanir -> Y2 KIRMIZI · M3 evict cagrisi silinince -> Y8 KIRMIZI ·
   M4 evict hata sayaci sifirlanir -> Y5/Y9 KIRMIZI (silinebilir davranis) ·
   M5 arsiv koku dusurulur -> Y10 KIRMIZI · M6 ad kiyasi kalkar -> Y10 KIRMIZI ·
   M9 sembolik bag izlenir -> Y14 KIRMIZI · M10 NFC indirgemesi kalkar -> Y10 KIRMIZI ·
+  M11 okunamayan dizin yutulur -> Y15 KIRMIZI ·
   M7 pay yalniz koklerden sayilir -> Y12 KIRMIZI · M8 pay tavani kalkar -> Y13 KIRMIZI.
   Mutant oldurulemezse test rc=1.
 """
@@ -55,7 +57,8 @@ MUTANTLAR = [
     ("M5-arsiv-dus", "Y10", "return [kok] + arsiv_kokleri(", "return [kok] or arsiv_kokleri("),
     ("M6-ad-kiyasi-yok", "Y10", 'if unicodedata.normalize("NFC", g.name) in adlar', "if True"),
     ("M9-bag-izlenir", "Y14", "follow_symlinks=False", "follow_symlinks=True"),
-    ("M10-nfc-yok", "Y10", 'unicodedata.normalize("NFC", g.name)', "g.name"),
+    ("M11-okunamayan-yutulur", "Y15", "onerror=_gezi_hatasi", "onerror=None"),
+    ("M10-nfc-yok","Y10", 'unicodedata.normalize("NFC", g.name)', "g.name"),
     ("M7-pay-yalniz-kok", "Y12", "tara([baglama_kok(kokler[0])])", "tara(kokler)"),
     ("M8-pay-tavani-yok", "Y13", "kirmizi = kirmizi or pay_asti", "pass"),
 ]
@@ -224,6 +227,19 @@ def vakalar(mod):
         os.symlink(dis14, os.path.join(ust14, "pruvo"))
         kokler = mod.kokleri_turet(pruvo=pruvo14)
         s["Y14"] = (kokler == [os.path.dirname(pruvo14)], "kok=%d" % len(kokler))
+
+        # ---- Y15: okunamayan alt dizin EKSIK SAYIM uretmez, OSError yukselir ----
+        kok15 = os.path.join(kok_ust, "y15", "GoogleDrive-x", "Ortak Drive'lar", "PRUVO")
+        kilitli = os.path.join(kok15, "Pruvo", "kilitli")
+        dolu_yaz(os.path.join(kilitli, "k.bin"), 64 * 1024)
+        os.chmod(kilitli, 0)
+        try:
+            satir, _ = mod.calistir([kok15], kuru=True, yuklendi_fn=sd.yuklendi, evict_fn=sd.evict)
+            s["Y15"] = (False, "hata yukselmedi: " + satir)
+        except PermissionError as h:
+            s["Y15"] = (True, type(h).__name__)
+        finally:
+            os.chmod(kilitli, 0o700)
 
         # ---- Y12 + Y13: pay toplami = baglamanin TAMAMI; kok disi dosya SAYILIR, evict'e GITMEZ ----
         ortak = os.path.join(kok_ust, "y12", "GoogleDrive-x", "Ortak Drive'lar", "PRUVO")

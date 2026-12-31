@@ -78,11 +78,18 @@ def baglama_kok(kok):
     return os.path.dirname(os.path.dirname(kok))
 
 
+def _gezi_hatasi(hata):
+    """Okunamayan dizin EKSIK SAYIM demektir -> yukselt (main OLCULEMEDI basar). Gezi surerken
+    silinen dizin hata degildir."""
+    if not isinstance(hata, FileNotFoundError):
+        raise hata
+
+
 def tara(kokler):
     """[(yol, yerel_bayt)] — yalniz duzenli dosyalar (symlink izlenmez). Erisim hatasi -> OSError."""
     dosyalar = []
     for kok in kokler:
-        for dizin, _, adlar in os.walk(kok):
+        for dizin, _, adlar in os.walk(kok, onerror=_gezi_hatasi):
             for ad in adlar:
                 yol = os.path.join(dizin, ad)
                 try:
