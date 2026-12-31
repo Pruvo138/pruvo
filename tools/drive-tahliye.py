@@ -12,26 +12,30 @@ KURALLAR:
   - Dosya SILINMEZ, TASINMAZ. Yalniz evict (Drive'daki asil dosya yerinde kalir).
   - Yuklenmemis (ya da yukleme durumu OKUNAMAYAN) dosyaya DOKUNULMAZ -> BEKLIYOR.
   - Kokler `drive_yolu`ndan TURETILIR (elle liste YOK): PRUVO Ortak Drive'inin koku
-    (`pruvo_dizini()`nin ustu = ".../Ortak Drive'lar/PRUVO"). Drive'im altina yazan PRUVO
-    araci YOK (7 Eki olcumu: tools/ altinda CloudStorage yazan 4 dosyanin hepsi Ortak
-    Drive'i hedefler) -> Okan'in kisisel Drive'im dizinlerine DOKUNULMAZ.
+    (`pruvo_dizini()`nin ustu = ".../Ortak Drive'lar/PRUVO") + AYNI baglamadaki PRUVO
+    gorsel arsivi (".../Drive'im/AryA Arsiv/pruvo"; 1 Oca 2027 olcumu: 4,3 GB yerelde
+    duruyordu, satir "2 MB YESIL" basiyordu). Drive'im altinda BASKA hicbir dizine
+    DOKUNULMAZ. Arsiv yoksa hata degildir; `kok=<n>` kac kokun sayildigini gosterir.
   - Kok yok / erisilemez -> `OLCULEMEDI` + rc=2 (asla sessiz yesil).
 
 CIKTI (tek satir):
   DRIVE_TAHLIYE yerel_once_mb=<n> yerel_sonra_mb=<n> evict=<n> bekliyor=<n> hata=<n>
-                tavan_mb=<T> HUKUM=YESIL|KIRMIZI
+                kok=<n> tavan_mb=<T> HUKUM=YESIL|KIRMIZI
   HUKUM=KIRMIZI <=> yerel_sonra > tavan ya da hata>0. rc: YESIL 0 · KIRMIZI 1 · OLCULEMEDI 2.
   `--kuru`: evict YAPILMAZ; `evict` alani "evict edilecek" sayisidir, yerel_sonra=yerel_once.
 
 Test: tools/drive-tahliye-test.py (sahte kok + enjekte yukleme/evict; gercek Drive'a dokunmaz).
 """
 import argparse
+import glob
 import os
 import sys
 
 TAVAN_MB = 500
 EVICT_DENEME = 3
 _MB = 1024 * 1024
+# Dizin adlari Turkce harf tasir ve diskte ayrik (NFD) yazilabilir -> harf yerine joker.
+ARSIV_DESENI = ("*Drive*", "AryA Ar*", "pruvo")
 _ARAC_DIZIN = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -42,12 +46,17 @@ def _drive_modul(ad):
     return __import__(ad)
 
 
-def kokleri_turet():
-    """PRUVO kokleri: [".../Ortak Drive'lar/PRUVO"] ya da [] (mount yok)."""
-    pruvo = _drive_modul("drive_yolu").pruvo_dizini(sessiz=True)   # .../PRUVO/Pruvo
+def kokleri_turet(pruvo=None):
+    """PRUVO kokleri: [".../Ortak Drive'lar/PRUVO", (varsa) ".../AryA Arsiv/pruvo"] ya da
+    [] (mount yok). `pruvo` yalniz testte enjekte edilir."""
+    if pruvo is None:
+        pruvo = _drive_modul("drive_yolu").pruvo_dizini(sessiz=True)   # .../PRUVO/Pruvo
     if not pruvo:
         return []
-    return [os.path.dirname(pruvo)]
+    kok = os.path.dirname(pruvo)
+    baglama = os.path.dirname(os.path.dirname(kok))
+    arsiv = glob.glob(os.path.join(glob.escape(baglama), *ARSIV_DESENI))
+    return [kok] + sorted(y for y in arsiv if os.path.isdir(y))
 
 
 def tara(kokler):
@@ -116,8 +125,9 @@ def calistir(kokler, tavan_mb=TAVAN_MB, kuru=False, yuklendi_fn=None, evict_fn=N
 
     kirmizi = sonra > tavan_mb * _MB or hata > 0
     satir = ("DRIVE_TAHLIYE yerel_once_mb=%d yerel_sonra_mb=%d evict=%d bekliyor=%d hata=%d "
-             "tavan_mb=%d HUKUM=%s" % (round(once / _MB), round(sonra / _MB), evict_n, bekliyor,
-                                       hata, tavan_mb, "KIRMIZI" if kirmizi else "YESIL"))
+             "kok=%d tavan_mb=%d HUKUM=%s" % (
+                 round(once / _MB), round(sonra / _MB), evict_n, bekliyor, hata,
+                 len(kokler), tavan_mb, "KIRMIZI" if kirmizi else "YESIL"))
     return satir, (1 if kirmizi else 0)
 
 

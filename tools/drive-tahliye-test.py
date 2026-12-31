@@ -17,9 +17,12 @@ Vakalar:
   Y7 --kuru → evict YAPILMAZ, sayilir
   Y8 evict ZORUNLU (9 Eki 2026): bayraksiz kosumda evict CAGRILIR (sayaç=N)
   Y9 evict 3x hata + kaynak SILINMEZ (Y5 ile ayni davranis, ayri vaka: sayaç=3 + dosya yerinde)
+  Y10 kokler: Ortak Drive + PRUVO gorsel arsivi sayilir, Drive'im altindaki BASKA dizin sayilmaz
+  Y11 arsiv dizini yoksa yalniz Ortak Drive koku (hata degil)
 Mutantlar (izole kopyada, kaynak DEGISMEZ): M1 tavan karsilastirmasi ters -> Y3 KIRMIZI ·
   M2 yuklendi kontrolu atlanir -> Y2 KIRMIZI · M3 evict cagrisi silinince -> Y8 KIRMIZI ·
-  M4 evict hata sayaci sifirlanir -> Y5/Y9 KIRMIZI (silinebilir davranis).
+  M4 evict hata sayaci sifirlanir -> Y5/Y9 KIRMIZI (silinebilir davranis) ·
+  M5 arsiv koku dusurulur -> Y10 KIRMIZI · M6 desen Drive'im'in tamamina genisler -> Y10 KIRMIZI.
   Mutant oldurulemezse test rc=1.
 """
 import importlib.util
@@ -44,6 +47,8 @@ MUTANTLAR = [
     # (9 Eki 2026) evict hata sayaci sifirlanir (hata = 0 yapilirsa Y5/Y9 YESIL
     # olur, hata>0 sartini kirariz).
     ("M4-hata-sifirla", "Y5", "hata = len(kalan)", "hata = 0  # MUTANT: hata sayaci sifirlandi"),
+    ("M5-arsiv-dus", "Y10", "return [kok] + sorted(", "return [kok] or sorted("),
+    ("M6-desen-genis", "Y10", '"AryA Ar*", "pruvo")', '"*", "*")'),
 ]
 
 
@@ -181,6 +186,21 @@ def vakalar(mod):
         s["Y9"] = (rc == 1 and "HUKUM=KIRMIZI" in satir and " hata=1 " in satir
                    and sd9.cagri.count(i) == 3 and os.path.exists(i)
                    and os.path.getsize(i) == 64 * 1024, satir)
+
+        # ---- Y10 + Y11: kok turetme (sahte baglama; gercek Drive'a bakilmaz) ----
+        bag = os.path.join(kok_ust, "y10", "GoogleDrive-x")
+        pruvo = os.path.join(bag, "Ortak Drive'lar", "PRUVO", "Pruvo")
+        surucu = os.path.join(bag, "Drive'\u0131m")
+        arsiv = os.path.join(surucu, "AryA Ars\u0327iv", "pruvo")          # NFD yazim
+        for d in (pruvo, arsiv, os.path.join(surucu, "AryA Ars\u0327iv", "faralya"),
+                  os.path.join(surucu, "Kisisel", "pruvo")):
+            os.makedirs(d)
+        kokler = mod.kokleri_turet(pruvo=pruvo)
+        s["Y10"] = (len(kokler) == 2 and os.path.samefile(kokler[0], os.path.dirname(pruvo))
+                    and os.path.samefile(kokler[1], arsiv), "kok=%d" % len(kokler))
+        pruvo11 = os.path.join(kok_ust, "y11", "GoogleDrive-x", "Ortak Drive'lar", "PRUVO", "Pruvo")
+        os.makedirs(pruvo11)
+        s["Y11"] = (mod.kokleri_turet(pruvo=pruvo11) == [os.path.dirname(pruvo11)], "arsiv yok")
     finally:
         shutil.rmtree(kok_ust, ignore_errors=True)
     return s

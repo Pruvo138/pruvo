@@ -750,6 +750,18 @@ def _satin_alma(kayit):
     return isinstance(kayit, dict) and kayit.get("tur") == "satin-alma"
 
 
+# Tasarimciyla siparis basina odemeli anlasma (`tur: "deal"`): parasi odenir, gizli kayitta
+# `lisans` alani TASIMAZ -> LISANS kolundan muaf (YALNIZ lisans; olcu kolu degismez).
+# 1 Oca 2027 olcumu: 987 kayit, 987'sinde `lisans` bos; muafiyet yokken yeniden denetlenen
+# kayit "lisans kaydi yok" -> auto_sil raporlaniyordu. Atif kolu ayni turu zaten ucretli
+# sayar (_ATIF_UCRETLI_TUR).
+ODENEN_ANLASMA_TURLERI = {"deal"}
+
+
+def _odenen_anlasma(kayit):
+    return isinstance(kayit, dict) and str(kayit.get("tur") or "").strip() in ODENEN_ANLASMA_TURLERI
+
+
 # Ozgun/kendi tasarimimiz: IP bizde -> LISANS kolundan muaf (YALNIZ lisans; olcu kolu degismez).
 # 31 Eki olcumu: gizli defterde bu turde `lisans` BOS 34 kayit (Skan Art serisi 16 dahil) —
 # muafiyet yokken degisen/yeni parti olarak denetlenince "lisans kaydi yok" -> auto_sil
@@ -927,7 +939,8 @@ def kapi_lisans(urun, kayit):
     natif-bicim saklayan bir adaptorse (MakerWorld/Cults3D/MyMiniFactory) o platformun satilabilir()'i
     HAM string'e uygulanir, degilse (Printables/Thingiverse/bilinmeyen) lisans_kisaltma() ->
     pr.satilabilir() yolu kullanilir (bkz _kaynak_satilabilir_fn). Her iki yol da FAIL-CLOSED."""
-    if _satin_alma(kayit) or _kendi_urunumuz(urun, kayit) or _ozgun_tasarim(kayit):
+    if (_satin_alma(kayit) or _odenen_anlasma(kayit) or _kendi_urunumuz(urun, kayit)
+            or _ozgun_tasarim(kayit)):
         return None, ""
     ham = _lisans_ham(kayit)
     if not ham or not str(ham).strip():
