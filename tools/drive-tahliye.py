@@ -30,16 +30,18 @@ CIKTI (tek satir):
 Test: tools/drive-tahliye-test.py (sahte kok + enjekte yukleme/evict; gercek Drive'a dokunmaz).
 """
 import argparse
-import glob
 import os
 import sys
+import unicodedata
 
 TAVAN_MB = 500
 PAY_TAVAN_MB = 2048
 EVICT_DENEME = 3
 _MB = 1024 * 1024
-# Dizin adlari Turkce harf tasir ve diskte ayrik (NFD) yazilabilir -> harf yerine joker.
-ARSIV_DESENI = ("*Drive*", "AryA Ar*", "pruvo")
+# Baglamadan arsive giden yol: her basamakta KABUL EDILEN adlar, BIREBIR (joker YOK — joker
+# "Drive'im (eski)" ya da Ortak Drive'lar altindaki ayni adli dizini de evict'e sokuyordu).
+# Diskteki ad ayrik (NFD) yazilmis olabilir -> kiyas NFC'ye indirgenerek yapilir.
+ARSIV_YOLU = (("Drive'\u0131m", "My Drive"), ("AryA Ar\u015fiv",), ("pruvo",))
 _ARAC_DIZIN = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -58,8 +60,17 @@ def kokleri_turet(pruvo=None):
     if not pruvo:
         return []
     kok = os.path.dirname(pruvo)
-    arsiv = glob.glob(os.path.join(glob.escape(baglama_kok(kok)), *ARSIV_DESENI))
-    return [kok] + sorted(y for y in arsiv if os.path.isdir(y))
+    return [kok] + arsiv_kokleri(baglama_kok(kok))
+
+
+def arsiv_kokleri(baglama):
+    """Baglamadaki PRUVO gorsel arsivi ([] = yok). Sembolik bag HICBIR basamakta izlenmez."""
+    dizinler = [baglama]
+    for adlar in ARSIV_YOLU:
+        dizinler = [g.path for ust in dizinler for g in os.scandir(ust)
+                    if unicodedata.normalize("NFC", g.name) in adlar
+                    and g.is_dir(follow_symlinks=False)]
+    return sorted(dizinler)
 
 
 def baglama_kok(kok):

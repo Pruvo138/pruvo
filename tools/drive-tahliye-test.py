@@ -21,10 +21,12 @@ Vakalar:
   Y11 arsiv dizini yoksa yalniz Ortak Drive koku (hata degil)
   Y12 pay_mb baglamanin TAMAMINI sayar; kok disi dosya evict'e GITMEZ
   Y13 pay tavani asilinca kokler bos olsa da KIRMIZI rc=1
+  Y14 arsiv yolundaki sembolik bag kok SAYILMAZ
 Mutantlar (izole kopyada, kaynak DEGISMEZ): M1 tavan karsilastirmasi ters -> Y3 KIRMIZI ·
   M2 yuklendi kontrolu atlanir -> Y2 KIRMIZI · M3 evict cagrisi silinince -> Y8 KIRMIZI ·
   M4 evict hata sayaci sifirlanir -> Y5/Y9 KIRMIZI (silinebilir davranis) ·
-  M5 arsiv koku dusurulur -> Y10 KIRMIZI · M6 desen Drive'im'in tamamina genisler -> Y10 KIRMIZI ·
+  M5 arsiv koku dusurulur -> Y10 KIRMIZI · M6 ad kiyasi kalkar -> Y10 KIRMIZI ·
+  M9 sembolik bag izlenir -> Y14 KIRMIZI · M10 NFC indirgemesi kalkar -> Y10 KIRMIZI ·
   M7 pay yalniz koklerden sayilir -> Y12 KIRMIZI · M8 pay tavani kalkar -> Y13 KIRMIZI.
   Mutant oldurulemezse test rc=1.
 """
@@ -50,8 +52,10 @@ MUTANTLAR = [
     # (9 Eki 2026) evict hata sayaci sifirlanir (hata = 0 yapilirsa Y5/Y9 YESIL
     # olur, hata>0 sartini kirariz).
     ("M4-hata-sifirla", "Y5", "hata = len(kalan)", "hata = 0  # MUTANT: hata sayaci sifirlandi"),
-    ("M5-arsiv-dus", "Y10", "return [kok] + sorted(", "return [kok] or sorted("),
-    ("M6-desen-genis", "Y10", '"AryA Ar*", "pruvo")', '"*", "*")'),
+    ("M5-arsiv-dus", "Y10", "return [kok] + arsiv_kokleri(", "return [kok] or arsiv_kokleri("),
+    ("M6-ad-kiyasi-yok", "Y10", 'if unicodedata.normalize("NFC", g.name) in adlar', "if True"),
+    ("M9-bag-izlenir", "Y14", "follow_symlinks=False", "follow_symlinks=True"),
+    ("M10-nfc-yok", "Y10", 'unicodedata.normalize("NFC", g.name)', "g.name"),
     ("M7-pay-yalniz-kok", "Y12", "tara([baglama_kok(kokler[0])])", "tara(kokler)"),
     ("M8-pay-tavani-yok", "Y13", "kirmizi = kirmizi or pay_asti", "pass"),
 ]
@@ -198,7 +202,11 @@ def vakalar(mod):
         surucu = os.path.join(bag, "Drive'\u0131m")
         arsiv = os.path.join(surucu, "AryA Ars\u0327iv", "pruvo")          # NFD yazim
         for d in (pruvo, arsiv, os.path.join(surucu, "AryA Ars\u0327iv", "faralya"),
-                  os.path.join(surucu, "Kisisel", "pruvo")):
+                  os.path.join(surucu, "Kisisel", "pruvo"),
+                  # 1 Oca 2027 denetimi: joker desenin yakaladigi benzer adlar
+                  os.path.join(bag, "Drive'\u0131m (eski)", "AryA Ar\u015fiv", "pruvo"),
+                  os.path.join(surucu, "AryA Ar\u015fiv2", "pruvo"),
+                  os.path.join(bag, "Ortak Drive'lar", "AryA Ar\u015fiv", "pruvo")):
             os.makedirs(d)
         kokler = mod.kokleri_turet(pruvo=pruvo)
         s["Y10"] = (len(kokler) == 2 and os.path.samefile(kokler[0], os.path.dirname(pruvo))
@@ -206,6 +214,16 @@ def vakalar(mod):
         pruvo11 = os.path.join(kok_ust, "y11", "GoogleDrive-x", "Ortak Drive'lar", "PRUVO", "Pruvo")
         os.makedirs(pruvo11)
         s["Y11"] = (mod.kokleri_turet(pruvo=pruvo11) == [os.path.dirname(pruvo11)], "arsiv yok")
+
+        # ---- Y14: arsiv yolundaki sembolik bag izlenmez (hedef Drive DISINDA olabilir) ----
+        pruvo14 = os.path.join(kok_ust, "y14", "GoogleDrive-x", "Ortak Drive'lar", "PRUVO", "Pruvo")
+        ust14 = os.path.join(kok_ust, "y14", "GoogleDrive-x", "Drive'\u0131m", "AryA Ar\u015fiv")
+        dis14 = os.path.join(kok_ust, "y14", "disarisi")
+        for d in (pruvo14, ust14, dis14):
+            os.makedirs(d)
+        os.symlink(dis14, os.path.join(ust14, "pruvo"))
+        kokler = mod.kokleri_turet(pruvo=pruvo14)
+        s["Y14"] = (kokler == [os.path.dirname(pruvo14)], "kok=%d" % len(kokler))
 
         # ---- Y12 + Y13: pay toplami = baglamanin TAMAMI; kok disi dosya SAYILIR, evict'e GITMEZ ----
         ortak = os.path.join(kok_ust, "y12", "GoogleDrive-x", "Ortak Drive'lar", "PRUVO")
