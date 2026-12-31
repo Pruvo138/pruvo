@@ -19,10 +19,13 @@ Vakalar:
   Y9 evict 3x hata + kaynak SILINMEZ (Y5 ile ayni davranis, ayri vaka: sayaç=3 + dosya yerinde)
   Y10 kokler: Ortak Drive + PRUVO gorsel arsivi sayilir, Drive'im altindaki BASKA dizin sayilmaz
   Y11 arsiv dizini yoksa yalniz Ortak Drive koku (hata degil)
+  Y12 pay_mb baglamanin TAMAMINI sayar; kok disi dosya evict'e GITMEZ
+  Y13 pay tavani asilinca kokler bos olsa da KIRMIZI rc=1
 Mutantlar (izole kopyada, kaynak DEGISMEZ): M1 tavan karsilastirmasi ters -> Y3 KIRMIZI ·
   M2 yuklendi kontrolu atlanir -> Y2 KIRMIZI · M3 evict cagrisi silinince -> Y8 KIRMIZI ·
   M4 evict hata sayaci sifirlanir -> Y5/Y9 KIRMIZI (silinebilir davranis) ·
-  M5 arsiv koku dusurulur -> Y10 KIRMIZI · M6 desen Drive'im'in tamamina genisler -> Y10 KIRMIZI.
+  M5 arsiv koku dusurulur -> Y10 KIRMIZI · M6 desen Drive'im'in tamamina genisler -> Y10 KIRMIZI ·
+  M7 pay yalniz koklerden sayilir -> Y12 KIRMIZI · M8 pay tavani kalkar -> Y13 KIRMIZI.
   Mutant oldurulemezse test rc=1.
 """
 import importlib.util
@@ -49,6 +52,8 @@ MUTANTLAR = [
     ("M4-hata-sifirla", "Y5", "hata = len(kalan)", "hata = 0  # MUTANT: hata sayaci sifirlandi"),
     ("M5-arsiv-dus", "Y10", "return [kok] + sorted(", "return [kok] or sorted("),
     ("M6-desen-genis", "Y10", '"AryA Ar*", "pruvo")', '"*", "*")'),
+    ("M7-pay-yalniz-kok", "Y12", "tara([baglama_kok(kokler[0])])", "tara(kokler)"),
+    ("M8-pay-tavani-yok", "Y13", "kirmizi = kirmizi or pay_asti", "pass"),
 ]
 
 
@@ -201,6 +206,22 @@ def vakalar(mod):
         pruvo11 = os.path.join(kok_ust, "y11", "GoogleDrive-x", "Ortak Drive'lar", "PRUVO", "Pruvo")
         os.makedirs(pruvo11)
         s["Y11"] = (mod.kokleri_turet(pruvo=pruvo11) == [os.path.dirname(pruvo11)], "arsiv yok")
+
+        # ---- Y12 + Y13: pay toplami = baglamanin TAMAMI; kok disi dosya SAYILIR, evict'e GITMEZ ----
+        ortak = os.path.join(kok_ust, "y12", "GoogleDrive-x", "Ortak Drive'lar", "PRUVO")
+        icerde = os.path.join(ortak, "Pruvo", "i.stl")
+        disarda = os.path.join(kok_ust, "y12", "GoogleDrive-x", "Drive'\u0131m", "Kisisel", "k.bin")
+        dolu_yaz(icerde, 2 * MB)
+        dolu_yaz(disarda, 3 * MB)
+        sd12 = SahteDrive(yuklu=[icerde, disarda])
+        satir, rc = mod.calistir([ortak], tavan_mb=500, yuklendi_fn=sd12.yuklendi,
+                                 evict_fn=sd12.evict, pay_tavan_mb=4)
+        s["Y12"] = (rc == 0 and " pay_mb=3 " in satir and "HUKUM=YESIL" in satir
+                    and sd12.cagri == [icerde] and bloklu(disarda), satir)
+        satir, rc = mod.calistir([ortak], tavan_mb=500, yuklendi_fn=sd12.yuklendi,
+                                 evict_fn=sd12.evict, pay_tavan_mb=1)
+        s["Y13"] = (rc == 1 and "HUKUM=KIRMIZI" in satir and "yerel_sonra_mb=0" in satir
+                    and bloklu(disarda), satir)
     finally:
         shutil.rmtree(kok_ust, ignore_errors=True)
     return s

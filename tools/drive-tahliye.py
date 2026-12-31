@@ -20,8 +20,11 @@ KURALLAR:
 
 CIKTI (tek satir):
   DRIVE_TAHLIYE yerel_once_mb=<n> yerel_sonra_mb=<n> evict=<n> bekliyor=<n> hata=<n>
-                kok=<n> tavan_mb=<T> HUKUM=YESIL|KIRMIZI
-  HUKUM=KIRMIZI <=> yerel_sonra > tavan ya da hata>0. rc: YESIL 0 · KIRMIZI 1 · OLCULEMEDI 2.
+                kok=<n> tavan_mb=<T> pay_mb=<n> pay_tavan_mb=<P> HUKUM=YESIL|KIRMIZI
+  `pay_mb` = Google baglamasinin TAMAMININ yerel boyutu (evict SONRASI; YALNIZ SAYILIR, kok
+  disi dosyaya dokunulmaz). Yeni bir yazici kok disina yazarsa burada gorunur (1 Oca 2027).
+  HUKUM=KIRMIZI <=> yerel_sonra > tavan ya da pay > pay tavani ya da hata>0.
+  rc: YESIL 0 · KIRMIZI 1 · OLCULEMEDI 2.
   `--kuru`: evict YAPILMAZ; `evict` alani "evict edilecek" sayisidir, yerel_sonra=yerel_once.
 
 Test: tools/drive-tahliye-test.py (sahte kok + enjekte yukleme/evict; gercek Drive'a dokunmaz).
@@ -32,6 +35,7 @@ import os
 import sys
 
 TAVAN_MB = 500
+PAY_TAVAN_MB = 2048
 EVICT_DENEME = 3
 _MB = 1024 * 1024
 # Dizin adlari Turkce harf tasir ve diskte ayrik (NFD) yazilabilir -> harf yerine joker.
@@ -54,9 +58,13 @@ def kokleri_turet(pruvo=None):
     if not pruvo:
         return []
     kok = os.path.dirname(pruvo)
-    baglama = os.path.dirname(os.path.dirname(kok))
-    arsiv = glob.glob(os.path.join(glob.escape(baglama), *ARSIV_DESENI))
+    arsiv = glob.glob(os.path.join(glob.escape(baglama_kok(kok)), *ARSIV_DESENI))
     return [kok] + sorted(y for y in arsiv if os.path.isdir(y))
+
+
+def baglama_kok(kok):
+    """".../GoogleDrive-<hesap>/Ortak Drive'lar/PRUVO" -> ".../GoogleDrive-<hesap>"."""
+    return os.path.dirname(os.path.dirname(kok))
 
 
 def tara(kokler):
@@ -87,8 +95,9 @@ def _yerel_toplam(yollar):
 
 
 def calistir(kokler, tavan_mb=TAVAN_MB, kuru=False, yuklendi_fn=None, evict_fn=None,
-             deneme=EVICT_DENEME):
-    """Doner: (satir, rc). `yuklendi_fn`/`evict_fn` TOPLU imzalidir: list[yol] -> list[sonuc]."""
+             deneme=EVICT_DENEME, pay_tavan_mb=PAY_TAVAN_MB):
+    """Doner: (satir, rc). `yuklendi_fn`/`evict_fn` TOPLU imzalidir: list[yol] -> list[sonuc].
+    Ilk kok daima Ortak Drive kokudur; pay toplami onun baglamasindan olculur."""
     if not kokler or not all(os.path.isdir(k) and os.access(k, os.R_OK | os.X_OK) for k in kokler):
         return ("DRIVE_TAHLIYE OLCULEMEDI kok_yok_ya_da_erisilemez tavan_mb=%d HUKUM=OLCULEMEDI"
                 % tavan_mb, 2)
@@ -123,11 +132,15 @@ def calistir(kokler, tavan_mb=TAVAN_MB, kuru=False, yuklendi_fn=None, evict_fn=N
         hata = len(kalan)
         sonra = _yerel_toplam([y for y, _ in dosyalar])
 
+    pay = sum(b for _, b in tara([baglama_kok(kokler[0])]))
+    pay_asti = pay > pay_tavan_mb * _MB
     kirmizi = sonra > tavan_mb * _MB or hata > 0
+    kirmizi = kirmizi or pay_asti
     satir = ("DRIVE_TAHLIYE yerel_once_mb=%d yerel_sonra_mb=%d evict=%d bekliyor=%d hata=%d "
-             "kok=%d tavan_mb=%d HUKUM=%s" % (
+             "kok=%d tavan_mb=%d pay_mb=%d pay_tavan_mb=%d HUKUM=%s" % (
                  round(once / _MB), round(sonra / _MB), evict_n, bekliyor, hata,
-                 len(kokler), tavan_mb, "KIRMIZI" if kirmizi else "YESIL"))
+                 len(kokler), tavan_mb, round(pay / _MB), pay_tavan_mb,
+                 "KIRMIZI" if kirmizi else "YESIL"))
     return satir, (1 if kirmizi else 0)
 
 
