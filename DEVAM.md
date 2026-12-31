@@ -23,6 +23,7 @@
 - **29–30 Ara CANLIDA:** SIPARIS-23 · SIPARIS-24 (`98fca1c6`) · Ford Focus takma bilgisi (`ee0e1812`) · SIPARIS-25 Dacia Duster radyo düğmesi (`84408add`, 17 görsel + video, ana sayfada ilk; sayfaya mil satırı eklendi).
 - **31 Ara CANLIDA:** akvaryum lambası standı adet satırı (`90da9ca3`, Okan "Evet, yaz") · SIPARIS-26 Audi bagaj kablo geçiş contası (`058731fe`, 12 görsel + video, açıklama kaynağa göre düzeltildi, ana sayfada ilk); yayın `52938854869` 7/7, D1 birebir, parite 300/300 (ilk koşular 429'a takıldı; uzun kontrol bitince koş).
 - **31 Ara FİYAT (`d61d3b00`, CANLIDA):** antrenman standı sallanma mekanizması 450 → 900 · hamster evi 600 → 800 · hamster tekerleği 675 → 850 TL. Dayanak Okan, TeKiN penceresi: 15:30 "bunu 900tl hamsterı 800tl", 15:31 "bunuda 850 yap" (tekerlek). Canlı: yayın `52965851146` 7/7, sayfa 3/3, ödeme hesabı PLA 3/3, D1 birebir, parite 300/300.
+- **31 Ara CANLIDA:** SIPARIS-27 Raymarine C90w düğmesi (`e30ced07`, 13 görsel + video, 750 TL, ana sayfada ilk); yayın `52977434907` 7/7, D1 birebir, parite 300/300.
 - 🔴 **BMW E21 iki plakası:** kaynakta tek dosya var, Sol/Sağ aynalamaya dayanıyor → ilk siparişte tarafı ÜRETİMDEN ÖNCE teyit et.
 - **Sırada (MaCiT):** 29 Ara 07:37 sorgu işi (dal `macit/is3-cults-29ara`). Sipariş sayfası işi SIPARIS-20 itibarıyla ArTisT, yazım + itiş KraL.
 - **Ağaçlar:** KraL'ın açık çalışma ağacı YOK (29 Ara 14:5x).
