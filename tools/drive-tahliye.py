@@ -12,15 +12,19 @@ KURALLAR:
   - Dosya SILINMEZ, TASINMAZ. Yalniz evict (Drive'daki asil dosya yerinde kalir).
   - Yuklenmemis (ya da yukleme durumu OKUNAMAYAN) dosyaya DOKUNULMAZ -> BEKLIYOR.
   - Kokler `drive_yolu`ndan TURETILIR (elle liste YOK): PRUVO Ortak Drive'inin koku
-    (`pruvo_dizini()`nin ustu = ".../Ortak Drive'lar/PRUVO"). Drive'im altina yazan PRUVO
-    araci YOK (7 Eki olcumu: tools/ altinda CloudStorage yazan 4 dosyanin hepsi Ortak
-    Drive'i hedefler) -> Okan'in kisisel Drive'im dizinlerine DOKUNULMAZ.
+    (`pruvo_dizini()`nin ustu = ".../Ortak Drive'lar/PRUVO") + AYNI baglamadaki PRUVO
+    gorsel arsivi (".../Drive'im/AryA Arsiv/pruvo"; 1 Oca 2027 olcumu: 4,3 GB yerelde
+    duruyordu, satir "2 MB YESIL" basiyordu). Drive'im altinda BASKA hicbir dizine
+    DOKUNULMAZ. Arsiv yoksa hata degildir; `kok=<n>` kac kokun sayildigini gosterir.
   - Kok yok / erisilemez -> `OLCULEMEDI` + rc=2 (asla sessiz yesil).
 
 CIKTI (tek satir):
   DRIVE_TAHLIYE yerel_once_mb=<n> yerel_sonra_mb=<n> evict=<n> bekliyor=<n> hata=<n>
-                tavan_mb=<T> HUKUM=YESIL|KIRMIZI
-  HUKUM=KIRMIZI <=> yerel_sonra > tavan ya da hata>0. rc: YESIL 0 · KIRMIZI 1 · OLCULEMEDI 2.
+                kok=<n> tavan_mb=<T> pay_mb=<n> pay_tavan_mb=<P> HUKUM=YESIL|KIRMIZI
+  `pay_mb` = Google baglamasinin TAMAMININ yerel boyutu (evict SONRASI; YALNIZ SAYILIR, kok
+  disi dosyaya dokunulmaz). Yeni bir yazici kok disina yazarsa burada gorunur (1 Oca 2027).
+  HUKUM=KIRMIZI <=> yerel_sonra > tavan ya da pay > pay tavani ya da hata>0.
+  rc: YESIL 0 · KIRMIZI 1 · OLCULEMEDI 2.
   `--kuru`: evict YAPILMAZ; `evict` alani "evict edilecek" sayisidir, yerel_sonra=yerel_once.
 
 Test: tools/drive-tahliye-test.py (sahte kok + enjekte yukleme/evict; gercek Drive'a dokunmaz).
@@ -28,10 +32,16 @@ Test: tools/drive-tahliye-test.py (sahte kok + enjekte yukleme/evict; gercek Dri
 import argparse
 import os
 import sys
+import unicodedata
 
 TAVAN_MB = 500
+PAY_TAVAN_MB = 2048
 EVICT_DENEME = 3
 _MB = 1024 * 1024
+# Baglamadan arsive giden yol: her basamakta KABUL EDILEN adlar, BIREBIR (joker YOK — joker
+# "Drive'im (eski)" ya da Ortak Drive'lar altindaki ayni adli dizini de evict'e sokuyordu).
+# Diskteki ad ayrik (NFD) yazilmis olabilir -> kiyas NFC'ye indirgenerek yapilir.
+ARSIV_YOLU = (("Drive'\u0131m", "My Drive"), ("AryA Ar\u015fiv",), ("pruvo",))
 _ARAC_DIZIN = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -42,19 +52,44 @@ def _drive_modul(ad):
     return __import__(ad)
 
 
-def kokleri_turet():
-    """PRUVO kokleri: [".../Ortak Drive'lar/PRUVO"] ya da [] (mount yok)."""
-    pruvo = _drive_modul("drive_yolu").pruvo_dizini(sessiz=True)   # .../PRUVO/Pruvo
+def kokleri_turet(pruvo=None):
+    """PRUVO kokleri: [".../Ortak Drive'lar/PRUVO", (varsa) ".../AryA Arsiv/pruvo"] ya da
+    [] (mount yok). `pruvo` yalniz testte enjekte edilir."""
+    if pruvo is None:
+        pruvo = _drive_modul("drive_yolu").pruvo_dizini(sessiz=True)   # .../PRUVO/Pruvo
     if not pruvo:
         return []
-    return [os.path.dirname(pruvo)]
+    kok = os.path.dirname(pruvo)
+    return [kok] + arsiv_kokleri(baglama_kok(kok))
+
+
+def arsiv_kokleri(baglama):
+    """Baglamadaki PRUVO gorsel arsivi ([] = yok). Sembolik bag HICBIR basamakta izlenmez."""
+    dizinler = [baglama]
+    for adlar in ARSIV_YOLU:
+        dizinler = [g.path for ust in dizinler for g in os.scandir(ust)
+                    if unicodedata.normalize("NFC", g.name) in adlar
+                    and g.is_dir(follow_symlinks=False)]
+    return sorted(dizinler)
+
+
+def baglama_kok(kok):
+    """".../GoogleDrive-<hesap>/Ortak Drive'lar/PRUVO" -> ".../GoogleDrive-<hesap>"."""
+    return os.path.dirname(os.path.dirname(kok))
+
+
+def _gezi_hatasi(hata):
+    """Okunamayan dizin EKSIK SAYIM demektir -> yukselt (main OLCULEMEDI basar). Gezi surerken
+    silinen dizin hata degildir."""
+    if not isinstance(hata, FileNotFoundError):
+        raise hata
 
 
 def tara(kokler):
     """[(yol, yerel_bayt)] — yalniz duzenli dosyalar (symlink izlenmez). Erisim hatasi -> OSError."""
     dosyalar = []
     for kok in kokler:
-        for dizin, _, adlar in os.walk(kok):
+        for dizin, _, adlar in os.walk(kok, onerror=_gezi_hatasi):
             for ad in adlar:
                 yol = os.path.join(dizin, ad)
                 try:
@@ -78,8 +113,9 @@ def _yerel_toplam(yollar):
 
 
 def calistir(kokler, tavan_mb=TAVAN_MB, kuru=False, yuklendi_fn=None, evict_fn=None,
-             deneme=EVICT_DENEME):
-    """Doner: (satir, rc). `yuklendi_fn`/`evict_fn` TOPLU imzalidir: list[yol] -> list[sonuc]."""
+             deneme=EVICT_DENEME, pay_tavan_mb=PAY_TAVAN_MB):
+    """Doner: (satir, rc). `yuklendi_fn`/`evict_fn` TOPLU imzalidir: list[yol] -> list[sonuc].
+    Ilk kok daima Ortak Drive kokudur; pay toplami onun baglamasindan olculur."""
     if not kokler or not all(os.path.isdir(k) and os.access(k, os.R_OK | os.X_OK) for k in kokler):
         return ("DRIVE_TAHLIYE OLCULEMEDI kok_yok_ya_da_erisilemez tavan_mb=%d HUKUM=OLCULEMEDI"
                 % tavan_mb, 2)
@@ -114,10 +150,15 @@ def calistir(kokler, tavan_mb=TAVAN_MB, kuru=False, yuklendi_fn=None, evict_fn=N
         hata = len(kalan)
         sonra = _yerel_toplam([y for y, _ in dosyalar])
 
+    pay = sum(b for _, b in tara([baglama_kok(kokler[0])]))
+    pay_asti = pay > pay_tavan_mb * _MB
     kirmizi = sonra > tavan_mb * _MB or hata > 0
+    kirmizi = kirmizi or pay_asti
     satir = ("DRIVE_TAHLIYE yerel_once_mb=%d yerel_sonra_mb=%d evict=%d bekliyor=%d hata=%d "
-             "tavan_mb=%d HUKUM=%s" % (round(once / _MB), round(sonra / _MB), evict_n, bekliyor,
-                                       hata, tavan_mb, "KIRMIZI" if kirmizi else "YESIL"))
+             "kok=%d tavan_mb=%d pay_mb=%d pay_tavan_mb=%d HUKUM=%s" % (
+                 round(once / _MB), round(sonra / _MB), evict_n, bekliyor, hata,
+                 len(kokler), tavan_mb, round(pay / _MB), pay_tavan_mb,
+                 "KIRMIZI" if kirmizi else "YESIL"))
     return satir, (1 if kirmizi else 0)
 
 

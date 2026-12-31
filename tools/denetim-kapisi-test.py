@@ -423,6 +423,17 @@ check("MW lisanssiz -> auto_sil (fail-closed)",
 # satin-alma / parametrik lisans kapisindan MUAF (kaynak MakerWorld olsa bile)
 check("MW ama satin-alma -> lisans MUAF",
       lis({"kaynak": "MakerWorld", "link": "https://makerworld.com/x", "tur": "satin-alma"}) is None)
+# siparis basina odemeli anlasma (tur=deal, `lisans` alani yok) lisans kapisindan MUAF
+check("tur=deal lisanssiz -> lisans MUAF",
+      lis({"kaynak": "Cults3D", "link": "cults3d:x", "tur": "deal"}) is None)
+check("tur=deal-benzeri lisanssiz -> auto_sil (yalniz tam esitlik)",
+      lis({"kaynak": "Cults3D", "link": "cults3d:x", "tur": "deal-benzeri"}) == "lisans")
+check("tur bos + lisanssiz Cults3D -> auto_sil (fail-closed korunur)",
+      lis({"kaynak": "Cults3D", "link": "cults3d:x", "tur": ""}) == "lisans")
+check("tur=deal OLCU kolundan muaf DEGIL (olcusuz Printables -> olcu)",
+      dk.kapi_olcu(urun("deal-olcu", "Deneme parcasi", aciklama="Olcu yazilmadi."),
+                   {"kaynak": "Printables", "link": "https://www.printables.com/x",
+                    "tur": "deal"})[0] == "olcu")
 
 
 # =============================================================================
