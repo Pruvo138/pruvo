@@ -39,8 +39,16 @@ def modul_yukle(isci_sh):
     return m
 
 
-def kosum(rid, ad, conc, dakika_once, dal="main", sha="a" * 40, durum="completed"):
-    t = dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=dakika_once)
+# Fikstür kayıtları "şimdi"den en çok 50 dk geridedir; UTC 00:00-00:50 arasında düne düşer ve
+# sınıflandırıcı onları (doğru olarak) bugünden saymaz → M1 sahte kırmızı (1 Oca 2027 00:08Z).
+def an_taban(simdi=None):
+    """Son bir saati AYNI UTC gününde kalan an: gece yarısından sonraki ilk saatte bir saat geri."""
+    simdi = simdi or dt.datetime.now(dt.timezone.utc)
+    return simdi if simdi.hour >= 1 else simdi - dt.timedelta(hours=1)
+
+
+def kosum(rid, ad, conc, dakika_once, dal="main", sha="a" * 40, durum="completed", an=None):
+    t = (an or an_taban()) - dt.timedelta(minutes=dakika_once)
     return {"databaseId": rid, "name": ad, "conclusion": conc, "status": durum,
             "headBranch": dal, "headSha": sha, "createdAt": t.strftime("%Y-%m-%dT%H:%M:%SZ")}
 
@@ -61,15 +69,16 @@ def main():
         if not hasattr(m, "mekanik_kol"):
             raise SystemExit(1)
         m.MEKANIK_LOG = td / "mekanik.log"
-        bugun = dt.datetime.now(dt.timezone.utc).date()
+        an = an_taban()
+        bugun = an.date()
 
         # Gerçek sınıflandırıcıdan satırlar: 101 CANLI (ardıl yok) · 202 KAPANDI · 303 CANLI+ARDIL SÜRÜYOR
         data = [
-            kosum(101, "Nöbet şeridi", "failure", 30),
-            kosum(202, "Build & deploy", "failure", 40),
-            kosum(203, "Build & deploy", "success", 20),
-            kosum(303, "Spec ifsasi", "failure", 50),
-            kosum(304, "Spec ifsasi", None, 5, durum="in_progress"),
+            kosum(101, "Nöbet şeridi", "failure", 30, an=an),
+            kosum(202, "Build & deploy", "failure", 40, an=an),
+            kosum(203, "Build & deploy", "success", 20, an=an),
+            kosum(303, "Spec ifsasi", "failure", 50, an=an),
+            kosum(304, "Spec ifsasi", None, 5, durum="in_progress", an=an),
         ]
         kirmizi, _h, canli_n, kapanan_n = m.kirmizi_siniflandir(data, bugun)
         blok = "\n".join(kirmizi)
@@ -77,6 +86,13 @@ def main():
         dogrula("M1 gercek satir bicimi ayristirilir: yalniz CANLI+ardili kosmayan aday",
                 [a[0] for a in adaylar] == ["101"],
                 "adaylar=%s canli_n=%d kapanan=%d\n%s" % (adaylar, canli_n, kapanan_n, blok))
+        gece = []
+        for dk in (0, 8, 49, 59, 60):
+            g = an_taban(dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc) + dt.timedelta(minutes=dk))
+            satirlar = m.kirmizi_siniflandir([kosum(101, "Nöbet şeridi", "failure", 50, an=g)], g.date())[0]
+            gece.append([a[0] for a in m.mekanik_adaylari("\n".join(satirlar))] == ["101"])
+        dogrula("M22 UTC gece yarisi: fikstur ayni gunde kalir (00:00 00:08 00:49 00:59 01:00)",
+                all(gece), str(gece))
 
         spec = td / "KraL-Tamirci-test.md"
         spec.write_text("# spec\n")
