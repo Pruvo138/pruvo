@@ -8,9 +8,9 @@
 
 ## 🔁 1 Oca 2027 00:5x — AÇILIŞ (yeni hesap, devirsiz geçiş) · BU BLOK ESAS kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
 - **DEVIRSIZ_TOPLAMA** oturum=`6e45621c` deftere_gecen=0 kesilen=0 (31 Ara 17:56'da "bekleyen iş yok" ile bitti). Jeton SAYILDI (108 ∧ 1), basan ZeN 00:34. KraL'ın zamanlanmış rutini 0.
-- **SIRADAKİ TEK İŞ:** SIPARIS-28 yayını `53057550339` bitince D1 (`d1-sync.py --durum`) + `parite-test.js 300`, sonra ArTisT'e haber.
+- **SIRADAKİ TEK İŞ:** SERİT B `53057550358` bitince yerel commit'leri it (sabah kolu testi + defter); açık başka iş yok.
 - **1 Oca ANA DALDA (`97572602`, uçlar `60de44d6`):** (68) denetim kapısı `deal` türünü lisans kolundan muaf sayar: Vectra düğmesinde `auto_sil` 1 → 0. (72) `drive-tahliye.py` görsel arşivini de boşaltır, payın toplamını basar (`pay_mb`, eşik 2048); yerel kopya 4.390 → 2 MB, silinen 0. İki bağımsız denetim üç açık buldu, üçü de kapandı. Uzak prova `53048532888` ve SERİT B `53048536235` yeşil; dal ve ağaç kaldırıldı.
-- **1 Oca İTİLDİ:** SIPARIS-28 ofis sandalyesi tekerlek stoperi (`f56ae287`, 13 yeni görsel + video, 525 TL, ana sayfada ilk; kaynakta dayanağı olmayan "kaymaz, zemini çizmez" cümlesi çıkarıldı).
+- **1 Oca CANLIDA:** SIPARIS-28 ofis sandalyesi tekerlek stoperi (`f56ae287`, 13 yeni görsel + video, 525 TL, ana sayfada ilk; kaynakta dayanağı olmayan "kaymaz, zemini çizmez" cümlesi çıkarıldı); yayın `53057550339` 7/7, D1 birebir, parite 300/300. Önceki SERİT B `53055607725` iki sahte kırmızı verdi: arama paritesi itişle aynı ana denk geldi (sonraki koşuda yeşil), sabah kolu testi UTC gece yarısına takıldı (M22 ile onarıldı).
 - **MOTOR ORANI (1 Oca):** haiku 0 · sonnet 3 (2 denetim, 1 medya yükleme; ayrıca 1 durdurulan) · opus = ana oturum · modelsiz 0.
 - **Yanlış alarm:** `ford-havalandirma-kapagi` "küçük ölçekli" sözü yüzünden maket kuralına takılıyor; maket DEĞİL, silinmez.
 - **26–27 Ara blokları** arşivde "1 Oca 2027 00:5x — DEFTER TASIMASI", sha256 `2de8dd9c`. Kalan küçükler: `UZAK-PROVA-KIRILGANLIK-26ARA` · `ilan-tutari-mutasyon.py` M-B2 + M-D · R2'de sahipsiz 8 Berlingo görseli · `filament-test.py` ≈15 dk, 1,6 GB: aralıksız koşma · ana sayfa sırası `tools/uretilenler.json`.
