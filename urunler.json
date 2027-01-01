@@ -803438,7 +803438,7 @@
       "Vectra C"
     ],
     "baslik": "Opel Vectra C Far Yıkama Kapağı",
-    "aciklama": "Opel Vectra C model araçlar için özel olarak üretilen far yıkama kapağıdır. Aracınızın ön tamponundaki far yıkama mekanizmasını dış etkenlerden korur ve estetik bütünlüğü yeniden sağlar.\n\n- Opel Vectra C tampon yapısıyla tam uyumludur.\n- Dayanıklı malzemeden özel tasarım olarak üretilmiştir.\n- Kolayca monte edilebilir ve boyanabilir yüzey yapısına sahiptir.\n\nYaklaşık dış ölçüler: 100 × 54 × 26 mm.",
+    "aciklama": "Opel Vectra C ön tamponundaki far yıkama yerini kapatan kapaktır. Kaybolan ya da kırılan kapağın yerine takılır.\n\n- Tırnak ya da klipsi yoktur; arka yüzü düzdür, dış mekâna uygun çift taraflı bant veya yapıştırıcıyla takılır (dahil değildir).\n- Takıldığında far yıkama fıskiyesinin önünü kapatır.\n- Fiyat bir adet içindir; sağ ve sol kapak birbirinin aynasıdır, tarafı seçin.\n- Kaynağında model yılı belirtilmemiştir; siparişten önce tampondaki kapak yerini ölçülerle karşılaştırın.\n- Boyanabilir.\n\nYaklaşık dış ölçüler: 100 × 54 × 26 mm, kalınlık 2,5 mm.",
     "fiyat": "525 TL",
     "gorseller": [
       "https://media.pruvo3d.com/urunler/opel-vectra-c-far-y-kama-kapa-1.jpg",
@@ -803451,7 +803451,18 @@
         "marka": "Opel",
         "model": "Vectra C"
       }
-    ]
+    ],
+    "boy_secenekleri": [
+      {
+        "etiket": "Sol",
+        "fark_tl": 0
+      },
+      {
+        "etiket": "Sağ",
+        "fark_tl": 0
+      }
+    ],
+    "boy_etiketi": "Taraf"
   },
   {
     "id": "opel-vectra-a-hoparl-r-adapt-r-165-mm",
