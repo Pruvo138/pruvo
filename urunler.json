@@ -876336,9 +876336,23 @@
       "Caddy"
     ],
     "baslik": "VW Caddy 2015 Arka Tampon Çeki Demiri Kapağı",
-    "aciklama": "Volkswagen Caddy 2015 model araçlarınızın arka tamponunda bulunan çeki demiri girişini kapatmak için özel tasarım üretim yedek parça.\n\nEksik veya kaybolan orijinal kapağınızın yerine estetik ve tam uyumlu bir çözüm sunar.\n\nMontajı oldukça pratiktir; tırnaklı yapısı sayesinde yerine kolayca oturtulur ve güvenli bir şekilde sabitlenir.\n\nYaklaşık dış ölçüler: kapak çapı 40 mm, kapak kalınlığı 3 mm, tırnaklarla birlikte derinlik 13 mm. Arkasında 3 tırnak, kenarında küçük bir çentik bulunur.",
+    "aciklama": "Volkswagen Caddy 2015 model araçlarınızın arka tamponunda bulunan çeki demiri girişini kapatmak için özel tasarım üretim yedek parça.\n\nEksik veya kaybolan orijinal kapağınızın yerine takılır.\n\nMontajı oldukça pratiktir; arkasındaki tırnaklarla tampondaki yerine oturtulur.\n\nSon üç görsel dışındaki görsellerde ve videoda kapak üç boyutlu çizim, araç ve tampon canlandırmadır.\n\nYaklaşık dış ölçüler: kapak çapı 40 mm, kapak kalınlığı 3 mm, tırnaklarla birlikte derinlik 13 mm. Arkasında 3 tırnak, kenarında küçük bir çentik bulunur.",
     "fiyat": "450 TL",
     "gorseller": [
+      "https://media.pruvo3d.com/urunler/vw-caddy-2015-arka-tampon-eki-demiri-kapa-siparis-1.jpg",
+      "https://media.pruvo3d.com/urunler/vw-caddy-2015-arka-tampon-eki-demiri-kapa-siparis-2.jpg",
+      "https://media.pruvo3d.com/urunler/vw-caddy-2015-arka-tampon-eki-demiri-kapa-siparis-3.jpg",
+      "https://media.pruvo3d.com/urunler/vw-caddy-2015-arka-tampon-eki-demiri-kapa-siparis-4.jpg",
+      "https://media.pruvo3d.com/urunler/vw-caddy-2015-arka-tampon-eki-demiri-kapa-siparis-5.jpg",
+      "https://media.pruvo3d.com/urunler/vw-caddy-2015-arka-tampon-eki-demiri-kapa-siparis-6.jpg",
+      "https://media.pruvo3d.com/urunler/vw-caddy-2015-arka-tampon-eki-demiri-kapa-siparis-7.jpg",
+      "https://media.pruvo3d.com/urunler/vw-caddy-2015-arka-tampon-eki-demiri-kapa-siparis-tema-1.jpg",
+      "https://media.pruvo3d.com/urunler/vw-caddy-2015-arka-tampon-eki-demiri-kapa-siparis-tema-2.jpg",
+      "https://media.pruvo3d.com/urunler/vw-caddy-2015-arka-tampon-eki-demiri-kapa-siparis-tema-3.jpg",
+      "https://media.pruvo3d.com/urunler/vw-caddy-2015-arka-tampon-eki-demiri-kapa-siparis-tema-4.jpg",
+      "https://media.pruvo3d.com/urunler/vw-caddy-2015-arka-tampon-eki-demiri-kapa-siparis-tema-5.jpg",
+      "https://media.pruvo3d.com/urunler/vw-caddy-2015-arka-tampon-eki-demiri-kapa-siparis-tema-6.jpg",
+      "https://media.pruvo3d.com/urunler/vw-caddy-2015-arka-tampon-eki-demiri-kapa-siparis-tema-7.jpg",
       "https://media.pruvo3d.com/urunler/vw-caddy-2015-arka-tampon-eki-demiri-kapa-1.jpg",
       "https://media.pruvo3d.com/urunler/vw-caddy-2015-arka-tampon-eki-demiri-kapa-2.jpg",
       "https://media.pruvo3d.com/urunler/vw-caddy-2015-arka-tampon-eki-demiri-kapa-3.jpg"
@@ -876349,7 +876363,11 @@
         "marka": "Volkswagen",
         "model": "Caddy"
       }
-    ]
+    ],
+    "reel": {
+      "mp4": "https://media.pruvo3d.com/videolar/vw-caddy-2015-arka-tampon-eki-demiri-kapa-siparis-reel.mp4",
+      "poster": "https://media.pruvo3d.com/videolar/vw-caddy-2015-arka-tampon-eki-demiri-kapa-siparis-reel.jpg"
+    }
   },
   {
     "id": "mercedes-w204-c-class-amg-arka-tampon-eki-demiri-kapa",
