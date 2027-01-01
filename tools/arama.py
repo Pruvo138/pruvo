@@ -923,7 +923,9 @@ UYUM_MARKA_IZINLI = frozenset({
     "Speeduino", "SsangYong", "Stihl", "Suzuki", "TMC", "Tesla", "Thermomix", "Tofaş",
     "Tohatsu", "Toyota", "Twin Disc", "Vespa", "Vetus", "Volkswagen", "Volvo",
     "Weinsberg", "Xbox", "Xiaomi", "Yamaha", "Yunteng", "Zelmer", "Zodiac", "Zontes",
-    # ── MIMAR ELIYLE EKLENEN (asagidaki UYUM_MARKA_MIMAR_EKI ile AYNI 125 jeton) ──
+    # ── MIMAR ELIYLE EKLENEN (asagidaki UYUM_MARKA_MIMAR_EKI ile AYNI 126 jeton) ──
+    # 28. tur (1 Oca 2027, TeKiN Logitech): `len(UYUM_MARKA_MIMAR_EKI)` 125 -> 126,
+    # `len(UYUM_MARKA_IZINLI)` 264 -> 265, FARK 139 SABIT.
     # 27. tur (22 Ara 2026, MaCiT Ferrari): `len(UYUM_MARKA_MIMAR_EKI)` 124 -> 125,
     # `len(UYUM_MARKA_IZINLI)` 263 -> 264, FARK 139 SABIT.
     # 26. tur (9 Ara 2026, TeKiN Wacaco): baslik BAYATTI (metin 66 diyordu; 20.-25. tur
@@ -1887,6 +1889,15 @@ UYUM_MARKA_IZINLI = frozenset({
     #   veri dalinda AYRI iner. Logo/amblem/duvar susu urunu bu jetonla ACILMAZ (yasak sinif,
     #   hasat filtresi ayri). FARK 139 SABIT. Kabul: `tools/sozluk27-marka-kabul-kapisi.py`.
     "Ferrari",
+    # 28. tur (1 Oca 2027) — TeKiN 17:42 talebi: Logitech C270 web kamerasini teleskoba
+    #   baglayan adaptorun `uyum[]`'u yazilamiyordu, cunku sozluk `Logitech`i kabul etmiyordu.
+    #   SINIF: `Logitech` web kamerasi / direksiyon seti CIHAZI ureticisi = EV SAHIBI, parca
+    #   ONA takilir -> UYUM (`GoPro`, `Insta360`, `Xbox` ile ayni sinif; urun Logitech mali
+    #   DEGIL -> URETICI degil). OLCULDU (main 42.465): `marka[]`'da 1 kayit
+    #   (`logitech-g29-suzuki-direksiyon-adaptoru`, [Suzuki, Logitech], `uyum[]` YOK),
+    #   `uyum[].marka`'da 0. TEK KELIME -> index.html BILESIK_MARKA aynasi GEREKMEZ.
+    #   FARK 139 SABIT. Kabul: `tools/sozluk28-marka-kabul-kapisi.py`.
+    "Logitech",
 })
 
 # 🔴 ONERI DISINDAN, MIMAR ONAYIYLA eklenen jetonlar. AYRI tutulmalari SART: budama
@@ -2008,6 +2019,9 @@ UYUM_MARKA_MIMAR_EKI = frozenset({
     # 27. tur (22 Ara 2026) — MaCiT Ferrari talebi. Gerekce UYUM_MARKA_IZINLI'nin 27. tur
     # basliginda yazili. TEKRAR EDILMEZ.
     "Ferrari",
+    # 28. tur (1 Oca 2027) — TeKiN Logitech talebi. Gerekce UYUM_MARKA_IZINLI'nin 28. tur
+    # basliginda yazili. TEKRAR EDILMEZ.
+    "Logitech",
 })
 
 # 🔴 REDDEDILEN ADAYLAR (2 Agu, mimar karari) — kayda geciyor ki bir sonraki tur ayni

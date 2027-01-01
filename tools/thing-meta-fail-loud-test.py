@@ -10,10 +10,13 @@ NE OLCER (uc eksen):
   C) geri doldurma kolu VAR OLANI EZMEZ (idempotent) ve haritalanamayan semayi
      UYDURMAZ, ADIYLA atlar.
 
-MUTANTLAR (3): her biri ilgili kolu OLDURUR; hayatta kalirsa test KIRMIZI yanar.
+MUTANTLAR (6): her biri ilgili kolu OLDURUR; hayatta kalirsa test KIRMIZI yanar.
   M1  loud arm -> `except Exception: pass`      (sessiz yutma geri gelir)
   M2  `sys.exit(1)` wiring silinir              (rc yalan soyler)
   M3  idempotens kapisi silinir                 (geri doldurma var olani ezer)
+  M4  engel rc wiring silinir                   (engel yine "0 dosya" gorunur)
+  M5  403 kodu taninmaz                         (govdesi izsiz engel kacar)
+  M6  tekrar denemede eski hukum silinmez       (kurtulan kosum ariza sanilir)
 
 IZOLASYON: canli govde ASLA mutasyona ugramaz. Her vaka, tools agacinin TEMP altina
 alinmis TAM KOPYASINDA kosar; mutant o KOPYANIN kaynagina yazilir. Fikstur koku
@@ -192,11 +195,104 @@ def vaka_d_geridoldurma_ezmez(tools_dizini):
     return bulgular
 
 
+# --- INDIRME ENGELI (1 Oca 2027): GERCEK __main__ + GERCEK images/stls, sahte `curl` + sahte API
+SAHTE_CURL = r"""#!/bin/sh
+# Sahte curl: url'ye gore govde yazar, -w kodunu basar. Aga CIKMAZ.
+url=""; out=""
+while [ $# -gt 0 ]; do
+  case "$1" in -o) out="$2"; shift;; -w|-A|-H) shift;; http*) url="$1";; esac; shift
+done
+case "$url" in
+  *engel-kare*) printf 'Forbidden' > "$out"; printf 403;;
+  *engel-stl*)  printf '<html><title>Just a moment...</title></html>' > "$out"; printf 200;;
+  *gecici-stl*) if [ -f "$SAYAC" ]; then cp "$SAGLAM_STL" "$out"; printf 200
+                else : > "$SAYAC"; printf 'slow down' > "$out"; printf 429; fi;;
+  *) printf 000;;
+esac
+"""
+SAGLAM_STL = "solid t\n" + "".join(
+    "facet normal 0 0 1\nouter loop\n%sendloop\nendfacet\n" % "".join("vertex %s\n" % v for v in u)
+    for u in (("0 0 0", "40 0 0", "0 30 0"), ("0 0 0", "40 0 0", "0 0 20"),
+              ("0 0 0", "0 30 0", "0 0 20"), ("40 0 0", "0 30 0", "0 0 20"))) + "endsolid t\n"
+
+
+def engel_kos(tools_dizini, tid, kareler, stller):
+    """Donen: (rc, stderr, meta | None). Gercek __main__ yolu kosar; yalniz HTTP API + curl sahte."""
+    kok = os.path.dirname(tools_dizini)
+    assert _tempte_mi(kok), "FIKSTUR KAPISI"
+    for d in ("bin", "tmp"):
+        os.makedirs(os.path.join(kok, d), exist_ok=True)
+    with open(os.path.join(kok, "bin", "curl"), "w", encoding="utf-8") as w:
+        w.write(SAHTE_CURL)
+    os.chmod(os.path.join(kok, "bin", "curl"), 0o755)
+    with open(os.path.join(kok, "saglam.stl"), "w", encoding="utf-8") as w:
+        w.write(SAGLAM_STL)
+    with open(os.path.join(kok, ".thingiverse-token"), "w", encoding="utf-8") as w:
+        w.write("sahte")
+    yanit = {"images": [{"sizes": [{"type": "display", "size": "large", "url": u}]} for u in kareler],
+             "files": [{"name": "p%d.stl" % i, "download_url": u} for i, u in enumerate(stller)],
+             "detay": THINGIVERSE_DETAIL}
+    surucu = os.path.join(tools_dizini, "_engel_surucu.py")
+    with open(surucu, "w", encoding="utf-8") as w:
+        w.write(
+            "import io, json, os, runpy, sys, time, urllib.request\n"
+            "T = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, T)\n"
+            "import drive_yolu; drive_yolu.stl_dizini = lambda *a, **k: None\n"
+            "Y = json.loads(%r)\n"
+            "def ac(istek, *a, **k):\n"
+            "    u = istek.full_url\n"
+            "    return io.BytesIO(json.dumps(Y.get(u.rsplit('/', 1)[-1], Y['detay'])).encode())\n"
+            "urllib.request.urlopen = ac; time.sleep = lambda s: None\n"
+            "sys.argv = ['thing-hazirla.py', %r]\n"
+            "runpy.run_path(os.path.join(T, 'thing-hazirla.py'), run_name='__main__')\n"
+            % (json.dumps(yanit), tid))
+    sayac = os.path.join(kok, "sayac")
+    if os.path.exists(sayac):
+        os.remove(sayac)
+    env = dict(os.environ, PATH=os.path.join(kok, "bin") + os.pathsep + os.environ.get("PATH", ""),
+               TMPDIR=os.path.join(kok, "tmp"), SAYAC=sayac, SAGLAM_STL=os.path.join(kok, "saglam.stl"))
+    r = subprocess.run([PY, surucu], capture_output=True, text=True, cwd=kok, env=env)
+    mp = os.path.join(kok, ".thing-cache", tid, "meta.json")
+    meta = json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else None
+    return r.returncode, r.stderr, meta
+
+
+def vaka_e_engel_acik_hata(tools_dizini):
+    """403 kare + bot dogrulama sayfasi STL -> rc=2, HAL=INDIRME-ENGELI, meta'da `engel`."""
+    rc, err, meta = engel_kos(tools_dizini, "4207148", ["https://x/engel-kare.jpg"],
+                              ["https://x/engel-stl"])
+    bulgular = []
+    if rc != 2:
+        bulgular.append("engelde rc=%d (beklenen 2): %s" % (rc, err.strip()[-200:]))
+    if "HAL=INDIRME-ENGELI id=4207148" not in err:
+        bulgular.append("stderr'de HAL=INDIRME-ENGELI yok")
+    if "gorsel HTTP 403" not in err or "STL HTTP 200 (just a moment)" not in err:
+        bulgular.append("sebep eksik: %r" % err.strip()[-200:])
+    if not (meta or {}).get("engel"):
+        bulgular.append("meta.json `engel` tasimiyor (cagiran nedeni goremez)")
+    return bulgular
+
+
+def vaka_f_gecici_engel_kurtulur(tools_dizini):
+    """Ilk istek 429, tekrar denemede STL iner -> ariza YOK: rc=0, `engel` YOK."""
+    rc, err, meta = engel_kos(tools_dizini, "4207149", [], ["https://x/gecici-stl"])
+    bulgular = []
+    if rc != 0:
+        bulgular.append("kurtulan kosumda rc=%d: %s" % (rc, err.strip()[-200:]))
+    if (meta or {}).get("stl_adet") != 1:
+        bulgular.append("STL sayilmadi: %r" % (meta or {}).get("stl_adet"))
+    if (meta or {}).get("engel"):
+        bulgular.append("kurtulan kosum `engel` tasiyor: %r" % meta["engel"])
+    return bulgular
+
+
 VAKALAR = [
     ("A yazim dususu GURULTULU", vaka_a_yazim_dususu_gurultulu),
     ("B saglikli kosum yesil", vaka_b_saglikli_kosum_yesil),
     ("C rc sozlesmesi (gercek __main__)", vaka_c_rc_sozlesmesi),
     ("D geri doldurma EZMEZ + sema durust", vaka_d_geridoldurma_ezmez),
+    ("E indirme engeli ACIK HATA", vaka_e_engel_acik_hata),
+    ("F gecici engel KURTULUR", vaka_f_gecici_engel_kurtulur),
 ]
 
 MUTANTLAR = [
@@ -219,6 +315,13 @@ MUTANTLAR = [
             rapor.append((tid, ATLA_VAR, "")); continue""",
      "        pass",
      "D geri doldurma EZMEZ + sema durust"),
+    ("M4 engel rc wiring silindi", "thing-hazirla.py",
+     "    if _ENGELLI:\n", "    if False:\n", "E indirme engeli ACIK HATA"),
+    ("M5 403 taninmaz", "thing-hazirla.py",
+     'ENGEL_KODLARI = ("403", "429", "503")', "ENGEL_KODLARI = ()", "E indirme engeli ACIK HATA"),
+    ("M6 eski hukum silinmez", "thing-hazirla.py",
+     '[s for s in _ENGEL.get(tid, []) if not s.startswith("STL ")]', "_ENGEL.get(tid, [])",
+     "F gecici engel KURTULUR"),
 ]
 
 

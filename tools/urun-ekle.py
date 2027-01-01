@@ -142,6 +142,8 @@ def process_one(tid):
         satilir, cc_tur = lisans_map(meta.get("lisans"))
         if not satilir:
             return {"id": tid, "durum": "ATLA: NC/Non-Commercial (satilamaz)", "lisans": meta.get("lisans")}
+        if meta.get("engel"):
+            return {"id": tid, "durum": "HATA: INDIRME ENGELI — %s (dosya yok DEGIL)" % meta["engel"]}
         if not meta.get("stl_adet"):
             return {"id": tid, "durum": "ATLA: STL indirilemedi (0 dosya)"}
         # ICERIK ADIMI — IKI BACAKLI (bkz tools/urun_icerik_det.py).

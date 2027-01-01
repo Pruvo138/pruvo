@@ -67,11 +67,36 @@ def api(url):
 
 
 def curl(url, out, bearer=False):
-    cmd = ["curl", "-sSL", "-A", "Mozilla/5.0"]
+    """Indirir, HTTP kodunu METIN doner ("000" = baglanti kurulamadi). Kod ATILMAZ:
+    403 govdesi de diske yazilir, cagiran onu engel_sebebi() ile tanir."""
+    cmd = ["curl", "-sSL", "-A", "Mozilla/5.0", "-w", "%{http_code}"]
     if bearer:
         cmd += ["-H", "Authorization: Bearer " + token()]
     cmd += [url, "-o", out]
-    subprocess.run(cmd, check=False)
+    r = subprocess.run(cmd, check=False, stdout=subprocess.PIPE)
+    return (r.stdout or b"").decode("ascii", "ignore").strip()[-3:] or "000"
+
+
+# 🔴 ENGEL ≠ "DOSYA YOK" (1 Oca 2027, 4207148 + 789015). Indirme ucu bot dogrulamasi
+# donunce arac "0 STL + 0 gorsel" deyip rc=0 ile bitiyordu: cagiran bunu "urunun dosyasi
+# yok" saniyordu. Arac dogrulamayi ASMAZ, yalniz ADIYLA bildirir.
+ENGEL_KODLARI = ("403", "429", "503")
+ENGEL_IZLERI = (b"just a moment", b"please wait", b"cf-browser-verification",
+                b"attention required", b"accessdenied")
+_ENGEL = {}     # thing id -> [sebep, ...] (main tuketir)
+_ENGELLI = []   # rc=2 verdiren id listesi
+
+
+def engel_sebebi(kod, yol):
+    """Indirme engellendiyse kisa sebep, degilse None."""
+    bas = b""
+    if os.path.exists(yol):
+        with open(yol, "rb") as f:
+            bas = f.read(4096).lower()
+    iz = next((i.decode() for i in ENGEL_IZLERI if i in bas), None)
+    if kod in ENGEL_KODLARI or iz:
+        return "HTTP %s%s" % (kod, " (%s)" % iz if iz else "")
+    return None
 
 
 def bbox(data):
@@ -125,7 +150,11 @@ def images(tid):
             url = im["sizes"][-1].get("url")
         if not url: continue
         raw = os.path.join(tempfile.gettempdir(), "th_%s_%d.raw" % (tid, len(saved) + 1))
-        curl(urllib.parse.quote(url, safe=":/?=&%"), raw)
+        kod = curl(urllib.parse.quote(url, safe=":/?=&%"), raw)
+        engel = engel_sebebi(kod, raw)
+        if engel:
+            _ENGEL.setdefault(tid, []).append("gorsel " + engel)
+            continue
         if not os.path.exists(raw) or os.path.getsize(raw) < 5000:
             continue
         jpg = os.path.join(outdir, "g%d.jpg" % (len(saved) + 1))
@@ -146,7 +175,12 @@ def _stls_once(tid, uidhint):
         if not n.lower().endswith(".stl"): continue
         nm = "%s--%s" % (uidhint, safe(n))
         tmp = os.path.join(tempfile.gettempdir(), nm)
-        curl(f["download_url"], tmp, bearer=True)
+        kod = curl(f["download_url"], tmp, bearer=True)
+        engel = engel_sebebi(kod, tmp)
+        if engel:
+            _ENGEL.setdefault(tid, []).append("STL " + engel)
+            print("   STL ENGEL:", n, "->", engel)
+            continue
         if not os.path.exists(tmp): continue
         data = open(tmp, "rb").read()
         # Indirilen dosya gercekten STL mi? HTML / Cloudflare "please wait" /
@@ -182,12 +216,14 @@ def stls(tid, uidhint):
     if cnt == 0:
         print("   STL: 0 dosya (rate-limit olabilir) -> 5sn sonra 1 kez tekrar deneniyor")
         time.sleep(5)
+        _ENGEL[tid] = [s for s in _ENGEL.get(tid, []) if not s.startswith("STL ")]  # hukum SON denemenin
         bigdim, cnt = _stls_once(tid, uidhint)
     return bigdim, cnt
 
 
 def main(ids):
-    # rc SOZLESMESI (K400): rc=0 <=> istenen HER id icin meta.json diskte.
+    # rc SOZLESMESI (K400): rc=0 <=> istenen HER id icin meta.json diskte VE indirme engeli yok.
+    # rc=1 meta.json yazilamadi · rc=2 meta.json var ama gorsel ya da STL engel yuzunden SIFIR.
     # Bu listeye giren id, cagirana (urun-ekle.py) rc!=0 olarak bildirilir.
     basarisiz = []
     for tid in ids:
@@ -219,6 +255,10 @@ def main(ids):
                 "olcu_mm": [round(x) for x in dim] if dim else None, "stl_adet": cnt,
                 "gorseller": [os.path.basename(p) for p in imgs],
                 "baski": bi.baski_ipucu(t.get("description"))}
+        # Kismi engel (bir kare dustu, gerisi indi) ariza DEGIL; gorsel ya da STL SIFIRSA ariza.
+        engel = ", ".join(sorted(set(_ENGEL.pop(tid, [])))) if (not imgs or not cnt) else ""
+        if engel: _ENGELLI.append(tid)
+        if engel: meta["engel"] = engel
         # 🔴 FAIL-OPEN KAPATILDI (10 Eyl 2026, K400). Eski hal:
         #     try: json.dump(...)
         #     except Exception: pass
@@ -238,6 +278,11 @@ def main(ids):
             sys.stderr.write("=== %s === HATA: meta.json YAZILAMADI (%s: %s) -> %s\n"
                              % (tid, type(e).__name__, e, mp))
             basarisiz.append(tid)
+        if engel:
+            # meta.json yine yazilir (lisans/baslik elde), ama surec BASARILI sayilmaz: rc=2.
+            sys.stderr.write("=== %s === HATA: INDIRME ENGELI: %s — gorsel %d, STL %d indi; "
+                             "dosyanin yoklugu DEGIL, uc bot dogrulamasi istiyor\n"
+                             % (tid, engel, len(imgs), cnt))
         print()
     return basarisiz
 
@@ -249,3 +294,6 @@ if __name__ == "__main__":
     if _basarisiz:
         sys.stderr.write("HAL=META-YAZILAMADI id=%s\n" % ",".join(_basarisiz))
         sys.exit(1)
+    if _ENGELLI:
+        sys.stderr.write("HAL=INDIRME-ENGELI id=%s\n" % ",".join(_ENGELLI))
+        sys.exit(2)

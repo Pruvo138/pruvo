@@ -960,6 +960,11 @@ jobs:
       - name: "Sozluk 27. tur marka kabul bataryasi (Ferrari)"
         run: python3 tools/sozluk27-marka-kabul-kapisi.py
 
+      # 28. tur kapali marka kumesi (Logitech; TeKiN 1 Oca): A1-A5 + KONTROL +
+      # M1/M2/KONTROL-MUTANT; `uyum[]` kaydi ayri iner -> A4 "varsa kanonik", A5 bellekte.
+      - name: "Sozluk 28. tur marka kabul bataryasi (Logitech)"
+        run: python3 tools/sozluk28-marka-kabul-kapisi.py
+
       # Homonim baslik kolu KAPALI (Mini, Rover, Alpine, Sigma; BaBa tik 188/196): H1-H5 +
       # M1 (liste bos) / M2 (Rover cikti) / KONTROL-MUTANT; sayfa = uyelik = arama, sayilar sabit.
       - name: "Homonim marka kabul bataryasi (Mini, Rover, Alpine, Sigma)"
