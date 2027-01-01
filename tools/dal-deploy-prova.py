@@ -7,9 +7,9 @@ deploy+yayin SKIPPED. Adim YALNIZ deploy.yml'de kosuyordu; "beklenen kirmizi -> 
 kurali SERIT B'yi okuyor, deploy.yml'de bloklayan ayni adimi okumuyordu.
 
 Bu arac `<agac>/.github/workflows/deploy.yml`'in `serit-a3` job'indan
-"Fotograftan ozel uretim kabul testi" adimi (DAHIL) ile "Serit derinlik olcumu" adimi (HARIC)
+"Reklam atif halkasi kapisi" adimi (DAHIL) ile "Serit derinlik olcumu" adimi (HARIC)
 ARASINDAKI adimlarin `run:` govdelerini AYNI AGACTA (cwd=<agac>) satir satir kosar.
-Ardindan `serit-a2` job'inin TUM adimlarini kosar (23 Ara 2026: `turnstile-kapisi.mjs` V9d
+Ardindan `serit-a2` ve `deploy: needs` icindeki diger serit job'larinin TUM adimlarini kosar (23 Ara 2026: `turnstile-kapisi.mjs` V9d
 yalniz orada kosuyordu, Pages `51187066974` dustu, yayin ~1 sa 45 dk gecikti). Paket kurulumu
 (`pip install`/`npm ci`) makineye yazar -> KOSULMADI sebep=kurulum.
 Adim/komut listesi ELLE YAZILMAZ — her kosumda deploy.yml'den TURETILIR.
@@ -42,7 +42,7 @@ import time
 JOB = "serit-a3"
 JOB_A2 = "serit-a2"
 KURULUM = re.compile(r"^(python3? -m )?pip3? install\b|^npm (ci|install)\b")
-CAPA_BAS = "Fotograftan ozel uretim kabul testi"
+CAPA_BAS = "Reklam atif halkasi kapisi"
 CAPA_SON = "Serit derinlik olcumu"
 IS_AKISI = os.path.join(".github", "workflows", "deploy.yml")
 KOMUT_ZAMAN_ASIMI = 1800
@@ -222,6 +222,18 @@ def a2_turet(adimlar):
     return [a for a in adimlar if a["run"] is not None]
 
 
+def ek_seritler(agac):
+    """`deploy: needs` icindeki diger `serit-*` job'lari (1 Oca 2027: uzun testler a5/a6'ya ayrildi).
+
+    Liste elle yazilmaz; `needs` satirindan turetilir. Satir okunamazsa None (OLCULEMEDI)."""
+    with open(os.path.join(agac, IS_AKISI), encoding="utf-8") as f:
+        m = re.search(r"^  deploy:\n(?:(?:    .*|\s*|  #.*)\n)*?    needs:\s*\[([^\]]*)\]", f.read(), re.M)
+    if not m:
+        return None
+    return [j for j in (x.strip() for x in m.group(1).split(","))
+            if j.startswith("serit-") and j not in (JOB, JOB_A2)]
+
+
 def ozet_imza(a):
     return hashlib.sha1(repr(sorted(a.items())).encode("utf-8")).hexdigest()[:12]
 
@@ -290,6 +302,14 @@ def main():
     a2, sebep = adimlari_oku(agac, a.ayristirici, JOB_A2)
     if not a2 or not a2_turet(a2):
         _cik("DAL_PROVA=OLCULEMEDI sebep=a2-%s" % (sebep or "bos"), 2)
+    ekler = ek_seritler(agac)
+    if ekler is None:
+        _cik("DAL_PROVA=OLCULEMEDI sebep=needs-okunamadi", 2)
+    for ek in ekler:
+        ek_adim, sebep = adimlari_oku(agac, a.ayristirici, ek)
+        if ek_adim is None:
+            _cik("DAL_PROVA=OLCULEMEDI sebep=%s-%s" % (ek, sebep), 2)
+        a2 = a2 + ek_adim
     if a.liste and a.tum:
         adimlar = adimlar + a2
         for x in adimlar:
@@ -314,7 +334,7 @@ def main():
 
     kosulan, kirmizi, olculemedi, kosulmadi = 0, [], 0, 0
     print("DAL_PROVA_ARALIK adim=%d job=%s:%d+%s:%d agac=%s"
-          % (len(aralik), JOB, a3_adet, JOB_A2, len(aralik) - a3_adet, agac), flush=True)
+          % (len(aralik), JOB, a3_adet, "+".join([JOB_A2] + ekler), len(aralik) - a3_adet, agac), flush=True)
     for no, adim in enumerate(aralik, 1):
         ad = adim["name"]
         if any(h in ad for h in a.haric):

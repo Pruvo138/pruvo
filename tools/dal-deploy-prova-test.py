@@ -11,8 +11,9 @@ Vakalar:
   (A) adim agaci kirletir -> AGAC_KIRLETILDI + rc 1
   (A2) serit-a2 adimi kirmizi -> KIRMIZI (23 Ara vakasi) · kurulum adimi KOSULMAZ ·
       serit-a2 job'i yok -> OLCULEMEDI
+  (EK) `deploy: needs` icindeki ek serit (serit-a5) adimi kirmizi -> KIRMIZI · job yoksa OLCULEMEDI
   (P) PyYAML ve satir ayristiricisi AYNI adim listesini verir (fikstur + GERCEK deploy.yml)
-  (G) GERCEK deploy.yml'den turetilen liste "Fotograftan ozel uretim kabul testi" ile baslar, >=10 adim
+  (G) GERCEK deploy.yml'den turetilen liste "Reklam atif halkasi kapisi" ile baslar, foto adimini icerir, >=10 adim
 MUTANTLAR (izole kopyada; canli araca ASLA yazilmaz): turetme bos liste -> (Y)/(G) · ilk kirmizida
 dur -> (K) · secret adimi yesil -> (S). Mutantin beklenen kirmizi kumesi kirmizi kumenin alt kumesi
 degilse SURVIVOR.
@@ -33,7 +34,8 @@ import time
 
 EV = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARAC = os.path.join(EV, "tools", "dal-deploy-prova.py")
-CAPA_BAS = "Fotograftan ozel uretim kabul testi"
+CAPA_BAS = "Reklam atif halkasi kapisi"
+FOTO_KOSUCU = "Fotograftan ozel uretim kabul testi"
 GECICI = []
 
 sys.path.insert(0, os.path.join(EV, "tools"))
@@ -90,7 +92,7 @@ jobs:
         if: failure()
         run: exit 1
   deploy:
-    needs: [serit-a3]
+    needs: [serit-a3, %(A2JOB)s%(EKNEEDS)s]
     runs-on: ubuntu-latest
     steps:
       - run: echo deploy
@@ -98,8 +100,8 @@ jobs:
 
 
 def fikstur(KOMUT="true", ENV="ANAHTAR: ${{ secrets.GIZLI }}", SON="echo son", BAS=CAPA_BAS,
-            SONCAPA="Serit derinlik olcumu", A2="echo a2", A2JOB="serit-a2"):
-    return FIKSTUR % dict(A2=A2, A2JOB=A2JOB, KOMUT=KOMUT, ENV=ENV, SON=SON, BAS=BAS, SONCAPA=SONCAPA)
+            SONCAPA="Serit derinlik olcumu", A2="echo a2", A2JOB="serit-a2", EKNEEDS="", EKJOB=""):
+    return FIKSTUR.replace("  deploy:\n", EKJOB + "  deploy:\n") % dict(EKNEEDS=EKNEEDS, A2=A2, A2JOB=A2JOB, KOMUT=KOMUT, ENV=ENV, SON=SON, BAS=BAS, SONCAPA=SONCAPA)
 
 
 def temiz_ortam():
@@ -212,6 +214,22 @@ def v_A2(arac):
         "rc=%d %s | rc=%d %s" % (rc, son, rc2, son2)
 
 
+EK_SERIT = """  serit-a5:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: "Ek serit adimi"
+        run: exit 4
+"""
+
+
+def v_EK(arac):
+    rc, _, son = kos(arac, depo(fikstur(EKNEEDS=", serit-a5", EKJOB=EK_SERIT)))
+    rc2, _, son2 = kos(arac, depo(fikstur(EKNEEDS=", serit-a5")))
+    return rc == 1 and son == "DAL_PROVA=KIRMIZI kirmizi=1 ilk=Ek serit adimi" and rc2 == 2 \
+        and son2 == "DAL_PROVA=OLCULEMEDI sebep=serit-a5-job-yok", "rc=%d %s | rc=%d %s" % (rc, son, rc2, son2)
+
+
 def v_P(arac):
     try:
         import yaml  # noqa: F401
@@ -234,11 +252,11 @@ def v_G(arac):
     rc, out, son = kos(arac, EV, "--liste")
     adlar = [s.split("\t", 1)[1] for s in out.splitlines() if s.startswith("ADIM_IMZA ")]
     ok = rc == 0 and len(adlar) >= 10 and adlar[0].startswith(CAPA_BAS) \
-        and any(a.startswith("Turnstile bot kapisi") for a in adlar) and son == "ADIM_LISTE=%d" % len(adlar)
+        and any(a.startswith(FOTO_KOSUCU) for a in adlar) and any(a.startswith("Turnstile bot kapisi") for a in adlar) and son == "ADIM_LISTE=%d" % len(adlar)
     return ok, "rc=%d adim=%d ilk=%s" % (rc, len(adlar), adlar[0] if adlar else "-")
 
 
-VAKALAR = [("Y", v_Y), ("K", v_K), ("C", v_C), ("S", v_S), ("H", v_H), ("D", v_D), ("A", v_A), ("A2", v_A2),
+VAKALAR = [("Y", v_Y), ("K", v_K), ("C", v_C), ("S", v_S), ("H", v_H), ("D", v_D), ("A", v_A), ("A2", v_A2), ("EK", v_EK),
            ("P", v_P), ("G", v_G)]
 
 MUTANTLAR = [
@@ -246,6 +264,7 @@ MUTANTLAR = [
     ("M-ILK-KIRMIZIDA-DUR", "        if kirmizi_mi: kirmizi.append(ad)\n",
      "        if kirmizi_mi: kirmizi.append(ad); break\n", {"K"}),
     ("M-A2-ATLA", "    aralik = aralik + a2_turet(a2)\n", "", {"A2", "G"}),
+    ("M-EK-ATLA", "        a2 = a2 + ek_adim\n", "        pass\n", {"EK", "G"}),
     ("M-SECRET-YESIL", '    return any("secrets." in v or "${{" in v for v in adim["env"].values())\n',
      "    return False\n", {"S"}),
 ]
@@ -321,7 +340,7 @@ def agir():
         rc, out, son = kos(ARAC, kopya, "--haric", "Kanca kablosu")
         sure = time.time() - t0
         if boz:
-            ok = rc == 1 and son.startswith("DAL_PROVA=KIRMIZI") and ("ilk=" + CAPA_BAS) in son
+            ok = rc == 1 and son.startswith("DAL_PROVA=KIRMIZI") and ("ilk=" + FOTO_KOSUCU) in son
         else:
             ok = rc == 0 and son.startswith("DAL_PROVA=YESIL")
         for s in out.splitlines():

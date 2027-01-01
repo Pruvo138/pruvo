@@ -1377,22 +1377,6 @@ jobs:
       - name: Vitrin <-> D1 fiyat paritesi + kapsam sizintisi kapisi
         run: python3 tools/d1-fiyat-parite-kapisi.py
 
-      # 🔴 UC YUZEY, UC TUTAR. Okan'in karari (12 Agu): kart BASLANGIC tabanini
-      # ("X TL'den baslayan"), urun sayfasi ONERILEN malzemenin tutarini yazar; markup
-      # ikisini AggregateOffer lowPrice/highPrice araligiyla beyan eder. Ayni urun BILEREK
-      # iki tutar gosterdigi icin ucu de AYNI turetme noktasindan cikmak ZORUNDADIR: biri
-      # bagimsiz hesaplanirsa musteri kartta 430 TL gorup sepete 559 TL yazar, arama
-      # motoruna 430 beyan edilir ve HICBIR YERDE alarm calmaz. Bu sinif bu depoda IKI KEZ
-      # olculdu (11 Agu sessiz zam · 12 Agu markup tabani ile kart tabani ayri ayristirma
-      # kuralindaydi: 1 kayitta 300 TL <-> 30.030 TL). Kapi (1) kuralin iki dildeki yazimini
-      # TUM KATALOGDA karsilastirir, (2) URETILEN HER URUN SAYFASINI acip lowPrice == kart
-      # tutari · lowPrice <= highPrice · gorunur tutar == onerilen malzeme tutari · kart
-      # metnindeki ekin ne eksik ne fazla oldugunu olcer (ORNEKLEME YOK; olculemeyen sayfa
-      # sifir-disi cikis). Bloklayici: hata sinifi sessiz ve parali.
-      # Mutasyon bataryasi (6 oldurucu + 1 kontrol): tools/ilan-tutari-mutasyon.py
-      - name: Ilan edilen tutar kapisi (kart <-> markup araligi <-> urun sayfasi)
-        run: python3 tools/ilan-tutari-kapisi.py --ozet
-
       # 🔴 IC SERI IZI. CLAUDE.md: parametrik seri semasi/ureteci IC bilgidir; seri adi
       # musteriye gorunen yuzeyde GECMEZ. 11 Agu'ya kadar parametrik urun sayfasinin
       # kategori rozetinde/breadcrumb'inda/JSON-LD'sinde ve ana sayfa kartinda "Jeneratör"
@@ -1780,21 +1764,6 @@ jobs:
       # FOTO KALEMI NORMAL SEPETTE (8 Eki, sayfa-3adim K1): ayri foto odeme yolu YOK; istemci kalemi 7/7 alan,
       # yeniden yukleme, adet 1, onaysiz odenemez; gosterim fiyati sizma / satir dusme mutantlari KIRMIZI
       # (sunucu kolu foto-uretim.mjs SP: istemci fiyati yok sayilir, karma sepet tek odeme, kuyruk).
-      - name: Fotograftan ozel uretim kabul testi (onizleme + odeme + uretim zinciri)
-        run: |
-          node shop/test/foto-uretim.mjs
-          node shop/test/foto-sepet.mjs
-          node shop/test/foto-girdi-tipleri.mjs
-          node shop/test/foto-fiyat-formul.mjs
-          node shop/test/onizleme-kapisi.mjs
-          python3 tools/foto-uretec-kosucu-test.py
-          python3 tools/foto-ornek-uc-uca-test.py
-          python3 tools/foto-yeniden-asama-test.py
-          python3 tools/kopru-manifest-uret-test.py
-          python3 tools/kopru-grup-kos-test.py
-          python3 tools/kopru-esle-kapisi-test.py
-          python3 tools/renk-esleme-test.py
-
       # REKLAM ATIF HALKASI (K99, 25 Agu 2026) — "bu siparis hangi reklamdan geldi"
       # sorusunun D1'den cevaplanabilir kaldigini olcer. SESSIZ-HATA SINIFI, PARA:
       # halka koparsa siparis normal akar, hicbir sey patlamaz (beacon HER durumda 204
@@ -1891,6 +1860,84 @@ jobs:
       - name: "Kanca kablosu davranis ayagi (45 gercek git push)"
         run: python3 tools/ci-kapsam-test.py --kanca-kablo
 
+      # SERIT DERINLIK OLCUMU (K314①) — gerekce `build` isindeki uzun blokta.
+      # Bu serit 39 kapi tasir; ilk kirmizidan sonrasi bugune kadar HIC olculmedi.
+      # Jeton adi job id'sinden TURER: `serit-a3` -> `SERIT_A3_KIRMIZI=<n>`.
+      - name: "Serit derinlik olcumu (kalan kirmizi sayisi — yalniz kirmizi kosumda)"
+        if: failure()
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python3 tools/serit-derinlik.py --serit serit-a3
+
+  # SERIT A5 + A6 (1 Oca 2027) — HIZ BOLMESI, KAPSAM AYNI. Olculen: yayin 35 dk suruyordu ve
+  # serit-a3'un 33 dakikasinin 17'si tek adimdaydi (fotograf uretim testleri). Adim GOVDESIYLE tasindi.
+  # Adimlar SILINMEDI, GEVSETILMEDI: ayni komutlar ayri makinelerde YAN YANA kosar ve ikisi de
+  # `deploy: needs` icindedir, yani kirmizilari yayini eskisi gibi DURDURUR.
+  serit-a5:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python bagimliliklari (boto3 - R2 testleri icin; pyyaml - is akisi kapisi)
+        run: pip install boto3 pyyaml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fotograftan ozel uretim kabul testi (onizleme + odeme + uretim zinciri)
+        run: |
+          node shop/test/foto-uretim.mjs
+          node shop/test/foto-sepet.mjs
+          node shop/test/foto-girdi-tipleri.mjs
+          node shop/test/foto-fiyat-formul.mjs
+          node shop/test/onizleme-kapisi.mjs
+          python3 tools/foto-uretec-kosucu-test.py
+          python3 tools/foto-ornek-uc-uca-test.py
+          python3 tools/foto-yeniden-asama-test.py
+          python3 tools/kopru-manifest-uret-test.py
+          python3 tools/kopru-grup-kos-test.py
+          python3 tools/kopru-esle-kapisi-test.py
+          python3 tools/renk-esleme-test.py
+
+      - name: "Serit derinlik olcumu (kalan kirmizi sayisi — yalniz kirmizi kosumda)"
+        if: failure()
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python3 tools/serit-derinlik.py --serit serit-a5
+
+  serit-a6:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python bagimliliklari (boto3 - R2 testleri icin; pyyaml - is akisi kapisi)
+        run: pip install boto3 pyyaml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # 🔴 UC YUZEY, UC TUTAR. Okan'in karari (12 Agu): kart BASLANGIC tabanini
+      # ("X TL'den baslayan"), urun sayfasi ONERILEN malzemenin tutarini yazar; markup
+      # ikisini AggregateOffer lowPrice/highPrice araligiyla beyan eder. Ayni urun BILEREK
+      # iki tutar gosterdigi icin ucu de AYNI turetme noktasindan cikmak ZORUNDADIR: biri
+      # bagimsiz hesaplanirsa musteri kartta 430 TL gorup sepete 559 TL yazar, arama
+      # motoruna 430 beyan edilir ve HICBIR YERDE alarm calmaz. Bu sinif bu depoda IKI KEZ
+      # olculdu (11 Agu sessiz zam · 12 Agu markup tabani ile kart tabani ayri ayristirma
+      # kuralindaydi: 1 kayitta 300 TL <-> 30.030 TL). Kapi (1) kuralin iki dildeki yazimini
+      # TUM KATALOGDA karsilastirir, (2) URETILEN HER URUN SAYFASINI acip lowPrice == kart
+      # tutari · lowPrice <= highPrice · gorunur tutar == onerilen malzeme tutari · kart
+      # metnindeki ekin ne eksik ne fazla oldugunu olcer (ORNEKLEME YOK; olculemeyen sayfa
+      # sifir-disi cikis). Bloklayici: hata sinifi sessiz ve parali.
+      # Mutasyon bataryasi (6 oldurucu + 1 kontrol): tools/ilan-tutari-mutasyon.py
+      - name: Ilan edilen tutar kapisi (kart <-> markup araligi <-> urun sayfasi)
+        run: python3 tools/ilan-tutari-kapisi.py --ozet
+
       # DEGILDIR, `K Serisi`nin ciplak yazimidir. Olculdu (17.962 urun): BMW altinda `K`
       # (1 urun) ile `K Serisi` (1 urun) AYRI kovalardi; `K` kovasi ESIK'i gectigi gun
       # /marka/bmw/k/ TEK HARFLI sayfasi SESSIZCE dogacakti. Kural fiksturle civili ve
@@ -1927,14 +1974,11 @@ jobs:
       - name: "Model baslik kolu kabul (uc kol + tehlike sinifi + yargisiz sayfa dogmaz)"
         run: python3 tools/model-baslik-kolu-test.py
 
-      # SERIT DERINLIK OLCUMU (K314①) — gerekce `build` isindeki uzun blokta.
-      # Bu serit 39 kapi tasir; ilk kirmizidan sonrasi bugune kadar HIC olculmedi.
-      # Jeton adi job id'sinden TURER: `serit-a3` -> `SERIT_A3_KIRMIZI=<n>`.
       - name: "Serit derinlik olcumu (kalan kirmizi sayisi — yalniz kirmizi kosumda)"
         if: failure()
         continue-on-error: true
         timeout-minutes: 10
-        run: python3 tools/serit-derinlik.py --serit serit-a3
+        run: python3 tools/serit-derinlik.py --serit serit-a6
 
   serit-a4:
     runs-on: ubuntu-latest
@@ -1951,7 +1995,7 @@ jobs:
     # kapilarin kirmizisi yayini DURDURMAZ (sessiz fail-open).
     # tools/is-akisi-kapisi.py::_serit_b_joblar bunu gecisli olcer;
     # tools/deploy-aclik-kapisi.py::e2_degerlendir URETIM ZINCIRI eksenini olcer.
-    needs: [build, serit-a2, serit-a3, serit-a4]
+    needs: [build, serit-a2, serit-a3, serit-a4, serit-a5, serit-a6]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

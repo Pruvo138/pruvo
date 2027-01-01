@@ -1673,10 +1673,18 @@ def main():
         kirmizi += 0 if g else 1
     survivor = 0
     if "--mutantsiz" not in sys.argv:
-        for ad in MUTANTLAR:
-            if sadece is not None and not (MUTANTLAR[ad][2] & sadece):
-                continue
-            g, ac = mutant_kos(ad, kaynak)
+        # SURE (1 Oca 2027: seri 221 sn): her vaka kendi Ortam'inda (ayri dizin/port/SQLite) -> mutantlar PARALEL.
+        # Gercek Chrome acan ve os.environ degistiren vakalar SERI kalir (yuk altinda zaman asimi = sahte kirmizi).
+        from concurrent.futures import ThreadPoolExecutor
+        secili = [ad for ad in MUTANTLAR if sadece is None or MUTANTLAR[ad][2] & sadece]
+        seri = [ad for ad in secili if MUTANTLAR[ad][2] & {"V-S3AKIS", "V-S3CHROME", "V-DG4"}]
+        isci = int(os.environ.get("FOTO_UU_TEST_ISCI") or min(4, os.cpu_count() or 1))
+        with ThreadPoolExecutor(max_workers=max(1, isci)) as h:
+            paralel = [ad for ad in secili if ad not in seri]
+            sonuc = dict(zip(paralel, h.map(lambda ad: mutant_kos(ad, kaynak), paralel)))
+        sonuc.update((ad, mutant_kos(ad, kaynak)) for ad in seri)
+        for ad in secili:
+            g, ac = sonuc[ad]
             print("%s %s — %s" % ("✅" if g else "❌ SURVIVOR", ad, ac))
             survivor += 0 if g else 1
     print("VAKA_KIRMIZI=%d SURVIVOR=%d" % (kirmizi, survivor))

@@ -19,6 +19,9 @@ feed'ini (merchant-feed.xml — sadece sabit fiyatlı ürünler) üretir.
 Harici bağımlılık YOK (saf Python 3 standart kütüphane).
 """
 
+import bisect
+import concurrent.futures
+import multiprocessing
 import os
 import re
 import json
@@ -406,24 +409,47 @@ AKRABA_KATEGORI = {"Skan Art": "Dekorasyon"}
 REL_EN_AZ = 4
 
 
-def rel_card_sec(p, all_products, limit=8):
+def rel_dizini(all_products):
+    """`rel_card_sec` icin katalog dizini — BIR KEZ kurulur, her sayfada okunur.
+
+    NEDEN (1 Oca 2027, olculdu): `rel_card_sec` her urun sayfasinda TUM katalogu iki kez
+    tariyordu -> sure katalogun KARESIYLE buyuyordu (42.465 urun: CI'da build 812 sn).
+    Dizin ACIKCA gecirilir, modul onbelleginde TUTULMAZ: katalogu yerinde degistiren
+    cagiran (testler) bayat dizin goremez; dizinsiz cagri dizini kendi kurar."""
+    havuz, marka_konum, id_konum = {}, {}, {}
+    for urun in all_products:
+        kategori = urun.get("kategori")
+        uyeler = havuz.setdefault(kategori, [])
+        konum = len(uyeler)
+        uyeler.append(urun)
+        id_konum.setdefault((kategori, urun["id"]), []).append(konum)
+        for marka in set(urun.get("marka") or []):
+            marka_konum.setdefault((kategori, marka), []).append(konum)
+    return havuz, marka_konum, id_konum
+
+
+def rel_card_sec(p, all_products, limit=8, dizin=None):
     """Ilgili urunleri katalog sirasini koruyan dagitici halkalardan sec."""
+    havuz, marka_konum, id_konum = dizin if dizin is not None else rel_dizini(all_products)
     pid = p["id"]
     kategori = p.get("kategori")
     markalar = set(p.get("marka") or [])
+    uyeler = havuz.get(kategori, [])
+    kendi = id_konum.get((kategori, pid), [])
     secilen = []
     secilen_id = set()
 
-    def halkadan_ekle(havuz):
-        if len(secilen) >= limit or len(havuz) < 2:
+    def halkadan_ekle(konumlar):
+        if len(secilen) >= limit or len(konumlar) < 2:
             return
-        try:
-            baslangic = next(i for i, urun in enumerate(havuz)
-                             if urun["id"] == pid)
-        except StopIteration:
+        for konum in kendi:
+            baslangic = bisect.bisect_left(konumlar, konum)
+            if baslangic < len(konumlar) and konumlar[baslangic] == konum:
+                break
+        else:
             return
-        for adim in range(1, len(havuz)):
-            aday = havuz[(baslangic + adim) % len(havuz)]
+        for adim in range(1, len(konumlar)):
+            aday = uyeler[konumlar[(baslangic + adim) % len(konumlar)]]
             aday_id = aday["id"]
             if aday_id != pid and aday_id not in secilen_id:
                 secilen.append(aday)
@@ -432,12 +458,11 @@ def rel_card_sec(p, all_products, limit=8):
                     return
 
     if markalar:
-        halkadan_ekle([
-            x for x in all_products
-            if x.get("kategori") == kategori
-            and markalar.intersection(x.get("marka") or [])
-        ])
-    halkadan_ekle([x for x in all_products if x.get("kategori") == kategori])
+        listeler = [marka_konum[(kategori, m)] for m in markalar
+                    if (kategori, m) in marka_konum]
+        halkadan_ekle(listeler[0] if len(listeler) == 1
+                      else sorted(set().union(*listeler)))
+    halkadan_ekle(range(len(uyeler)))
     return secilen
 
 # Malzeme katsayilari / renk listesi / adet araligi TEK KAYNAK: /secenekler.js.
@@ -1059,8 +1084,11 @@ def varlik_adres(onek, uzanti, icerik):
         if not os.path.isdir(VARLIK_DIR):
             os.makedirs(VARLIK_DIR)
         hedef = os.path.join(VARLIK_DIR, ad)
-        with open(hedef, "w", encoding="utf-8") as f:
+        # Atomik: paralel isciler ayni varligi yazarken yarim dosya okunmaz.
+        gecici = "%s.%d.tmp" % (hedef, os.getpid())
+        with open(gecici, "w", encoding="utf-8") as f:
             f.write(govde)
+        os.replace(gecici, hedef)
         with open(hedef, encoding="utf-8") as f:
             geri = f.read()
     except OSError as e:
@@ -3999,7 +4027,7 @@ function pv(el,src){{
 
 
 
-def render_product(p, all_products, chip_map=None):
+def render_product(p, all_products, chip_map=None, rel_dizin=None):
     pid = p["id"]
     url = product_url(pid)
     baslik = p.get("baslik") or ""
@@ -4552,7 +4580,7 @@ def render_product(p, all_products, chip_map=None):
         eylem_butonlar_html = BUYUK_BUTONLAR_HTML % (esc(pid), esc(wa_href(p, url)))
 
     # --- ilgili ürünler (önce aynı marka+kategori, sonra aynı kategori; dağıtıcı halka)
-    rel = rel_card_sec(p, all_products)
+    rel = rel_card_sec(p, all_products, dizin=rel_dizin)
     # Bolum basligi ("Diğer <X> ürünleri") MUSTERIYE GORUNUR -> gorunur etiket.
     rel_baslik = gorunur_kat
     # YEDEK HAVUZ: ince alt-seride (Skan Art) aynı kategoriden REL_EN_AZ adet aday
@@ -6026,6 +6054,54 @@ def marka_model_ctx():
 
 
 # ------------------------------------------------------------------ ana akış
+# URUN SAYFALARI PARALEL YAZILIR (1 Oca 2027: CI'da tek cekirdekte 812 sn). Sayfalar birbirinden
+# bagimsizdir: her isci ayni (degismeyen) katalogu okur, yalniz KENDI urunlerinin dizinine yazar.
+# Cikti seri kosumla bayt-bayt aynidir. Isci sayisi: PRUVO_BUILD_ISCI, yoksa en cok 4 cekirdek.
+_SAYFA_GIRDI = None
+PARALEL_ESIK = 2000
+
+
+def _urun_sayfalari_yaz(aralik):
+    """[bas, son) araligindaki urunlerin sayfasini yazar, yazilan sayiyi doner."""
+    products, chip_map, rel_dizin = _SAYFA_GIRDI
+    bas, son = aralik
+    for p in products[bas:son]:
+        pdir = os.path.join(URUN_DIR, p["id"])
+        os.makedirs(pdir, exist_ok=True)
+        with open(os.path.join(pdir, "index.html"), "w", encoding="utf-8") as f:
+            f.write(render_product(p, products, chip_map, rel_dizin))
+    return max(0, min(son, len(products)) - bas)
+
+
+def urun_sayfalari_uret(products, chip_map, isci=None):
+    """Tum urun sayfalarini yazar. FAIL-CLOSED: bir isci duserse ya da sayi tutmazsa build DURUR."""
+    global _SAYFA_GIRDI
+    if isci is None:
+        isci = int(os.environ.get("PRUVO_BUILD_ISCI") or min(4, os.cpu_count() or 1))
+    n = len(products)
+    # Yinelenen id'de son yazan kazanir; bu sira yalniz seri kosumda bellidir.
+    if n < PARALEL_ESIK or len({p["id"] for p in products}) != n \
+            or "fork" not in multiprocessing.get_all_start_methods():
+        isci = 1
+    _SAYFA_GIRDI = (products, chip_map, rel_dizini(products))
+    try:
+        if isci <= 1:
+            yazilan = _urun_sayfalari_yaz((0, n))
+        else:
+            adim = 250
+            sys.stdout.flush()
+            sys.stderr.flush()
+            with concurrent.futures.ProcessPoolExecutor(
+                    max_workers=isci, mp_context=multiprocessing.get_context("fork")) as havuz:
+                yazilan = sum(havuz.map(_urun_sayfalari_yaz,
+                                        [(i, i + adim) for i in range(0, n, adim)]))
+    finally:
+        _SAYFA_GIRDI = None
+    if yazilan != n:
+        raise SystemExit("URUN SAYFASI EKSIK: %d yazildi, %d bekleniyordu — build DURDU" % (yazilan, n))
+    return yazilan
+
+
 def main():
     # --sadece-taban: yalnız taban-fiyatlar.js'i üret (kabul testi hızlı koşsun;
     # tam build 6900+ sayfa yazar). Deploy yine main()'in tamamını koşar.
@@ -6127,12 +6203,7 @@ def main():
     # bağımlı değildir; sıranın öne alınması yalnız haritayı erken hazır eder.
     marka_sonuc = marka_model_build.uret(products, marka_model_ctx())
     urun_cip_haritasi = marka_sonuc["product_chip_map"]
-
-    for p in products:
-        pdir = os.path.join(URUN_DIR, p["id"])
-        os.makedirs(pdir, exist_ok=True)
-        with open(os.path.join(pdir, "index.html"), "w", encoding="utf-8") as f:
-            f.write(render_product(p, products, urun_cip_haritasi))
+    urun_sayfalari_uret(products, urun_cip_haritasi)
 
     # içerik/yasal sayfalar (/<slug>/index.html)
     for slug, title, meta, fn in CONTENT_PAGES:
