@@ -8,7 +8,8 @@
 
 ## 🔁 1 Oca 2027 00:5x — AÇILIŞ (yeni hesap, devirsiz geçiş) · BU BLOK ESAS kanıt: /Users/okan/dev/pruvo/DEVAM-ARSIV.md
 - **DEVIRSIZ_TOPLAMA** oturum=`6e45621c` deftere_gecen=0 kesilen=0 (31 Ara 17:56'da "bekleyen iş yok" ile bitti). Jeton SAYILDI (108 ∧ 1), basan ZeN 00:34. KraL'ın zamanlanmış rutini 0.
-- **SIRADAKİ TEK İŞ:** SERİT B `53057550358` bitince yerel commit'leri it (sabah kolu testi + defter); açık başka iş yok.
+- **SIRADAKİ TEK İŞ:** SIPARIS-28 önerilen malzeme: üretim kaydı esnek malzemeyi şart koşuyor, sayfa PLA öneriyor. Okan'a soruldu (1 Oca, öne çıkan tutar 525 → 840 TL), cevabı AÇIK. "TPU yap" → `tools/duzelt.py` ile `tavsiyeFilament` `["TPU"]` (emsal `ccabd158`); "PLA kalsın" → açıklamadaki esnek cümlesi düzelir. Sonra ArTisT + BaBa'ya tek satır.
+- **1 Oca:** SERİT B `53057550358` (`f56ae287`) tamamen yeşil.
 - **1 Oca ANA DALDA (`97572602`, uçlar `60de44d6`):** (68) denetim kapısı `deal` türünü lisans kolundan muaf sayar: Vectra düğmesinde `auto_sil` 1 → 0. (72) `drive-tahliye.py` görsel arşivini de boşaltır, payın toplamını basar (`pay_mb`, eşik 2048); yerel kopya 4.390 → 2 MB, silinen 0. İki bağımsız denetim üç açık buldu, üçü de kapandı. Uzak prova `53048532888` ve SERİT B `53048536235` yeşil; dal ve ağaç kaldırıldı.
 - **1 Oca CANLIDA:** SIPARIS-28 ofis sandalyesi tekerlek stoperi (`f56ae287`, 13 yeni görsel + video, 525 TL, ana sayfada ilk; kaynakta dayanağı olmayan "kaymaz, zemini çizmez" cümlesi çıkarıldı); yayın `53057550339` 7/7, D1 birebir, parite 300/300. Önceki SERİT B `53055607725` iki sahte kırmızı verdi: arama paritesi itişle aynı ana denk geldi (sonraki koşuda yeşil), sabah kolu testi UTC gece yarısına takıldı (M22 ile onarıldı).
 - **MOTOR ORANI (1 Oca):** haiku 0 · sonnet 3 (2 denetim, 1 medya yükleme; ayrıca 1 durdurulan) · opus = ana oturum · modelsiz 0.
