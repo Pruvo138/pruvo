@@ -92,7 +92,7 @@ def _govde(metin, etiket):
 # MUTANTLAR — is akisi metnine uygulanir, kapi GECICI kopyada kosturulur.
 # (kod, aciklama, hedef_dosya, [(bulunacak, yerine), ...], KIRMIZI_olmali_mi)
 # ═══════════════════════════════════════════════════════════════════════════
-NEEDS_SATIRI = "    needs: [build, serit-a2, serit-a3, serit-a4]\n"
+NEEDS_SATIRI = "    needs: [build, serit-a2, serit-a3, serit-a4, serit-a5, serit-a6]\n"
 # K373 CAPALARI — CANLI nobet.yml metnindeki parcalar. Capa bayatlarsa mutant
 # "URETILEMEDI" der (sessiz yesil DEGIL); tek yerde durmasi bunu garanti eder.
 # 🔴 6 Eyl — CAPA KOMSU DEGERE DEGIL KENDI ICERIK IMZASINA BAGLANIR.
@@ -122,7 +122,7 @@ MUTANTLAR = (
     ("M2", "🔴 `deploy: needs` LISTESI DARALTILDI (bir serit dusuruldu): 'kosum "
            "yesillessin' diye yapilan bu duzenleme o seritteki TUM kapilarin "
            "kirmizisini yayini DURDURMAZ hale getirir = SESSIZ FAIL-OPEN",
-     DEPLOY, [(NEEDS_SATIRI, "    needs: [build, serit-a2, serit-a3]\n")], True),
+     DEPLOY, [(NEEDS_SATIRI, "    needs: [build, serit-a2, serit-a3, serit-a5, serit-a6]\n")], True),
     ("M3", "🔴 `deploy: needs` BUTUNUYLE SILINDI: hicbir serit yayini durdurmaz",
      DEPLOY, [(NEEDS_SATIRI, "")], True),
     ("M4", "🔴 NOBET IS AKISININ `push` TETIGI KALDIRILDI: alarmlar main'e push'ta HIC "
@@ -149,7 +149,7 @@ MUTANTLAR = (
      DEPLOY, [("jobs:\n", "jobs:\n  zzz-nobet-cagrisi:\n    uses: "
                           "./.github/workflows/%s\n" % NOBET),
               (NEEDS_SATIRI,
-               "    needs: [build, serit-a2, serit-a3, serit-a4, zzz-nobet-cagrisi]\n")],
+               "    needs: [build, serit-a2, serit-a3, serit-a4, serit-a5, serit-a6, zzz-nobet-cagrisi]\n")],
      True),
     ("M9", "🔴 PAGES YAYINI NOBET SERIDINE KAYDIRILDI: 'bu dosyanin tum joblari "
            "bloklamaz' hukmu YANLISLASIR ve gercek yayin arizasi B seridine tasinir",
@@ -195,7 +195,8 @@ MUTANTLAR = (
     ("K3", "KONTROL: `needs` LISTESINE DOKUNMAYAN BICIMSEL DEGISIKLIK (akis yazimi -> "
            "blok yazimi; kume ve kimlik AYNI)",
      DEPLOY, [(NEEDS_SATIRI, "    needs:\n      - build\n      - serit-a2\n"
-                             "      - serit-a3\n      - serit-a4\n")], False),
+                             "      - serit-a3\n      - serit-a4\n"
+                             "      - serit-a5\n      - serit-a6\n")], False),
     ("K4", "KONTROL: nobet seridine YENI bir alarm job'u eklendi (alarm eklemek serbest; "
            "yayin rengi etkilenmez)",
      NOBET, [("jobs:\n", "jobs:\n  zzz-yeni-alarm:\n    runs-on: ubuntu-latest\n"

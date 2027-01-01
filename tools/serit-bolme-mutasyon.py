@@ -28,6 +28,7 @@ VARYANTLAR:
   M2 MUTANT    : `serit-a3` `deploy: needs`ten DUSURULDU -> bulgu > 0 (POZITIF KONTROL:
                  eksen bu sinifi BOLUNMEDEN ONCE de goruyordu; M1'in kirmizisi yeni bir
                  eksenden degil AYNI eksenden dogar)
+  M3, M4        : `serit-a5` / `serit-a6` `deploy: needs`ten DUSURULDU -> bulgu > 0
   K  KONTROL   : alakasiz alan (`serit-a4.runs-on`) degisir -> bulgu 0 BEKLENIR
                  (yoksa arac "her degisiklige kirmizi yanan" bir gurultu kaynagidir
                  ve M1/M2'nin kirmizisi mutasyona ATFEDILEMEZ)
@@ -53,9 +54,11 @@ AKIS_DIZIN = os.path.join(ROOT, ".github", "workflows")
 DEPLOY = os.path.join(AKIS_DIZIN, "deploy.yml")
 
 # 🔴 CAPALAR — her biri TAM BIR KEZ eslesmeli; eslesmezse arac HICBIR SEY olcmuyordur.
-NEEDS = "    needs: [build, serit-a2, serit-a3, serit-a4]\n"
-NEEDS_A4_YOK = "    needs: [build, serit-a2, serit-a3]\n"
-NEEDS_A3_YOK = "    needs: [build, serit-a2, serit-a4]\n"
+NEEDS = "    needs: [build, serit-a2, serit-a3, serit-a4, serit-a5, serit-a6]\n"
+NEEDS_A4_YOK = NEEDS.replace(", serit-a4", "")
+NEEDS_A3_YOK = NEEDS.replace(", serit-a3", "")
+NEEDS_A5_YOK = NEEDS.replace(", serit-a5", "")
+NEEDS_A6_YOK = NEEDS.replace(", serit-a6", "")
 KONTROL_CAPA = "  serit-a4:\n    runs-on: ubuntu-latest\n"
 KONTROL_YAZ = "  serit-a4:\n    runs-on: ubuntu-22.04\n"
 
@@ -99,6 +102,10 @@ def varyantlar(pristine):
          pristine.replace(NEEDS, NEEDS_A4_YOK, 1), True),
         ("M2 serit-a3 `deploy: needs`ten DUSURULDU (POZITIF KONTROL)",
          pristine.replace(NEEDS, NEEDS_A3_YOK, 1), True),
+        ("M3 serit-a5 `deploy: needs`ten DUSURULDU",
+         pristine.replace(NEEDS, NEEDS_A5_YOK, 1), True),
+        ("M4 serit-a6 `deploy: needs`ten DUSURULDU",
+         pristine.replace(NEEDS, NEEDS_A6_YOK, 1), True),
         ("K  KONTROL: serit-a4.runs-on degisti",
          pristine.replace(KONTROL_CAPA, KONTROL_YAZ, 1), False),
     )

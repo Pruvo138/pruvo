@@ -629,8 +629,8 @@ def main():
 
     olc("KONTROL-6 bloklayici job ADI degisti ama `deploy: needs` GUNCELLENDI",
         lambda: _serit_mutant('  serit-a3:\n', '  serit-a3-yeni:\n',
-                              ek=("needs: [build, serit-a2, serit-a3, serit-a4]",
-                                  "needs: [build, serit-a2, serit-a3-yeni, serit-a4]")),
+                              ek=("needs: [build, serit-a2, serit-a3, serit-a4, serit-a5, serit-a6]",
+                                  "needs: [build, serit-a2, serit-a3-yeni, serit-a4, serit-a5, serit-a6]")),
         False)
 
     # ---- ALTINCI TUR: SAHTE-KIRMIZI · UCUNCU KOLUN ADIMI · ok/ok_s KAPSAMI ----
