@@ -1251,8 +1251,6 @@ jobs:
       # adim 9. Ikinci adim kapinin KENDI kabul + mutant bataryasi (aea5ccac fiksturu dahil).
       - name: Urun silme kapisi (izinsiz id kumesi kuculmesi)
         run: python3 tools/urun-silme-kapisi.py
-      - name: Urun silme kapisi kabul + mutant bataryasi
-        run: python3 tools/urun-silme-kapisi-test.py
 
       # VERI KOKU SIRASI + KUM ANLAMI (18 Eyl, run 35294096925 yayini durdurdu): 7 urun
       # araci veri kokunu tools/veri_kok.py'den cozer (PRUVO_VERI_KOK -> git ortak-dizin ->
@@ -1264,13 +1262,6 @@ jobs:
         run: python3 tools/veri-kok-test.py
       - name: Veri koku mutant bataryasi
         run: python3 tools/veri-kok-test.py --mutasyon
-
-      # TEST YUKU KACAGI (6 Eki): denetim-kapisi --kendini-test onay bataryasi miras
-      # PRUVO_VERI_KOK ile GERCEK kataloga yazdi (mutant M1 ~1.192 kayit sildi). Kabul:
-      # miras sahte kok / kok yok -> sahte kok sha DEGISMEZ · test kumu sigortasi (kum disi
-      # hedef ve olu ebeveyn) duzelt.py'yi durdurur · 4 mutant (KACAK/PIN/SIGORTA/EBEVEYN).
-      - name: Test yuku kacak sigortasi kabul + mutant
-        run: python3 tools/denetim-kapisi-kacak-test.py
 
       # MUKERRER PRECOMMIT KAPSAMI: mukerrer-kontrol.py --pre-commit'in calisma agacini
       # DEGIL commit icerigini (index/HEAD) yargiladigini ve okunamazsa fail-closed eski
@@ -1712,16 +1703,6 @@ jobs:
           python3 tools/olculmemis-siparis-test.py
           python3 tools/yazdir-test.py
           python3 tools/siparis-kanal-goc-test.py
-      # VARLIK EKSENI: tekrar eden CSS/JS icerik-adresli /varlik/<ad>-<hash> dosyalarina
-      # tasindi (yayin ~1,03 GB -> ~0,61 GB; Pages siniri ~1 GB). Iki hata sinifi SESSIZ:
-      # ayni adin ustune yazmak (BAYAT varlik servis edilir) ve satir-ici cekirdegin harici
-      # dosyayla IKIZLESMESI. Kapi 10 ekseni olcer; mutasyon nobeti kapinin OLU olmadigini
-      # (ve M6 kontrol mutantiyla "her seye kirmizi yanan" olmadigini) kanitlar.
-      # build.py'den ONCE kosar: kendi sinirli ornegini kendisi render eder.
-      - name: Varlik (ortak CSS/JS harici dosya) kabul testi + mutasyon nobeti
-        run: |
-          python3 tools/varlik-test.py
-          python3 tools/varlik-mutasyon.py
       # shop birim testleri: wrangler/ag/D1 ISTEMEZ (modulu dogrudan import ederler).
       # WhatsApp siparis ucu 6 Eki 2026'da botla birlikte emekli; testinin hala gecerli
       # yetki iddialari (anahtarsiz 404, ozellik kapali, bot anahtari anonimden fazlasini
@@ -1911,6 +1892,22 @@ jobs:
         with:
           node-version: "20"
 
+      # 2 Oca 2027: bu iki adim serit-a3'ten AYNEN tasindi (serit-a3 yavas kosucuda 16 dk surdu). Ikisi de tam
+      # gecmis ister (fetch-depth: 0): sig kopyada denendi, KIRMIZI yandi; serit-a4'e TASINMAZ.
+      - name: Urun silme kapisi kabul + mutant bataryasi
+        run: python3 tools/urun-silme-kapisi-test.py
+
+      # VARLIK EKSENI: tekrar eden CSS/JS icerik-adresli /varlik/<ad>-<hash> dosyalarina
+      # tasindi (yayin ~1,03 GB -> ~0,61 GB; Pages siniri ~1 GB). Iki hata sinifi SESSIZ:
+      # ayni adin ustune yazmak (BAYAT varlik servis edilir) ve satir-ici cekirdegin harici
+      # dosyayla IKIZLESMESI. Kapi 10 ekseni olcer; mutasyon nobeti kapinin OLU olmadigini
+      # (ve M6 kontrol mutantiyla "her seye kirmizi yanan" olmadigini) kanitlar.
+      # build.py'den ONCE kosar: kendi sinirli ornegini kendisi render eder.
+      - name: Varlik (ortak CSS/JS harici dosya) kabul testi + mutasyon nobeti
+        run: |
+          python3 tools/varlik-test.py
+          python3 tools/varlik-mutasyon.py
+
       # 🔴 UC YUZEY, UC TUTAR. Okan'in karari (12 Agu): kart BASLANGIC tabanini
       # ("X TL'den baslayan"), urun sayfasi ONERILEN malzemenin tutarini yazar; markup
       # ikisini AggregateOffer lowPrice/highPrice araligiyla beyan eder. Ayni urun BILEREK
@@ -1997,6 +1994,14 @@ jobs:
           python3 tools/kopru-grup-kos-test.py
           python3 tools/kopru-esle-kapisi-test.py
           python3 tools/renk-esleme-test.py
+
+      # 2 Oca 2027: serit-a3'ten AYNEN tasindi; gecmis istemez (sig kopyada 14/14 yesil).
+      # TEST YUKU KACAGI (6 Eki): denetim-kapisi --kendini-test onay bataryasi miras
+      # PRUVO_VERI_KOK ile GERCEK kataloga yazdi (mutant M1 ~1.192 kayit sildi). Kabul:
+      # miras sahte kok / kok yok -> sahte kok sha DEGISMEZ · test kumu sigortasi (kum disi
+      # hedef ve olu ebeveyn) duzelt.py'yi durdurur · 4 mutant (KACAK/PIN/SIGORTA/EBEVEYN).
+      - name: Test yuku kacak sigortasi kabul + mutant
+        run: python3 tools/denetim-kapisi-kacak-test.py
 
       - name: "Serit derinlik olcumu (kalan kirmizi sayisi — yalniz kirmizi kosumda)"
         if: failure()
