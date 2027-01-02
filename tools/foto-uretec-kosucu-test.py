@@ -46,6 +46,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import zipfile
 import zlib
@@ -61,13 +62,14 @@ SIP = "PR-251007-101500-ABC"
 GUNCEL0 = "2026-10-07T00:00:00.000Z"
 
 SAHTE_WRANGLER = r'''
-import json, os, shutil, sqlite3, sys
+import json, os, sys
 a = sys.argv[1:]
 log = open(os.environ["FAKE_LOG"], "a")
 log.write(json.dumps(a) + "\n"); log.close()
 if a[:2] == ["d1", "execute"]:
     if os.environ.get("FAKE_D1_KAPALI"):
         sys.stderr.write("fetch failed\n"); sys.exit(1)
+    import sqlite3
     sql = a[a.index("--command") + 1]
     c = sqlite3.connect(os.environ["FAKE_DB"]); c.row_factory = sqlite3.Row
     if os.environ.get("FAKE_CAS_KAYBI") and sql.startswith("UPDATE") and "uretec-bekliyor" in sql:
@@ -78,6 +80,7 @@ if a[:2] == ["d1", "execute"]:
 if a[:2] == ["r2", "object"]:
     if os.environ.get("FAKE_R2_KAPALI"):
         sys.stderr.write("Authentication error\n"); sys.exit(1)
+    import shutil
     anahtar = a[3].split("/", 1)[1]; dosya = a[a.index("--file") + 1]
     yol = os.path.join(os.environ["FAKE_R2"], anahtar)
     if a[2] == "get":
@@ -396,6 +399,30 @@ G2_VAKA = {
 }
 
 
+_SEMA_DB = {}
+_SEMA_KILIT = threading.Lock()
+
+
+def sema_db():
+    """d1-sema.sql'den BIR KEZ kurulan bos veritabaninin baytlari. SURE (2 Oca 2027): her vaka semayi yeniden
+    kuruyordu (51 tur x 69 vaka); icerik AYNI, her vaka yine kendi kopyasinda yazar."""
+    with _SEMA_KILIT:
+        if "bayt" not in _SEMA_DB:
+            d = tempfile.mkdtemp(prefix="foto-kosucu-sema-")
+            try:
+                yol = os.path.join(d, "d1.sqlite")
+                c = sqlite3.connect(yol)
+                with open(SEMA, encoding="utf-8") as f:
+                    c.executescript(f.read())
+                c.commit()
+                c.close()
+                with open(yol, "rb") as f:
+                    _SEMA_DB["bayt"] = f.read()
+            finally:
+                shutil.rmtree(d, ignore_errors=True)
+    return _SEMA_DB["bayt"]
+
+
 class Ortam:
     def __init__(self, kosucu=KOSUCU, tablo=True):
         self.d = tempfile.mkdtemp(prefix="foto-kosucu-test-")
@@ -410,13 +437,10 @@ class Ortam:
         for ad, icerik in (("wr.py", SAHTE_WRANGLER), ("uretec.py", SAHTE_URETEC), ("tekin.py", SAHTE_TEKIN)):
             with open(os.path.join(self.d, ad), "w") as f:
                 f.write(icerik)
-        c = sqlite3.connect(self.db)
-        with open(SEMA, encoding="utf-8") as f:
-            c.executescript(f.read())
-        c.commit()
-        c.close()
+        with open(self.db, "wb") as f:
+            f.write(sema_db())
         self.env = dict(os.environ, FAKE_DB=self.db, FAKE_R2=self.r2, FAKE_LOG=self.log, FAKE_TEKIN_LOG=self.tekin_log,
-                        FOTO_KOSUCU_WRANGLER="%s %s" % (sys.executable, os.path.join(self.d, "wr.py")),
+                        FOTO_KOSUCU_WRANGLER="%s -S -E %s" % (sys.executable, os.path.join(self.d, "wr.py")),
                         FOTO_KOSUCU_KILIT=os.path.join(self.d, "kilit"),
                         FOTO_KOSUCU_PYTHON=sys.executable)
         # Her D/R ciktisi onarim kapisindan gecer (8 Eki) -> varsayilan sahte kopru (FAKE_KOPRU=ok).

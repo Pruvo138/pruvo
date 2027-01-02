@@ -1886,20 +1886,9 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Fotograftan ozel uretim kabul testi (onizleme + odeme + uretim zinciri)
+      - name: Fotograf uretim kosucusu kabul testi (vakalar + mutantlar)
         run: |
-          node shop/test/foto-uretim.mjs
-          node shop/test/foto-sepet.mjs
-          node shop/test/foto-girdi-tipleri.mjs
-          node shop/test/foto-fiyat-formul.mjs
-          node shop/test/onizleme-kapisi.mjs
           python3 tools/foto-uretec-kosucu-test.py
-          python3 tools/foto-ornek-uc-uca-test.py
-          python3 tools/foto-yeniden-asama-test.py
-          python3 tools/kopru-manifest-uret-test.py
-          python3 tools/kopru-grup-kos-test.py
-          python3 tools/kopru-esle-kapisi-test.py
-          python3 tools/renk-esleme-test.py
 
       - name: "Serit derinlik olcumu (kalan kirmizi sayisi — yalniz kirmizi kosumda)"
         if: failure()
@@ -1984,6 +1973,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python bagimliliklari (boto3 - R2 testleri icin; pyyaml - is akisi kapisi)
+        run: pip install boto3 pyyaml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # 2 Oca 2027: serit-a5'in 17,5 dakikasinin 12,5'i tek betikti (foto-uretec-kosucu-test.py). O betik orada
+      # kaldi, adimin diger 11 komutu AYNEN buraya tasindi; iki is yan yana kosar, ikisi de `deploy: needs`te.
+      - name: Fotograftan ozel uretim kabul testi (onizleme + odeme + uretim zinciri)
+        run: |
+          node shop/test/foto-uretim.mjs
+          node shop/test/foto-sepet.mjs
+          node shop/test/foto-girdi-tipleri.mjs
+          node shop/test/foto-fiyat-formul.mjs
+          node shop/test/onizleme-kapisi.mjs
+          python3 tools/foto-ornek-uc-uca-test.py
+          python3 tools/foto-yeniden-asama-test.py
+          python3 tools/kopru-manifest-uret-test.py
+          python3 tools/kopru-grup-kos-test.py
+          python3 tools/kopru-esle-kapisi-test.py
+          python3 tools/renk-esleme-test.py
+
+      - name: "Serit derinlik olcumu (kalan kirmizi sayisi — yalniz kirmizi kosumda)"
+        if: failure()
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python3 tools/serit-derinlik.py --serit serit-a4
 
 
 

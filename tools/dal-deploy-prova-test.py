@@ -35,7 +35,7 @@ import time
 EV = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARAC = os.path.join(EV, "tools", "dal-deploy-prova.py")
 CAPA_BAS = "Reklam atif halkasi kapisi"
-FOTO_KOSUCU = "Fotograftan ozel uretim kabul testi"
+FOTO_KOSUCU = "Fotograf uretim kosucusu kabul testi"
 GECICI = []
 
 sys.path.insert(0, os.path.join(EV, "tools"))
