@@ -63383,9 +63383,23 @@
     "marka": [],
     "uyum": [],
     "baslik": "Hamster Koşu Tekerleği (200 mm, Rulmanlı, Ayaklı)",
-    "aciklama": "200 mm çaplı, rulmanla dönen ve ayaklığı üzerinde serbest duran hamster koşu tekerleği. Tekerlek, iskele ve burç olmak üzere üç parçadır. Standart 608 rulman, M8 somun ve en az 30 mm boyunda M8 cıvata gerekir; hiçbiri dahil değildir. Fotoğraflarda tekerlek kafesin içinde ve yakın planda, son karede bilgisayar render'ı görülür.\nYaklaşık dış ölçüler: 200 × 200 × 95 mm (tekerlek); iskele 220 × 135 × 120 mm.",
+    "aciklama": "200 mm çaplı, rulmanla dönen ve ayaklığı üzerinde serbest duran hamster koşu tekerleği. Tekerlek, iskele ve burç olmak üzere üç parçadır. Standart 608 rulman, M8 somun ve en az 30 mm boyunda M8 cıvata gerekir; hiçbiri dahil değildir. Son dört görselin ilk üçü fotoğraf, sonuncusu çizimdir; diğer görsellerde ve videoda tekerlek üç boyutlu çizim, hamster ve kafes canlandırmadır.\nYaklaşık dış ölçüler: 200 × 200 × 95 mm (tekerlek); iskele 220 × 135 × 120 mm.",
     "fiyat": "850 TL",
     "gorseller": [
+      "https://media.pruvo3d.com/urunler/evcil-hamster-kosu-tekerlegi-200-mm-rulmanli-pr830838-siparis-1.jpg",
+      "https://media.pruvo3d.com/urunler/evcil-hamster-kosu-tekerlegi-200-mm-rulmanli-pr830838-siparis-2.jpg",
+      "https://media.pruvo3d.com/urunler/evcil-hamster-kosu-tekerlegi-200-mm-rulmanli-pr830838-siparis-3.jpg",
+      "https://media.pruvo3d.com/urunler/evcil-hamster-kosu-tekerlegi-200-mm-rulmanli-pr830838-siparis-4.jpg",
+      "https://media.pruvo3d.com/urunler/evcil-hamster-kosu-tekerlegi-200-mm-rulmanli-pr830838-siparis-5.jpg",
+      "https://media.pruvo3d.com/urunler/evcil-hamster-kosu-tekerlegi-200-mm-rulmanli-pr830838-siparis-6.jpg",
+      "https://media.pruvo3d.com/urunler/evcil-hamster-kosu-tekerlegi-200-mm-rulmanli-pr830838-siparis-7.jpg",
+      "https://media.pruvo3d.com/urunler/evcil-hamster-kosu-tekerlegi-200-mm-rulmanli-pr830838-siparis-tema-1.jpg",
+      "https://media.pruvo3d.com/urunler/evcil-hamster-kosu-tekerlegi-200-mm-rulmanli-pr830838-siparis-tema-2.jpg",
+      "https://media.pruvo3d.com/urunler/evcil-hamster-kosu-tekerlegi-200-mm-rulmanli-pr830838-siparis-tema-3.jpg",
+      "https://media.pruvo3d.com/urunler/evcil-hamster-kosu-tekerlegi-200-mm-rulmanli-pr830838-siparis-tema-4.jpg",
+      "https://media.pruvo3d.com/urunler/evcil-hamster-kosu-tekerlegi-200-mm-rulmanli-pr830838-siparis-tema-5.jpg",
+      "https://media.pruvo3d.com/urunler/evcil-hamster-kosu-tekerlegi-200-mm-rulmanli-pr830838-siparis-tema-6.jpg",
+      "https://media.pruvo3d.com/urunler/evcil-hamster-kosu-tekerlegi-200-mm-rulmanli-pr830838-siparis-tema-7.jpg",
       "https://media.pruvo3d.com/urunler/pr830838-1.jpg",
       "https://media.pruvo3d.com/urunler/pr830838-2.jpg",
       "https://media.pruvo3d.com/urunler/pr830838-3.jpg",
@@ -63394,6 +63408,10 @@
     "lisans": {
       "tasarimci": "Hobbyist_Printer",
       "tur": "CC BY 4.0"
+    },
+    "reel": {
+      "mp4": "https://media.pruvo3d.com/videolar/evcil-hamster-kosu-tekerlegi-200-mm-rulmanli-pr830838-siparis-reel.mp4",
+      "poster": "https://media.pruvo3d.com/videolar/evcil-hamster-kosu-tekerlegi-200-mm-rulmanli-pr830838-siparis-reel.jpg"
     }
   },
   {
